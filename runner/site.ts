@@ -25,11 +25,12 @@ const privateResults = path.join(ROOT, "results", "private");
 // fixture 이름 링크 base(공개 이전 시 OpenChain-KWG 로 교체할 한 곳).
 const REPO_URL = "https://github.com/haksungjang/sca-benchmark";
 
-// 배포 모드(site --deploy): 저장소가 공개되기 전 외부 사이트에 공개 리더보드를 올릴 때 쓴다. 원시 출력과 정답은
-// 페이지 옆(raw/, expected/)에 함께 올려 상대 경로로 잇고, 저장소에만 있는 문서 링크는 숨긴다.
+// 배포 모드(site --deploy): 외부 정적 사이트에 공개 리더보드를 올릴 때 쓴다. 원시 출력과 정답은 페이지 옆
+// (raw/, expected/)에 함께 올려 상대 경로로 잇는다(계정 경로를 지운 사본). 문서와 입력 원본은 공개 저장소로 잇는다.
 let DEPLOY: { home: string; homeLabel: string } | null = null;
 const rawHref = (name: string): string => DEPLOY ? `raw/${encodeURIComponent(name)}` : `${REPO_URL}/blob/main/results/public/raw/${encodeURIComponent(name)}`;
-const repoLinkAttrs = (href: string): string => DEPLOY ? `href="${href}"` : `href="${href}" target="_blank" rel="noopener"`;
+// 사이트 안의 사본(상대 경로)은 같은 탭, 저장소 링크는 새 탭으로 연다.
+const repoLinkAttrs = (href: string): string => href.startsWith("http") ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
 
 export interface OutputRow {
   tool: string;
@@ -287,9 +288,8 @@ export function measured(e: Expected, axis: Axis): boolean {
   return expectedAxes(e).includes(a);
 }
 
-/** 검증 대상 입력 원본 링크. 배포 모드에서는 함께 올린 정답 파일로 잇는다(fixture 소스는 올리지 않는다). */
+/** 검증 대상 입력 원본 링크(공개 저장소). 이미지 검증 대상은 입력이 저장소에 없어 정답 파일로 잇는다. */
 function fixtureLink(e: Expected): { href: string; label: string } {
-  if (DEPLOY) return { href: `expected/${e.fixture}.json`, label: "정답 데이터 보기" };
   const rel = categoryOf(e) === "image" ? `blob/main/expected/${e.fixture}.json` : `tree/main/fixtures/${e.fixture}`;
   return { href: `${REPO_URL}/${rel}`, label: "입력 원본 보기 ↗" };
 }
@@ -1191,7 +1191,7 @@ function analysisBody(usePrivate: boolean): string {
     + `<nav class="tocwrap"><h2>지표와 채점 규칙</h2>${toc(RULES)}<h2>점수의 원인</h2>${toc(reasons)}</nav>`
     + `<section class="agroup"><h2>지표와 채점 규칙</h2></section>${RULES.map(reasonSection).join("")}`
     + `<section class="agroup"><h2>점수의 원인</h2><p class="meta">여러 검증 대상과 도구에서 반복되는 원인을 한 곳에 모았다. 리더보드의 드릴다운이 해당 항목으로 링크한다.</p></section>${reasons.map(reasonSection).join("")}`
-    + (DEPLOY ? "" : `<section><h2>더 보기</h2><p><a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론</a>, <a href="${REPO_URL}/blob/main/docs/bomlens-jvm-scope-issue.md" target="_blank" rel="noopener">BomLens JVM scope 이슈</a>, <a href="${REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">도구 추가하기</a></p></section>`);
+    + (`<section><h2>더 보기</h2><p><a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론</a>, <a href="${REPO_URL}/blob/main/docs/bomlens-jvm-scope-issue.md" target="_blank" rel="noopener">BomLens JVM scope 이슈</a>, <a href="${REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">도구 추가하기</a></p></section>`);
 }
 
 // ── 공통 layout ────────────────────────────────────────────────
@@ -1383,7 +1383,7 @@ function page(bodyHtml: string, activeNav: "index" | "analysis", usePrivate: boo
   }).join("");
   const org = DEPLOY ? "개인 운영, OpenChain Korea Work Group 이전 예정" : "OpenChain Korea Work Group";
   const refLinks = DEPLOY
-    ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a><a href="${DEPLOY.home}">${esc(DEPLOY.homeLabel)}</a>`
+    ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a><a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론 ↗</a><a href="${REPO_URL}" target="_blank" rel="noopener">저장소 ↗</a><a href="${DEPLOY.home}">${esc(DEPLOY.homeLabel)}</a>`
     : `<a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론 ↗</a><a href="${REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">도구 추가하기 ↗</a>`;
   const side = `<aside class="side" id="side"><div class="brand">SCA Benchmark<small>${esc(org)}</small></div>
 <nav><a href="index.html"${activeNav === "index" ? ' class="on"' : ""}>리더보드</a>${navHtml}
@@ -1586,7 +1586,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
     + `</dl><p class="meta">지표 정의와 채점 규칙, 100% 가 아닌 이유는 <a href="analysis.html">분석</a>.</p></div>`
     + `</div></details>`;
 
-  const indexBody = `<div class="phead"><h1>리더보드${round ? `<span class="chip">${esc(round)} 회차</span>` : ""}</h1><div class="pact">${DEPLOY ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a>` : `<a href="${REPO_URL}/tree/main/results/public/raw" target="_blank" rel="noopener">원시 출력</a><a href="${REPO_URL}#실행" target="_blank" rel="noopener">재현 방법</a><a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">정답 이의 제기</a>`}</div></div>
+  const indexBody = `<div class="phead"><h1>리더보드${round ? `<span class="chip">${esc(round)} 회차</span>` : ""}</h1><div class="pact">${DEPLOY ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a><a href="${REPO_URL}#실행" target="_blank" rel="noopener">재현 방법</a><a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">정답 이의 제기</a>` : `<a href="${REPO_URL}/tree/main/results/public/raw" target="_blank" rel="noopener">원시 출력</a><a href="${REPO_URL}#실행" target="_blank" rel="noopener">재현 방법</a><a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">정답 이의 제기</a>`}</div></div>
 <p class="sub">${esc(runMeta)}${runMeta ? ", " : ""}도구 ${tools.length}종, 검증 대상 ${fixtures.length}종${errors.length ? `, <a href="#errors">실행 오류 ${errors.length}건</a>` : ""}</p>
 ${COI}
 ${highlights}

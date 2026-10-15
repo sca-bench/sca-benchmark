@@ -1,0 +1,98 @@
+// 골든 재채점 회귀 — 커밋된 공개 raw 를 현재 채점 코드로 재채점한 결과가 커밋된
+// results/public/scores.json 과 일치해야 한다. 채점 로직·정규화·parseRaw 의 회귀와
+// stale 점수(코드는 바뀌었는데 scores.json 재생성을 빠뜨림), 유령 raw(점수와 모순되는
+// 옛 raw)를 도구 재실행 없이 잡는다.
+// 규약: 채점 로직이나 expected 를 의도적으로 바꾸면 같은 PR 에서 `npm run score` 로
+// scores.json 을 재생성해 커밋한다.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import type { Score } from "../core/schema.js";
+import { rescoreRawDirs, countTransientErrors, type OutRow } from "../runner/rescore.js";
+import { loadPublicAdapters } from "../runner/registry.js";
+import { validateExpected } from "../core/validate.js";
+import { EXPECTED_DIR, PUBLIC_RESULTS_DIR } from "./helpers.js";
+
+const RAW_DIR = path.join(PUBLIC_RESULTS_DIR, "raw");
+const key = (s: { tool: string; fixture: string; axis: string }): string => `${s.tool}|${s.fixture}|${s.axis}`;
+
+function loadCommitted(): { scores: Score[]; outputs: OutRow[] } {
+  return {
+    scores: JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "scores.json"), "utf8")) as Score[],
+    outputs: JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "outputs.json"), "utf8")) as OutRow[],
+  };
+}
+
+function loadAllExpected() {
+  return readdirSync(EXPECTED_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), path.join(EXPECTED_DIR, f)));
+}
+
+test("골든 재채점: 공개 raw 재채점 결과가 커밋된 scores.json 과 일치한다", async () => {
+  const committed = loadCommitted();
+  const byKey = new Map(committed.scores.map((s) => [key(s), s]));
+  const { scores } = await rescoreRawDirs([RAW_DIR], loadAllExpected(), await loadPublicAdapters(), { quiet: true });
+  assert.ok(scores.length > 0, "공개 raw 재채점 결과가 비어 있으면 안 된다");
+
+  for (const s of scores) {
+    const c = byKey.get(key(s));
+    assert.ok(c, `${key(s)}: raw 재채점에는 있는데 scores.json 에 없다 — 유령 raw(옛 실행 잔재)이거나 scores.json 재생성 누락`);
+    // toolVersion/durationMs 는 raw 에 없어 비교에서 제외한다.
+    assert.deepEqual(
+      { metrics: s.metrics, detail: s.detail, grade: s.grade },
+      { metrics: c.metrics, detail: c.detail, grade: c.grade },
+      `${key(s)}: raw 재채점과 scores.json 이 다르다 — 채점 코드가 바뀌었으면 npm run score 로 재생성해 같이 커밋해야 한다`,
+    );
+  }
+});
+
+test("dropToolLimited: tools 한정 fixture 의 비대상 도구 점수(유령)를 병합에서 걸러낸다", async () => {
+  const { dropToolLimited } = await import("../runner/rescore.js");
+  const { mkExpected } = await import("./helpers.js");
+  const rows = [
+    { tool: "scancode", fixture: "src-licenses" },
+    { tool: "syft", fixture: "src-licenses" }, // tools 한정 밖 — 과거 실행의 유령
+    { tool: "syft", fixture: "node-lock" }, // 한정 없는 fixture — 보존
+    { tool: "syft", fixture: "other" }, // expecteds 에 없는 fixture — 보존
+  ];
+  const expecteds = [
+    mkExpected({ fixture: "src-licenses", tools: ["scancode"] }),
+    mkExpected({ fixture: "node-lock" }),
+  ];
+  assert.deepEqual(dropToolLimited(rows, expecteds), [
+    { tool: "scancode", fixture: "src-licenses" },
+    { tool: "syft", fixture: "node-lock" },
+    { tool: "syft", fixture: "other" },
+  ]);
+});
+
+test("골든 재채점(역방향): scores.json 의 모든 행은 raw 로 재현되거나 실행 오류로 설명돼야 한다", async () => {
+  const committed = loadCommitted();
+  const { scores } = await rescoreRawDirs([RAW_DIR], loadAllExpected(), await loadPublicAdapters(), { quiet: true });
+  const reproduced = new Set(scores.map(key));
+  const errored = new Set(committed.outputs.filter((o) => o.error).map((o) => `${o.tool}|${o.fixture}`));
+
+  for (const c of committed.scores) {
+    const ok = reproduced.has(key(c)) || errored.has(`${c.tool}|${c.fixture}`);
+    assert.ok(ok, `${key(c)}: 출처 불명 점수 — 공개 raw 로 재현되지 않고 outputs.json 에 오류 기록도 없다`);
+  }
+});
+
+test("countTransientErrors: 점수 행이 없는 오류 셀만 센다", () => {
+  const scores = [{ tool: "a", fixture: "f1" }];
+  const outputs = [
+    { tool: "a", fixture: "f1", error: "unsupported input" }, // 미지원: 0점 행이 있으므로 세지 않는다
+    { tool: "b", fixture: "f1", error: "ECONNRESET" },
+    { tool: "b", fixture: "f1", error: "ECONNRESET" }, // 같은 셀은 한 번만
+    { tool: "c", fixture: "f2" },
+  ];
+  assert.equal(countTransientErrors(scores, outputs), 1);
+});
+
+test("run-info.json 의 transientErrors 가 공개 결과의 오류 셀 수와 같다", () => {
+  const { scores, outputs } = loadCommitted();
+  const runInfo = JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "run-info.json"), "utf8")) as { transientErrors?: number };
+  assert.equal(runInfo.transientErrors, countTransientErrors(scores, outputs), "부분 실행 값이 남았다 — 공개 결과 기준으로 맞춘다");
+});

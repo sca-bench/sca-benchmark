@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-10-15T01:24:39.792Z",
+  "dbSnapshot": "2026-10-14",
+  "platform": "darwin-arm64",
+  "nodeVersion": "v26.4.0",
+  "toolsLock": {
+    "syft": "1.54.1",
+    "grype": "0.120.1",
+    "trivy": "0.76.0",
+    "osv-scanner": "2.7.0",
+    "scalibr": "0.5.3",
+    "cdxgen": "13.4.0",
+    "ort": "96.0.0",
+    "dependency-check": "13.0.0",
+    "bomlens": "1.13.4"
+  },
+  "toolDataDates": {
+    "dependency-check": "2026-06-28"
+  },
+  "transientErrors": 1
+}

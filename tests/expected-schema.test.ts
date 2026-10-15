@@ -1,0 +1,102 @@
+// expected/*.json 전수 스키마 검증 — 정답 데이터가 깨진 채 채점에 들어가는 것을 막는다.
+// 검증기 자체의 동작(무엇을 거부하는가)도 여기서 고정한다.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { validateExpected } from "../core/validate.js";
+import { EXPECTED_DIR, mkExpected } from "./helpers.js";
+
+test("expected/*.json 전수가 스키마 검증을 통과한다", () => {
+  const files = readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"));
+  assert.ok(files.length > 0, "expected 디렉토리가 비어 있으면 안 된다");
+  for (const f of files) {
+    const p = path.join(EXPECTED_DIR, f);
+    // 실패 시 파일·필드 경로가 담긴 에러가 그대로 테스트 실패 메시지가 된다.
+    validateExpected(JSON.parse(readFileSync(p, "utf8")), p);
+  }
+});
+
+test("validateExpected: 유효한 최소 정답을 통과시킨다", () => {
+  const e = mkExpected({
+    components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: ["MIT"], scope: "direct" }],
+    vulnerabilities: [{ cve: "CVE-2021-0001", affectedPurl: "pkg:npm/lodash", aliases: ["GHSA-aaaa-bbbb-cccc"] }],
+  });
+  assert.equal(validateExpected(e, "test-fixture.json").fixture, "test-fixture");
+});
+
+test("validateExpected: fixture 와 파일명 불일치를 거부한다", () => {
+  assert.throws(() => validateExpected(mkExpected(), "expected/other-name.json"), /fixture.*파일명/);
+});
+
+test("validateExpected: 깨진 purl 을 파일·필드 경로와 함께 거부한다", () => {
+  const e = mkExpected({
+    components: [{ purl: "lodash@4.17.21", version: "4.17.21", licenses: [], scope: "direct" }],
+  });
+  assert.throws(() => validateExpected(e, "expected/test-fixture.json"), (err: Error) => {
+    assert.match(err.message, /test-fixture\.json/);
+    assert.match(err.message, /components\[0\]\.purl/);
+    return true;
+  });
+});
+
+test("validateExpected: 중복 purl 을 거부한다(채점 분모 부풀림 차단)", () => {
+  const e = mkExpected({
+    components: [
+      { purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" },
+      { purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" },
+    ],
+  });
+  assert.throws(() => validateExpected(e, "test-fixture.json"), /중복/);
+});
+
+test("validateExpected: 같은 패키지의 다른 버전은 중복이 아니다", () => {
+  const e = mkExpected({
+    components: [
+      { purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "transitive" },
+      { purl: "pkg:npm/lodash", version: "3.10.1", licenses: [], scope: "transitive" },
+    ],
+  });
+  validateExpected(e, "test-fixture.json");
+});
+
+test("validateExpected: 잘못된 enum 값(kind, scope, axes)을 거부한다", () => {
+  assert.throws(
+    () => validateExpected(mkExpected({ input: { kind: "tarball" as never, ref: "x" } }), "test-fixture.json"),
+    /input\.kind/,
+  );
+  assert.throws(
+    () => validateExpected(mkExpected({ components: [{ purl: "pkg:npm/a", version: "", licenses: [], scope: "runtime" as never }] }), "test-fixture.json"),
+    /scope/,
+  );
+  assert.throws(
+    () => validateExpected(mkExpected({ axes: ["licence" as never] }), "test-fixture.json"),
+    /axes\[0\]/,
+  );
+});
+
+test("validateExpected: 취약점 식별자 형식을 강제한다", () => {
+  assert.throws(
+    () => validateExpected(mkExpected({ vulnerabilities: [{ cve: "44228", affectedPurl: "pkg:npm/a" }] }), "test-fixture.json"),
+    /vulnerabilities\[0\]\.cve/,
+  );
+});
+
+test("validateExpected: vulnComplete=true 인데 취약점이 비면 모순으로 거부한다", () => {
+  assert.throws(
+    () => validateExpected(mkExpected({ vulnComplete: true }), "test-fixture.json"),
+    /vulnComplete/,
+  );
+});
+
+test("validateExpected: 여러 오류를 한 번에 모아 보고한다", () => {
+  const e = mkExpected({
+    components: [{ purl: "bad", version: "", licenses: [], scope: "direct" }],
+    vulnerabilities: [{ cve: "bad", affectedPurl: "pkg:npm/a" }],
+  });
+  assert.throws(() => validateExpected(e, "test-fixture.json"), (err: Error) => {
+    assert.match(err.message, /components\[0\]\.purl/);
+    assert.match(err.message, /vulnerabilities\[0\]\.cve/);
+    return true;
+  });
+});

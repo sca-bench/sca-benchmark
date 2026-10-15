@@ -1,0 +1,14 @@
+// SCA 벤치마크 fixture — Gradle, lockfile 없음(dependency locking 미사용).
+// 빌드로만 전이가 풀리는 생태계에서 전이 검출 방식 차이를 측정한다.
+// jackson-databind 2.13.0 은 전이로 jackson-core, jackson-annotations 를 끌어온다.
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.0'
+}

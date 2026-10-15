@@ -1,0 +1,80 @@
+node_modules/
+.DS_Store
+*.tsbuildinfo
+
+# 자격증명·로그 — 절대 커밋 금지
+*.env
+.live-bd.log
+# 도구 작업 임시 디렉토리
+.bomlens-work/
+.req.log
+.req.sh
+# 도구 데이터·설치(대용량, 재현 시 재생성)
+.dc-data/
+.dc-update.log
+.tools-venv/
+.cdxgen-work/
+# 비공개 오버레이 도구를 포함한 도구별 작업 사본
+.*-work/
+# 동결한 취약점 DB 캐시(GB 단위, vuln-db refresh 산출물). 회차별 디렉토리 포함, 커밋하지 않는다.
+.vuln-db/
+.vuln-db-*/
+.comb.log
+
+# 비공개 오버레이(라이선스나 계정이 필요한 도구, 운영 문서) — 공개 저장소에 포함하지 않는다.
+adapters/private/
+docs/private/
+
+# 결과 분리: 공개는 results/public(OSS, 재현 가능)만 추적 — 점수 JSON 과 원시 출력(raw, 투명성 공개).
+# 전체(비공개 오버레이 포함)는 results/private 로, 절대 공개하지 않는다.
+# 백업 사본(results/private.bak-<날짜> 등)도 같은 내용이므로 접두사로 함께 막는다.
+results/private/
+results/private*
+
+# holdout(과적합·게이밍 방지로 비공개): 정답과 fixture 입력, 결과 모두 커밋하지 않는다.
+expected/holdout/
+fixtures/holdout/
+results/private/holdout-*.json
+
+# 도구가 fixture 안에 만드는 설치 부산물
+fixtures/**/node_modules/
+fixtures/**/.gradle/
+fixtures/**/build/
+# gradle-nolock 은 lockfile 없는 통제 대조다. dependency locking 산출물이 커밋되지 않게 막는다.
+fixtures/gradle-nolock/gradle.lockfile
+# android-app 은 lockfile 없는 통제 대조다. AGP 가 만드는 머신별 SDK 경로 파일과 lock 을 막는다.
+fixtures/android-app/local.properties
+fixtures/android-app/gradle.lockfile
+# android-flavor 도 동일.
+fixtures/android-flavor/local.properties
+fixtures/android-flavor/gradle.lockfile
+# npm-nolock 은 lockfile 없는 통제 대조다. lock 재생성이 커밋되지 않게 막는다(node-lock 의 lock 은 유지).
+fixtures/npm-nolock/package-lock.json
+.comb.sh
+
+# Maven 빌드 산출물
+fixtures/**/target/
+.scanjm.sh
+.comball.sh
+.comball.log
+.full2.sh
+.full2.log
+.bdrescan.sh
+.bdrescan.log
+.bdr2.sh
+.bdr2.log
+.bdfix.sh
+.bdfix.log
+.ppc.sh
+.ppc.log
+.det.sh
+.det.log
+.det2.sh
+.det2.log
+.det3.sh
+.det3.log
+
+.ol.sh
+.ol.log
+.ol2.sh
+.ol2.log

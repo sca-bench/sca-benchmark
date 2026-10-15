@@ -1,0 +1,10 @@
+{
+  "name": "npm-nolock",
+  "version": "1.0.0",
+  "description": "SCA 벤치마크 fixture — package.json만, lockfile 없음. node-lock과 동일 의존성으로 lock 유무 대조.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "minimist": "1.2.5",
+    "debug": "4.3.1"
+  }
+}

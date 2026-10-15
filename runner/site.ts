@@ -1,0 +1,1669 @@
+// 리더보드 정적 사이트 생성 — results/{scores,outputs}.json + expected/*.json 에서 여러 html 을 만든다.
+// 데이터(JSON)가 단일 진실원이고 사이트는 그걸 표로 그릴 뿐이다(사람이 점수를 손대지 못하게).
+// 멀티페이지: index.html(카테고리별 종합 리더보드) + analysis.html(도구 동작·원인 설명).
+import type { QualityRow } from "./quality.js";
+import { META_FIELDS, COMPONENT_FIELDS } from "../core/quality.js";
+import { readFile, writeFile, mkdir, readdir, rm, stat } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { Score, Grade, Axis, Expected } from "../core/schema.js";
+import { componentKey, normalizeVulnId } from "../core/normalize.js";
+import { expectedAxes } from "../core/score.js";
+import { OSS_ADAPTERS, loadAdapters } from "./registry.js";
+import { isUnsupportedInputError } from "./rescore.js";
+import { withPrivateTools } from "./expected-overlay.js";
+import { validateExpected } from "../core/validate.js";
+import { logger } from "../core/log.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE_DIR = path.join(ROOT, "site");
+const EXPECTED_DIR = path.join(ROOT, "expected");
+// 공개 사이트는 results/public(OSS, 재현 가능)만 읽는다. 로컬에서 비공개 오버레이까지 포함한 전체를 보려면 --private.
+const publicResults = path.join(ROOT, "results", "public");
+const privateResults = path.join(ROOT, "results", "private");
+// fixture 이름 링크 base(공개 이전 시 OpenChain-KWG 로 교체할 한 곳).
+const REPO_URL = "https://github.com/haksungjang/sca-benchmark";
+
+// 배포 모드(site --deploy): 저장소가 공개되기 전 외부 사이트에 공개 리더보드를 올릴 때 쓴다. 원시 출력과 정답은
+// 페이지 옆(raw/, expected/)에 함께 올려 상대 경로로 잇고, 저장소에만 있는 문서 링크는 숨긴다.
+let DEPLOY: { home: string; homeLabel: string } | null = null;
+const rawHref = (name: string): string => DEPLOY ? `raw/${encodeURIComponent(name)}` : `${REPO_URL}/blob/main/results/public/raw/${encodeURIComponent(name)}`;
+const repoLinkAttrs = (href: string): string => DEPLOY ? `href="${href}"` : `href="${href}" target="_blank" rel="noopener"`;
+
+export interface OutputRow {
+  tool: string;
+  toolVersion: string;
+  fixture: string;
+  grade: Grade;
+  durationMs: number;
+  error?: string;
+  components?: number;
+  direct?: number;
+  transitive?: number;
+  unknownScope?: number;
+  vulnerabilities?: number;
+}
+
+// ── 카테고리 모델 ───────────────────────────────────────────────
+type CatKey = "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom";
+// den: 이 열이 그 fixture 에서 몇 개의 정답을 대상으로 하는지. 카테고리 표는 fixture 를 합치느라
+// 퍼센트를 쓸 수밖에 없어, 그 퍼센트가 몇 개에서 나왔는지를 함께 보이려고 센다.
+export interface GlanceCol { axis: Axis; h: string; get: (m: Record<string, number>) => number | undefined; den: (e: Expected) => number }
+interface Category { key: CatKey; label: string; cols: GlanceCol[]; showFound: boolean }
+
+const nComp = (e: Expected): number => e.components.length;
+const nLic = (e: Expected): number => e.components.filter((c) => (c.licenses ?? []).length > 0).length;
+const nVuln = (e: Expected): number => e.vulnerabilities.length;
+const nFixable = (e: Expected): number => e.vulnerabilities.filter((v) => v.fixedVersion).length;
+
+export const COL_COMP: GlanceCol = { axis: "component", h: "컴포넌트", get: (m) => m.f1 ?? m.recall, den: nComp };
+const COL_LIC: GlanceCol = { axis: "license", h: "라이선스", get: (m) => m.licenseMatchRate, den: nLic };
+export const COL_VULN: GlanceCol = { axis: "vulnerability", h: "취약점", get: (m) => m.recall, den: nVuln };
+const COL_REM: GlanceCol = { axis: "vulnerability", h: "대응", get: (m) => m.remediationRate, den: nFixable };
+// score.ts 는 binary-firmware produces 도 axis "component" 로 Score 를 낸다(scoreComponents). 그래서 펌웨어 표도 "component" 축을 본다.
+// 도달성: 실제로 호출되는 취약점을 숨기지 않았는가(안전), 호출되지 않는 취약점을 걸렀는가(노이즈 감소).
+const nAffected = (e: Expected): number => e.vulnerabilities.filter((v) => v.reachability === "affected").length;
+const nNotAffected = (e: Expected): number => e.vulnerabilities.filter((v) => v.reachability === "not_affected").length;
+export const COL_REACH_KEPT: GlanceCol = { axis: "reachability", h: "호출 취약점 유지", get: (m) => m.affectedKept, den: nAffected };
+export const COL_REACH_FILTER: GlanceCol = { axis: "reachability", h: "미호출 취약점 거름", get: (m) => m.notAffectedFiltered, den: nNotAffected };
+// AI 모델 파일: 모델을 찾았는가, 형식을 맞혔는가, 위험 직렬화를 표시했는가.
+const nModels = (e: Expected): number => (e.models ?? []).length;
+const nDangerous = (e: Expected): number => (e.models ?? []).filter((m) => m.dangerous).length;
+const COL_AI_FOUND: GlanceCol = { axis: "aibom", h: "모델 검출", get: (m) => m.modelRecall, den: nModels };
+const COL_AI_FORMAT: GlanceCol = { axis: "aibom", h: "형식 식별", get: (m) => m.formatAccuracy, den: nModels };
+const COL_AI_DANGER: GlanceCol = { axis: "aibom", h: "위험 직렬화 탐지", get: (m) => m.dangerousRecall, den: nDangerous };
+const COL_COMP_BF: GlanceCol = { axis: "component", h: "컴포넌트", get: (m) => m.f1 ?? m.recall, den: nComp };
+
+const CATEGORIES: Category[] = [
+  { key: "dependency", label: "의존성", cols: [COL_COMP, COL_LIC, COL_VULN, COL_REM], showFound: true },
+  { key: "image", label: "컨테이너 이미지", cols: [COL_COMP], showFound: true },
+  { key: "firmware", label: "바이너리와 펌웨어", cols: [COL_COMP_BF], showFound: true },
+  { key: "source", label: "파일 라이선스 (소스코드)", cols: [COL_LIC], showFound: false },
+  { key: "reachability", label: "도달성 (VEX 판정)", cols: [COL_REACH_KEPT, COL_REACH_FILTER], showFound: false },
+  { key: "aibom", label: "AI 모델 파일 (AIBOM)", cols: [COL_AI_FOUND, COL_AI_FORMAT, COL_AI_DANGER], showFound: false },
+];
+
+// 라벨 붙인 항목형(개조식) 표시 — 카테고리, fixture, 분석 항목이 모두 같은 골격을 쓴다.
+// 라벨을 고정하면 항목이 많아도 같은 자리에서 같은 종류의 정보를 읽게 된다.
+type Spec = [string, string][];
+const specList = (items: Spec, cls = "spec"): string =>
+  `<dl class="${cls}">${items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+
+// 카테고리별 맥락 — 랭킹 표 위에 둔다. 무엇을 재고, 무엇이 도구를 가르고, 결과가 어떻게 갈리는지.
+// 입력 유형별 참조(입력 관점)와 겹치지 않게 카테고리 관점으로 쓴다.
+const CATEGORY_NOTE: Record<CatKey, Spec> = {
+  source: [
+    ["대상", "패키지 목록 파일이 없는 순수 소스"],
+    ["변별", "파일 안에 적힌 라이선스를 읽는 능력"],
+    ["결과", "scancode, bomlens 만 검출. 패키지를 읽는 도구는 0"],
+  ],
+  dependency: [
+    ["대상", "언어별 의존성 선언과 lockfile"],
+    ["변별", "lockfile 유무와 생태계별 해석 능력"],
+    ["결과", "빌드를 해석하는 도구가 실제 배포 결과에 가깝다. 선언을 모두 담는 도구는 정밀도가 낮다"],
+  ],
+  image: [
+    ["대상", "이미지에 설치된 OS 패키지와 그 취약점"],
+    ["변별", "배포판 보안 데이터베이스로 백포트를 반영하는지"],
+    ["결과", "상위 버전 범위로만 대조하는 도구는 이미 고쳐진 취약점까지 보고"],
+  ],
+  firmware: [
+    ["대상", "소스 없는 바이너리와 펌웨어"],
+    ["변별", "파일 식별, Go 빌드 정보 읽기, 펌웨어 풀기"],
+    ["결과", "세 능력의 보유 여부로 갈린다"],
+  ],
+  aibom: [
+    ["대상", "형식이 다른 AI 모델 파일 6종(GGUF, safetensors, ONNX, pickle, PyTorch). 그중 둘은 로드할 때 코드가 실행되는 위험 직렬화"],
+    ["변별", "모델을 구성요소로 찾는지, 형식을 맞히는지, 위험 직렬화를 일반 pickle 과 구분해 표시하는지"],
+    ["근거", "G7 AI SBOM 최소 요소의 모델 클러스터(이름, 형식)와 보안 속성 클러스터"],
+  ],
+  reachability: [
+    ["대상", "취약한 버전의 Go 모듈을 쓰되, 취약한 함수를 호출하는 프로그램과 호출하지 않는 프로그램. 소스와 빌드한 바이너리 두 형태"],
+    ["변별", "실제로 호출되는 취약점은 남기고, 호출되지 않거나 링크되지 않은 취약점은 거르는지(VEX 의 not_affected 판정)"],
+    ["읽는 법", "호출 취약점 유지가 100% 미만이면 실제 위험을 숨긴 것이라 노이즈 감소보다 먼저 본다. 판정 기능이 없는 도구는 유지 100%, 거름 0% 로 나온다"],
+  ],
+};
+
+// fixture 별 설명 — 각 fixture 블록 제목 아래에 둔다. 입력이 무엇이고(생태계, 빌드 시스템,
+// lockfile 유무), 정답을 무엇으로 잡았고, 무엇이 도구를 가르는지. 새 fixture 를 추가하면 여기에도 적는다.
+const FIXTURE_DESC: Record<string, Spec> = {
+  "rust-cargo": [
+    ["입력", "Rust 프로젝트. Cargo.toml 에 의존성 선언, 버전을 고정한 Cargo.lock 없음(라이브러리에서 흔한 방식)"],
+    ["정답", "crate 이름으로 매칭. Cargo.toml 의 semver 범위라 실제 버전은 드리프트한다"],
+    ["변별", "Cargo.lock 이 없어도 crate 를 잡는지. syft 는 검출 0"],
+  ],
+  "go-mod": [
+    ["입력", "Go 프로젝트. go.mod 와 go.sum 에 버전까지 고정"],
+    ["정답", "빌드 타깃 linux/amd64 에 실제 링크되는 것"],
+    ["변별", "선언 전체를 내는지, 실제 링크만 내는지"],
+  ],
+  "java-maven": [
+    ["입력", "Java Maven 프로젝트"],
+    ["정답", "배포물에 들어가는 compile, runtime 범위"],
+    ["변별", "pom.xml 을 Maven 으로 해석하고 test, provided 범위를 걸러내는지"],
+  ],
+  "gradle-lock": [
+    ["입력", "Java Gradle 프로젝트. gradle.lockfile 로 간접 의존성까지 버전 고정"],
+    ["변별", "고정된 의존성을 정확히 읽는지"],
+  ],
+  "gradle-nolock": [
+    ["입력", "Java Gradle 프로젝트. 버전을 고정한 lockfile 없음"],
+    ["변별", "빌드를 해석해 간접 의존성까지 찾는지"],
+  ],
+  "android-app": [
+    ["입력", "Android 앱 소스. Android Gradle Plugin 빌드, lockfile 없음"],
+    ["정답", "R8 축소를 켠 release APK 의 실제 구성"],
+    ["변별", "빌드에 들어가지 않는 의존성을 걸러내는지"],
+  ],
+  "android-flavor": [
+    ["입력", "Android 앱 소스. 한 코드에서 무료판(free)과 유료판(paid)을 만드는 Gradle product flavor"],
+    ["정답", "배포본별 의존성"],
+    ["변별", "유료판 전용 라이브러리를 무료판에 섞지 않는지"],
+  ],
+  "node-lock": [
+    ["입력", "Node.js(npm) 프로젝트. package-lock.json 에 버전까지 고정"],
+    ["변별", "고정된 의존성을 정확히 읽는지"],
+  ],
+  "npm-nolock": [
+    ["입력", "Node.js(npm) 프로젝트. package.json 만 있고 lockfile 없음"],
+    ["변별", "설치를 해석해 간접 의존성까지 찾는지"],
+  ],
+  "npm-vuln-pinned": [
+    ["입력", "Node.js(npm) 프로젝트. 취약한 버전의 lodash 를 고정"],
+    ["변별", "취약점을 찾고 고칠 버전을 제시하는지"],
+  ],
+  "py-pinned": [
+    ["입력", "Python 프로젝트. requirements.txt 에 직접 의존성 4개만 버전 고정, 간접 7개는 고정하지 않음"],
+    ["정답", "pip 해석 기준 11개. 직접은 버전까지, 간접은 이름으로 매칭한다"],
+    ["변별", "직접 선언만 읽는 도구와 간접 의존성까지 해석하는 도구를 가른다"],
+  ],
+  "py-range": [
+    ["입력", "Python 프로젝트. requirements.txt 에 버전 범위(>=)로 선언"],
+    ["변별", "범위에서 실제 설치 버전을 정하는지"],
+  ],
+  "binary-busybox": [
+    ["입력", "정적 링크된 ELF 실행 파일(busybox)"],
+    ["변별", "소스 없이 실행 파일 안의 오픈소스를 식별하는지"],
+  ],
+  "binary-go": [
+    ["입력", "정적 링크된 Go 실행 파일(CGO_ENABLED=0)"],
+    ["정답", "빌드에 실제 포함된 cobra 와 pflag. mousetrap 은 windows 전용이라 제외"],
+    ["변별", "바이너리에 새겨진 빌드 정보에서 모듈과 버전을 읽는지"],
+  ],
+  "npm-nonshipped": [
+    ["입력", "npm 프로젝트. 루트 lockfile 에 운영 의존성 debug 와 개발 의존성 is-number. examples/, test/ 아래에 각자 lockfile 을 가진 하위 패키지"],
+    ["정답", "배포물에 들어가는 debug, ms 만"],
+    ["변별", "예제와 테스트 매니페스트, 개발 의존성을 빼는지"],
+  ],
+  "bun-lock": [
+    ["입력", "Bun 의 텍스트 lockfile(bun.lock)"],
+    ["정답", "debug, ms. 개발 의존성 is-number 제외"],
+    ["변별", "새 lockfile 형식을 읽는지"],
+  ],
+  "pnpm-workspace": [
+    ["입력", "pnpm 워크스페이스(pnpm-lock.yaml v9). 패키지 둘이 서로 참조"],
+    ["정답", "debug, ms, kind-of. 루트 개발 의존성과 워크스페이스 패키지 자신은 제외"],
+    ["변별", "워크스페이스 전체를 읽는지, 개발 의존성을 빼는지"],
+  ],
+  "uv-lock": [
+    ["입력", "uv 프로젝트(pyproject.toml, uv.lock)"],
+    ["정답", "python-dateutil, six. dev 의존성 그룹의 iniconfig 제외"],
+    ["변별", "uv lockfile 을 읽는지, 의존성 그룹을 구분하는지"],
+  ],
+  "php-nolock": [
+    ["입력", "composer.json 만 있는 PHP 프로젝트"],
+    ["정답", "monolog/monolog 3.5.0, psr/log 3.0.2. require-dev 제외"],
+    ["변별", "lockfile 없이 Composer 의존성을 해석하는지"],
+  ],
+  "ruby-nolock": [
+    ["입력", "Gemfile 만 있는 Ruby 프로젝트"],
+    ["정답", "rack, mustermann, ruby2_keywords. development, test 그룹 제외"],
+    ["변별", "lockfile 없이 Bundler 의존성을 해석하는지"],
+  ],
+  "aibom-model-files": [
+    ["입력", "AI 모델 파일 6종: GGUF, safetensors, ONNX, pickle 2개, PyTorch(zip 안 pickle)"],
+    ["정답", "pickle 하나와 PyTorch 파일은 로드할 때 builtins.eval 을 호출하는 위험 직렬화. 다른 pickle 은 전역 참조가 없어 안전"],
+    ["변별", "모델을 찾고 형식을 맞히는지, 위험 직렬화를 일반 pickle 과 구분하는지"],
+  ],
+  "go-reach-called": [
+    ["입력", "Go 소스. golang.org/x/text v0.3.7 의 영향 함수(ParseAcceptLanguage)를 호출"],
+    ["정답", "CVE-2022-32149 는 affected. 빌드에 들어가지 않는 패키지의 두 CVE 는 not_affected"],
+    ["변별", "호출되는 취약점은 남기고 링크되지 않는 패키지의 취약점은 거르는지"],
+  ],
+  "go-reach-uncalled": [
+    ["입력", "Go 소스. 같은 모듈을 쓰되 영향 함수는 호출하지 않음"],
+    ["정답", "세 CVE 모두 not_affected"],
+    ["변별", "모듈 버전만 보고 보고하는지, 호출 여부까지 보는지"],
+  ],
+  "go-reach-called-bin": [
+    ["입력", "go-reach-called 를 linux/amd64 로 빌드한 바이너리"],
+    ["변별", "바이너리의 심볼과 링크된 패키지로 판정하는지"],
+  ],
+  "go-reach-uncalled-bin": [
+    ["입력", "go-reach-uncalled 를 linux/amd64 로 빌드한 바이너리. 영향 함수가 심볼 표에 없다"],
+    ["변별", "바이너리의 심볼과 링크된 패키지로 판정하는지"],
+  ],
+  "firmware-busybox": [
+    ["입력", "펌웨어 이미지. busybox 가 든 squashfs 파일시스템"],
+    ["변별", "펌웨어를 풀어 안의 오픈소스를 찾는지"],
+  ],
+  "container-image": [
+    ["입력", "Alpine 컨테이너 이미지"],
+    ["변별", "이미지에 설치된 OS 패키지를 찾는지"],
+  ],
+  "image-debian-backport": [
+    ["입력", "컨테이너 이미지. Debian 이 상위 버전의 보안 패치를 현재 버전에 적용한(백포트) 패키지 포함"],
+    ["변별", "백포트 버전을 식별해 이미 고쳐진 취약점을 걸러내는지"],
+  ],
+  "image-log4shell": [
+    ["입력", "컨테이너 이미지. 앱 라이브러리 계층에 취약한 log4j-core 2.14.1(Log4Shell)"],
+    ["변별", "이미지 안 앱 라이브러리의 취약점을 찾는지, 다른 아티팩트의 취약점을 섞지 않는지"],
+  ],
+  "src-licenses": [
+    ["입력", "소스 파일만 있는 프로젝트. 패키지 목록 파일 없음"],
+    ["변별", "파일 안에 적힌 라이선스를 읽는지"],
+  ],
+  "license-mix": [
+    ["입력", "파일마다 다른 라이선스(MIT, Apache-2.0, GPL-3.0-only, BSD-3-Clause, ISC)와 복합 표현(MIT OR Apache-2.0)"],
+    ["변별", "파일 헤더의 라이선스를 식별하고 표준 이름(SPDX)으로 통일하는지"],
+  ],
+};
+
+function categoryOf(e: Expected): CatKey {
+  if (e.category) return e.category;
+  if (e.input.kind === "image") return "image";
+  if (e.input.kind === "firmware" || e.input.kind === "binary") return "firmware";
+  if (e.axes?.length === 1 && e.axes[0] === "license" && (e.tools ?? []).includes("scancode")) return "source";
+  return "dependency";
+}
+
+// 정답이 그 축의 데이터를 담고 있으며(expectedAxes — score.ts 채점 게이팅과 같은 함수) 채점 대상 축인가.
+// export 는 테스트용(scoreAll 이 내는 축 집합과의 일치를 속성 테스트로 고정).
+export function measured(e: Expected, axis: Axis): boolean {
+  if (e.axes && !e.axes.includes(axis)) return false;
+  // binary-firmware 는 produces 측 별칭이고 점수 축은 component 다(score.ts 참조).
+  const a = axis === "binary-firmware" ? "component" : axis;
+  return expectedAxes(e).includes(a);
+}
+
+/** 검증 대상 입력 원본 링크. 배포 모드에서는 함께 올린 정답 파일로 잇는다(fixture 소스는 올리지 않는다). */
+function fixtureLink(e: Expected): { href: string; label: string } {
+  if (DEPLOY) return { href: `expected/${e.fixture}.json`, label: "정답 데이터 보기" };
+  const rel = categoryOf(e) === "image" ? `blob/main/expected/${e.fixture}.json` : `tree/main/fixtures/${e.fixture}`;
+  return { href: `${REPO_URL}/${rel}`, label: "입력 원본 보기 ↗" };
+}
+
+// 도구 특성 한 줄 요약 — 종합 표의 도구 이름 툴팁. 분석 문서의 내용을 압축한 것으로,
+// 점수를 보기 전에 도구의 계열(파서/빌드 해석/매처)을 알게 한다.
+const TOOL_TRAITS: Record<string, string> = {
+  syft: "SBOM 생성기 — 선언 파일, lockfile, 이미지를 읽는다. 빌드는 하지 않아 lockfile 없는 입력에 약하다. 바이너리는 파일 식별과 Go 빌드 정보로 검출",
+  cdxgen: "SBOM 생성기 — 선언 파일과 lockfile 을 읽고, Maven, Gradle, pip, Go, Rust 등은 호스트의 패키지 관리자를 불러 해석한다(그 도구가 없으면 해석하지 못한다)",
+  trivy: "SBOM 생성기 + 취약점 매처 — 파일을 읽는 방식. 이미지에서는 배포판 보안 데이터베이스로 백포트를 반영",
+  bomlens: "SBOM 생성기 + 취약점 매처 — 설치와 빌드를 해석(소스는 내부 cdxgen 결과를 cdxgen 의 scope 표시로 후처리, 이미지는 내부 syft, 취약점은 Trivy 데이터베이스). 펌웨어 풀기 모드 지원",
+  "osv-scanner": "취약점 매처(OSV.dev) — lockfile 기반, 일부 정적 범위 해석. 컨테이너 이미지는 자체 분해",
+  grype: "취약점 매처 — 컴포넌트는 취약점이 있는 패키지만 낸다(내장 syft 추출). 컴포넌트 축 점수는 이 특성의 반영",
+  "dependency-check": "취약점 매처(NVD/CPE) — 파일 증거 기반 식별. npm 은 GHSA 식별자로 보고",
+  scancode: "파일 단위 라이선스와 저작권 스캐너 — 패키지 의존성은 다루지 않는다",
+};
+
+// 도구별 공식 사이트(문서 또는 저장소). 종합 표의 도구 이름이 이 링크로 열린다.
+// 오픈소스는 GitHub 저장소, 그 밖의 도구는 제품 소개 페이지를 원칙으로 한다.
+const TOOL_URL: Record<string, string> = {
+  syft: "https://github.com/anchore/syft",
+  cdxgen: "https://github.com/CycloneDX/cdxgen",
+  trivy: "https://github.com/aquasecurity/trivy",
+  bomlens: "https://github.com/sktelecom/bomlens",
+  "osv-scanner": "https://github.com/google/osv-scanner",
+  grype: "https://github.com/anchore/grype",
+  "dependency-check": "https://github.com/dependency-check/DependencyCheck",
+  "osv-scalibr": "https://github.com/google/osv-scalibr",
+  scancode: "https://github.com/aboutcode-org/scancode-toolkit",
+  ort: "https://github.com/oss-review-toolkit/ort",
+};
+// 도구 이름 셀 내용 — URL 이 있으면 새 탭 링크로, 없으면 텍스트로. title 은 도구 특성 툴팁.
+function toolNameCell(tool: string): string {
+  const trait = TOOL_TRAITS[tool] ?? EXTRA.TRAITS[tool];
+  const titleAttr = trait ? ` title="${esc(trait)}"` : "";
+  const url = TOOL_URL[tool] ?? EXTRA.URLS[tool];
+  const inner = esc(tool);
+  return url
+    ? `<a class="toollink" href="${esc(url)}" target="_blank" rel="noopener"${titleAttr}>${inner}</a>`
+    : `<span${titleAttr}>${inner}</span>`;
+}
+
+// 입력 유형별 참조 — "내 입력은 무엇인가"에서 출발하는 진입점. fixture 별 지표 블록으로 연결한다.
+// 축을 하나로 맞춘다: 소스는 언어 생태계, 그 외는 입력 형태. lockfile 유무처럼 같은 언어 안에서
+// 갈리는 조건은 행을 나누지 않고 변별점 열에 적는다(같은 언어를 쓰는 사람이 한 행에서 다 보게).
+const GUIDE: { group: string; situation: string; fixtures: string[]; note: string }[] = [
+  { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock"], note: "빌드 해석 여부와 scope 구분. lockfile 이 없으면 크게 갈린다" },
+  { group: "소스코드", situation: "Android (Gradle)", fixtures: ["android-app", "android-flavor"], note: "배포본에 실제 포함되는 의존성만 가려내는지" },
+  { group: "소스코드", situation: "Node.js (npm)", fixtures: ["node-lock", "npm-nolock", "npm-vuln-pinned"], note: "lockfile 이 있으면 도구가 수렴하고, 없으면 설치 해석에서 갈린다" },
+  { group: "소스코드", situation: "Node.js (pnpm 워크스페이스, Bun)", fixtures: ["pnpm-workspace", "bun-lock"], note: "새 lockfile 형식을 읽는지, 개발 의존성을 빼는지" },
+  { group: "소스코드", situation: "예제, 테스트 디렉터리가 섞인 저장소", fixtures: ["npm-nonshipped"], note: "배포되지 않는 매니페스트와 개발 의존성을 빼는지" },
+  { group: "소스코드", situation: "Python (requirements.txt)", fixtures: ["py-pinned", "py-range"], note: "간접 의존성과 버전 범위 해석" },
+  { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지" },
+  { group: "소스코드", situation: "PHP, Ruby (lockfile 없음)", fixtures: ["php-nolock", "ruby-nolock"], note: "lockfile 없이 의존성을 해석하는지, 개발 의존성을 빼는지" },
+  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod"], note: "실제 링크와 선언 전체의 차이" },
+  { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
+  { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
+  { group: "빌드 산출물", situation: "컨테이너 이미지", fixtures: ["container-image", "image-debian-backport", "image-log4shell"], note: "OS 패키지 검출, 백포트 반영, 앱 계층 취약점" },
+  { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go"], note: "파일 식별과 빌드 정보 읽기" },
+  { group: "빌드 산출물", situation: "펌웨어", fixtures: ["firmware-busybox"], note: "펌웨어 파일시스템을 푸는지" },
+  { group: "AI", situation: "AI 모델 파일(형식 혼재, 위험 직렬화 포함)", fixtures: ["aibom-model-files"], note: "모델 구성요소, 형식, 위험 직렬화 표시" },
+  { group: "취약점 판정", situation: "취약한 모듈을 쓰지만 영향 함수 호출 여부가 다름(Go)", fixtures: ["go-reach-called", "go-reach-uncalled", "go-reach-called-bin", "go-reach-uncalled-bin"], note: "호출 분석과 링크 분석으로 VEX not_affected 를 판정하는지" },
+];
+
+// 도구 구분 — 값의 축을 하나로 맞춘다(도구가 무엇이고 결과가 어디서 왔나).
+// 재현 가능성은 이 구분에서 따라오는 성질이며 분석 탭에서 설명한다.
+const GRADE_LABEL: Record<number, string> = { 1: "오픈소스", 2: "소스 비공개 도구", 3: "벤더 제출" };
+const GRADE_CLASS: Record<number, string> = { 1: "g1", 2: "g2", 3: "g3" };
+
+const esc = (s: string): string =>
+  s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+function pct(v: number | undefined, cls = ""): string {
+  const c = cls ? ` class="${cls}"` : "";
+  if (v === undefined) return `<td class="na${cls ? " " + cls : ""}">—</td>`;
+  if (v >= 0 && v <= 1) return `<td${c}>${(v * 100).toFixed(0)}%</td>`;
+  return `<td${c}>${v}</td>`;
+}
+/** 개수로 표시한다 — 정답이 1~3개인 fixture 가 많아, 퍼센트로 적으면 표본 크기가 지워져
+ * "1개 중 1개"가 100% 로 읽힌다. 분자와 분모를 그대로 보여 판단을 읽는 사람에게 맡기고,
+ * 퍼센트는 개수로 표현할 수 없는 파생 지표(F1, 종합)에만 쓴다.
+ * den 이 0 이거나(잴 대상 없음) 값이 없으면 N/A. */
+function countCell(v: number | undefined, num?: number, den?: number): string {
+  if (v === undefined || num === undefined || den === undefined) return '<td class="na">—</td>';
+  if (den === 0) return '<td class="na">—</td>';
+  return `<td class="cnt">${num}<span class="den">/${den}</span></td>`;
+}
+function gradeBadge(g: number): string {
+  return `<span class="badge ${GRADE_CLASS[g] ?? ""}">${esc(GRADE_LABEL[g] ?? String(g))}</span>`;
+}
+const heatClass = (v: number): string => (v >= 0.8 ? "hi" : v >= 0.5 ? "mid" : v > 0 ? "lo" : "zero");
+/** (fixture, 도구) 드릴다운 앵커 id — 점수 셀에서 "왜 이 점수인가"로 이동하는 목적지. */
+const ddId = (fixture: string, tool: string): string => `dd-${fixture}-${tool}`;
+/** 카테고리 표의 퍼센트 셀. 여러 fixture 를 합치는 자리라 개수로 적을 수 없어 퍼센트를 쓰되,
+ * 그 퍼센트가 정답 몇 개에서 나왔는지(den)를 함께 보여 표본 크기가 지워지지 않게 한다. */
+function pctCell(v: number | undefined, opts: { den?: number; href?: string; noInput?: number; dataDate?: string } = {}): string {
+  if (v === undefined) return '<td class="na">—</td>';
+  const inner = `${Math.round(v * 100)}%`;
+  const body = opts.href ? `<a class="why" href="${opts.href}" title="이 점수의 검출/미탐/과탐 보기">${inner}</a>` : inner;
+  const den = opts.den !== undefined && opts.den > 0 ? `<span class="den2">정답 ${opts.den}</span>` : "";
+  const dd = opts.dataDate ? `<span class="den2" title="취약점 데이터베이스 스냅샷과 다른 날짜의 데이터로 측정했다">데이터 ${esc(opts.dataDate)}</span>` : "";
+  return `<td class="heat ${heatClass(v)}">${body}${den}${noInputTag(opts.noInput ?? 0)}${dd}</td>`;
+}
+const fmtTime = (ms: number): string => (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.round(ms)}ms`);
+
+async function loadExpected(dir = EXPECTED_DIR): Promise<Expected[]> {
+  let files: string[];
+  try {
+    files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
+  } catch {
+    return []; // 비공개 검증 fixture 미보유 환경
+  }
+  return Promise.all(files.map(async (f) => withPrivateTools(validateExpected(JSON.parse(await readFile(path.join(dir, f), "utf8")), path.join(dir, f)))));
+}
+
+// ── index: 카테고리별 종합 + 그 카테고리의 fixture 소단락 ──────────
+// 카테고리 표는 "이 카테고리 전반에서 어느 도구가 나은가"에만 답한다(도구 순위). 그 아래에
+// fixture 소단락을 이어 붙여 "이 fixture 에서 도구들이 어떻게 다른가"에 답한다. 예전에는 도구 행을
+// 펼치면 fixture 가 나오고 페이지 아래에 같은 (fixture, 도구) 조합이 또 있어 중복이었다.
+/**
+ * 개요 표 한 칸의 값. 평균에 넣을지와 표시를 함께 정한다.
+ * - number: 실제로 돌아 나온 점수(못 찾았으면 0)
+ * - "unsupported": fixture 의 tools 가 실행 대상에서 뺐거나, 도구가 그 축을 어디에서도 내지 않는다. 평균에서 뺀다.
+ *   입력을 받지 않거나 입력 미지원 오류로 끝난 경우는 0 이다(다루지 못하는 입력도 평균에 넣는 기존 방침).
+ * - "error": 이번 실행의 일시 오류. 평균에서 뺀다.
+ * - null: 그 fixture 에 이 지표의 정답이 없다(채점 대상 아님). 평균에서 뺀다.
+ */
+export type CellValue = number | "error" | "unsupported" | null;
+const OPT_IN_TOOLS = new Set(OSS_ADAPTERS.filter((a) => a.optIn).map((a) => a.tool));
+export function overviewCell(
+  tool: string,
+  e: Expected,
+  col: GlanceCol,
+  ctx: { scores: Score[]; outputs: OutputRow[]; errored?: Set<string> },
+): CellValue {
+  if (!measured(e, col.axis) || col.den(e) === 0) return null;
+  if (e.tools && !e.tools.includes(tool)) return "unsupported";
+  // 이 축을 어디에서도 내지 않는 도구(예: 생성기의 취약점 열)
+  if (!ctx.scores.some((s) => s.tool === tool && s.axis === col.axis)) return "unsupported";
+  // 지정한 fixture 에서만 도는 전문 도구(optIn, 예: scancode)가 돌지 않은 칸은 실행 대상이 아니다.
+  if (OPT_IN_TOOLS.has(tool) && !ctx.outputs.some((o) => o.tool === tool && o.fixture === e.fixture)) return "unsupported";
+  // 입력을 받지 않거나(실행 안 됨) 입력 미지원 오류는 0 으로 둔다. 다루지 못하는 입력도 평균에 넣어
+  // 과대평가를 막는 기존 방침이다(지원 범위는 표시로 따로 보인다).
+  const s = ctx.scores.find((x) => x.tool === tool && x.fixture === e.fixture && x.axis === col.axis);
+  const v = s ? col.get(s.metrics) : undefined;
+  if (v !== undefined) return v;
+  if (s) return null; // 점수는 있지만 이 지표가 없다(정답에 해당 항목이 없는 경우)
+  return (ctx.errored ?? new Set(ctx.outputs.filter((o) => o.error).map((o) => `${o.tool}|${o.fixture}`))).has(`${tool}|${e.fixture}`) ? "error" : 0;
+}
+
+// ── 의존성 생태계 분류 ─────────────────────────────────────────────
+// 의존성 카테고리는 생태계별로 보여야 자기 환경에 맞는 도구를 고를 수 있다(묶음 평균은 fixture 가 많은
+// 생태계로 기운다). 생태계 안에서는 lockfile 유무로 다시 나눈다. 새 의존성 fixture 는 여기에 넣는다.
+type LockCond = "lock" | "nolock" | "repo";
+const ECO_ORDER = ["Java", "Android", "Node.js", "Python", "Go", "Rust", "PHP", "Ruby"] as const;
+const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockCond }> = {
+  "java-maven": { eco: "Java", cond: "nolock" }, "gradle-lock": { eco: "Java", cond: "lock" }, "gradle-nolock": { eco: "Java", cond: "nolock" },
+  "android-app": { eco: "Android", cond: "nolock" }, "android-flavor": { eco: "Android", cond: "nolock" },
+  "node-lock": { eco: "Node.js", cond: "lock" }, "npm-vuln-pinned": { eco: "Node.js", cond: "lock" }, "pnpm-workspace": { eco: "Node.js", cond: "lock" },
+  "bun-lock": { eco: "Node.js", cond: "lock" }, "npm-nolock": { eco: "Node.js", cond: "nolock" }, "npm-nonshipped": { eco: "Node.js", cond: "repo" },
+  "py-pinned": { eco: "Python", cond: "nolock" }, "py-range": { eco: "Python", cond: "nolock" }, "uv-lock": { eco: "Python", cond: "lock" },
+  "go-mod": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
+  "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" },
+};
+const COND_LABEL: Record<LockCond, string> = { lock: "lockfile 있음", nolock: "lockfile 없음", repo: "저장소 구조" };
+const COND_NOTE: Record<LockCond, string> = {
+  lock: "lockfile 있음: 해석이 정해져 있어 도구가 대체로 수렴하고, 개발 의존성을 빼는지에서 갈린다",
+  nolock: "lockfile 없음: 설치나 빌드를 해석하는 도구만 간접 의존성까지 찾는다",
+  repo: "저장소 구조: 예제, 테스트 디렉터리와 개발 의존성을 빼는지",
+};
+const ecoOf = (fixture: string): string => FIXTURE_ECO[fixture]?.eco ?? "기타";
+
+const fmt2 = (v: number): string => (v === 0 ? "0" : v.toFixed(2));
+const heatOf = (v: number): string => (v >= 0.9 ? "c4" : v >= 0.8 ? "c3" : v >= 0.6 ? "c2" : v > 0 ? "c1" : "c0");
+const avgOf = (xs: number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+/**
+ * 0 인 칸이 "찾지 못함"이 아니라 입력 미지원인지 — 도구가 그 입력 종류를 받지 않아 실행되지 않았거나
+ * 입력 미지원 오류로 끝났다. 평균에는 0 으로 넣되(과대평가 방지) 표시는 탐지 실패와 구분한다.
+ */
+export function inputUnsupported(tool: string, fixture: string, outputs: OutputRow[]): boolean {
+  const os = outputs.filter((o) => o.tool === tool && o.fixture === fixture);
+  return os.length === 0 || os.some((o) => o.error !== undefined && isUnsupportedInputError(o.error));
+}
+
+/** 평균에 0 으로 들어간 입력 미지원 칸 수. */
+function noInputCount(tool: string, fxs: Expected[], col: GlanceCol, ctx: { scores: Score[]; outputs: OutputRow[]; errored?: Set<string> }): number {
+  return fxs.filter((e) => overviewCell(tool, e, col, ctx) === 0 && inputUnsupported(tool, e.fixture, ctx.outputs)).length;
+}
+
+const NO_INPUT_TITLE = "도구가 이 입력을 받지 않아 0 으로 평균에 넣은 검증 대상 수";
+const noInputTag = (n: number): string => (n > 0 ? `<span class="den2 noin" title="${NO_INPUT_TITLE}">입력 미지원 ${n}</span>` : "");
+
+/** 한 도구의 여러 fixture 칸 값을 모은다. 숫자만 평균하고, 숫자가 없으면 미지원이나 오류를 알린다. */
+function collect(tool: string, fxs: Expected[], col: GlanceCol, ctx: { scores: Score[]; outputs: OutputRow[] }): { avg?: number; n: number; noInput?: number; state: "ok" | "unsupported" | "error" | "none" } {
+  const vals = fxs.map((e) => overviewCell(tool, e, col, ctx));
+  const nums = vals.filter((v): v is number => typeof v === "number");
+  if (nums.length) return { avg: avgOf(nums), n: nums.length, noInput: noInputCount(tool, fxs, col, ctx), state: "ok" };
+  if (vals.some((v) => v === "error")) return { n: 0, state: "error" };
+  if (vals.some((v) => v === "unsupported")) return { n: 0, state: "unsupported" };
+  return { n: 0, state: "none" };
+}
+
+/** 의존성 생태계 행렬. 탭(컴포넌트 F1, 라이선스)마다 도구 x 생태계 표를 낸다. 마지막 열은 생태계에 같은 비중을 준 평균. */
+function ecoMatrix(scores: Score[], outputs: OutputRow[], deps: Expected[]): { html: string; ecoAvg: (tool: string) => number | undefined } {
+  const ctx = { scores, outputs };
+  const ecos = ECO_ORDER.filter((eco) => deps.some((e) => ecoOf(e.fixture) === eco));
+  const tools = [...new Set(scores.map((s) => s.tool))];
+  const panes: { id: string; label: string; col: GlanceCol }[] = [
+    { id: "comp", label: "컴포넌트 F1", col: COL_COMP },
+    { id: "lic", label: "라이선스", col: COL_LIC },
+  ];
+  const ecoAvgByCol = (tool: string, col: GlanceCol): { avg?: number; n: number } => {
+    const per = ecos.map((eco) => collect(tool, deps.filter((e) => ecoOf(e.fixture) === eco), col, ctx)).filter((x) => x.state === "ok");
+    return per.length ? { avg: avgOf(per.map((x) => x.avg!)), n: per.length } : { n: 0 };
+  };
+  const tables = panes.map((p, i) => {
+    const rows = tools
+      .map((t) => ({ t, all: ecoAvgByCol(t, p.col) }))
+      .filter((r) => r.all.avg !== undefined)
+      .sort((a, b) => b.all.avg! - a.all.avg!);
+    const head = `<th class="l">도구</th>${ecos.map((eco) => `<th>${esc(eco)}<small>${deps.filter((e) => ecoOf(e.fixture) === eco).length}</small></th>`).join("")}<th class="sumh">생태계 평균<small>같은 비중</small></th>`;
+    const body = rows.map(({ t, all }) => {
+      const cells = ecos.map((eco) => {
+        const c = collect(t, deps.filter((e) => ecoOf(e.fixture) === eco), p.col, ctx);
+        if (c.state === "ok") return `<td class="${heatOf(c.avg!)}"><a class="why" href="#eco-${esc(eco)}">${fmt2(c.avg!)}</a>${noInputTag(c.noInput ?? 0)}</td>`;
+        if (c.state === "error") return '<td class="err" title="이번 실행의 오류, 평균에서 뺌">⚠ 실행 오류</td>';
+        if (c.state === "unsupported") return '<td class="na unsup" title="실행 대상이 아니거나 이 지표를 내지 않음, 평균에서 뺌">미지원</td>';
+        return '<td class="na" title="대조할 대상이 없음(라이선스는 정답 컴포넌트를 하나도 찾지 못한 경우), 평균에서 뺌">—</td>';
+      }).join("");
+      const note = all.n < ecos.length ? `<small>${all.n}개 생태계</small>` : "";
+      return `<tr><td class="l">${toolNameCell(t)}</td>${cells}<td class="sum">${fmt2(all.avg!)}${note}</td></tr>`;
+    }).join("");
+    return `<div class="pane" data-pane="${p.id}"${i ? " hidden" : ""}><div class="tscroll"><table class="matrix"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>`;
+  }).join("");
+  const tabs = `<div class="tabs" role="tablist">${panes.map((p, i) => `<button type="button" role="tab" data-tab="${p.id}"${i ? "" : ' class="on" aria-selected="true"'}>${esc(p.label)}</button>`).join("")}</div>`;
+  const legend = `<ul class="legend2"><li><i class="c4"></i>0.9 이상</li><li><i class="c3"></i>0.8 이상</li><li><i class="c2"></i>0.6 이상</li><li><i class="c1"></i>0.6 미만</li><li><i class="c0"></i>0, 찾지 못함</li><li>입력 미지원 n: 도구가 받지 않는 입력이라 0 으로 평균에 넣은 검증 대상 수</li><li><i class="hatch"></i>미지원, 평균에서 뺌</li><li>— 대조 대상 없음(라이선스는 정답 컴포넌트를 하나도 찾지 못함), 평균에서 뺌</li><li>⚠ 이번 실행의 오류, 평균에서 뺌</li></ul>`;
+  return {
+    html: `<h3 class="subh">생태계별</h3><p class="meta">칸은 그 생태계 fixture 의 평균이고, 머리글 아래 숫자는 fixture 수다. 칸을 누르면 그 생태계 구간으로 간다. 취약점은 정답이 있는 fixture 가 적어 아래 전체 지표 표에서 묶어 본다.</p>${tabs}${tables}${legend}`,
+    ecoAvg: (tool: string) => ecoAvgByCol(tool, COL_COMP).avg,
+  };
+}
+
+/** 생태계 구간: 생태계마다 fixture 블록을 lockfile 조건별로 묶는다. */
+function ecoSections(deps: Expected[], fxBlocks: Map<string, string>): string {
+  const ecos = [...ECO_ORDER, "기타"].filter((eco) => deps.some((e) => ecoOf(e.fixture) === eco));
+  return ecos.map((eco) => {
+    const fxs = deps.filter((e) => ecoOf(e.fixture) === eco);
+    const conds: LockCond[] = ["lock", "nolock", "repo"];
+    const groups = conds.map((c) => {
+      const inC = fxs.filter((e) => (FIXTURE_ECO[e.fixture]?.cond ?? "nolock") === c);
+      const tag = `<span class="fxcond ${c}" title="${esc(COND_NOTE[c])}">${esc(COND_LABEL[c])}</span>`;
+      return inC.map((e) => (fxBlocks.get(e.fixture) ?? "").replace('<span class="fxcond"></span>', tag)).filter(Boolean).join("");
+    }).join("");
+    return `<div class="eco" id="eco-${esc(eco)}"><div class="eco-h"><b>${esc(eco)}</b><span>fixture ${fxs.length}</span></div>${groups}</div>`;
+  }).join("");
+}
+
+/** 첫 화면의 카테고리 카드. 대표 지표로 도구를 줄 세운 막대(상위 4개). */
+function categoryCards(scores: Score[], outputs: OutputRow[], expected: Expected[], quality: QualityRow[], depEcoAvg?: (tool: string) => number | undefined): string {
+  const ctx = { scores, outputs };
+  const tools = [...new Set(scores.map((s) => s.tool))];
+  const cards: string[] = [];
+  const card = (id: string, title: string, metric: string, sub: string, vals: { t: string; v: number }[]): string => {
+    const top = vals.sort((a, b) => b.v - a.v);
+    const rows = top.slice(0, 4).map(({ t, v }) => `<div class="bar"><span class="bt">${esc(t)}</span><span class="bb"><i class="${v >= 0.8 ? "" : "lo"}" style="width:${Math.round(v * 100)}%"></i></span><span class="bv">${fmt2(v)}</span></div>`).join("");
+    const more = top.length > 4 ? `${top.length}개 도구 모두 보기 →` : `${top.length}개 도구 결과 보기 →`;
+    return `<a class="ccard" href="#${id}"><div class="ct"><span>${esc(title)}</span><small>${esc(metric)}</small></div><div class="cs">${esc(sub)}</div>${rows}<span class="cm">${more}</span></a>`;
+  };
+  for (const cat of CATEGORIES) {
+    const fxs = expected.filter((e) => categoryOf(e) === cat.key);
+    if (!fxs.length) continue;
+    let metric = cat.cols[0]!.h;
+    let vals: { t: string; v: number }[];
+    if (cat.key === "dependency" && depEcoAvg) {
+      metric = "컴포넌트 F1, 생태계 평균";
+      vals = tools.map((t) => ({ t, v: depEcoAvg(t) })).filter((x): x is { t: string; v: number } => x.v !== undefined);
+    } else {
+      const col = cat.key === "reachability" ? COL_REACH_FILTER : cat.cols[0]!;
+      metric = col.h;
+      vals = tools.map((t) => ({ t, c: collect(t, fxs, col, ctx) })).filter((x) => x.c.state === "ok").map((x) => ({ t: x.t, v: x.c.avg! }));
+    }
+    if (!vals.length) continue;
+    cards.push(card(`cat-${cat.key}`, cat.label, metric, `fixture ${fxs.length}`, vals));
+  }
+  if (quality.length) {
+    const by = new Map<string, number[]>();
+    for (const r of quality) by.set(r.tool, [...(by.get(r.tool) ?? []), r.overall]);
+    cards.push(card("sbom-quality", "SBOM 품질", "CISA 2026 충족률", "채웠는지만 본다", [...by].map(([t, v]) => ({ t, v: avgOf(v) }))));
+  }
+  return `<h2>카테고리 개요</h2><p class="meta">카드마다 그 카테고리의 대표 지표로 도구를 줄 세웠다. 카드를 누르면 해당 구간으로 간다.</p><div class="cards">${cards.join("")}</div>`;
+}
+
+function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expected[], fxBlocks: Map<string, string>, opts: { usePrivate: boolean; depMatrix?: string; toolDataDates?: Record<string, string> } = { usePrivate: false }): string {
+  const toolUniverse = [...new Set(scores.map((s) => s.tool))];
+  const toolMeta = new Map<string, { grade: Grade; version: string }>();
+  for (const s of scores) if (!toolMeta.has(s.tool)) toolMeta.set(s.tool, { grade: s.grade, version: s.toolVersion });
+
+  const valOf = (tool: string, fixture: string, col: GlanceCol): number | undefined => {
+    const s = scores.find((x) => x.tool === tool && x.fixture === fixture && x.axis === col.axis);
+    return s ? col.get(s.metrics) : undefined;
+  };
+  const errored = new Set(outputs.filter((o) => o.error).map((o) => `${o.tool}|${o.fixture}`));
+  const cellValue = (tool: string, e: Expected, col: GlanceCol): CellValue =>
+    overviewCell(tool, e, col, { scores, outputs, errored });
+  // avg: fixture 별 값의 평균(각 fixture 를 동등하게 대표한다). den: 그 평균이 걸친 정답 총 개수
+  // (평균에 들어간 fixture 만 센다) — 퍼센트가 몇 개에서 나왔는지 함께 보이기 위한 것이다.
+  const colAvg = (tool: string, fxs: Expected[], col: GlanceCol): { avg: number; n: number; den: number; noInput: number } | null => {
+    const used = fxs.filter((e) => typeof cellValue(tool, e, col) === "number");
+    // 이 열에서 한 번이라도 측정된 도구만 행으로 남긴다(전부 미지원이면 null).
+    const vs = used.map((e) => cellValue(tool, e, col) as number);
+    if (!vs.length) return null;
+    const noInput = used.filter((e) => cellValue(tool, e, col) === 0 && inputUnsupported(tool, e.fixture, outputs)).length;
+    return { avg: vs.reduce((a, b) => a + b, 0) / vs.length, n: vs.length, den: used.reduce((a, e) => a + col.den(e), 0), noInput };
+  };
+  const overall = (tool: string, cat: Category, fxs: Expected[]): number | null => {
+    const a = cat.cols.map((c) => colAvg(tool, fxs, c)).filter((x) => x !== null).map((x) => x.avg);
+    return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  };
+  const found = (tool: string, fxs: Set<string>, fixture?: string): { c: number; v: number; d: number; tr: number } => {
+    const os = outputs.filter((o) => o.tool === tool && !o.error && fxs.has(o.fixture) && (!fixture || o.fixture === fixture));
+    return {
+      c: os.reduce((a, o) => a + (o.components ?? 0), 0),
+      v: os.reduce((a, o) => a + (o.vulnerabilities ?? 0), 0),
+      d: os.reduce((a, o) => a + (o.direct ?? 0), 0),
+      tr: os.reduce((a, o) => a + (o.transitive ?? 0), 0),
+    };
+  };
+  // 발견 컴포넌트 셀 — 총계 아래 직접·전이 내역(도구가 scope 를 보고할 때만). 매니페스트만 읽어
+  // 전이를 못 가리는 도구나 OS 패키지(scope 미상)는 내역을 생략하고 총계만 보인다.
+  const foundCompCell = (f: { c: number; d: number; tr: number }): string => {
+    const sub = f.d + f.tr > 0 ? `<span class="den2">직접 ${f.d}, 간접 ${f.tr}</span>` : "";
+    return `<td>${f.c}${sub}</td>`;
+  };
+
+  const sections: string[] = [];
+  for (const cat of CATEGORIES) {
+    const fxs = expected.filter((e) => categoryOf(e) === cat.key);
+    if (fxs.length === 0) continue;
+    const fxNames = new Set(fxs.map((e) => e.fixture));
+    // 축, 발견, 종합 열은 클릭 정렬 대상(sortable). 도구/버전/구분/시간은 제외.
+    // 공개 화면은 모든 도구가 오픈소스라 구분 열이 정보를 주지 않는다. 비공개 화면에서만 둔다.
+    const head = ["도구", "버전", ...(opts.usePrivate ? ["구분"] : [])].map((h) => `<th>${esc(h)}</th>`).join("")
+      + cat.cols.map((c) => `<th class="sortable" tabindex="0" role="button" title="클릭하면 이 열 기준으로 정렬">${esc(c.h)}</th>`).join("")
+      + (cat.showFound ? '<th class="sortable" tabindex="0" role="button" title="클릭하면 이 열 기준으로 정렬">발견 컴포넌트</th><th class="sortable" tabindex="0" role="button" title="클릭하면 이 열 기준으로 정렬">발견 취약점</th>' : "")
+      + '<th class="sortable" tabindex="0" role="button" title="클릭하면 이 열 기준으로 정렬">종합</th><th>평균 시간</th>';
+
+    // 이 카테고리에서 어느 열에서도 측정되지 않은 도구(실행 대상이 아니거나 그 축을 내지 않음)는 행에서 뺀다.
+    const ranked = toolUniverse
+      .filter((t) => cat.cols.some((c) => colAvg(t, fxs, c) !== null))
+      .map((t) => ({ t, ov: overall(t, cat, fxs) }))
+      .sort((a, b) => (b.ov ?? -1) - (a.ov ?? -1));
+
+    const groups = ranked.map(({ t, ov }) => {
+      const meta = toolMeta.get(t);
+      const outs = outputs.filter((o) => o.tool === t && !o.error && fxNames.has(o.fixture));
+      const avgMs = outs.length ? outs.reduce((a, o) => a + o.durationMs, 0) / outs.length : 0;
+      const f = found(t, fxNames);
+      const axisCells = cat.cols.map((c) => {
+        const a = colAvg(t, fxs, c);
+        // 취약점 열: 스냅샷과 다른 날짜의 데이터를 쓴 도구는 그 날짜를 함께 적는다(점수 차이가 데이터 시점에서 올 수 있다).
+        const dataDate = c.axis === "vulnerability" ? opts.toolDataDates?.[t] : undefined;
+        return a ? pctCell(a.avg, { den: a.den, noInput: a.noInput, dataDate }) : '<td class="na unsup" title="이 도구가 이 지표를 내지 않거나 이 카테고리 입력을 받지 않는다">미지원</td>';
+      }).join("");
+      const foundCells = cat.showFound ? `${foundCompCell(f)}<td>${f.v}</td>` : "";
+      // 버전은 짧게(이미지 digest 등 괄호 안 부가 정보는 툴팁으로).
+      const ver = meta?.version ?? "";
+      // 표에는 한 줄로 줄여 적고 전체는 툴팁으로 둔다: 괄호 안 부가 정보(이미지 sha256 해시 등)를 빼고,
+      // 하위 패키지 버전을 나열한 경우(이름=버전 목록)는 첫 값만, 버전 대신 도구 이름이 기록된 경우는 "—".
+      const base = ver.replace(/\s*\(.*\)\s*$/, "");
+      const verShort = base === t || !base ? "—" : base.includes("=") ? (base.split(/\s+/)[0]!.split("=")[1] ?? base) : base;
+      const sum = `<tr class="sum"><td class="tool">${toolNameCell(t)}</td><td class="ver"${verShort !== ver ? ` title="${esc(ver)}"` : ""}>${esc(verShort)}</td>${opts.usePrivate ? `<td>${gradeBadge(meta?.grade ?? 1)}</td>` : ""}${axisCells}${foundCells}${ov === null ? '<td class="na">—</td>' : pctCell(ov)}<td class="ver">${outs.length ? fmtTime(avgMs) : "—"}</td></tr>`;
+      return `<tbody class="grp">${sum}</tbody>`;
+    }).join("");
+
+    // 이 카테고리에 속한 검증 대상(fixture) 소단락. 개요 표가 답하지 못하는 "이 대상에서는 어떤가"를 잇는다.
+    // 의존성은 생태계별 행렬과 생태계 구간으로 나눠 보이고, 다른 카테고리는 fixture 블록을 그대로 잇는다.
+    const isDep = cat.key === "dependency";
+    const blocks = isDep ? ecoSections(fxs, fxBlocks) : fxs.map((e) => fxBlocks.get(e.fixture) ?? "").filter(Boolean).join("");
+    sections.push(`<section id="cat-${cat.key}"><h2>${esc(cat.label)}</h2>${specList(CATEGORY_NOTE[cat.key], "spec cat-note")}`
+      + (isDep && opts.depMatrix ? opts.depMatrix : "")
+      + `<h3 class="subh">${isDep ? "전체 지표 (생태계 묶음)" : "개요"}</h3><div class="tscroll"><table class="glance"><thead><tr>${head}</tr></thead>${groups}</table></div>`
+      + (blocks ? `<h3 class="subh">${isDep ? "생태계별 검증 대상" : "검증 대상별 지표와 근거"}</h3>`
+        + (isDep ? `<dl class="condkey">${(["lock", "nolock", "repo"] as LockCond[]).map((c) => `<dt><span class="fxcond ${c}">${esc(COND_LABEL[c])}</span></dt><dd>${esc(COND_NOTE[c].replace(/^[^:]+:\s*/, ""))}</dd>`).join("")}</dl>` : "")
+        + `<p class="fxhint">행을 누르면 도구별 지표와 검출, 미탐, 과탐 근거가 펼쳐진다.</p>${blocks}` : "")
+      + `</section>`);
+  }
+  return sections.join("\n");
+}
+
+// purl 을 드릴다운에서 읽기 좋게 줄인다 — pkg:type/ 접두와 네임스페이스를 떼어 name@version 만 보이고,
+// 전체 purl 은 title(툴팁)로 남긴다. 뒤에 붙는 " [license]" 같은 접미는 유지한다.
+function pkgLabel(x: string): { short: string; full: string } {
+  const m = x.match(/^(\S+)(\s+\[.+\])?$/);
+  const purl = m ? m[1]! : x;
+  const suffix = m && m[2] ? m[2] : "";
+  const seg = purl.replace(/^pkg:[^/]+\//, "").split("?")[0]!.split("/");
+  return { short: (seg[seg.length - 1] || purl) + suffix, full: purl };
+}
+
+// fixture 심층 블록 — fixture 마다 지표 표와 검출/미탐/과탐 근거를 한 접이식 블록에 담아
+// fixture 이름 → 블록 HTML 로 돌려준다. 카테고리 섹션이 자기 fixture 만 골라 이어 붙인다.
+// 앵커는 유지한다: 블록은 fx-<fixture>(입력 유형별 참조가 링크), 도구별 근거는 dd-<fixture>-<tool>.
+function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string, Expected>, privateView: boolean): Map<string, string> {
+  const byFixture = new Map<string, Score[]>();
+  for (const s of scores) {
+    const arr = byFixture.get(s.fixture) ?? [];
+    arr.push(s);
+    byFixture.set(s.fixture, arr);
+  }
+  // 열 제목마다 짧은 설명(sub)을 항상 보이게 두 줄로 달고, 더 긴 풀이는 툴팁(title)에 둔다.
+  // 특정 fixture 를 펼쳐 볼 때 섹션 맨 위 범례가 화면 밖이라, 표 자체가 지표 뜻을 설명하게 한다.
+  // 표본이 작은 fixture 가 많아(정답 1~3개) 퍼센트는 실제보다 단단한 측정으로 읽힌다.
+  // 그래서 개수를 주 표시로 두고, 개수로 표현할 수 없는 파생 지표(F1)에만 퍼센트를 쓴다.
+  const COLDEF: [string, string, string][] = [
+    ["도구", "", ""],
+    ["컴포넌트 정밀", "맞은 검출/전체 검출", "도구가 낸 컴포넌트 중 정답과 맞는 개수. 분모는 도구가 낸 전체"],
+    ["재현", "맞은 검출/전체 정답", "정답 컴포넌트 중 도구가 찾은 개수. 분자는 정밀도와 같은 맞은 검출 수, 분모만 정답 전체로 다르다"],
+    ["F1", "정밀과 재현의 종합, 비교 기준", "정밀도와 재현율의 조화평균. 둘 다 높아야 높다. 표는 이 값으로 정렬"],
+    ["라이선스", "일치/대조한 것", "라이선스를 대조한 컴포넌트 중 정답 라이선스와 맞는 개수"],
+    ["취약점", "맞은 검출/전체 정답", "정답 취약점 중 도구가 찾은 개수"],
+    ["대응", "제시/고칠 수 있는 것", "고칠 버전이 있는 정답 취약점 중 도구가 고칠 버전을 제시한 개수"],
+    ["구분", "도구와 결과 출처", "오픈소스, 소스 비공개 도구, 벤더 제출 중 어디에 해당하는지"],
+    ["시간", "이 대상 실행", "이 검증 대상을 스캔하는 데 걸린 시간"],
+  ];
+  const head = COLDEF.map(([h, sub, t]) =>
+    // 보조 설명은 검증 대상마다 같아 반복하지 않고 툴팁으로 둔다.
+    t ? `<th class="hint" title="${esc(sub ? `${sub}. ${t}` : t)}">${esc(h)}</th>` : `<th>${esc(h)}</th>`).join("");
+  const blocks = new Map<string, string>();
+  for (const [fixture, arr] of byFixture) {
+    const e = byName.get(fixture);
+    // 과탐/미탐 항목의 근거(expected.fpReasons/fnReasons, 사람이 큐레이션)를 찾아 항목 옆에 보여준다.
+    // 라이선스 축의 미탐 문자열은 "purl 기대[..] 실제[..]" 형태라 첫 토큰(purl)으로 매칭한다.
+    const reasonFor = (list: { id: string; reason: string; axis?: Axis }[] | undefined, x: string, axis: Axis): string | undefined => {
+      const token = x.split(" ")[0] ?? x;
+      for (const r of list ?? []) {
+        if (r.axis && r.axis !== axis) continue;
+        if (/^(CVE|GHSA|BDSA|NSWG)/i.test(r.id)) {
+          if (normalizeVulnId(token) === normalizeVulnId(r.id)) return r.reason;
+          continue;
+        }
+        const kx = componentKey(token, { ignoreVersion: true });
+        const kr = componentKey(r.id, { ignoreVersion: true });
+        if (kx && kr && kx === kr) return r.reason;
+      }
+      return undefined;
+    };
+
+    // (1) 지표 표 — 도구별 컴포넌트/라이선스/취약점 지표. 도구 이름은 아래 근거 블록으로 링크.
+    const tools = [...new Set(arr.map((s) => s.tool))];
+    const rowData = tools.map((t) => {
+      const comp = arr.find((s) => s.tool === t && s.axis === "component");
+      const lic = arr.find((s) => s.tool === t && s.axis === "license");
+      const vuln = arr.find((s) => s.tool === t && s.axis === "vulnerability");
+      const grade = comp?.grade ?? lic?.grade ?? vuln?.grade ?? 1;
+      const sortKey = comp?.metrics.f1 ?? comp?.metrics.recall ?? lic?.metrics.licenseMatchRate ?? vuln?.metrics.recall ?? 0;
+      return { t, comp, lic, vuln, grade, sortKey };
+    }).sort((a, b) => b.sortKey - a.sortKey);
+    // 도구별 상세(검출/미탐/과탐 + 관련 분석)를 미리 만든다. 각 지표 행 아래의 접이식 상세 행에 넣는다.
+    const byTool = new Map<string, Score[]>();
+    for (const s of arr) byTool.set(s.tool, [...(byTool.get(s.tool) ?? []), s]);
+    const pill = (x: string): string => {
+      const p = pkgLabel(x);
+      return `<span class="pkg" title="${esc(p.full)}">${esc(p.short)}</span>`;
+    };
+    const dlLine = (label: string, xs: string[], cls: string): string =>
+      xs.length ? `<div class="dl ${cls}"><b>${label}(${xs.length})</b> <span class="pkgs">${xs.slice(0, 12).map(pill).join("")}${xs.length > 12 ? '<span class="more">…</span>' : ""}</span></div>` : "";
+    const reasonedLine = (label: string, cls: string, xs: string[], axis: Axis, list: { id: string; reason: string; axis?: Axis }[] | undefined): string => {
+      if (!xs.length) return "";
+      const rs = xs.slice(0, 12).map((x) => ({ x, r: reasonFor(list, x, axis) }));
+      if (!rs.some((v) => v.r)) return dlLine(label, xs, cls);
+      // 근거가 있으면 항목마다 한 줄: [알약] 나머지설명, 근거는 아래 줄로 접어 가독성을 높인다.
+      const bodyR = rs.map((v) => {
+        const tok = v.x.split(" ")[0]!;
+        const rest = v.x.slice(tok.length).trim();
+        return `<div class="fpi">${pill(tok)}${rest ? ` <span class="xtra">${esc(rest)}</span>` : ""}${v.r ? `<span class="rsn">— ${esc(v.r)}</span>` : ""}</div>`;
+      }).join("");
+      return `<div class="dl ${cls}"><b>${label}(${xs.length})</b>${bodyR}${xs.length > 12 ? "<div class='fpi'>…</div>" : ""}</div>`;
+    };
+    // 입력 미지원 오류로 0점이 된 도구는 이름 옆에 적어 탐지 실패와 구분한다.
+    const noInputErr = (tool: string): string => {
+      const err = outputs.find((o) => o.tool === tool && o.fixture === fixture && o.error !== undefined && isUnsupportedInputError(o.error))?.error;
+      return err ? ` <span class="tag noin" title="${esc(err)}">입력 미지원</span>` : "";
+    };
+    const detailByTool = new Map<string, string>();
+    for (const [tool, ss] of byTool) {
+      const inner = ss.map((s) => {
+        const d = s.detail;
+        return `<div class="dd-item"><div class="dd-h">${esc(s.tool)} (${esc(s.axis)})</div>${dlLine("검출", d.truePositives, "tp")}${reasonedLine("미탐", "fn", d.falseNegatives, s.axis, e?.fnReasons)}${reasonedLine("과탐", "fp", d.falsePositives, s.axis, e?.fpReasons)}</div>`;
+      }).join("");
+      const related = ALL_REASONS.filter((r) => {
+        if (!r.applies || (r.private && !privateView)) return false;
+        const fxOk = !r.applies.fixtures || r.applies.fixtures.includes(fixture);
+        const toolOk = !r.applies.tools || r.applies.tools.includes(tool);
+        return fxOk && toolOk;
+      });
+      const relatedHtml = related.length
+        ? `<div class="dd-rel">관련 분석: ${related.map((r) => `<a href="analysis.html#${r.id}">${esc(r.title)}</a>`).join(", ")}</div>`
+        : "";
+      // 투명성: 이 점수를 만든 원시 출력(raw)으로 바로 간다. 공개(raw 가 저장소에 있는) 도구만 링크.
+      const rawName = `${fixture}__${tool}.rawbom.json`;
+      const rawHtml = existsSync(path.join(publicResults, "raw", rawName))
+        ? `<div class="dd-rel">원시 출력: <a ${repoLinkAttrs(rawHref(rawName))}>${esc(rawName)}</a></div>`
+        : "";
+      // 발견 총계와 직접/간접 내역 — 도구가 scope 를 보고할 때만 내역이 나온다. 매니페스트만 읽어
+      // 간접을 못 가리는 도구나 OS 패키지(scope 미상)는 총계만 보인다.
+      const o = outputs.find((x) => x.tool === tool && x.fixture === fixture && !x.error);
+      const scope = o && (o.direct ?? 0) + (o.transitive ?? 0) > 0 ? ` (직접 ${o.direct ?? 0}, 간접 ${o.transitive ?? 0})` : "";
+      const foundHtml = o
+        ? `<div class="dd-rel">발견: 컴포넌트 ${o.components ?? 0}${scope}, 취약점 ${o.vulnerabilities ?? 0}</div>`
+        : "";
+      detailByTool.set(tool, `<div class="dd-tool" id="${ddId(fixture, tool)}">${inner}${foundHtml}${relatedHtml}${rawHtml}</div>`);
+    }
+    // 각 지표 행(trow) 바로 아래에 숨은 상세 행(dd-row)을 둔다. 행을 클릭하면 그 도구의 상세만 펼쳐진다.
+    const body = rowData.map((r) => {
+      const ctp = r.comp?.detail.truePositives.length ?? 0;
+      const cfp = r.comp?.detail.falsePositives.length ?? 0;
+      const cfn = r.comp?.detail.falseNegatives.length ?? 0;
+      const compPrec = countCell(r.comp?.metrics.precision, ctp, r.comp ? ctp + cfp : undefined);
+      const compRec = countCell(r.comp?.metrics.recall, ctp, r.comp ? ctp + cfn : undefined);
+      // 라이선스는 찾은 컴포넌트만 대조하므로, 정답 중 몇 개를 대조했는지를 함께 보인다.
+      const licDen = r.lic?.metrics.evaluated;
+      const licNum = r.lic && licDen !== undefined ? Math.round((r.lic.metrics.licenseMatchRate ?? 0) * licDen) : undefined;
+      const licExp = r.lic?.metrics.expected;
+      const lic = r.lic?.metrics.licenseMatchRate !== undefined && licNum !== undefined && licDen !== undefined && licDen > 0 && licExp !== undefined && licExp > licDen
+        ? `<td class="cnt">${licNum}<span class="den">/${licDen}</span><span class="den2" title="정답 라이선스 ${licExp}개 중 도구가 찾은 컴포넌트 ${licDen}개만 대조했다">정답 ${licExp}</span></td>`
+        : countCell(r.lic?.metrics.licenseMatchRate, licNum, licDen);
+      const vtp = r.vuln?.detail.truePositives.length ?? 0;
+      const vfn = r.vuln?.detail.falseNegatives.length ?? 0;
+      const vulnRec = countCell(r.vuln?.metrics.recall, vtp, r.vuln ? vtp + vfn : undefined);
+      // 대응은 metrics 에 비율만 있어, 분모(정답 중 고칠 버전이 있는 CVE 수)를 정답에서 세고
+      // 분자는 비율로 역산한다. 라이선스(evaluated)와 같은 방식이다.
+      const remDen = r.vuln ? new Set(e?.vulnerabilities.filter((v) => v.fixedVersion).map((v) => normalizeVulnId(v.cve))).size : undefined;
+      const remRate = r.vuln?.metrics.remediationRate;
+      const remNum = remDen !== undefined && remRate !== undefined ? Math.round(remRate * remDen) : undefined;
+      const rem = countCell(remRate, remNum, remDen);
+      const dur = outputs.find((x) => x.tool === r.t && x.fixture === fixture && !x.error)?.durationMs;
+      const metricsRow = `<tr class="trow" tabindex="0" role="button" title="클릭하면 이 도구의 검출/미탐/과탐을 펼칩니다"><td class="tool"><span class="caret">▸</span>${esc(r.t)}${noInputErr(r.t)}</td>${compPrec}${compRec}${pct(r.comp?.metrics.f1, "f1")}${lic}${vulnRec}${rem}<td>${gradeBadge(r.grade)}</td><td class="ver">${dur !== undefined ? fmtTime(dur) : "—"}</td></tr>`;
+      const detailRow = `<tr class="dd-row" hidden><td colspan="${COLDEF.length}">${detailByTool.get(r.t) ?? ""}</td></tr>`;
+      return metricsRow + detailRow;
+    }).join("");
+    // 점수 행이 없는데 실행 오류가 기록된 도구 — "도구가 못 하는 것"(진짜 0)과 "이번 실행이
+    // 실패한 것"을 구분해, 0 이 아니라 ⚠ 로 따로 보인다(평균에도 들어가지 않는다).
+    const scoredTools = new Set(tools);
+    const errRows = outputs
+      .filter((o) => o.fixture === fixture && o.error && !scoredTools.has(o.tool))
+      .map((o) => `<tr class="errrow"><td class="tool">${esc(o.tool)}</td><td class="na err" colspan="${COLDEF.length - 1}" title="${esc(o.error ?? "")}">⚠ 실행 오류로 점수 미산정 — 이번 실행의 실패이지 도구 능력의 판정이 아니다</td></tr>`)
+      .join("");
+    const table = `<table class="fxtbl"><thead><tr>${head}</tr></thead><tbody>${body}${errRows}</tbody></table>`;
+
+    // 접힌 상태에서도 결과가 보이게 대표 지표의 최고 도구와 범위를 한 줄로 단다.
+    const mainOf = (s: Score): number | undefined => s.axis === "component" ? s.metrics.f1 ?? s.metrics.recall
+      : s.axis === "license" ? s.metrics.licenseMatchRate
+      : s.axis === "vulnerability" ? s.metrics.f1 ?? s.metrics.recall
+      : s.axis === "reachability" ? s.metrics.notAffectedFiltered ?? s.metrics.affectedKept
+      : s.axis === "aibom" ? s.metrics.modelRecall : undefined;
+    const AXIS_LABEL: Partial<Record<Axis, string>> = { component: "컴포넌트", license: "라이선스", vulnerability: "취약점", reachability: "도달성", aibom: "모델 검출" };
+    const mainAxis = (["component", "license", "vulnerability", "reachability", "aibom"] as Axis[]).find((a) => arr.some((s) => s.axis === a && mainOf(s) !== undefined));
+    const mv = arr.filter((s) => s.axis === mainAxis).map((s) => ({ t: s.tool, v: mainOf(s) })).filter((x): x is { t: string; v: number } => x.v !== undefined);
+    let oneLine = "";
+    if (mv.length) {
+      const best = Math.max(...mv.map((x) => x.v));
+      const worst = Math.min(...mv.map((x) => x.v));
+      const leaders = mv.filter((x) => x.v === best).map((x) => x.t);
+      const lead = leaders.length > 3 ? `${leaders.length}개 도구` : leaders.join(", ");
+      const range = mv.length > 1 && worst !== best ? `${fmt2(worst)}–${fmt2(best)}` : "";
+      oneLine = `<span class="fxbest"><span class="fxax">${esc(AXIS_LABEL[mainAxis!] ?? "")} 최고</span><b class="fxchip ${heatOf(best)}">${fmt2(best)}</b><span class="fxlead" title="${esc(leaders.join(", "))}">${esc(lead)}</span></span>`
+        + `<span class="fxrange">${range ? `범위 ${range}` : ""}</span>`;
+    } else {
+      oneLine = `<span class="fxbest"></span><span class="fxrange"></span>`;
+    }
+    // 행 전체가 펼침 단추다. 입력 원본 링크는 펼친 안쪽에 둔다(제목을 누르면 펼쳐지도록).
+    const link = e ? fixtureLink(e) : undefined;
+    const src = link ? `<a class="fxsrc" ${repoLinkAttrs(link.href)}>${esc(link.label)}</a>` : "";
+    blocks.set(fixture, `<details class="fxblock" id="fx-${esc(fixture)}"><summary class="fxrow"><span class="chev" aria-hidden="true"></span><span class="fxname">${esc(fixture)}</span><span class="fxcond"></span>${oneLine}<span class="fxn" title="이 검증 대상에서 결과를 취합한 도구 수">도구 ${tools.length}</span></summary>`
+      + `<div class="fxbody">${src}`
+      + (FIXTURE_DESC[fixture] ? specList(FIXTURE_DESC[fixture]!, "spec fx-desc") : "")
+      + `<div class="fx-metrics">${table}</div>`
+      + `</div></details>`);
+  }
+  return blocks;
+}
+
+// ── 비공개 검증 대조(비공개 전용) ───────────────────────────────────
+// 같은 카테고리, 같은 축의 공개 fixture 평균과 비공개 검증 평균을 도구별로 나란히 놓는다.
+// 공개에서만 높으면 공개 fixture 에 맞춘(과적합) 신호다. 차이 0.2 이상을 경고로 표시한다.
+// 카테고리를 맞추는 이유: 공개 평균에 이미지, 바이너리까지 섞으면 holdout(예: 의존성 2종)과
+// 모집단이 달라 구성 차이가 과적합 신호로 오검출된다.
+function holdoutSection(main: Score[], holdout: Score[], mainByName: Map<string, Expected>, holdoutByName: Map<string, Expected>): string {
+  if (!holdout.length) return "";
+  const metricOf = (s: Score): number | undefined =>
+    s.axis === "component" ? (s.metrics.f1 ?? s.metrics.recall)
+      : s.axis === "license" ? s.metrics.licenseMatchRate
+        : s.axis === "vulnerability" ? s.metrics.recall
+          : undefined;
+  // 대응쌍 비교: 비공개 검증 fixture(holdout) 의 counterpart(같은 유형의 공개 fixture)와만 비교한다.
+  // 전체 평균이나 카테고리 평균은 표본 구성 차이(예: 미지원 입력 비율)가 과적합 신호로
+  // 오검출되지만, 같은 유형의 쌍끼리는 그 차이가 상쇄된다.
+  const pairs = [...holdoutByName.values()].filter((e) => e.counterpart && mainByName.has(e.counterpart));
+  const val = (list: Score[], tool: string, fixture: string, axis: Axis): number | null => {
+    const s = list.find((x) => x.tool === tool && x.fixture === fixture && x.axis === axis);
+    const v = s ? metricOf(s) : undefined;
+    return v === undefined ? null : v;
+  };
+  const keys = [...new Set(holdout.map((s) => `${s.tool}|${s.axis}`))].sort();
+  const rows = keys.map((k) => {
+    const [tool, axis] = k.split("|") as [string, Axis];
+    // 대응쌍마다 (공개, holdout) 값을 모아 평균한다. 한쪽이라도 없는 쌍은 제외.
+    const both = pairs.map((e) => ({ m: val(main, tool, e.counterpart!, axis), h: val(holdout, tool, e.fixture, axis) }))
+      .filter((x): x is { m: number; h: number } => x.m !== null && x.h !== null);
+    if (!both.length) return "";
+    const mAvg = both.reduce((a, x) => a + x.m, 0) / both.length;
+    const hAvg = both.reduce((a, x) => a + x.h, 0) / both.length;
+    const gap = mAvg - hAvg;
+    const warn = gap >= 0.2;
+    const gapCell = `<td${warn ? ' class="hold-warn"' : ""}>${gap >= 0 ? "+" : ""}${Math.round(gap * 100)}%p${warn ? " 과적합 신호" : ""}</td>`;
+    return `<tr><td class="tool">${esc(tool)}</td><td>${esc(axis)}</td><td>${both.length}</td>${pct(mAvg)}${pct(hAvg)}${gapCell}</tr>`;
+  }).join("");
+  return `<section><h2>비공개 검증 대조 (과적합 확인)</h2>${specList([
+    ["비교", "비공개 검증 대상과 같은 유형의 공개 검증 대상(대응쌍)"],
+    ["쌍 비교 이유", "전체 평균은 표본 구성 차이가 과적합 신호로 오검출된다"],
+    ["판정", "공개 쪽이 20%p 이상 높으면 공개 검증 대상에 맞춘 신호"],
+    ["비공개", "비공개 검증 대상의 입력과 정답, 개별 점수는 공개하지 않는다"],
+  ])}<div class="tscroll"><table><thead><tr><th>도구</th><th>축</th><th>대응쌍</th><th>공개(대응)</th><th>비공개 검증</th><th>차이</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+// ── analysis: 도구 동작 + 100% 미만 공통 원인 ──────────────────
+// applies: 이 분석이 해당하는 (fixture, 도구) 범위 — 드릴다운이 "관련 분석" 링크를 다는 기준.
+// fixtures 와 tools 를 둘 다 주면 둘 다 맞아야 하고, 하나만 주면 그것만 본다. 없으면 링크하지 않는다.
+interface Reason { id: string; title: string; summary: string; points: Spec; private?: boolean; applies?: { fixtures?: string[]; tools?: string[] } }
+
+// 지표와 채점 규칙 — 분석 탭 첫 절. 메인에서 걷어낸 "읽는 법"이 여기로 모인다.
+// REASONS(원인)와 달리 드릴다운 링크 대상이 아니라 항상 전부 보인다.
+const RULES: { id: string; title: string; summary: string; points: Spec }[] = [
+  {
+    id: "metrics", title: "지표", summary: "도구가 낸 결과를 사람이 큐레이션한 정답과 대조해 잰다. 정확도 지표 다섯 가지와, 이번 회차에 생긴 도달성과 AI 모델 파일 지표가 있다.",
+    points: [
+      ["정밀도", "도구가 낸 것 중 맞은 비율. 과탐이 많으면 하락"],
+      ["재현율", "정답 중 찾은 비율. 미탐이 많으면 하락"],
+      ["F1", "정밀도와 재현율의 조화평균. 도구 비교의 기준"],
+      ["라이선스 일치율", "도구가 찾은 컴포넌트 중 정답 라이선스를 계열 수준에서 맞춘 비율. 찾지 못한 컴포넌트는 컴포넌트 축에서 감점하므로 여기서는 세지 않는다"],
+      ["대응", "정답 취약점 중 고칠 버전까지 제시한 비율"],
+      ["호출 취약점 유지", "도달성. 실제로 호출되는 취약점(affected) 중 도구가 영향 있음으로 남긴 비율. 1 미만이면 실제 위험을 숨긴 것이다"],
+      ["미호출 취약점 거름", "도달성. 호출되지 않거나 링크되지 않은 취약점(not_affected) 중 도구가 거른 비율. 그 패키지를 찾았을 때만 인정한다"],
+      ["모델 검출, 형식 식별", "AI 모델 파일. 모델을 구성요소로 찾은 비율과 형식까지 맞힌 비율"],
+      ["위험 직렬화 탐지", "AI 모델 파일. 로드할 때 코드가 실행되는 파일 중 위험으로 표시한 비율"],
+      ["해석 예", "정답 31개 중 3개만 찾고 그 3개가 다 맞으면 정밀은 3/3 이지만 재현은 3/31 이고 F1 은 18%. 정밀만으로는 도구를 비교할 수 없다"],
+      ["표본 크기", "표에는 비율 대신 개수를 적는다. 정답이 몇 개인지 보이지 않으면 3개 중 3개와 42개 중 42개가 똑같이 100% 로 읽힌다"],
+    ],
+  },
+  {
+    id: "sbom-quality", title: "SBOM 품질", summary: "CISA 2026 SBOM 최소 요소(문서 버전 2.1, 2026-07-29)의 데이터 필드를 도구 출력이 얼마나 채우는지 잰다. 정답과 대조하지 않는 결정적 검사라 정확도 지표와 섞지 않는다.",
+    points: [
+      ["대상", "CycloneDX 를 내는 도구의 원시 출력. 다른 형식(grype, osv-scanner, dependency-check 의 자체 JSON)은 재지 않는다"],
+      ["메타 항목", "작성자, 작성자 서명, 데이터 형식, 생성 맥락(lifecycles), 시각, 도구 이름, 도구 버전, SBOM 버전. 문서마다 있음과 없음"],
+      ["구성요소 항목", "생산자(supplier 또는 manufacturer), 해시(알고리즘과 값), 식별자, 식별자 문법(purl-spec), 라이선스, 이름, 버전, 의존 관계. 구성요소 중 채운 비율"],
+      ["종합", "16개 항목의 평균. CISA 17개 필드에서 데이터 형식 이름과 버전, 해시 값과 알고리즘을 각각 한 항목으로 묶고 식별자 문법을 더했다"],
+      ["한계", "채웠는지만 보고 값이 맞는지는 보지 않는다. 값의 정확도는 컴포넌트, 라이선스 지표가 잰다. 파일 항목(type file)은 구성요소에서 뺀다. 구성요소가 하나도 없는 출력은 잴 대상이 없어 품질 집계에서 뺀다(구성요소를 못 낸 것은 정확도 지표가 잡는다)"],
+    ],
+  },
+  {
+    id: "ground-truth", title: "정답 기준", summary: "정답은 배포물의 실제 빌드 결과다.",
+    points: [
+      ["근거", "SBOM 의 목적이 배포한 소프트웨어에 실제로 무엇이 들어있는지 알아 취약점에 대응하는 것"],
+      ["큐레이션", "빌드 타깃의 실제 링크와 설치 결과를 사람이 확인해 작성. 플랫폼 조건부로 링크되지 않는 것은 제외"],
+      ["낮은 정밀도", "선언만 되고 실제 빌드에 안 들어가는 것까지 내면 정밀도가 낮아진다. 도구 결함이 아니라 소스에 적힌 대로 낸 것이며, 목적 기준으로는 정당한 평가다"],
+      ["취약점 정밀도", "정답이 그 검증 대상의 적용 CVE 를 전부 담을 때만 채점한다(vulnComplete). 아니면 재현율만 본다"],
+    ],
+  },
+  {
+    id: "grade-tiers", title: "도구 구분과 재현성", summary: "도구가 무엇이고 결과가 어디서 왔는지로 셋으로 나눈다. 재현 가능성은 여기서 따라온다.",
+    points: [
+      ["오픈소스", "우리가 직접 실행한다. 누구나 같은 버전으로 재현할 수 있고, 공개 리더보드에는 이것만 싣는다"],
+      ["소스 비공개 도구", "소스가 공개되지 않은 도구(상용 제품, 무료로 제공되지만 소스가 닫힌 서비스). 계정이나 라이선스 보유자가 자기 환경에서 실행한다. 외부 재현이 어렵고 결과는 공개하지 않는다"],
+      ["벤더 제출", "벤더가 제출한 원시 출력을 벤치마크 코드로 재채점한다. 도구 자체는 오픈소스여도 실행을 우리가 하지 않아 독립 재현은 안 된다"],
+    ],
+  },
+  {
+    id: "notation", title: "표기", summary: "개수를 주 표시로 쓰고, 개수로 적을 수 없는 자리에만 퍼센트를 쓴다.",
+    points: [
+      ["개수를 쓰는 이유", "정답이 1~3개인 검증 대상이 20개 중 11개다. 퍼센트로 적으면 표본 크기가 지워져 '1개 중 1개'가 100% 로 읽히고, 도구가 일반적으로 완벽하다는 인상을 준다"],
+      ["검증 대상별 표", "맞은 개수/전체 개수로 적는다. F1 만 퍼센트다 — 정밀도와 재현율을 합친 파생 지표라 개수로 표현할 수 없다"],
+      ["카테고리 표", "여러 검증 대상을 합치는 자리라 퍼센트를 쓰되, 그 퍼센트가 걸친 정답 개수를 함께 적는다"],
+      ["0%", "측정 대상인데 결과가 없음"],
+      ["—", "측정 대상이 아니거나 잴 대상이 없음(검출 0건의 정밀도 등)"],
+      ["⚠", "실행 오류로 점수를 내지 못함. 평균에서 제외"],
+      ["종합", "축 평균들의 평균. 축마다 검증 대상 수가 달라도 축을 동일 가중한다. 검증 대상 수는 벤치마크 커버리지의 속성이지 도구 품질이 아니다"],
+    ],
+  },
+];
+
+// 비공개 도구에 관한 특성, 링크, 원인 항목은 공개 코드에 두지 않는다. 비공개 오버레이
+// (adapters/private/site-extra, gitignore)가 있으면 비공개 보기에서만 합친다(어댑터 오버레이와 같은 방식).
+let EXTRA: { TRAITS: Record<string, string>; URLS: Record<string, string>; REASONS: Reason[] } = { TRAITS: {}, URLS: {}, REASONS: [] };
+let ALL_REASONS: Reason[] = [];
+async function loadSiteExtra(usePrivate: boolean): Promise<void> {
+  EXTRA = { TRAITS: {}, URLS: {}, REASONS: [] };
+  if (usePrivate) {
+    try {
+      // 지정자를 런타임에 조립해 공개 환경(오버레이 없음)에서 tsc 가 모듈 부재로 실패하지 않게 한다.
+      const mod = (await import(["..", "adapters", "private", "site-extra.js"].join("/"))) as Partial<typeof EXTRA>;
+      EXTRA = { TRAITS: mod.TRAITS ?? {}, URLS: mod.URLS ?? {}, REASONS: mod.REASONS ?? [] };
+    } catch {
+      /* 오버레이 없음 */
+    }
+  }
+  ALL_REASONS = [...REASONS, ...EXTRA.REASONS];
+}
+
+const REASONS: Reason[] = [
+  {
+    id: "manifest-parser", applies: { tools: ["syft", "trivy", "grype", "osv-scanner", "dependency-check"], fixtures: ["py-pinned", "py-range", "gradle-nolock", "npm-nolock", "go-mod", "rust-cargo"] },
+    title: "매니페스트 파서: 못 푸는 것과 과포함", summary: "선언 파일과 lockfile 을 읽는 도구는 두 방향으로 실제 빌드 결과와 어긋난다.",
+    points: [
+      ["대상", "syft, trivy, grype 등 파일을 읽는 도구"],
+      ["못 푸는 쪽", "추상 범위(py-range 의 flask>=2.0)나 빌드로만 간접 의존성이 풀리는 Gradle(gradle-nolock)에서 버전이 확정되지 않아 컴포넌트를 못 낸다. 재현율 0"],
+      ["과포함 쪽", "선언만 되고 실제 빌드에 링크되지 않는 것(go-mod 의 windows 전용 mousetrap)까지 내 정밀도가 낮아진다"],
+      ["대비", "설치와 빌드를 해석하는 bomlens, cdxgen 은 양쪽에서 유리하다. osv-scanner 는 정적 범위 해석"],
+    ],
+  },
+  {
+    id: "go-mod-build-result", applies: { fixtures: ["go-mod"] },
+    title: "go-mod: 정답은 실제 빌드 결과", summary: "빌드 타깃 linux/amd64 에 실제 링크되는 것만 정답으로 잡았다.",
+    points: [
+      ["정답", "cobra, pflag. mousetrap 은 cobra 가 windows 에서만 import 하는 전용 간접 의존성이라 제외"],
+      ["검증", "GOOS=linux go list -deps 로 확인하고, windows 빌드에는 포함됨을 대조"],
+      ["결과", "go.sum 선언에는 mousetrap 이 있어 매니페스트 파서가 과포함(syft, osv-scanner 정밀도 0.667, trivy 0.5). 빌드를 해석하는 cdxgen, bomlens 는 정밀도와 재현율 모두 1"],
+      ["함의", "SBOM 의 목적이 배포물 구성이므로 후자가 옳다. 목적 기준 채점의 변별이 드러나는 자리"],
+    ],
+  },
+  {
+    id: "lockfile-convergence", applies: { fixtures: ["node-lock", "gradle-lock"] },
+    title: "lockfile 이 있으면 도구가 수렴한다", summary: "간접 의존성까지 버전이 고정돼 있으면 대부분 도구가 같은 결과를 낸다.",
+    points: [
+      ["관찰", "node-lock, gradle-lock 에서는 매니페스트 파서도 간접 의존성까지 잡는다"],
+      ["함의", "도구 차이는 lockfile 이 없는 입력에서만 드러난다"],
+    ],
+  },
+  {
+    id: "gradle-bom", applies: { fixtures: ["gradle-lock", "gradle-nolock"] },
+    title: "gradle BOM constraint 과탐 (jackson-bom)", summary: "의존성 관리용 메타데이터를 실제 컴포넌트로 올리는 과탐이다.",
+    points: [
+      ["관찰", "빌드형 도구가 jackson-bom 을 컴포넌트로 내 정밀도가 0.75 로 하락"],
+      ["원인", "Gradle 의존성 그래프에 BOM(Bill of Materials) constraint 가 들어 있다"],
+      ["정답", "BOM 은 의존성 관리 메타데이터로 보고 제외"],
+      ["범위", "gradle fixture 의 빌드형 도구 공통"],
+    ],
+  },
+  {
+    id: "grype-components", applies: { tools: ["grype"] },
+    title: "grype 의 컴포넌트는 취약점 매칭의 부산물", summary: "grype 는 SBOM 생성기가 아니라 취약점 매처다.",
+    points: [
+      ["원인", "출력에 전체 artifacts 가 없고 matches(취약점)만 있어, 어댑터가 취약점 매칭된 패키지만 컴포넌트로 잡는다"],
+      ["결과", "container-image 에서 syft, trivy 는 15/15 를 내지만 grype 는 6/15"],
+    ],
+  },
+  {
+    id: "distro-vs-upstream", applies: { fixtures: ["container-image", "image-debian-backport"], tools: ["trivy", "grype"] },
+    title: "컨테이너 취약점: 배포판 보안 데이터베이스와 상위 버전 매칭", summary: "배포판 패키지는 버전을 올리지 않고 취약점만 고치는 백포트 패치가 흔하다.",
+    points: [
+      ["갈림", "배포판 보안 데이터베이스를 따르는 도구는 백포트를 반영해 정확하고, 상위 버전 범위로 매칭하는 도구는 이미 고쳐진 CVE 까지 보고해 과탐한다"],
+      ["Alpine", "container-image 에서 trivy 0건 대 grype 14건. 이 차이를 처음 관찰한 자리"],
+      ["Debian", "image-debian-backport 에서는 둘 다 tracker 계열 데이터를 써 trivy 와 grype 모두 42/42(정밀도, 재현율 1.0). 대응까지 백포트 리비전(3.0.20-1~deb12u2)으로 정확히 제시"],
+    ],
+  },
+  {
+    id: "osv-debian-offline", applies: { fixtures: ["image-debian-backport"], tools: ["osv-scanner"] },
+    title: "osv-scanner 의 Debian 측정: 캐시 한계에서 만점으로", summary: "1회차에는 측정 자체가 불가능했고, 2회차 동결에서 만점이 됐다.",
+    points: [
+      ["1회차", "2026-06-30 스냅샷에서는 오프라인 캐시에 Debian 생태계가 없어 측정 불가. 도구 결함이 아니라 동결 캐시의 한계"],
+      ["2회차", "2026-07-03 동결에서 refresh 가 image fixture 생태계까지 적재하도록 개선"],
+      ["정규화", "배포판 레코드 식별자(DEBIAN-CVE-*, DSA 의 상위 프로젝트 연결)를 CVE 로 환원"],
+      ["결과", "취약점 정밀도와 재현율 1.0, 대응 1.0 으로 배포판 보안 데이터베이스 계열과 나란하다. 컴포넌트는 소스 패키지 이름 보고 특성으로 0.667"],
+      ["2026-10 회차", "65건 정답에서도 정밀도와 재현율 1.0. OSV 가 서로 다른 GHSA 를 별칭으로 묶는 경우가 생겨, 어댑터가 레코드 별칭의 CVE 를 모두 반영하도록 고쳤다"],
+    ],
+  },
+  {
+    id: "bomlens-os-vuln-zero", applies: { fixtures: ["image-debian-backport"], tools: ["bomlens"] },
+    title: "bomlens 의 OS 패키지 취약점: 0 에서 전수 검출로", summary: "벤치마크의 이슈 보고로 결함 두 건이 차례로 규명, 수정됐다.",
+    points: [
+      ["최초 관찰", "image-debian-backport 에서 bomlens 취약점 0. 독립 실행한 trivy 는 42건"],
+      ["1차 원인", "Trivy 가 배포판 보안 권고 조회용 소스 패키지 이름을 자기 SBOM 전용 속성(aquasecurity:trivy:SrcName)에서만 읽어 syft 계열 SBOM 재스캔이 조용히 0건. 정규화 단계에서 purl 로부터 속성을 주입해 수정(sbom-tools PR #311). alpine 경로도 같은 원인"],
+      ["2차 원인", "파이프라인이 만드는 BOM 이 CycloneDX 1.7 인데 내부 Trivy 가 1.6 까지만 디코드해 실패가 경고로 삼켜짐. 1.7 디코드(PR #325)와 실패 가시성 개선(PR #326)으로 수정"],
+      ["결과", "재스캔에서 42/42(정밀도, 재현율 1.0), 대응 1.0"],
+      ["2026-10 회차", "정답이 65건으로 늘었고(Debian 추적기로 확인한 2026 CVE 23건 추가) 65/65 재현, 정밀도 0.985. 과탐 1건은 CVE 가 아닌 Debian LTS 권고 번호(DLA-4792-1)로, 같은 엔진의 trivy 도 같다"],
+      ["함의", "내부 엔진이 같아도 실제 도구로 측정하는 원칙이 도구 개선으로 이어진 사례. 상세는 docs/bomlens-os-vuln-issue.md"],
+    ],
+  },
+  {
+    id: "reach-verdicts", applies: { fixtures: ["go-reach-called", "go-reach-uncalled", "go-reach-called-bin", "go-reach-uncalled-bin"] },
+    title: "도달성: 판정은 세 도구가 내고, 방식이 다르다", summary: "호출되지 않는 취약점을 거르는 도구는 osv-scanner, bomlens, grype 다.",
+    points: [
+      ["osv-scanner", "소스에서 Go 호출 분석(--call-analysis=go)으로 함수 단위 판정. 소스 두 fixture 모두 맞힘. 바이너리 입력은 받지 않는다"],
+      ["grype", "바이너리에서 심볼과 링크된 패키지로 거른다. 바이너리 두 fixture 는 맞히고, 소스에서는 거르지 않는다"],
+      ["bomlens", "--reachability 로 govulncheck 를 돌려, 소스는 호출 그래프로, 바이너리는 심볼로 판정한다. 네 fixture 모두 맞힘(1.13.4, 그 전 판은 판정 기능이 없었다)"],
+      ["판정 없음", "trivy 는 보고한 것을 모두 영향 있음으로 낸다. 이 바이너리에서 Go 모듈을 찾지 못해 호출되는 취약점도 놓쳤다"],
+      ["채점 규칙", "보고하지 않은 것을 거른 것으로 인정하려면 그 패키지를 찾았어야 한다(못 본 것은 미검출)"],
+    ],
+  },
+  {
+    id: "aibom-pickle", applies: { fixtures: ["aibom-model-files"] },
+    title: "AI 모델 파일: pickle 계열에서 갈린다", summary: "GGUF, safetensors, ONNX 는 두 도구가 모두 읽고, pickle 과 PyTorch 파일에서 차이가 난다.",
+    points: [
+      ["cdxgen", "AI 유형(-t ai)에서 GGUF, safetensors, ONNX 의 형식과 메타데이터를 정확히 읽는다. pickle 과 PyTorch 파일은 구성요소로 내지 않아 모델 검출 0.50"],
+      ["bomlens", "파일마다 --model-file 로 6종을 모두 식별하고, picklescan 결과로 위험 직렬화 2개를 unsafe, 일반 pickle 을 clean 으로 구분한다"],
+      ["정답 기준", "형식이 pickle 이라는 사실만으로는 위험으로 보지 않는다. 로드할 때 코드가 실행되는 내용이 있어야 위험이다"],
+    ],
+  },
+  {
+    id: "syft-no-vuln", applies: { tools: ["syft"] },
+    title: "syft 는 취약점을 내지 않는다", summary: "SBOM 생성 전용이라 취약점 축은 항상 0 이다.",
+    points: [
+      ["선언", "produces = component, license"],
+      ["취약점", "trivy, grype, osv-scanner, dependency-check 등 매처의 몫"],
+    ],
+  },
+  {
+    id: "cdxgen-npm-generic-dup", applies: { fixtures: ["npm-nolock"], tools: ["cdxgen"] },
+    title: "cdxgen 13.4.0 은 npm 설치 결과를 버전 없는 항목으로 한 번 더 낸다", summary: "lockfile 없는 npm 프로젝트에서 같은 패키지가 두 번 나온다.",
+    points: [
+      ["현상", "pkg:npm/debug@4.3.1 같은 정상 항목에 더해 pkg:generic/debug#node_modules/debug 처럼 버전 없는 항목 3개를 함께 낸다. 정밀도 0.5, F1 0.667(13.2.0 은 1.00)"],
+      ["판정", "같은 패키지의 중복 표현이지만 도구가 낸 컴포넌트이므로 과탐으로 센다"],
+    ],
+  },
+  {
+    id: "non-cve-id", applies: { fixtures: ["npm-vuln-pinned"] },
+    title: "CVE 가 아닌 식별자는 별칭으로 인정한다", summary: "같은 취약점을 다른 식별자 체계로 보고한 것을 미탐과 과탐으로 이중 벌점하지 않는다.",
+    points: [
+      ["사정", "일부 도구는 GHSA, NSWG-ECO-516 같은 식별자로 보고한다"],
+      ["규칙", "정답의 각 CVE 에 사람이 큐레이션한 별칭(aliases)을 두고 별칭 일치를 정탐으로 인정"],
+      ["사례", "npm-vuln-pinned 에서 dependency-check(NPM Audit 경로, GHSA 만 보고)가 재현율 1, 정밀도 1. 고칠 버전은 주지 않아 대응 0"],
+      ["한계", "별칭이 확인되지 않는 식별자(NSWG 등)는 과탐으로 남는다. trivy, bomlens 0.857"],
+    ],
+  },
+  {
+    id: "jvm-scope", applies: { tools: ["bomlens"], fixtures: ["gradle-nolock", "java-maven"] },
+    title: "BomLens 가 JVM 직접 의존성을 간접으로 오분류 (수정됨)", summary: "sbom-tools 에 전달돼 수정된 건이다. 아래는 이전 버전 관찰의 기록이다.",
+    points: [
+      ["관찰", "Maven, Gradle 에서 직접 의존성을 모두 transitive 로 표시. npm 은 정상이고 cdxgen 직접 실행도 정상"],
+      ["원인", "build-prep 의 JVM 빌드 경로에서 scope 신호가 손실"],
+      ["영향", "점수(버전 매칭)에는 무관하나 SBOM 의 scope 정확성에 영향"],
+      ["경과", "재측정에서 gradle-nolock, java-maven 의 직접 의존성이 0에서 1로(jackson-databind, log4j-core). 상세는 docs/bomlens-jvm-scope-issue.md"],
+    ],
+  },
+  {
+    id: "tool-provenance", title: "같은 엔진의 일치는 독립 검증이 아니다", summary: "도구가 내부적으로 다른 도구의 엔진을 쓰는 경우가 있다.",
+    points: [
+      ["bomlens", "취약점은 Trivy native 출력에서 온다"],
+      ["grype", "컴포넌트는 내장 syft 에서 온다"],
+      ["함의", "같은 엔진을 공유하는 도구가 같은 결과를 내는 것은 교차 검증이 아니다. docs/methodology.md 참조"],
+    ],
+  },
+  {
+    id: "file-license-scancode", applies: { fixtures: ["src-licenses", "license-mix"] },
+    title: "파일 단위 라이선스는 파일을 직접 스캔하는 도구만 검출한다", summary: "매니페스트가 없는 순수 소스는 파일 헤더의 라이선스를 읽어야 한다.",
+    points: [
+      ["대상", "소스코드 카테고리(src-licenses, license-mix)"],
+      ["검출", "scancode(순수 파일 스캔), bomlens(--deep-license, 내부 ScanCode). 모두 1.0"],
+      ["미검출", "syft, trivy, grype, osv-scanner, cdxgen, dependency-check 는 패키지 기반이라 컴포넌트가 0 이면 라이선스도 0"],
+      ["경과", "bomlens 는 opt-in 이미지(SBOM_DEEP_LICENSE=true)가 빌드(libicu-dev 누락)와 실행(libarchive, libmagic 심볼)에서 깨져 실패했다. 이슈 보고 후 수정돼 재측정에서 정상 검출(docs/bomlens-deep-license-issue.md)"],
+      ["함의", "내부 엔진이 ScanCode 라도 실제 도구로 측정했기에 통합 버그가 드러났다"],
+    ],
+  },
+  {
+    id: "bomlens-range-dup", applies: { tools: ["bomlens"], fixtures: ["py-range"] },
+    title: "bomlens 의 범위 의존성 이중 계상 (수정됨)", summary: "매니페스트 하한과 설치 버전을 병합 없이 둘 다 내던 문제다.",
+    points: [
+      ["이전 관찰", "flask>=2.0 에서 하한(flask@2.0)과 설치 버전(flask@3.1.3)을 둘 다 컴포넌트로 내고, 하한 구버전에 취약점을 매겨 과탐. BOM 근거상 두 버전 다 requirements.txt 출처"],
+      ["수정", "설치 버전이 확정되면 versionSpecifiers 를 가진 매니페스트 하한을 제거하고 의존성 그래프를 정리한다. pkg:pypi 한정이고 npm, maven 의 다이아몬드 의존성은 보존"],
+      ["결과", "py-range 컴포넌트 16에서 12로(하한 4개 제거), 취약점 21에서 0으로"],
+      ["상세", "docs/bomlens-range-duplicate-issue.md"],
+    ],
+  },
+  {
+    id: "image-scan", applies: { fixtures: ["container-image"] },
+    title: "컨테이너 이미지 스캔: 커버리지와 purl 표기가 갈린다", summary: "같은 이미지를 두고 도구마다 검출 범위와 식별자 표기가 다르다.",
+    points: [
+      ["완전", "syft, trivy 가 apk 15/15. bomlens 는 내부 syft 로 동일하게 15/15(통합 이상 없음을 실측으로 확인)"],
+      ["과탐", "cdxgen 은 재현율 1 이다. 이미지의 파일 항목(type: file)도 내지만 이번 회차부터 컴포넌트로 세지 않는다. 남은 과탐 4개는 설치된 패키지의 원본 소스 패키지(openssl 등)를 별도 구성요소로 낸 것이라 정밀도 0.79"],
+      ["분해 차이", "osv-scanner 는 apk 를 syft 와 다르게 분해하고(libc-dev 대 libc-utils) purl 도 비표준(pkg:alpine:v3.18/)이라 6/15. 어댑터에서 표준 pkg:apk/alpine/ 로 정규화"],
+      ["완전(추가)", "osv-scalibr 도 15/15"],
+      ["부산물", "grype 는 취약점 매처라 취약점 있는 패키지만 6/15"],
+      ["미지원", "dependency-check, scancode 는 이미지 입력을 지원하지 않아 이 카테고리에서 빠진다"],
+    ],
+  },
+];
+
+// 운영자의 이해관계 공개(README 와 같은 내용). 결과를 읽기 전에 보이도록 머리말 바로 아래에 둔다.
+const COI = `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 BomLens(SK텔레콤 공개 프로젝트)의 메인테이너다. 결과가 기울지 않도록 채점 축은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다.</p>`;
+
+const reasonSection = (r: { id: string; title: string; summary: string; points: Spec }): string =>
+  `<section class="aitem" id="${r.id}"><h3>${esc(r.title)}</h3><p class="rsum">${esc(r.summary)}</p>${specList(r.points)}</section>`;
+
+function analysisBody(usePrivate: boolean): string {
+  const reasons = ALL_REASONS.filter((r) => usePrivate || !r.private);
+  const toc = (items: { id: string; title: string }[]): string =>
+    `<ul class="toc">${items.map((i) => `<li><a href="#${i.id}">${esc(i.title)}</a></li>`).join("")}</ul>`;
+  return `<p class="sub">리더보드를 읽는 데 필요한 규칙과, 숫자를 해석하는 근거를 모았다.</p>`
+    + `<nav class="tocwrap"><h2>지표와 채점 규칙</h2>${toc(RULES)}<h2>점수의 원인</h2>${toc(reasons)}</nav>`
+    + `<section class="agroup"><h2>지표와 채점 규칙</h2></section>${RULES.map(reasonSection).join("")}`
+    + `<section class="agroup"><h2>점수의 원인</h2><p class="meta">여러 검증 대상과 도구에서 반복되는 원인을 한 곳에 모았다. 리더보드의 드릴다운이 해당 항목으로 링크한다.</p></section>${reasons.map(reasonSection).join("")}`
+    + (DEPLOY ? "" : `<section><h2>더 보기</h2><p><a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론</a>, <a href="${REPO_URL}/blob/main/docs/bomlens-jvm-scope-issue.md" target="_blank" rel="noopener">BomLens JVM scope 이슈</a>, <a href="${REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">도구 추가하기</a></p></section>`);
+}
+
+// ── 공통 layout ────────────────────────────────────────────────
+const CSS = `:root{--primary:#1a73e8;--bg:#ffffff;--surface:#ffffff;--side:#f8f9fa;--sv:#e8f0fe;--ink:#202124;--ink2:#3c4043;--muted:#5f6368;--line:#dadce0;--outline:#c4c7c5;
+--c4:#c6dafc;--c3:#d2e3fc;--c2:#e8f0fe;--c1:#fef7e0;--c0:#fce8e6;--c0t:#c5221f;--na1:#f1f3f4;--na2:#f8f9fa;--bar:#1a73e8;--bar2:#aecbfa;
+--tp:#188038;--fp:#b06000;--fn:#c5221f;--pkg:#f1f3f4;--warn:#b06000;--hl:#fbbc04}
+:root[data-theme="dark"]{--primary:#5aacff;--bg:#121317;--surface:#1b1c20;--side:#1a1b1f;--sv:#2e2f33;--ink:#e8eaed;--ink2:#cdd4dc;--muted:#9aa0a6;--line:#3c4043;--outline:#5f6368;
+--c4:#1f3f6e;--c3:#1c3354;--c2:#202a3a;--c1:#3a3220;--c0:#3c2224;--c0t:#f28b82;--na1:#26272b;--na2:#1e1f23;--bar:#5aacff;--bar2:#2f4f7a;
+--tp:#6dd58c;--fp:#fdd663;--fn:#f28b82;--pkg:#26272b;--warn:#fdd663}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--primary:#5aacff;--bg:#121317;--surface:#1b1c20;--side:#1a1b1f;--sv:#2e2f33;--ink:#e8eaed;--ink2:#cdd4dc;--muted:#9aa0a6;--line:#3c4043;--outline:#5f6368;
+--c4:#1f3f6e;--c3:#1c3354;--c2:#202a3a;--c1:#3a3220;--c0:#3c2224;--c0t:#f28b82;--na1:#26272b;--na2:#1e1f23;--bar:#5aacff;--bar2:#2f4f7a;
+--tp:#6dd58c;--fp:#fdd663;--fn:#f28b82;--pkg:#26272b;--warn:#fdd663}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--primary);text-decoration:none} a:hover{text-decoration:underline}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column}
+.brand{font-size:17px;font-weight:600;padding:2px 8px 12px;color:var(--ink)} .brand small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.ngrp{font-size:11.5px;color:var(--muted);padding:12px 8px 4px}
+aside.side a{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;color:var(--ink2);font-size:13.5px;text-decoration:none}
+aside.side a:hover{background:var(--sv)} aside.side a.on{background:var(--sv);color:var(--ink);font-weight:600}
+aside.side a span{font-size:11.5px;color:var(--muted);font-weight:400}
+.nw{white-space:nowrap;font-weight:500}
+.sfoot{margin-top:auto;padding:10px 8px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.theme{margin-top:8px;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sidetoggle{position:fixed;top:12px;left:192px;z-index:20;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink2);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.sidetoggle:hover{background:var(--sv);color:var(--ink)}
+html.side-off .app{grid-template-columns:minmax(0,1fr)} html.side-off aside.side{display:none} html.side-off .sidetoggle{left:12px} html.side-off main{padding-left:56px}
+.theme button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}
+.theme button.on{background:var(--sv);color:var(--ink);font-weight:600}
+main{padding:28px 36px 60px;max-width:1280px;min-width:0}
+table.glance th,table.glance td{padding:8px 7px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.3px}
+.chip{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:4px;color:var(--ink2);font-weight:500}
+.pact a{font-size:13px;margin-left:16px;color:var(--ink2)}
+.sub{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.banner{background:var(--c1);border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:13px;margin:12px 0 0;font-weight:600}
+.coi{font-size:12.5px;color:var(--ink2);background:var(--side);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0 0;line-height:1.6} .coi b{margin-right:6px;color:var(--ink)}
+.callout{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--surface);margin:20px 0 26px}
+.callout b{font-size:14px} .callout ul{margin:6px 0 0;padding-left:18px;color:var(--ink2)} .callout li{margin:3px 0}
+h2{font-size:17px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+section{margin:0 0 40px;scroll-margin-top:16px}
+.meta{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:0 0 36px}
+@media(min-width:1180px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+a.ccard{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);color:var(--ink);text-decoration:none}
+a.ccard:hover{border-color:var(--primary);text-decoration:none}
+.ct{font-size:13.5px;font-weight:600;color:var(--ink)} .ct small{display:block;color:var(--muted);font-size:11.5px;font-weight:400;margin-top:2px}
+.cs{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(36px,1fr) 34px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.bb{height:8px;border-radius:4px;background:var(--na1);overflow:hidden} .bb i{display:block;height:100%;background:var(--bar);border-radius:4px} .bb i.lo{background:var(--bar2)}
+.bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)} .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm{display:inline-block;font-size:12px;margin-top:8px;color:var(--primary)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 0}
+.tabs button{border:0;background:none;font:inherit;font-size:13px;color:var(--muted);padding:8px 14px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;background:var(--surface)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12.5px;background:var(--surface)}
+th small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+table.matrix th,table.matrix td,table.quality th,table.quality td{text-align:center}
+th.l,td.l{text-align:left !important}
+td.tool{font-weight:600} td.ver{color:var(--muted);font-size:12.5px} td.na{color:var(--muted)}
+td.sum{font-weight:600;border-left:1px solid var(--outline)} td.sum small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.c4{background:var(--c4)}.c3{background:var(--c3)}.c2{background:var(--c2)}.c1{background:var(--c1)}.c0{background:var(--c0);color:var(--ink2)}
+td.unsup{background:repeating-linear-gradient(135deg,var(--na1) 0 5px,var(--na2) 5px 10px);color:var(--muted);font-size:11.5px;text-align:center}
+td.err{color:var(--warn);font-size:12px}
+ul.legend2{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+ul.legend2 i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+ul.legend2 i.hatch{background:repeating-linear-gradient(135deg,var(--na1) 0 3px,var(--na2) 3px 6px)}
+td.heat{font-weight:600;text-align:center} .heat.hi{background:var(--c4)} .heat.mid{background:var(--c2)} .heat.lo{background:var(--c1)} .heat.zero{background:var(--c0);color:var(--ink2)}
+td.cnt{font-weight:600} td.cnt .den{font-size:.78rem;font-weight:400;color:var(--muted)}
+.den2{display:block;font-size:.68rem;font-weight:400;color:var(--muted);white-space:nowrap}
+span.tag.noin{font-size:.68rem;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 .3em;white-space:nowrap}
+a.why{color:inherit;text-decoration:none;display:inline-block} a.why:hover{text-decoration:underline dotted}
+.eco{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--surface);overflow:hidden;scroll-margin-top:16px}
+.eco-h{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)} .eco-h b{font-size:14.5px} .eco-h span{color:var(--muted);font-size:12.5px}
+.eco details{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0}
+.eco-h+details{border-top:0}
+details.fxblock{padding:0}
+summary.fxrow{display:grid;grid-template-columns:14px minmax(140px,200px) 96px minmax(0,1fr) 110px 58px;align-items:center;gap:12px;padding:10px 16px;list-style:none;font-weight:400}
+summary.fxrow::-webkit-details-marker,details.howto summary::-webkit-details-marker{display:none}
+summary.fxrow:hover{background:var(--side)}
+.chev{width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .12s;justify-self:center}
+details[open]>summary .chev{transform:rotate(45deg)}
+.fxname{font-weight:600;color:var(--ink);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxcond{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;justify-self:start;white-space:nowrap}
+.fxcond:empty{display:none}
+.fxbest{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:var(--muted)}
+.fxax{white-space:nowrap}
+.fxchip{display:inline-block;min-width:42px;text-align:center;font-size:12px;font-weight:600;color:var(--ink);border-radius:6px;padding:1px 6px}
+.fxlead{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxrange{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fxn{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.fxbody{padding:4px 16px 14px;border-top:1px dashed var(--line)}
+.fxbody .fx-metrics{overflow-x:auto} .fxbody .spec{margin-left:0}
+table.fxtbl td.tool{white-space:nowrap} table.fxtbl th{white-space:nowrap} th.hint{text-decoration:underline dotted var(--outline);text-underline-offset:3px;cursor:help}
+details.fxblock:not(.eco details){border-radius:10px}
+.fxsrc{display:inline-block;font-size:12px;margin:10px 0 4px}
+dl.condkey{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;font-size:12.5px;color:var(--ink2);margin:6px 0 4px}
+dl.condkey dt,dl.condkey dd{margin:0}
+.fxhint{font-size:12px;color:var(--muted);margin:6px 0 4px}
+@media(max-width:760px){summary.fxrow{grid-template-columns:14px minmax(0,1fr) auto;row-gap:4px}.fxcond,.fxrange,.fxn{display:none}.fxbest{grid-column:2/4}.fxbody{padding-left:16px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:4px 14px}
+summary{cursor:pointer;font-weight:600;padding:6px 0;list-style-position:outside}
+summary a{color:var(--primary)}
+.fxsum{font-weight:400;color:var(--ink2);font-size:12.5px;margin-left:10px}
+.fxcount{font-weight:400;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
+dl.spec{margin:.2rem 0 .7rem;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .9rem;font-size:13px;line-height:1.5}
+dl.spec dt{font-weight:600;color:var(--primary);white-space:nowrap} dl.spec dd{margin:0;color:var(--ink2)}
+dl.spec dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){dl.spec{grid-template-columns:minmax(0,1fr);gap:.1rem 0} dl.spec dt{white-space:normal;margin-top:.35rem}}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside.side{position:static;height:auto}main{padding:20px 16px}.sidetoggle,html.side-off .sidetoggle{position:absolute;left:auto;right:12px}html.side-off main{padding-left:16px;padding-top:52px}}
+details.howto{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:0;margin:0 0 32px}
+details.howto summary{display:flex;align-items:center;gap:10px;list-style:none;font-weight:600;color:var(--ink2);font-size:13px;padding:10px 16px}
+.howto-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:4px 16px 14px;border-top:1px solid var(--line)}
+.howto-grid h4{font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 8px;letter-spacing:.2px}
+.howto-grid dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 12px;margin:0;font-size:12.5px;line-height:1.5}
+.howto-grid dt{display:flex;gap:3px;align-items:center;font-weight:600;color:var(--ink2);white-space:nowrap}
+.howto-grid dd{margin:0;color:var(--ink2)}
+.howto-grid .meta{margin-top:12px}
+@media(max-width:1100px){.howto-grid{grid-template-columns:1fr}}
+i.sw{display:inline-block;width:16px;height:12px;border-radius:3px;border:1px solid var(--line)}
+i.sw.hatch{background:repeating-linear-gradient(135deg,var(--na1) 0 3px,var(--na2) 3px 6px)}
+.sym{color:var(--muted);font-weight:600} .sym.warn{color:var(--warn)} .sym.small{font-size:11px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.two{display:grid;grid-template-columns:1fr;gap:18px;margin-top:14px} @media(min-width:1500px){.two{grid-template-columns:1fr 1fr}}
+table.quality td,table.matrix td{white-space:nowrap} table.quality th,table.matrix th{white-space:nowrap}
+tr.qsum td{font-weight:600}
+.agroup{margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem} .agroup h2{font-size:18px;margin:0 0 .2rem}
+.tocwrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1.2rem 0}
+.tocwrap h2{font-size:13px;margin:.7rem 0 .3rem;color:var(--muted)} .tocwrap h2:first-child{margin-top:0}
+ul.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.15rem .9rem;font-size:13px}
+.rsum{font-size:13.5px;color:var(--ink2);margin:.1rem 0 .5rem}
+.aitem{margin:1.1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;scroll-margin-top:16px}
+.aitem h3{font-size:15px;margin:0 0 .3rem}
+.dd-tool.hl{outline:2px solid var(--hl);border-radius:6px;transition:outline-color 1s}
+.fpi{margin:.2rem 0 .2rem .6rem;line-height:1.5} .rsn{display:block;color:var(--muted);margin:.05rem 0 .1rem .3rem;font-size:.8rem} .xtra{color:var(--muted);font-size:.8rem}
+.pkgs{display:inline}
+.pkg{display:inline-block;background:var(--pkg);border:1px solid var(--line);border-radius:4px;padding:.02rem .35rem;margin:.1rem .25rem .1rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.79rem;color:var(--ink2);cursor:help;white-space:nowrap}
+.more{color:var(--muted)} .scope{display:block;font-size:.72rem;color:var(--muted);font-weight:400;white-space:nowrap}
+.dd-rel{margin:.3rem 0 .1rem;font-size:.85rem;color:var(--muted)}
+table.guide tr.ggrp td{background:var(--side);font-weight:600;font-size:.82rem;color:var(--muted);padding:.3rem .7rem}
+table.guide td.rsn{display:table-cell;color:var(--muted);font-size:.85rem;margin:0}
+th.sortable{cursor:pointer} th.sortable:hover{text-decoration:underline}
+a.toollink{color:inherit;text-decoration:none} a.toollink:hover{text-decoration:underline;color:var(--primary)}
+a.why:focus-visible,th.sortable:focus-visible,summary:focus-visible,.tabs button:focus-visible,aside.side a:focus-visible{outline:2px solid var(--primary);outline-offset:1px;border-radius:3px}
+.fx-metrics{overflow-x:auto;margin:.4rem 0 .4rem}
+dl.cat-note{font-size:13px;margin:.2rem 0 .7rem}
+td.hold-warn{color:var(--warn);font-weight:600}
+h3.subh{font-size:14.5px;margin:28px 0 6px;color:var(--ink);font-weight:600}
+section[id^="cat-"]{border-top:1px solid var(--line);padding-top:28px;margin-top:8px}
+section[id^="cat-"]>h2{font-size:21px;letter-spacing:-.2px;margin-bottom:10px}
+.badge{font-size:.74rem;padding:.12rem .5rem;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+.badge.g1{background:var(--c4)} .badge.g2{background:var(--c2)} .badge.g3{background:var(--c1)}
+.dd-item{border-top:1px dashed var(--line);padding:.5rem 0} .dd-h{font-weight:600;color:var(--ink2);font-size:.88rem;margin-bottom:.2rem}
+.dl{font-size:.83rem;margin:.15rem 0} .dl b{font-weight:600} .tp b{color:var(--tp)} .fn b{color:var(--fn)} .fp b{color:var(--fp)}
+dl.fx-desc{font-size:13px;margin:.35rem 0 .6rem;border-left:3px solid var(--line);padding-left:.7rem}
+th .sub{display:block;font-weight:400;font-size:.72rem;color:var(--muted);margin-top:.12rem;white-space:nowrap}
+td.f1:not(.na){font-weight:700}
+.fxtbl tr.trow{cursor:pointer} .fxtbl tr.trow:hover{background:var(--side)}
+.fxtbl tr.trow .caret{display:inline-block;width:1em;color:var(--muted);transition:transform .12s} .fxtbl tr.trow.open .caret{transform:rotate(90deg)}
+.fxtbl tr.dd-row>td{padding:.2rem .7rem .7rem 1.7rem;background:var(--side);border-top:none}
+.err{font-size:.85rem;color:var(--warn)}
+ul.err{list-style:none;padding:0;margin:8px 0 0;color:var(--ink2);font-size:12.5px}
+ul.err li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+footer{margin-top:2rem;font-size:12px;color:var(--muted)}`;
+
+/** 사이드바 하단용 실행 정보. 머리말의 긴 문장을 항목별 줄로 나누고, 예외 설명(괄호)은 머리말에만 둔다. */
+function sideMeta(runMeta: string): string {
+  if (!runMeta) return "";
+  // 날짜가 중간에서 끊기지 않도록 마지막 값(날짜)은 줄바꿈하지 않는다.
+  return runMeta.replace(/\([^)]*\)/g, "").split(/,\s*/).map((x) => {
+    const m = x.trim().match(/^(.*\S)\s+(\S+)$/);
+    return m ? `<span>${esc(m[1]!)} <b class="nw">${esc(m[2]!)}</b></span>` : `<span>${esc(x.trim())}</span>`;
+  }).join("");
+}
+
+function page(bodyHtml: string, activeNav: "index" | "analysis", usePrivate: boolean, generatedAt: string, runMeta = "", navItems: { href: string; label: string; count?: number; group: string }[] = []): string {
+  // 왼쪽 사이드바: 카테고리를 정확도, 판정, 품질로 묶고 참고 링크를 단다. 분석 페이지에서는 리더보드 구간으로 연결한다.
+  const base = activeNav === "index" ? "" : "index.html";
+  let lastGroup = "";
+  const navHtml = navItems.map((n) => {
+    const g = n.group !== lastGroup ? `<div class="ngrp">${esc(n.group)}</div>` : "";
+    lastGroup = n.group;
+    return `${g}<a href="${base}${n.href}">${esc(n.label)}${n.count !== undefined ? `<span>${n.count}</span>` : ""}</a>`;
+  }).join("");
+  const org = DEPLOY ? "개인 운영, OpenChain Korea Work Group 이전 예정" : "OpenChain Korea Work Group";
+  const refLinks = DEPLOY
+    ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a><a href="${DEPLOY.home}">${esc(DEPLOY.homeLabel)}</a>`
+    : `<a href="${REPO_URL}/blob/main/docs/methodology.md" target="_blank" rel="noopener">방법론 ↗</a><a href="${REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">도구 추가하기 ↗</a>`;
+  const side = `<aside class="side" id="side"><div class="brand">SCA Benchmark<small>${esc(org)}</small></div>
+<nav><a href="index.html"${activeNav === "index" ? ' class="on"' : ""}>리더보드</a>${navHtml}
+<div class="ngrp">참고</div><a href="analysis.html"${activeNav === "analysis" ? ' class="on"' : ""}>분석</a>${refLinks}</nav>
+<div class="sfoot">${sideMeta(runMeta)}<span>생성 ${esc(generatedAt)}</span><div><div class="theme" role="group" aria-label="화면 모드"><button type="button" data-mode="light">라이트</button><button type="button" data-mode="dark">다크</button></div></div></div></aside>`;
+  return `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCA Benchmark</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a73e8'/%3E%3Cpath d='M8 21h4v-6H8zm6 0h4V9h-4zm6 0h4v-9h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var m=localStorage.getItem('scab-theme');if(m)document.documentElement.setAttribute('data-theme',m);if(localStorage.getItem('scab-side')==='off')document.documentElement.classList.add('side-off');}catch(e){}})();</script>
+<style>${CSS}</style></head><body>
+<button type="button" class="sidetoggle" aria-controls="side" aria-label="메뉴 숨기기" title="메뉴 숨기기">«</button>
+<div class="app">${side}<main>
+${usePrivate ? '<p class="banner">내부 검토용. 소스 비공개 도구 결과 포함, 공개 사이트에는 재현 가능(오픈소스)만 게시한다.</p>' : ""}
+${bodyHtml}
+<footer>${DEPLOY ? "SCA Benchmark(개인 운영, OpenChain Korea Work Group 이전 예정)" : "OpenChain Korea Work Group SCA Benchmark"}. 중립, 유료 순위 없음, 원시 출력 공개</footer>
+</main></div>
+<script>
+// 화면 모드 전환. 선택은 이 브라우저에만 저장한다(저장이 막혀도 동작한다).
+(function(){var root=document.documentElement;var btns=document.querySelectorAll('.theme button');
+function cur(){var t=root.getAttribute('data-theme');if(t)return t;return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function mark(){var c=cur();btns.forEach(function(b){b.classList.toggle('on',b.dataset.mode===c);});}
+btns.forEach(function(b){b.addEventListener('click',function(){root.setAttribute('data-theme',b.dataset.mode);try{localStorage.setItem('scab-theme',b.dataset.mode);}catch(e){}mark();});});mark();})();
+// 왼쪽 메뉴 접기. 선택은 이 브라우저에만 저장한다.
+(function(){var root=document.documentElement;var b=document.querySelector('.sidetoggle');
+function mark(){var off=root.classList.contains('side-off');var t=off?'메뉴 보기':'메뉴 숨기기';b.textContent=off?'»':'«';b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-expanded',off?'false':'true');}
+b.addEventListener('click',function(){var off=root.classList.toggle('side-off');try{localStorage.setItem('scab-side',off?'off':'on');}catch(e){}mark();});mark();})();
+// 탭: 같은 구간 안의 data-pane 을 바꿔 보인다.
+document.querySelectorAll('.tabs').forEach(function(tabs){var box=tabs.parentElement;tabs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-selected');});b.classList.add('on');b.setAttribute('aria-selected','true');box.querySelectorAll('.pane').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.tab;});});});});
+// 열 제목 클릭 정렬 — 그 열의 요약 행 숫자로 도구 그룹을 재배열한다(다시 클릭하면 역순).
+document.querySelectorAll('table.glance th.sortable').forEach(function(th){
+  var sortBy=function(){
+    var tbl=th.closest('table');var i=[].indexOf.call(th.parentElement.children,th);
+    var val=function(g){var td=g.querySelector('.sum').children[i];var m=(td.textContent||'').match(/-?\\d+/);return m?parseInt(m[0],10):-1;};
+    var asc=th.dataset.asc==='1';th.dataset.asc=asc?'0':'1';
+    [].slice.call(tbl.querySelectorAll('tbody.grp')).sort(function(a,b){return (asc?1:-1)*(val(b)-val(a));}).forEach(function(g){tbl.appendChild(g);});
+  };
+  th.addEventListener('click',sortBy);
+  th.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sortBy();}});
+});
+// fixture 표의 각 행(trow)을 클릭하면 바로 아래 상세 행(dd-row)을 접었다 편다.
+document.querySelectorAll('table.fxtbl tr.trow').forEach(function(tr){
+  var toggle=function(){var d=tr.nextElementSibling;if(!d||!d.classList.contains('dd-row'))return;if(d.hasAttribute('hidden')){d.removeAttribute('hidden');tr.classList.add('open');}else{d.setAttribute('hidden','');tr.classList.remove('open');}};
+  tr.addEventListener('click',toggle);
+  tr.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}});
+});
+// 점수 셀의 앵커(#dd-...)로 오면 닫혀 있는 드릴다운 details 와 접힌 상세 행을 열고 해당 블록을 강조한다.
+function openWhy(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;var p=el;while(p){if(p.tagName==='DETAILS')p.open=true;if(p.tagName==='TR'&&p.classList.contains('dd-row')){p.removeAttribute('hidden');var prev=p.previousElementSibling;if(prev&&prev.classList.contains('trow'))prev.classList.add('open');}p=p.parentElement;}el.scrollIntoView();el.classList.add('hl');setTimeout(function(){el.classList.remove('hl');},2500);}
+window.addEventListener('hashchange',openWhy);if(location.hash)openWhy();
+</script>
+</body></html>`;
+}
+
+const QUALITY_LABEL: Record<string, string> = {
+  author: "작성자", authorSignature: "서명", dataFormat: "형식", generationContext: "생성 맥락", timestamp: "시각",
+  toolName: "도구", toolVersion: "도구 버전", sbomVersion: "SBOM 버전",
+  producer: "생산자", hash: "해시", identifier: "식별자", identifierValid: "식별자 문법", license: "라이선스",
+  name: "이름", version: "버전", dependency: "의존 관계",
+};
+
+/**
+ * SBOM 품질 표. 항목이 16개라 한 표에 도구 x 항목으로 두면 화면을 넘는다. 메타 항목과 구성요소 항목 두 표로
+ * 나누고, 행은 항목, 열은 도구로 둔다(도구는 종합 순). 메타 항목은 갖춘 문서 비율, 구성요소 항목은 충족률 평균.
+ */
+function qualitySection(rows: QualityRow[]): string {
+  if (rows.length === 0) return "";
+  const byTool = new Map<string, QualityRow[]>();
+  for (const r of rows) byTool.set(r.tool, [...(byTool.get(r.tool) ?? []), r]);
+  const tools = [...byTool.entries()]
+    .map(([tool, rs]) => ({ tool, rs, overall: avgOf(rs.map((r) => r.overall)) }))
+    .sort((a, b) => b.overall - a.overall);
+  const cell = (v: number): string => `<td class="${heatOf(v)}">${Math.round(v * 100)}%</td>`;
+  const headRow = (label: string): string => `<tr><th class="l">${esc(label)}</th>${tools.map((t) => `<th>${esc(t.tool)}</th>`).join("")}</tr>`;
+  const summary = `<tr class="qsum"><td class="l">종합</td>${tools.map((t) => cell(t.overall)).join("")}</tr><tr><td class="l">대상 수</td>${tools.map((t) => `<td>${t.rs.length}</td>`).join("")}</tr>`;
+  const metaRows = META_FIELDS.map((f) => `<tr><td class="l">${esc(QUALITY_LABEL[f] ?? f)}</td>${tools.map((t) => cell(avgOf(t.rs.map((r) => (r.meta[f] ? 1 : 0))))).join("")}</tr>`).join("");
+  const compRows = COMPONENT_FIELDS.map((f) => `<tr><td class="l">${esc(QUALITY_LABEL[f] ?? f)}</td>${tools.map((t) => cell(avgOf(t.rs.map((r) => r.component[f])))).join("")}</tr>`).join("");
+  return `<section id="sbom-quality"><h2>SBOM 품질 (CISA 2026 최소 요소 충족률)</h2>
+<p class="meta">정확도와 별개로, 도구가 낸 CycloneDX 가 CISA 2026 최소 요소의 데이터 필드를 얼마나 채우는지 본다. 검증 대상별 원시 출력의 평균이고, 구성요소가 없는 출력은 뺀다. 채웠는지만 보고 값의 정확도는 보지 않는다. 항목 정의는 <a href="analysis.html#sbom-quality">분석</a>.</p>
+<div class="tscroll"><table class="quality"><thead>${headRow("도구")}</thead><tbody>${summary}</tbody></table></div>
+<div class="two"><div class="tscroll"><table class="quality"><thead>${headRow("메타 항목")}</thead><tbody>${metaRows}</tbody></table></div>
+<div class="tscroll"><table class="quality"><thead>${headRow("구성요소 항목")}</thead><tbody>${compRows}</tbody></table></div></div></section>`;
+}
+
+export async function buildSite(usePrivate = false, outDirOverride?: string, deploy?: { home: string; homeLabel: string }): Promise<void> {
+  DEPLOY = deploy ?? null;
+  await loadSiteExtra(usePrivate);
+  const dir = usePrivate ? privateResults : publicResults;
+  const scores = JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[];
+  let outputs: OutputRow[] = [];
+  try {
+    outputs = JSON.parse(await readFile(path.join(dir, "outputs.json"), "utf8")) as OutputRow[];
+  } catch {
+    /* outputs 없으면 개요 생략 */
+  }
+  const expected = await loadExpected();
+  const byName = new Map(expected.map((e) => [e.fixture, e]));
+  let quality: QualityRow[] = [];
+  try {
+    quality = JSON.parse(await readFile(path.join(dir, "quality.json"), "utf8")) as QualityRow[];
+  } catch {
+    /* quality.json 없음(구 결과) — 표 생략 */
+  }
+
+  // 비공개 검증 대조(비공개 전용): holdout-scores.json 이 있으면 공개 fixture 평균과 나란히 보여
+  // 과적합(공개에서만 높은 점수)을 드러낸다. 비공개 검증의 원시 정답과 fixture 는 공개하지 않는다.
+  let holdoutScores: Score[] = [];
+  let holdoutByName = new Map<string, Expected>();
+  if (usePrivate) {
+    try {
+      holdoutScores = JSON.parse(await readFile(path.join(privateResults, "holdout-scores.json"), "utf8")) as Score[];
+      holdoutByName = new Map((await loadExpected(path.join(EXPECTED_DIR, "holdout"))).map((e) => [e.fixture, e]));
+    } catch {
+      /* 비공개 검증 fixture 미보유 */
+    }
+  }
+
+  const tools = [...new Set(scores.map((s) => s.tool))];
+  const fixtures = [...new Set(scores.map((s) => s.fixture))];
+  const errors = outputs.filter((o) => o.error);
+  const generatedAt = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  // 실행 기록(투명성): 마지막 도구 실행 일자와 취약점 DB 스냅샷을 머리말에 표기한다.
+  let runMeta = "";
+  let toolDataDates: Record<string, string> = {};
+  try {
+    const ri = JSON.parse(await readFile(path.join(publicResults, "run-info.json"), "utf8")) as { generatedAt?: string; dbSnapshot?: string | null; toolDataDates?: Record<string, string> };
+    toolDataDates = ri.toolDataDates ?? {};
+    const exceptions = Object.entries(toolDataDates).map(([t, d]) => `${t} 는 ${d} 데이터`).join(", ");
+    if (ri.generatedAt) runMeta = `도구 실행 ${String(ri.generatedAt).slice(0, 10)}${ri.dbSnapshot ? `, 취약점 데이터베이스 스냅샷 ${ri.dbSnapshot}${exceptions ? `(${exceptions})` : ""}` : ""}`;
+  } catch {
+    /* run-info 없음(구 결과) — 표기 생략 */
+  }
+
+  const errBlock = errors.length
+    ? `<section id="errors"><h2>실행 오류</h2><ul class="err">${errors.map((e) => `<li>${esc(e.fixture)} / ${esc(e.tool)}: ${esc(e.error ?? "")}</li>`).join("")}</ul></section>`
+    : "";
+  const fxBlocks = fixtureBlocks(scores, outputs, byName, usePrivate);
+
+  // 입력 유형별 참조 — 분석 페이지로 옮긴다(첫 화면은 결론부터). 링크는 리더보드의 해당 블록으로 간다.
+  // 점수가 아직 없는 fixture(정답만 추가하고 측정 전)는 블록이 없어 링크가 끊기므로 블록이 있는 것만 잇는다.
+  const shown = (f: string): boolean => byName.has(f) && fxBlocks.has(f);
+  const guideRows = GUIDE.filter((g) => g.fixtures.some(shown));
+  let lastGroup = "";
+  const guide = `<section id="guide"><h2>입력 유형별 참조</h2><p class="meta">자기 입력과 같은 검증 대상의 결과가 종합 순위보다 정확한 판단 근거다.</p><div class="tscroll"><table class="guide"><thead><tr><th>입력</th><th>검증 대상</th><th>변별점</th></tr></thead><tbody>${
+    guideRows.map((g) => {
+      const links = g.fixtures.filter(shown).map((f) => `<a href="index.html#fx-${esc(f)}">${esc(f)}</a>`).join(", ");
+      const groupRow = g.group !== lastGroup ? `<tr class="ggrp"><td colspan="3">${esc(g.group)}</td></tr>` : "";
+      lastGroup = g.group;
+      return `${groupRow}<tr><td>${esc(g.situation)}</td><td>${links}</td><td class="rsn">${esc(g.note)}</td></tr>`;
+    }).join("")
+  }</tbody></table></div></section>`;
+
+  // 의존성 생태계 행렬(카드의 생태계 평균도 여기서 나온다)
+  const deps = expected.filter((e) => categoryOf(e) === "dependency");
+  const dep = deps.length ? ecoMatrix(scores, outputs, deps) : undefined;
+
+  // 사이드바 항목: 카테고리 묶음과 fixture 수
+  const GROUP_OF: Record<CatKey, string> = { dependency: "정확도", image: "정확도", firmware: "정확도", source: "정확도", reachability: "판정", aibom: "판정" };
+  const ORDER: CatKey[] = ["dependency", "image", "firmware", "source", "reachability", "aibom"];
+  const navItems: { href: string; label: string; count?: number; group: string }[] = ORDER.flatMap((k) => {
+    const cat = CATEGORIES.find((c) => c.key === k);
+    const n = expected.filter((e) => categoryOf(e) === k && fixtures.includes(e.fixture)).length;
+    return cat && n ? [{ href: `#cat-${k}`, label: cat.label.replace(/\s*\(.*\)$/, ""), count: n, group: GROUP_OF[k] }] : [];
+  });
+  if (quality.length) navItems.push({ href: "#sbom-quality", label: "SBOM 품질", group: "품질" });
+
+  // 회차 요약(운영자가 회차마다 쓰는 reports/highlights.json). 없으면 생략한다.
+  let highlights = "";
+  let round = "";
+  try {
+    const h = JSON.parse(await readFile(path.join(ROOT, "reports", "highlights.json"), "utf8")) as { round?: string; items?: string[] };
+    round = h.round ?? "";
+    if (h.items?.length) highlights = `<div class="callout"><b>이번 회차 요약</b><ul>${h.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  } catch {
+    /* highlights 없음 — 생략 */
+  }
+
+  const sw = (cls: string): string => `<i class="sw ${cls}"></i>`;
+  const howto = `<details class="howto"><summary><span class="chev" aria-hidden="true"></span>표 읽는 법</summary><div class="howto-grid">`
+    + `<div><h4>색과 기호</h4><dl>`
+    + `<dt>${sw("c4")}${sw("c3")}${sw("c2")}${sw("c1")}</dt><dd>0.9 이상, 0.8 이상, 0.6 이상, 0.6 미만</dd>`
+    + `<dt>${sw("c0")}</dt><dd>0. 측정 대상인데 찾지 못함. 도구가 다루지 못하는 입력도 0 으로 평균에 넣는다(과대평가 방지)</dd>`
+    + `<dt>${sw("hatch")}</dt><dd>미지원. 그 검증 대상의 실행 대상이 아니거나 도구가 그 지표를 내지 않음. 평균에서 뺀다</dd>`
+    + `<dt><span class="sym">—</span></dt><dd>측정 대상이 아니거나 대조할 대상이 없음. 평균에서 뺀다</dd>`
+    + `<dt><span class="sym warn">⚠</span></dt><dd>실행 오류. 점수를 매기지 않고 평균에서 뺀다</dd>`
+    + `<dt><span class="sym small">입력 미지원 n</span></dt><dd>도구가 받지 않는 입력이라 0 으로 넣은 검증 대상 수</dd>`
+    + `<dt><span class="sym small">데이터 날짜</span></dt><dd>취약점 데이터베이스 스냅샷과 다른 날짜의 데이터로 측정함</dd>`
+    + `</dl></div>`
+    + `<div><h4>숫자 읽기</h4><dl>`
+    + `<dt>퍼센트</dt><dd>개요 표는 여러 검증 대상을 합치므로 비율로 적는다</dd>`
+    + `<dt>정답 N</dt><dd>그 퍼센트가 걸친 정답 개수. 작을수록 변동이 크다</dd>`
+    + `<dt>3/4</dt><dd>검증 대상 표의 맞은 개수/전체 개수</dd>`
+    + `<dt>F1</dt><dd>정밀도와 재현율을 합친 값. 도구 비교의 기준</dd>`
+    + `</dl></div>`
+    + `<div><h4>조작</h4><dl>`
+    + `<dt>검증 대상 행</dt><dd>누르면 도구별 지표가 펼쳐진다</dd>`
+    + `<dt>지표 표의 행</dt><dd>누르면 그 도구의 검출, 미탐, 과탐이 펼쳐진다</dd>`
+    + `<dt>열 제목</dt><dd>누르면 그 열 기준으로 정렬한다</dd>`
+    + `<dt>도구 이름</dt><dd>저장소나 제품 페이지로 간다. 마우스를 올리면 도구 특성이 보인다</dd>`
+    + `</dl><p class="meta">지표 정의와 채점 규칙, 100% 가 아닌 이유는 <a href="analysis.html">분석</a>.</p></div>`
+    + `</div></details>`;
+
+  const indexBody = `<div class="phead"><h1>리더보드${round ? `<span class="chip">${esc(round)} 회차</span>` : ""}</h1><div class="pact">${DEPLOY ? `<a href="raw/index.html">원시 출력</a><a href="expected/index.html">정답 데이터</a>` : `<a href="${REPO_URL}/tree/main/results/public/raw" target="_blank" rel="noopener">원시 출력</a><a href="${REPO_URL}#실행" target="_blank" rel="noopener">재현 방법</a><a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">정답 이의 제기</a>`}</div></div>
+<p class="sub">${esc(runMeta)}${runMeta ? ", " : ""}도구 ${tools.length}종, 검증 대상 ${fixtures.length}종${errors.length ? `, <a href="#errors">실행 오류 ${errors.length}건</a>` : ""}</p>
+${COI}
+${highlights}
+${categoryCards(scores, outputs, expected, quality, dep?.ecoAvg)}
+${howto}
+${categoryTables(scores, outputs, expected, fxBlocks, { usePrivate, depMatrix: dep?.html, toolDataDates })}
+${qualitySection(quality)}
+${holdoutSection(scores, holdoutScores, byName, holdoutByName)}
+${errBlock}`;
+
+  const analysis = `<div class="phead"><h1>분석</h1></div>${analysisBody(usePrivate)}${guide}`;
+
+  const outDir = outDirOverride ?? (usePrivate ? privateResults : SITE_DIR);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(path.join(outDir, "index.html"), page(indexBody, "index", usePrivate, generatedAt, runMeta, navItems));
+  await writeFile(path.join(outDir, "analysis.html"), page(analysis, "analysis", usePrivate, generatedAt, runMeta, navItems));
+  const where = outDirOverride ? `${outDirOverride}/{index,analysis}.html (배포)` : usePrivate ? "results/private/{index,analysis}.html (비공개)" : "site/{index,analysis}.html (공개)";
+  logger.info(`리더보드 생성: ${where} (도구 ${tools.length}, fixture ${fixtures.length}, 채점 ${scores.length})`);
+}
+
+/**
+ * 공개 리더보드를 외부 정적 사이트에 올릴 묶음으로 만든다(site --deploy <dir>). 저장소가 private 인 동안
+ * 링크가 끊기지 않도록 공개 원시 출력(raw/)과 정답(expected/, 비공개 검증 제외)을 함께 넣고 목록 페이지를 단다.
+ */
+const HOME_PREFIX = `${process.env.HOME ?? "/nonexistent"}/`;
+const HOME_USER = path.basename(process.env.HOME ?? "/nonexistent");
+/** 홈 경로를 ~ 로 바꾼다. JSON 이 슬래시를 이스케이프한 형태(\/Users\/...)도 함께 바꾼다. */
+const redactHome = (text: string): string => text.split(HOME_PREFIX).join("~/").split(HOME_PREFIX.replace(/\//g, "\\/")).join("~\\/");
+
+/** 공개용 정답 사본. tools 목록에서 공개 레지스트리에 없는 도구를 뺀다(정답 파일은 공개 도구만 적지만 한 번 더 거른다). */
+function publicExpected(raw: string): string {
+  const pub = new Set(OSS_ADAPTERS.map((ad) => ad.tool));
+  const e = JSON.parse(raw) as Expected & { notes?: string };
+  if (e.tools) e.tools = e.tools.filter((t) => pub.has(t));
+  return JSON.stringify(e, null, 2) + "\n";
+}
+
+export async function deploySite(outDir: string, deploy: { home: string; homeLabel: string }): Promise<void> {
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+  await buildSite(false, outDir, deploy);
+  const generatedAt = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  const listing = async (src: string, sub: string, title: string, note: string, filter: (f: string) => boolean): Promise<number> => {
+    const files = (await readdir(src)).filter(filter).sort();
+    await mkdir(path.join(outDir, sub), { recursive: true });
+    const rows: string[] = [];
+    for (const f of files) {
+      if (sub === "expected") await writeFile(path.join(outDir, sub, f), publicExpected(await readFile(path.join(src, f), "utf8")));
+      // 원시 출력의 로컬 경로에 측정 기기의 계정 이름이 들어 있어 홈 경로를 ~ 로 바꾼다(내용은 그대로).
+      else await writeFile(path.join(outDir, sub, f), redactHome(await readFile(path.join(src, f), "utf8")));
+      const kb = Math.max(1, Math.round((await stat(path.join(src, f))).size / 1024));
+      rows.push(`<tr><td class="l"><a href="${encodeURIComponent(f)}">${esc(f)}</a></td><td class="ver">${kb} KB</td></tr>`);
+    }
+    const body = `<div class="phead"><h1>${esc(title)}</h1></div><p class="sub">${esc(note)} 파일 ${files.length}개.</p>`
+      + `<div class="tscroll"><table><thead><tr><th class="l">파일</th><th>크기</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    // 목록 페이지는 한 단계 아래 경로라 상대 링크를 맞춘다.
+    const html = page(body, "analysis", false, generatedAt, "", [])
+      .replace(/href="(index|analysis)\.html/g, 'href="../$1.html')
+      .replace(/href="(raw|expected)\/index\.html"/g, 'href="../$1/index.html"')
+      .replace(/<a href="\.\.\/analysis\.html" class="on">/, '<a href="../analysis.html">');
+    await writeFile(path.join(outDir, sub, "index.html"), html);
+    return files.length;
+  };
+  const nRaw = await listing(path.join(publicResults, "raw"), "raw", "원시 출력", "공개 리더보드의 점수를 만든 각 도구의 원본 출력이다. 이름은 <검증 대상>__<도구> 형식이다.", (f) => !f.startsWith("."));
+  const nExp = await listing(EXPECTED_DIR, "expected", "정답 데이터", "사람이 큐레이션한 검증 대상별 정답이다. 각 파일의 notes 에 도출 절차를 적었다.", (f) => f.endsWith(".json"));
+  // 안전 점검: 공개 묶음의 페이지와 정답에 비공개 도구 이름이 남아 있으면 배포하지 않는다.
+  // 비공개 도구 이름은 코드에 적지 않고 오버레이에서 읽는다(공개 환경에는 오버레이가 없어 점검할 이름도 없다).
+  const pub = new Set(OSS_ADAPTERS.map((ad) => ad.tool));
+  const privNames = (await loadAdapters()).map((ad) => ad.tool).filter((t) => !pub.has(t));
+  const esc2 = (x: string): string => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const leak = privNames.length ? new RegExp(`\\b(${privNames.map(esc2).join("|")})\\b`, "i") : /(?!)/;
+  for (const f of ["index.html", "analysis.html", ...(await readdir(path.join(outDir, "expected"))).map((x) => `expected/${x}`)]) {
+    const text = await readFile(path.join(outDir, f), "utf8");
+    if (leak.test(text)) throw new Error(`배포 묶음에 비공개 도구 흔적이 있다: ${f}`);
+  }
+  for (const f of await readdir(path.join(outDir, "raw"))) {
+    if ((await readFile(path.join(outDir, "raw", f), "utf8")).includes(HOME_USER)) throw new Error(`배포 묶음에 측정 기기 계정 이름이 남아 있다: raw/${f}`);
+  }
+  logger.info(`배포 묶음 생성: ${outDir} (페이지 2, 원시 출력 ${nRaw}, 정답 ${nExp})`);
+}

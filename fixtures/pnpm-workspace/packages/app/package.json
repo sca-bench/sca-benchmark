@@ -1,0 +1,8 @@
+{
+  "name": "@scab/app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@scab/util": "workspace:*",
+    "debug": "4.3.4"
+  }
+}

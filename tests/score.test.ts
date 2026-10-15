@@ -1,0 +1,257 @@
+// core/score.ts 단위 테스트 — 채점 분기(완전성, 하이브리드 매칭, 별칭, 대응율)와
+// 방법론적 선택(빈 출력의 precision=1, 단 f1=0)을 고정한다.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { binaryKey, scoreComponents, scoreLicenses, scoreVulns, scoreAll } from "../core/score.js";
+import { mkExpected, mkOut, comp } from "./helpers.js";
+
+test("binaryKey: 도구별 purl type·버전 표기 차이를 name@version 으로 흡수한다(시그니처 매칭 도구 실측)", () => {
+  // syft=pkg:generic/busybox@1.35.0, 시그니처 매칭 도구=pkg:github/mirror/busybox@1_35_0 이 같은 키가 된다.
+  assert.equal(binaryKey("pkg:generic/busybox@1.35.0"), "busybox@1.35.0");
+  assert.equal(binaryKey("pkg:github/mirror/busybox@1_35_0"), "busybox@1.35.0");
+  // golang 의 v 접두도 흡수한다.
+  assert.equal(binaryKey("pkg:golang/github.com/spf13/cobra@v1.8.0"), "cobra@1.8.0");
+  // purl 에 버전이 없으면 version 인자로 보강, 그것도 없으면 이름만.
+  assert.equal(binaryKey("pkg:generic/busybox", "1.35.0"), "busybox@1.35.0");
+  assert.equal(binaryKey("pkg:generic/busybox"), "busybox");
+});
+
+test("scoreComponents: 직접 의존성은 버전까지, 전이는 이름만 매칭한다(하이브리드)", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    components: [
+      { purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" },
+      { purl: "pkg:npm/minimist", version: "1.2.5", licenses: [], scope: "transitive" },
+    ],
+  });
+  // 직접은 버전이 달라 미탐, 전이는 버전이 달라도 이름으로 정탐.
+  const out = mkOut({
+    components: [comp("pkg:npm/lodash@4.17.20"), comp("pkg:npm/minimist@1.2.8")],
+  });
+  const s = scoreComponents(exp, out);
+  assert.deepEqual(s.detail.truePositives, ["pkg:npm/minimist"]);
+  assert.deepEqual(s.detail.falseNegatives, ["pkg:npm/lodash"]);
+  // 버전 어긋난 직접 의존성은 과탐으로도 계산된다(다른 버전을 주장한 것).
+  assert.deepEqual(s.detail.falsePositives, ["pkg:npm/lodash@4.17.20"]);
+});
+
+test("scoreComponents: 직접이라도 정답에 버전이 없으면 이름만 매칭한다(추상 범위 fixture)", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    components: [{ purl: "pkg:pypi/requests", version: "", licenses: [], scope: "direct" }],
+  });
+  const s = scoreComponents(exp, mkOut({ components: [comp("pkg:pypi/requests@2.32.0")] }));
+  assert.equal(s.metrics.f1, 1);
+});
+
+test("scoreComponents: componentsComplete=false 면 recall 만 채점하고 과탐 목록을 비운다", () => {
+  const exp = mkExpected({
+    componentsComplete: false,
+    components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" }],
+  });
+  const out = mkOut({
+    components: [comp("pkg:npm/lodash@4.17.21"), comp("pkg:npm/extra@1.0.0")],
+  });
+  const s = scoreComponents(exp, out);
+  assert.deepEqual(Object.keys(s.metrics), ["recall"]);
+  assert.equal(s.metrics.recall, 1);
+  assert.deepEqual(s.detail.falsePositives, []);
+});
+
+test("scoreComponents: 빈 출력은 precision=1 이지만 recall=0 이라 f1=0 (만점 불가, 의도된 동작)", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" }],
+  });
+  const s = scoreComponents(exp, mkOut({ components: [] }));
+  assert.equal(s.metrics.precision, 1);
+  assert.equal(s.metrics.recall, 0);
+  assert.equal(s.metrics.f1, 0);
+});
+
+test("scoreComponents: rootPurls 는 이름 단위로 걸러 TP 도 FP 도 아니게 한다", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    rootPurls: ["pkg:golang/example.com/myapp"],
+    components: [{ purl: "pkg:golang/github.com/spf13/cobra", version: "1.8.0", licenses: [], scope: "direct" }],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:golang/example.com/myapp@0.0.1"), // 루트 자신 — 버전이 달라도 걸러진다.
+      comp("pkg:golang/github.com/spf13/cobra@1.8.0"),
+    ],
+  });
+  const s = scoreComponents(exp, out);
+  assert.equal(s.metrics.f1, 1);
+  assert.deepEqual(s.detail.falsePositives, []);
+});
+
+test("scoreComponents: firmware 카테고리는 binaryKey 매칭을 쓴다", () => {
+  const exp = mkExpected({
+    category: "firmware",
+    componentsComplete: true,
+    components: [{ purl: "pkg:generic/busybox", version: "1.35.0", licenses: [], scope: "unknown" }],
+  });
+  const s = scoreComponents(exp, mkOut({ components: [comp("pkg:github/mirror/busybox@1_35_0")] }));
+  assert.equal(s.metrics.f1, 1);
+});
+
+test("scoreLicenses: 패밀리 일치로 판정하고, 분모는 정답에 라이선스가 있는 컴포넌트만", () => {
+  const exp = mkExpected({
+    components: [
+      { purl: "pkg:pypi/requests", version: "", licenses: ["Apache-2.0"], scope: "direct" },
+      { purl: "pkg:pypi/click", version: "", licenses: ["BSD-3-Clause"], scope: "direct" },
+      { purl: "pkg:pypi/nolicense", version: "", licenses: [], scope: "direct" }, // 분모 제외
+    ],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:pypi/requests@2.32.0", { licenses: ["Apache Software License"] }), // 패밀리 일치
+      comp("pkg:pypi/click@8.1.0", { licenses: ["MIT"] }), // 불일치
+    ],
+  });
+  const s = scoreLicenses(exp, out);
+  assert.equal(s.metrics.evaluated, 2);
+  assert.equal(s.metrics.licenseMatchRate, 0.5);
+});
+
+test("scoreLicenses: 정답 라이선스가 하나도 없으면 licenseMatchRate=1 (채점 대상 없음)", () => {
+  const exp = mkExpected({
+    components: [{ purl: "pkg:pypi/x", version: "", licenses: [], scope: "direct" }],
+  });
+  assert.equal(scoreLicenses(exp, mkOut()).metrics.licenseMatchRate, 1);
+});
+
+test("scoreLicenses: 찾지 못한 컴포넌트는 분모에서 빼고, 정답 개수는 expected 로 남긴다", () => {
+  const exp = mkExpected({
+    components: [
+      { purl: "pkg:pypi/requests", version: "", licenses: ["Apache-2.0"], scope: "direct" },
+      { purl: "pkg:pypi/missed", version: "", licenses: ["MIT"], scope: "direct" }, // 미탐: 컴포넌트 축에서만 감점
+    ],
+  });
+  const s = scoreLicenses(exp, mkOut({ components: [comp("pkg:pypi/requests@2.32.0", { licenses: ["Apache-2.0"] })] }));
+  assert.equal(s.metrics.evaluated, 1);
+  assert.equal(s.metrics.expected, 2);
+  assert.equal(s.metrics.licenseMatchRate, 1);
+});
+
+test("scoreLicenses: 정답 컴포넌트를 하나도 찾지 못하면 licenseMatchRate 를 내지 않는다(평균에서 빠짐)", () => {
+  const exp = mkExpected({
+    components: [{ purl: "pkg:pypi/requests", version: "", licenses: ["Apache-2.0"], scope: "direct" }],
+  });
+  const s = scoreLicenses(exp, mkOut());
+  assert.equal(s.metrics.licenseMatchRate, undefined);
+  assert.equal(s.metrics.evaluated, 0);
+});
+
+test("scoreLicenses: 파일 라이선스 fixture(source)는 찾지 못한 것도 오답으로 센다", () => {
+  const exp = mkExpected({
+    category: "source",
+    components: [{ purl: "pkg:generic/src@1.0.0", version: "1.0.0", licenses: ["MIT"], scope: "unknown" }],
+  });
+  const s = scoreLicenses(exp, mkOut());
+  assert.equal(s.metrics.evaluated, 1);
+  assert.equal(s.metrics.licenseMatchRate, 0);
+});
+
+test("scoreVulns: 별칭(GHSA)으로 보고해도 대표 CVE 로 환원해 TP 인정한다", () => {
+  const exp = mkExpected({
+    vulnComplete: true,
+    vulnerabilities: [
+      { cve: "CVE-2021-44228", affectedPurl: "pkg:maven/org.apache.logging.log4j/log4j-core", aliases: ["GHSA-jfh8-c2jp-5v3q"] },
+    ],
+  });
+  const out = mkOut({ vulnerabilities: [{ cve: "GHSA-jfh8-c2jp-5v3q" }] });
+  const s = scoreVulns(exp, out);
+  assert.equal(s.metrics.recall, 1);
+  assert.deepEqual(s.detail.falsePositives, []);
+});
+
+test("scoreVulns: vulnComplete=false 면 recall 만 채점하고 과탐 목록을 비운다", () => {
+  const exp = mkExpected({
+    vulnComplete: false,
+    vulnerabilities: [{ cve: "CVE-2021-44228", affectedPurl: "pkg:maven/x" }],
+  });
+  const out = mkOut({ vulnerabilities: [{ cve: "CVE-2021-44228" }, { cve: "CVE-2020-9999" }] });
+  const s = scoreVulns(exp, out);
+  assert.deepEqual(Object.keys(s.metrics).sort(), ["recall", "remediationRate"]);
+  assert.equal(s.metrics.recall, 1);
+  assert.deepEqual(s.detail.falsePositives, []);
+});
+
+test("scoreVulns: 중복 보고는 CVE 집합으로 접혀 분자를 부풀리지 않는다", () => {
+  const exp = mkExpected({
+    vulnComplete: true,
+    vulnerabilities: [{ cve: "CVE-2021-44228", affectedPurl: "pkg:maven/x" }],
+  });
+  // 같은 CVE 를 두 패키지에서 보고 + 정답에 없는 CVE 하나.
+  const out = mkOut({
+    vulnerabilities: [{ cve: "CVE-2021-44228" }, { cve: "CVE-2021-44228" }, { cve: "CVE-2020-9999" }],
+  });
+  const s = scoreVulns(exp, out);
+  assert.equal(s.metrics.precision, 0.5); // TP 1, FP 1 (중복은 1로 접힘)
+});
+
+test("scoreVulns: remediationRate 분모는 fixable(정답에 fixedVersion 있는 CVE)만", () => {
+  const exp = mkExpected({
+    vulnComplete: true,
+    vulnerabilities: [
+      { cve: "CVE-2021-0001", affectedPurl: "pkg:npm/a", fixedVersion: "2.0.0" },
+      { cve: "CVE-2021-0002", affectedPurl: "pkg:npm/b" }, // unfixed — 분모 제외
+    ],
+  });
+  const out = mkOut({
+    vulnerabilities: [
+      { cve: "CVE-2021-0001", fixedVersion: "2.0.0" },
+      { cve: "CVE-2021-0002" },
+    ],
+  });
+  assert.equal(scoreVulns(exp, out).metrics.remediationRate, 1);
+});
+
+test("scoreVulns: fixable 이 없으면 remediationRate=1 (대응할 것이 없음)", () => {
+  const exp = mkExpected({
+    vulnComplete: true,
+    vulnerabilities: [{ cve: "CVE-2021-0002", affectedPurl: "pkg:npm/b" }],
+  });
+  assert.equal(scoreVulns(exp, mkOut()).metrics.remediationRate, 1);
+});
+
+test("scoreAll: produces 와 정답 보유 축의 교집합만 채점한다", () => {
+  const exp = mkExpected({
+    components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: ["MIT"], scope: "direct" }],
+    vulnerabilities: [{ cve: "CVE-2021-0001", affectedPurl: "pkg:npm/lodash" }],
+  });
+  // 생성 도구(component+license)는 취약점 축에서 채점되지 않는다.
+  const gen = scoreAll(exp, mkOut(), ["component", "license"]);
+  assert.deepEqual(gen.map((s) => s.axis).sort(), ["component", "license"]);
+  // 취약점 도구는 취약점 축만.
+  const vuln = scoreAll(exp, mkOut(), ["vulnerability"]);
+  assert.deepEqual(vuln.map((s) => s.axis), ["vulnerability"]);
+});
+
+test("scoreAll: 라이선스 축은 정답에 라이선스가 있을 때만 열린다", () => {
+  const exp = mkExpected({
+    components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" }],
+  });
+  const scores = scoreAll(exp, mkOut(), ["component", "license"]);
+  assert.deepEqual(scores.map((s) => s.axis), ["component"]);
+});
+
+test("scoreAll: binary-firmware produces 도 컴포넌트 축을 채점한다", () => {
+  const exp = mkExpected({
+    category: "firmware",
+    components: [{ purl: "pkg:generic/busybox", version: "1.35.0", licenses: [], scope: "unknown" }],
+  });
+  const scores = scoreAll(exp, mkOut(), ["binary-firmware"]);
+  assert.deepEqual(scores.map((s) => s.axis), ["component"]);
+});
+
+test("어댑터의 합성 구성요소(pkg:generic/<fixture>)는 프로젝트 자신이라 컴포넌트 과탐이 아니다", () => {
+  const exp = { fixture: "fx", input: { kind: "source" as const, ref: "x" }, componentsComplete: true,
+    components: [{ purl: "pkg:npm/a@1.0.0", version: "1.0.0", licenses: [], scope: "direct" as const }], vulnerabilities: [] };
+  const out = { tool: "t", toolVersion: "1", fixture: "fx", axis: "component" as const, grade: 1 as const, durationMs: 0, vulnerabilities: [],
+    components: [{ purl: "pkg:npm/a@1.0.0", name: "a", version: "1.0.0", licenses: [], scope: "direct" as const },
+                 { purl: "pkg:generic/fx@1.0.0", name: "fx", version: "1.0.0", licenses: ["MIT"], scope: "direct" as const }] };
+  assert.equal(scoreComponents(exp, out).metrics.precision, 1);
+});

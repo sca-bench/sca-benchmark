@@ -1,0 +1,8 @@
+{
+  "name": "scab-test-fixture-app",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "kind-of": "6.0.3"
+  }
+}

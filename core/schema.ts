@@ -1,0 +1,115 @@
+// 공통 스키마 — 모든 도구 출력과 정답 데이터를 이 모델로 정규화해 비교한다.
+
+export type Scope = "direct" | "transitive" | "unknown";
+
+/** 재현성 등급: 1=KWG CI 재현, 2=KWG 인증 실행, 3=벤더 제출. */
+export type Grade = 1 | 2 | 3;
+
+export interface NormalizedComponent {
+  purl: string; // 정규화된 purl (pkg:type/namespace/name@version)
+  name: string;
+  version: string;
+  licenses: string[]; // 정규화된 SPDX 식별자 또는 표현식
+  scope: Scope;
+}
+
+export interface NormalizedVuln {
+  cve: string; // CVE-YYYY-NNNN 또는 GHSA-... 등 상위 식별자
+  affectedPurl?: string;
+  fixedVersion?: string;
+  severity?: string;
+  // 도달성 판정. false 면 도구가 "보고는 하되 호출되지 않는다"고 표시한 것. 없으면 판정 없음(보고 = 영향 있음으로 본다).
+  reachable?: boolean;
+}
+
+/** 도구가 낸 AI 모델 구성요소(CycloneDX type machine-learning-model). */
+export interface NormalizedModel {
+  name: string;
+  format?: string; // 정규화된 형식 이름(gguf, safetensors, onnx, pickle, pytorch)
+  dangerous?: boolean; // 로드할 때 코드가 실행되는 위험 직렬화로 표시했는가
+}
+
+/** 한 도구가 한 fixture를 스캔한 정규화 결과. */
+export interface ToolOutput {
+  tool: string;
+  toolVersion: string;
+  fixture: string;
+  axis: Axis; // 이 실행이 겨냥한 축(생성/매칭/라이선스 등 의미부여는 채점에서)
+  grade: Grade;
+  components: NormalizedComponent[];
+  vulnerabilities: NormalizedVuln[];
+  models?: NormalizedModel[];
+  durationMs: number;
+  rawPath?: string; // 원시 출력 파일 경로(투명성 공개용)
+  error?: string;
+}
+
+export type Axis =
+  | "component"
+  | "license"
+  | "vulnerability"
+  | "binary-firmware"
+  | "sbom-ingest"
+  | "aibom"
+  | "reachability";
+
+/** 정답 데이터(사람이 큐레이션). expected/<fixture>.json */
+export interface Expected {
+  fixture: string;
+  input: { kind: "source" | "sbom" | "binary" | "firmware" | "image"; ref: string };
+  dbSnapshot?: string; // 취약점 정답 기준 DB 스냅샷 날짜(YYYY-MM-DD)
+  // 취약점 정답이 이 fixture 의 적용 CVE 전부를 담는가. false 면 precision 은 의미 없어 recall 만 채점한다.
+  vulnComplete?: boolean;
+  // 컴포넌트 정답이 전이 의존성까지 전부 담는가. false(예: 직접 의존성만)면 전이를 찾는 도구가
+  // 과탐으로 불리해지므로 precision 대신 recall 만 채점한다.
+  componentsComplete?: boolean;
+  // 이 fixture 에 적용할 도구를 한정한다(예: 파일 단위 라이선스 fixture 는 scancode 등 특정 도구만).
+  // 없으면 모든 도구가 적용된다.
+  tools?: string[];
+  // 이 fixture 에서 채점할 축을 한정한다(예: 라이선스 검출 fixture 는 license 만).
+  axes?: Axis[];
+  // holdout 전용: 이 비공개 검증 fixture(holdout) 가 대응하는 공개 fixture 이름. 과적합 대조를 같은 유형의
+  // 쌍끼리 하기 위한 것(전체 평균 비교는 표본 구성 차이가 신호로 오검출된다).
+  counterpart?: string;
+  // 리더보드 종합 분류. 미지정 시 site 가 kind/axes/tools 로 추론(하위호환).
+  category?: "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom";
+  // 소스 fixture 정답이 기준으로 삼는 빌드 타깃(예: "linux/amd64"). 정답은 이 타깃의 실제 빌드
+  // 결과(실제 링크·설치되는 컴포넌트)다. 조건부 미링크(플랫폼 전용 전이 등)는 정답에서 제외한다.
+  buildTarget?: string;
+  // 스캔 대상 프로젝트 자기 자신의 purl(도구가 루트 모듈을 컴포넌트로 내는 경우가 있다 —
+  // trivy 의 go 모듈, syft 의 npm 루트 등). 자기 자신은 제3자 컴포넌트가 아니므로 매칭에서
+  // 제외한다(TP 도 FP 도 아님). 버전은 무시하고 이름 단위로 거른다.
+  rootPurls?: string[];
+  // 자주 나오는 과탐(FP)/미탐(FN)의 근거(사람이 큐레이션). id 는 컴포넌트 purl(버전 무시 매칭)
+  // 또는 취약점 식별자. axis 를 주면 그 축의 항목에만 적용된다(같은 purl 이라도 컴포넌트 미탐과
+  // 라이선스 미탐은 원인이 다르다). 채점에는 영향이 없고, 리더보드 드릴다운이 항목 옆에
+  // "왜 정답에서 제외됐는가"(과탐), "왜 놓쳤다고 보는가"(미탐)를 보여주는 데 쓴다.
+  fpReasons?: { id: string; reason: string; axis?: Axis }[];
+  fnReasons?: { id: string; reason: string; axis?: Axis }[];
+  components: { purl: string; version: string; licenses: string[]; scope: Scope }[];
+  // aliases: 같은 취약점의 다른 식별자(GHSA 등, 사람이 큐레이션). 도구가 별칭으로 보고해도
+  // 같은 취약점을 찾은 것이므로 TP 로 인정한다(식별자 체계 차이를 이중 벌점하지 않는다).
+  // reachability: 도달성 정답. affected 는 취약 코드가 실제로 호출되는 것, not_affected 는 취약 패키지는
+  // 들어 있지만 취약 함수가 호출되지 않거나(소스) 취약 패키지가 바이너리에 링크되지 않은 것(바이너리).
+  // VEX 의 status 와 같은 이름을 쓴다. 하나라도 있으면 reachability 축을 채점한다.
+  vulnerabilities: { cve: string; affectedPurl: string; fixedVersion?: string; aliases?: string[]; reachability?: "affected" | "not_affected" }[];
+  // AI 모델 파일 정답(aibom 축). 파일마다 형식과, 로드할 때 코드가 실행되는가(dangerous)를 둔다.
+  // names: 도구가 모델 이름으로 쓸 수 있는 값(파일 이름에서 확장자를 뺀 것, 메타데이터의 모델 이름).
+  models?: { file: string; names: string[]; format: string; dangerous: boolean }[];
+  notes?: string;
+}
+
+/** 한 (도구, fixture, 축) 채점 결과. */
+export interface Score {
+  tool: string;
+  toolVersion: string;
+  fixture: string;
+  axis: Axis;
+  grade: Grade;
+  metrics: Record<string, number>; // precision, recall, f1, licenseMatchRate 등
+  detail: {
+    truePositives: string[];
+    falsePositives: string[];
+    falseNegatives: string[];
+  };
+}

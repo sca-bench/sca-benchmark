@@ -1,0 +1,72 @@
+// 취약점 DB 스냅샷 동결 — 네 취약점 도구(grype, trivy, osv-scanner, dependency-check)가
+// 같은 시점의 DB 를 쓰도록 동결한다. "과거 날짜 재구성"은 불가하므로 "같은 날 함께 동결"이 설계다.
+//
+// 환경변수:
+//   SCAB_VULN_DB_DIR  동결한 DB 캐시들의 루트. 미설정이면 동결하지 않고 현행대로(온라인 최신) 동작한다.
+//                     도구별 하위: $DIR/grype, $DIR/trivy, $DIR/osv, $DIR/dc.
+//   SCAB_VULN_DB_DATE 동결 날짜(YYYY-MM-DD). 결과 표시·dbSnapshot 대조용(동결 동작 자체엔 영향 없음).
+//
+// 후방호환: SCAB_VULN_DB_DIR 미설정 시 모든 헬퍼는 입력 env/args 를 그대로 돌려준다(분기).
+import path from "node:path";
+
+export type VulnTool = "grype" | "trivy" | "osv" | "dc";
+
+/** 동결 루트(절대경로). 미설정이면 undefined — 호출부는 현행 동작을 유지한다. */
+export function vulnDbRoot(): string | undefined {
+  const d = process.env.SCAB_VULN_DB_DIR?.trim();
+  return d ? path.resolve(d) : undefined;
+}
+
+/** 동결 날짜(YYYY-MM-DD) 또는 undefined. */
+export function vulnDbDate(): string | undefined {
+  return process.env.SCAB_VULN_DB_DATE?.trim() || undefined;
+}
+
+/** 도구별 동결 캐시 디렉토리. 동결 미설정이면 undefined. */
+export function toolDbDir(tool: VulnTool): string | undefined {
+  const root = vulnDbRoot();
+  return root ? path.join(root, tool) : undefined;
+}
+
+/** 동결 설정 여부. */
+export function isFrozen(): boolean {
+  return vulnDbRoot() !== undefined;
+}
+
+/** grype: 자동 업데이트를 끄고 동결 캐시를 쓰게 한다. 미설정이면 base 그대로. */
+export function grypeFreezeEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const dir = toolDbDir("grype");
+  if (!dir) return base;
+  // 동결 스냅샷은 의도적으로 오래된 DB다. grype 는 기본으로 5일 지난 DB 를 거부하므로(나이 검증),
+  // 동결 재현을 위해 나이 검증을 끈다. 끄지 않으면 스냅샷 며칠 뒤부터 grype 가 exit 1 로 실패한다.
+  return { ...base, GRYPE_DB_AUTO_UPDATE: "false", GRYPE_DB_VALIDATE_AGE: "false", GRYPE_DB_CACHE_DIR: dir };
+}
+
+/** trivy: 캐시 디렉토리를 동결 캐시로 돌린다. 미설정이면 base 그대로. */
+export function trivyFreezeEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const dir = toolDbDir("trivy");
+  if (!dir) return base;
+  return { ...base, TRIVY_CACHE_DIR: dir };
+}
+
+/** trivy: DB 다운로드를 막는 인자. 자바 DB 도 함께 동결한다. 미설정이면 빈 배열. */
+export function trivyFreezeArgs(): string[] {
+  return isFrozen() ? ["--skip-db-update", "--skip-java-db-update"] : [];
+}
+
+/** osv-scanner: 로컬 DB 캐시 디렉토리를 동결 캐시로 돌린다. 미설정이면 base 그대로. */
+export function osvFreezeEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const dir = toolDbDir("osv");
+  if (!dir) return base;
+  return { ...base, OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY: dir };
+}
+
+/** osv-scanner: 취약점 DB 조회만 오프라인으로 고정한다(전이 해석 네트워크는 그대로 허용). 미설정이면 빈 배열. */
+export function osvFreezeArgs(): string[] {
+  return isFrozen() ? ["--offline-vulnerabilities"] : [];
+}
+
+/** dependency-check: 동결 설정 시 NVD 데이터 경로를 $DIR/dc 로 통일한다. 미설정이면 fallback 을 쓴다. */
+export function dcDataDir(fallback: string): string {
+  return toolDbDir("dc") ?? fallback;
+}

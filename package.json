@@ -1,0 +1,23 @@
+{
+  "name": "sca-benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "OpenChain Korea Work Group SCA benchmark — 다중 환경에서 SCA 도구의 정확도를 정답 데이터로 측정하고 공개 리더보드로 게시한다.",
+  "engines": { "node": ">=20" },
+  "bin": { "scab": "./runner/cli.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "bench": "tsx runner/cli.ts run",
+    "score": "tsx runner/cli.ts score",
+    "site": "tsx runner/cli.ts site"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

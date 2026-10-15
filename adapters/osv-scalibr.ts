@@ -1,0 +1,94 @@
+// OSV-SCALIBR 어댑터 — Google 의 인벤토리 추출 엔진(osv-scanner v2 의 백엔드). 소스 매니페스트,
+// 설치본, 바이너리(Go buildinfo 등), 컨테이너 이미지(apk/deb/rpm)에서 컴포넌트를 추출해 CycloneDX 로 낸다.
+// 취약점 매칭은 기본 실행에서 하지 않아 생성기로 둔다(vulnerability 축 채점 제외).
+import os from "node:os";
+import path from "node:path";
+import { mkdtemp, mkdir, cp, readFile, rm } from "node:fs/promises";
+import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
+import type { ToolOutput } from "../core/schema.js";
+import { parseCycloneDX } from "../core/cyclonedx.js";
+import { runTolerant, which, saveRaw } from "./util.js";
+
+// raw(CycloneDX json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
+function parseRaw(rawContent: string, fixture: string): ToolOutput {
+  const base: ToolOutput = {
+    tool: "osv-scalibr", toolVersion: "unknown", fixture, axis: "component", grade: 1,
+    components: [], vulnerabilities: [], durationMs: 0,
+  };
+  const parsed = parseCycloneDX(JSON.parse(rawContent));
+  base.components = parsed.components;
+  base.vulnerabilities = parsed.vulnerabilities;
+  return base;
+}
+
+export const osvScalibrAdapter: Adapter = {
+  tool: "osv-scalibr",
+  grade: 1,
+  produces: ["component", "binary-firmware"],
+  supports: (kind: InputKind) => kind !== "sbom",
+  available: () => which("scalibr"),
+  parseRaw,
+
+  async run(input: FixtureInput, ctx: AdapterCtx): Promise<ToolOutput> {
+    const ver = await runTolerant("scalibr", ["--version"])
+      .then((r) => (r.stdout + r.stderr).match(/v?(\d+\.\d+\.\d+)/)?.[1] ?? "unknown")
+      .catch(() => "unknown");
+
+    const base: ToolOutput = {
+      tool: "osv-scalibr",
+      toolVersion: ver,
+      fixture: input.fixture,
+      axis: "component",
+      grade: 1,
+      components: [],
+      vulnerabilities: [],
+      durationMs: 0,
+    };
+
+    // scalibr 는 결과를 stdout 이 아니라 -o 로 지정한 파일에 쓴다. 임시 디렉토리에 받아 읽는다.
+    const tmp = await mkdtemp(path.join(os.tmpdir(), "scalibr-"));
+    const outFile = path.join(tmp, "out.cdx.json");
+    // 추출 오류가 있어도 부분 결과를 파일에 쓸 수 있어 runTolerant 로 받고 파일로 판정한다.
+    const scan = async (args: string[]): Promise<{ content: string; stderr: string; durationMs: number }> => {
+      const r = await runTolerant("scalibr", [...args, "-o", `cdx-json=${outFile}`]);
+      return { content: await readFile(outFile, "utf8").catch(() => ""), stderr: r.stderr, durationMs: r.durationMs };
+    };
+    try {
+      let res: { content: string; stderr: string; durationMs: number };
+      if (input.kind === "image") {
+        // 원격 이미지를 직접 받아 스캔한다(go-containerregistry, docker 데몬 불필요).
+        res = await scan(["--remote-image", input.path]);
+        // 멀티 아키텍처 인덱스나 비공개 이미지는 원격 조회가 실패할 수 있다. 로컬 docker 에 있으면
+        // docker save 타르볼로 폴백해 실제 로컬 이미지를 스캔한다(배포물 기준 유지).
+        if (!res.content.trim() && (await which("docker"))) {
+          const tar = path.join(tmp, "image.tar");
+          const t0 = Date.now();
+          await runTolerant("docker", ["save", input.path, "-o", tar]);
+          const fb = await scan(["--image-tarball", tar]);
+          res = { ...fb, durationMs: res.durationMs + (Date.now() - t0) };
+        }
+      } else if (input.kind === "binary" || input.kind === "firmware") {
+        // --root 는 디렉토리만 받는다. 단일 파일은 격리 디렉토리로 복사해 스캔한다
+        // (바이너리 fixture 의 go.mod 등 소스 파일과 섞이지 않게).
+        const iso = path.join(tmp, "iso");
+        await mkdir(iso, { recursive: true });
+        await cp(input.path, path.join(iso, path.basename(input.path)));
+        res = await scan(["--root", iso]);
+      } else {
+        res = await scan(["--root", input.path]);
+      }
+      base.durationMs = res.durationMs;
+      const content = res.content;
+      if (!content.trim()) throw new Error(res.stderr.split("\n").slice(-2).join(" ").slice(0, 200) || "빈 출력");
+      base.rawPath = await saveRaw(ctx.rawDir, "osv-scalibr", input.fixture, content);
+      const parsed = parseRaw(content, input.fixture);
+      base.components = parsed.components;
+      base.vulnerabilities = parsed.vulnerabilities;
+    } catch (e) {
+      base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+    } finally {
+      await rm(tmp, { recursive: true, force: true }).catch(() => {});
+    }
+    return base;
+  },
+};

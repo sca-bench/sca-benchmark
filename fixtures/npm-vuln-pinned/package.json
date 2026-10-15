@@ -1,0 +1,9 @@
+{
+  "name": "vuln-pinned",
+  "version": "1.0.0",
+  "description": "SCA 벤치마크 fixture — 취약 버전 고정으로 취약점 precision 측정",
+  "private": true,
+  "dependencies": {
+    "lodash": "4.17.15"
+  }
+}

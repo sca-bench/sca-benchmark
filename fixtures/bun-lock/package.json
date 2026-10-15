@@ -1,0 +1,11 @@
+{
+  "name": "scab-bun-lock",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "debug": "4.3.4"
+  },
+  "devDependencies": {
+    "is-number": "7.0.0"
+  }
+}

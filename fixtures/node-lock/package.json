@@ -1,0 +1,10 @@
+{
+  "name": "node-lock",
+  "version": "1.0.0",
+  "description": "SCA 벤치마크 fixture — package-lock.json 포함(결정적). 직접/전이 그래프와 알려진 CVE.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "minimist": "1.2.5",
+    "debug": "4.3.1"
+  }
+}

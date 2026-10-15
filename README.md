@@ -1,0 +1,72 @@
+# SCA Benchmark (OpenChain Korea Work Group)
+
+다양한 개발 환경에서 SCA(Software Composition Analysis) 도구가 얼마나 정확한지 정답 데이터(ground truth)로 측정하고 공개 리더보드로 게시하는 중립 벤치마크다. OpenChain Korea Work Group 주관.
+
+## 왜
+
+중립 단체가 운영하는, 정답 데이터 기반의 넓은 범위(컴포넌트, 라이선스, 취약점, 대응, 펌웨어, AIBOM) 공개 SCA 리더보드는 아직 없다. 이 프로젝트가 그 자리를 채운다.
+
+## 방법론 핵심
+
+축마다 변수를 하나씩 고정한다. lockfile이 있으면 대부분 도구가 같은 컴포넌트 목록을 내 비교가 무의미하므로, 측정하려는 축에 따라 fixture를 다르게 만든다.
+- 컴포넌트 완전성과 과탐: lockfile 없는 소스, 벤더링, 바이너리, 펌웨어에서 측정(도구가 갈리는 입력).
+- 라이선스 정확성: 컴포넌트를 고정하고 라이선스로 비교.
+- 취약점 정확성과 대응: 취약 버전을 고정하고 DB 스냅샷을 고정해 비교.
+
+정답 데이터는 도구가 아니라 사람이 큐레이션한다. 취약점 정답이 완전하지 않은 fixture 는 recall 만 채점한다(precision 은 정답이 완전할 때만).
+
+## 구조
+
+```
+fixtures/   검증 대상 프로젝트(축별 전략으로 구성)
+expected/   정답 데이터 JSON(fixture별, 사람 큐레이션)
+adapters/   도구별 어댑터(공통 출력으로 정규화)
+core/       공통 스키마, 식별자 정규화·매칭, 채점 엔진
+runner/     실행 오케스트레이션 + 리더보드 생성(CLI)
+results/    실행 산출물(원시 출력 + 점수 JSON)
+site/       리더보드 정적 사이트(GitHub Pages)
+docs/       방법론, 거버넌스, 재현 절차
+```
+
+## 실행
+
+```bash
+npm install
+sh scripts/install-tools.sh           # 측정 도구를 tools.lock 의 고정 버전으로 설치(전역 설치와 분리)
+npx tsx runner/cli.ts run [fixture]   # 도구 실행 + 채점 + 리더보드 생성
+npx tsx runner/cli.ts site            # results 에서 사이트만 재생성
+```
+
+도구 버전은 `tools.lock` 이 단일 원천이다. 설치 경로(`~/.local/share/sca-benchmark/tools`, `SCAB_TOOLS_HOME` 으로 변경)가 있으면 러너가 그 `bin` 을 PATH 앞에 두므로, 전역에 다른 버전이 설치돼 있어도 고정 버전으로 측정한다. BomLens 는 `SCAB_BOMLENS_TAG`(예: `1.13.2`)로 이미지 태그를, `SCAB_BOMLENS_SCAN_SH` 로 같은 릴리스의 `scan-sbom.sh` 를 지정한다.
+
+## 재현성
+
+- 재현 가능(Reproducible): 누구나 같은 버전으로 다시 실행해 같은 결과를 얻는다(OSS 도구). 공개 리더보드는 이 등급만 싣는다.
+- 벤더 자체 보고(Self-reported): 벤더가 실행해 제출하고, 독립 재현이 안 되면 명시한다.
+
+## 공개 범위
+
+오픈소스로 공개하며 리더보드도 누구나 접근할 수 있게 게시한다. 공개물에는 누구나 재현할 수 있는 오픈소스 도구의 결과만 싣는다. 라이선스나 계정이 필요한 도구는 벤더 자체 보고 경로로만 게시하고, 그런 도구의 어댑터와 설정은 비공개 오버레이(gitignore)로 분리한다.
+
+투명성: 점수를 만든 원시 출력(raw)을 `results/public/raw/` 로 공개하고 리더보드의 점수 상세에서 바로 연결한다. 실행 기록(`results/public/run-info.json` — 실행 일자, 취약점 DB 스냅샷, 고정 도구 버전 목록)도 함께 게시한다.
+
+## 운영자의 이해관계
+
+현재 운영자는 측정 대상 도구 중 하나인 BomLens(SK텔레콤 공개 프로젝트)의 메인테이너다. 측정 결과가 운영자의 도구에 유리하게 기울지 않도록 다음을 지킨다.
+
+- 채점 축은 특정 도구의 기능 목록이 아니라 공개 표준(CISA, G7 AI SBOM 최소 요소 등)과 이 저장소의 로드맵에서 고른다. 운영자의 도구가 지는 축도 같은 회차에 넣는다.
+- 회차 측정은 각 도구의 공개 릴리스를 그대로 쓴다. 측정 결과를 보고 고친 개선분은 다음 회차에 반영하며, 회차 안에서 한 도구만 다시 재지 않는다.
+- 정답은 도구 출력이 아니라 실제 빌드, 설치 결과로 정하고 각 정답 파일에 도출 절차를 남긴다. 점수를 만든 원시 출력을 모두 공개한다.
+- 정답이나 채점에 대한 이의는 이슈 템플릿으로 누구나 제기할 수 있고, 근거가 재현되면 받아들인다(CONTRIBUTING.md).
+
+## 기여 (도구 등재, fixture, 정답 이의)
+
+자기 도구를 리더보드에 올리려면 [CONTRIBUTING.md](CONTRIBUTING.md)를 보라 — CycloneDX 를 내는 도구는 코드 없이 `adapters/community-tools.json` 한 항목의 PR 로 등재되고, PR 을 열면 CI 가 도구를 실행해 점수를 미리 보여준다. 상용 도구는 자체 보고(grade 3) 경로(`docs/vendor-submission.md`)가 있다. fixture 제안과 정답 이의 제기는 이슈 템플릿(도구 등재 요청, fixture 제안, 정답 이의 제기)을 쓴다.
+
+## 라이선스
+
+[Apache License 2.0](LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.
+
+## 상태
+
+v1 진행 중. 자동 재현 트랙(syft, grype 가동) + cdxgen 등 확장 중. 리더보드 사이트 확장과 공개 이전(`OpenChain-KWG/sca-benchmark`) 예정.

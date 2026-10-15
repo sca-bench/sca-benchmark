@@ -1,0 +1,6 @@
+// SCA 벤치마크 fixture — Android 앱, Gradle, lockfile 없음(dependency locking 미사용).
+// Android Gradle Plugin(AGP)과 AndroidX(AAR) 생태계에서 SCA 도구의 컴포넌트 검출 차이를 측정한다.
+// 정답 기준은 실제 빌드 결과(APK)다. 매니페스트만 읽는 도구와 빌드로 전이를 해석하는 도구가 갈린다.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

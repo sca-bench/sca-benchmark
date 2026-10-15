@@ -1,0 +1,10 @@
+# 줄바꿈 정책. 리눅스 스캐너 컨테이너 안에서 실행되는 파일은 체크아웃 호스트의
+# core.autocrlf 와 무관하게 LF 여야 한다. CRLF 인 gradlew 는 컨테이너 안에서
+# "bad interpreter: /bin/sh^M" 로 실행 실패하고, 그러면 Gradle 빌드가 건너뛰어져
+# cdxgen 이 빈 SBOM 을 조용히 낸다(Windows 에서 gradle fixture 가 컴포넌트 0개로
+# 관측됨). 배경: docs/bomlens-windows-gradle-android-issue.md.
+gradlew      text eol=lf
+*.sh         text eol=lf
+# Windows 전용 런처는 CRLF 유지.
+gradlew.bat  text eol=crlf
+*.bat        text eol=crlf

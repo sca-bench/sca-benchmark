@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.scabench'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.example.scabench'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 두 플레이버로 배포 변형이 갈린다: free 와 paid.
+    // 알파벳순 첫 변형(freeRelease)이 스코프 인지 도구가 기본으로 해석하는 배포 구성이다.
+    flavorDimensions 'tier'
+    productFlavors {
+        free { dimension 'tier' }
+        paid {
+            dimension 'tier'
+            applicationIdSuffix '.paid'
+        }
+    }
+
+    buildTypes {
+        release {
+            // 실제 배포 형태: R8 축소를 켠다. 정답 기준은 free release APK 에 실제 남는 컴포넌트다.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    // 공통(두 플레이버): okhttp, gson. main 소스에서 참조한다.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    // paid 전용: retrofit. paid 소스에서만 참조하며 free 배포 구성에는 들어가지 않는다.
+    // 배포 변형별로 컴포넌트가 갈리는지(스코프 인지)를 검증하는 함정이다.
+    paidImplementation 'com.squareup.retrofit2:retrofit:2.11.0'
+}

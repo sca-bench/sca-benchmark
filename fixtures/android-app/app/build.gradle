@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.scabench'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.example.scabench'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            // 실제 배포 형태: R8 축소를 켠다. 정답 기준은 이 release APK 에 실제 남는 컴포넌트다.
+            // 참조되지 않는 전이 의존은 축소로 잘려나가므로, 선언 그래프보다 좁다.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    // AndroidX AAR — Google Maven, 전이로 다수의 androidx.* 를 끈다.
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    // 순수 JAR(Maven Central) — okhttp 는 okio, kotlin-stdlib 를 전이로 끈다.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+}

@@ -1,0 +1,7 @@
+// SCA 벤치마크 fixture — Android 앱, product flavor(제품 플레이버) 있음.
+// 플레이버가 있으면 배포 런타임 구성 이름이 releaseRuntimeClasspath 가 아니라
+// freeReleaseRuntimeClasspath 처럼 변형별로 바뀐다. 스코프를 인지하는 도구가 그 변형
+// 이름을 올바로 감지하는지, 플레이버 전용 의존성을 다른 변형에 섞지 않는지 측정한다.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

@@ -1,0 +1,19 @@
+# PR 게이트 — 타입체크와 테스트(core 단위, expected 스키마, raw 골든 재채점, 공개/비공개 누수).
+# 전부 커밋된 raw, expected, 결과 JSON 기반이라 결정적이다: 도구 설치, 네트워크, 취약점 DB 불필요.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

@@ -1,0 +1,18 @@
+// SCA 벤치마크 fixture — Gradle, dependency locking 사용(gradle.lockfile 로 전이까지 고정).
+// gradle-nolock 의 lockfile 대조쌍. 같은 의존성(jackson-databind 2.13.0)을 lockfile 유무로만 바꿔
+// lockfile 이 도구를 수렴시키는지(npm 의 node-lock 처럼) 측정한다.
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.0'
+}

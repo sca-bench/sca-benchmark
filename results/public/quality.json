@@ -1,0 +1,3044 @@
+[
+  {
+    "tool": "bomlens",
+    "fixture": "aibom-model-files",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 6,
+    "overall": 0.75
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "aibom-model-files",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 0,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.6875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "android-app",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 48,
+    "overall": 0.75
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "android-app",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.568,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 125,
+    "overall": 0.848
+  },
+  {
+    "tool": "ort",
+    "fixture": "android-app",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.952755905511811,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.9448818897637795,
+      "name": 1,
+      "version": 0.984251968503937,
+      "dependency": 0.984251968503937
+    },
+    "componentCount": 127,
+    "overall": 0.7416338582677166
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "android-app",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "android-app",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "android-flavor",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 9,
+    "overall": 0.75
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "android-flavor",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.7294117647058823,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 85,
+    "overall": 0.8580882352941177
+  },
+  {
+    "tool": "ort",
+    "fixture": "android-flavor",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.9310344827586207,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.9195402298850575,
+      "name": 1,
+      "version": 0.9770114942528736,
+      "dependency": 0.9770114942528736
+    },
+    "componentCount": 87,
+    "overall": 0.7377873563218392
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "android-flavor",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "android-flavor",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "binary-busybox",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.75
+  },
+  {
+    "tool": "syft",
+    "fixture": "binary-busybox",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.5625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "binary-go",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.25,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.703125
+  },
+  {
+    "tool": "syft",
+    "fixture": "binary-go",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.25,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.640625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.75,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.75,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.703125
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "bun-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.6666666666666666,
+      "identifierValid": 0.6666666666666666,
+      "license": 0,
+      "name": 1,
+      "version": 0.6666666666666666,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.5625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "container-image",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.9375,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.9375,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.875
+    },
+    "componentCount": 16,
+    "overall": 0.796875
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "container-image",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.7916666666666666,
+      "hash": 1,
+      "identifier": 0.7916666666666666,
+      "identifierValid": 0.7916666666666666,
+      "license": 0.7916666666666666,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 24,
+    "overall": 0.8854166666666666
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "container-image",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 15,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "container-image",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.9375,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.875
+    },
+    "componentCount": 16,
+    "overall": 0.67578125
+  },
+  {
+    "tool": "trivy",
+    "fixture": "container-image",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.9375,
+      "hash": 0.9375,
+      "identifier": 0.9375,
+      "identifierValid": 0.9375,
+      "license": 0.9375,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 16,
+    "overall": 0.79296875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "firmware-busybox",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0.5,
+      "hash": 0.5,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 2,
+    "overall": 0.6875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "go-mod",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "go-mod",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "go-mod",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.609375
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "go-mod",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "go-mod",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.5,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.640625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "go-mod",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.8,
+      "identifierValid": 0.8,
+      "license": 0.4,
+      "name": 1,
+      "version": 0.6,
+      "dependency": 1
+    },
+    "componentCount": 5,
+    "overall": 0.6
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "go-reach-called-bin",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.3333333333333333,
+      "name": 1,
+      "version": 0.6666666666666666,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.6875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "go-reach-called",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 1,
+    "overall": 0.8125
+  },
+  {
+    "tool": "trivy",
+    "fixture": "go-reach-called",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.6666666666666666,
+      "identifierValid": 0.6666666666666666,
+      "license": 0,
+      "name": 1,
+      "version": 0.3333333333333333,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.5416666666666667
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "go-reach-uncalled-bin",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.3333333333333333,
+      "name": 1,
+      "version": 0.6666666666666666,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.6875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "go-reach-uncalled",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 1,
+    "overall": 0.8125
+  },
+  {
+    "tool": "trivy",
+    "fixture": "go-reach-uncalled",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.6666666666666666,
+      "identifierValid": 0.6666666666666666,
+      "license": 0.3333333333333333,
+      "name": 1,
+      "version": 0.3333333333333333,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.5625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.5,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.78125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.75,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.859375
+  },
+  {
+    "tool": "ort",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.8,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8,
+      "name": 1,
+      "version": 0.8,
+      "dependency": 0.8
+    },
+    "componentCount": 5,
+    "overall": 0.7000000000000001
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 5,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.2,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 5,
+    "overall": 0.575
+  },
+  {
+    "tool": "trivy",
+    "fixture": "gradle-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.8,
+      "identifierValid": 0.8,
+      "license": 0.4,
+      "name": 1,
+      "version": 0.8,
+      "dependency": 1
+    },
+    "componentCount": 5,
+    "overall": 0.6125
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "gradle-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.5,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.78125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "gradle-nolock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.75,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.859375
+  },
+  {
+    "tool": "ort",
+    "fixture": "gradle-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.8,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8,
+      "name": 1,
+      "version": 0.8,
+      "dependency": 0.8
+    },
+    "componentCount": 5,
+    "overall": 0.7000000000000001
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "gradle-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "gradle-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "image-debian-backport",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.8571428571428571,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8571428571428571,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.2857142857142857
+    },
+    "componentCount": 7,
+    "overall": 0.7500000000000001
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "image-debian-backport",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 1,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 8,
+    "overall": 0.8125
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "image-debian-backport",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 6,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "image-debian-backport",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8571428571428571,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.2857142857142857
+    },
+    "componentCount": 7,
+    "overall": 0.6339285714285715
+  },
+  {
+    "tool": "trivy",
+    "fixture": "image-debian-backport",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.8571428571428571,
+      "hash": 0,
+      "identifier": 0.8571428571428571,
+      "identifierValid": 0.8571428571428571,
+      "license": 0.8571428571428571,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 7,
+    "overall": 0.7142857142857142
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "image-log4shell",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.6875
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "image-log4shell",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.8125
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "image-log4shell",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "image-log4shell",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "image-log4shell",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 1,
+    "overall": 0.75
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "java-maven",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 13,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "java-maven",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 22,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "java-maven",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.9565217391304348,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.9565217391304348,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.9565217391304348
+    },
+    "componentCount": 23,
+    "overall": 0.7418478260869565
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "java-maven",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 6,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "java-maven",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 7,
+    "overall": 0.625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "java-maven",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.9333333333333333,
+      "identifierValid": 0.9333333333333333,
+      "license": 0.8666666666666667,
+      "name": 1,
+      "version": 0.9333333333333333,
+      "dependency": 1
+    },
+    "componentCount": 15,
+    "overall": 0.6666666666666667
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "node-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "node-lock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "node-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.75,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.71875
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "node-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "node-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.6875
+  },
+  {
+    "tool": "trivy",
+    "fixture": "node-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.75,
+      "identifierValid": 0.75,
+      "license": 0.75,
+      "name": 1,
+      "version": 0.75,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "npm-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "npm-nolock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.5,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 0.5,
+      "dependency": 0.5
+    },
+    "componentCount": 6,
+    "overall": 0.78125
+  },
+  {
+    "tool": "ort",
+    "fixture": "npm-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.75,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.71875
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "npm-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.4375
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 5,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.625,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.625,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.625
+    },
+    "componentCount": 8,
+    "overall": 0.6796875
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 8,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.5714285714285714,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 7,
+    "overall": 0.6607142857142857
+  },
+  {
+    "tool": "trivy",
+    "fixture": "npm-nonshipped",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.5714285714285714,
+      "identifierValid": 0.5714285714285714,
+      "license": 0.5714285714285714,
+      "name": 1,
+      "version": 0.5714285714285714,
+      "dependency": 1
+    },
+    "componentCount": 7,
+    "overall": 0.5803571428571428
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 1,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 1,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.5,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.5,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.5
+    },
+    "componentCount": 2,
+    "overall": 0.65625
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 2,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "npm-vuln-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.5,
+      "identifierValid": 0.5,
+      "license": 0,
+      "name": 1,
+      "version": 0.5,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.53125
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "php-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 1,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.8125
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.5714285714285714,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.5714285714285714,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.7142857142857143
+    },
+    "componentCount": 7,
+    "overall": 0.6785714285714285
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 7,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.5
+    },
+    "componentCount": 4,
+    "overall": 0.59375
+  },
+  {
+    "tool": "trivy",
+    "fixture": "pnpm-workspace",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.75,
+      "identifierValid": 0.75,
+      "license": 0,
+      "name": 1,
+      "version": 0.75,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.578125
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.6363636363636364,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 11,
+    "overall": 0.8522727272727273
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 11,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.9166666666666666,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8333333333333334,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.9166666666666666
+    },
+    "componentCount": 12,
+    "overall": 0.7291666666666666
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.5625
+  },
+  {
+    "tool": "trivy",
+    "fixture": "py-pinned",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.8,
+      "identifierValid": 0.8,
+      "license": 0,
+      "name": 1,
+      "version": 0.8,
+      "dependency": 1
+    },
+    "componentCount": 5,
+    "overall": 0.5875
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "py-range",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0.5,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 12,
+    "overall": 0.84375
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "py-range",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 16,
+    "overall": 0.859375
+  },
+  {
+    "tool": "ort",
+    "fixture": "py-range",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.9230769230769231,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.7692307692307693,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.9230769230769231
+    },
+    "componentCount": 13,
+    "overall": 0.7259615384615385
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "py-range",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "ruby-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 1,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "ruby-nolock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.8,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.8,
+      "name": 1,
+      "version": 0.8,
+      "dependency": 0.8
+    },
+    "componentCount": 5,
+    "overall": 0.7000000000000001
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "rust-cargo",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 7,
+    "overall": 0.8125
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "rust-cargo",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.5
+    },
+    "componentCount": 2,
+    "overall": 0.71875
+  },
+  {
+    "tool": "ort",
+    "fixture": "rust-cargo",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0.875,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0.875,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.875
+    },
+    "componentCount": 8,
+    "overall": 0.7265625
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 1,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 2,
+    "overall": 0.875
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": true,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": true,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 1,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 1,
+      "name": 1,
+      "version": 1,
+      "dependency": 1
+    },
+    "componentCount": 3,
+    "overall": 0.875
+  },
+  {
+    "tool": "ort",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 1,
+    "overall": 0.5625
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": false,
+      "sbomVersion": false
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0
+    },
+    "componentCount": 4,
+    "overall": 0.4375
+  },
+  {
+    "tool": "syft",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 1,
+      "identifierValid": 1,
+      "license": 0,
+      "name": 1,
+      "version": 1,
+      "dependency": 0.75
+    },
+    "componentCount": 4,
+    "overall": 0.609375
+  },
+  {
+    "tool": "trivy",
+    "fixture": "uv-lock",
+    "meta": {
+      "author": false,
+      "authorSignature": false,
+      "dataFormat": true,
+      "generationContext": false,
+      "timestamp": true,
+      "toolName": true,
+      "toolVersion": true,
+      "sbomVersion": true
+    },
+    "component": {
+      "producer": 0,
+      "hash": 0,
+      "identifier": 0.75,
+      "identifierValid": 0.75,
+      "license": 0,
+      "name": 1,
+      "version": 0.75,
+      "dependency": 1
+    },
+    "componentCount": 4,
+    "overall": 0.578125
+  }
+]

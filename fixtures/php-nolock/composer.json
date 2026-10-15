@@ -1,0 +1,12 @@
+{
+    "name": "scab/php-nolock",
+    "description": "lockfile 없는 Composer 프로젝트",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "monolog/monolog": "3.5.0"
+    },
+    "require-dev": {
+        "symfony/polyfill-ctype": "v1.28.0"
+    }
+}

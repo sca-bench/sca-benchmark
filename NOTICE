@@ -1,0 +1,33 @@
+SCA Benchmark
+Copyright 2026 Haksung Jang and SCA Benchmark contributors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The fixtures directory contains third-party software that is used only as
+benchmark input. These files are not covered by the project license. Each one
+keeps its own license, listed below. License texts are in third_party/licenses/.
+
+BusyBox 1.35.0 (GPL-2.0-only)
+  Files:   fixtures/binary-busybox/busybox
+           fixtures/firmware-busybox/rootfs.squashfs (contains the same binary)
+  Origin:  official static build,
+           https://busybox.net/downloads/binaries/1.35.0-x86_64-linux-musl/busybox
+  Source:  third_party/sources/busybox-1.35.0.tar.bz2 (complete corresponding
+           source, from https://busybox.net/downloads/busybox-1.35.0.tar.bz2,
+           SHA256 faeeb244c35a348a334f4a59e44626ee870fb07b6884d68c10ae8bc19f83a694)
+  License: third_party/licenses/BusyBox-GPL-2.0-only.txt
+
+Go executables built from the source in their fixture directories with Go 1.25.5
+  fixtures/binary-go/app
+    github.com/spf13/cobra v1.8.0      Apache-2.0    spf13-cobra-Apache-2.0.txt
+    github.com/spf13/pflag v1.0.5      BSD-3-Clause  spf13-pflag-BSD-3-Clause.txt
+    Go standard library               BSD-3-Clause  Go-BSD-3-Clause.txt
+  fixtures/go-reach-called-bin/app, fixtures/go-reach-uncalled-bin/app
+    golang.org/x/text v0.3.7           BSD-3-Clause  golang.org-x-text-BSD-3-Clause.txt
+    Go standard library               BSD-3-Clause  Go-BSD-3-Clause.txt
+
+Gradle Wrapper (Apache-2.0)
+  Files:   fixtures/*/gradle/wrapper/gradle-wrapper.jar, fixtures/*/gradlew,
+           fixtures/*/gradlew.bat
+  Origin:  Gradle, https://gradle.org
+  License: Apache-2.0 (same text as LICENSE)

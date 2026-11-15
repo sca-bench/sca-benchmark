@@ -96,17 +96,28 @@ function excludeRoots(exp: Expected, comps: ToolOutput["components"]): ToolOutpu
 
 export function scoreComponents(exp: Expected, out: ToolOutput): Score {
   // 바이너리·펌웨어(firmware 카테고리)는 name@version 매칭으로 도구별 purl type 차이를 흡수한다.
-  const m = hybridComponentMatch(exp.components, excludeRoots(exp, out.components), exp.category === "firmware");
+  const comps = excludeRoots(exp, out.components);
+  const m = hybridComponentMatch(exp.components, comps, exp.category === "firmware");
+  // scope 오표시: 정답(배포물 구성)에서 찾은 구성요소(TP)에 도구가 scope: optional 을 붙인 수.
+  // 매칭과 별개로 센다(optional 도 검출로 인정한다). excluded 는 파싱에서 빠져 미탐(FN)으로 이미 드러난다.
+  const optionalNames = new Set(comps.filter((c) => c.optional).map((c) => componentKey(c.purl, { ignoreVersion: true })).filter((k): k is string => !!k));
+  const scopeMislabeled = m.truePositives.filter((p) => {
+    const k = componentKey(p, { ignoreVersion: true });
+    return k !== null && optionalNames.has(k);
+  });
+  // 해당 건이 있을 때만 지표와 목록을 붙인다(없으면 0 으로 읽는다. 기존 점수 형식을 바꾸지 않는다).
+  const withScope = (d: MatchResult): Score["detail"] => (scopeMislabeled.length ? { ...d, scopeMislabeled } : d);
+  const scopeMetric: Record<string, number> = scopeMislabeled.length ? { scopeMislabeled: scopeMislabeled.length } : {};
   // 정답이 전이까지 완전할 때만 precision/F1 을 채점한다. 직접만 담은 fixture 에서는
   // 전이를 찾는 도구가 과탐으로 불리해지므로 recall 만 본다(과탐 목록도 비운다).
   if (exp.componentsComplete) {
     const metrics = prf(m.truePositives.length, m.falsePositives.length, m.falseNegatives.length);
-    return mkScore(out, "component", metrics, m);
+    return mkScore(out, "component", { ...metrics, ...scopeMetric }, withScope(m));
   }
   const recall = m.truePositives.length + m.falseNegatives.length === 0
     ? 1
     : round(m.truePositives.length / (m.truePositives.length + m.falseNegatives.length));
-  return mkScore(out, "component", { recall }, { ...m, falsePositives: [] });
+  return mkScore(out, "component", { recall, ...scopeMetric }, withScope({ ...m, falsePositives: [] }));
 }
 
 export function scoreLicenses(exp: Expected, out: ToolOutput): Score {

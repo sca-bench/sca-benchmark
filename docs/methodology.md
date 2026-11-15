@@ -18,6 +18,8 @@
 
 CycloneDX 의 `scope: excluded` 는 도구가 그 컴포넌트를 배포물에 들어가지 않는다(테스트, 빌드 전용)고 명시한 것이다. 정답 기준이 배포물 구성이므로 모든 도구에서 이 항목을 채점에서 뺀다. `scope: optional` 은 도구마다 쓰는 뜻이 달라(cdxgen 은 Android 런타임 의존성에도 붙인다) 그대로 센다. BomLens 는 내부 cdxgen 의 scope 표시(required, optional, excluded)를 써서 결과를 후처리하므로, 같은 엔진을 쓰는 cdxgen 과의 차이 중 일부는 이 후처리에서 나온다.
 
+다만 CycloneDX 명세에서 `optional` 은 런타임에 필요 없는 구성요소라는 뜻이라, 실제로 배포물에 들어가는 구성요소에 이 표시가 붙으면 `optional` 을 거르는 소비자(라이선스 고지, 취약점 게이트)가 실제 의존성을 놓친다. 그래서 검출은 인정하되, 정답에서 찾은 구성요소(TP) 중 도구가 `optional` 로 표시한 수를 컴포넌트 축의 `scopeMislabeled` 로 따로 센다(해당 건이 있을 때만 점수에 붙고, 없으면 0 으로 읽는다). 정답 밖 구성요소의 `optional` 은 세지 않는다. 실제 구성요소를 `excluded` 로 표시한 경우는 채점에서 빠져 이미 미탐으로 드러나므로 이 지표에 넣지 않는다. 2026-11 회차에는 cdxgen 만 해당 건이 있다(go-mod, go-vuln-subpackage 의 Go `// indirect` 모듈, android-app). 2026-10 회차에는 BomLens 도 android-app, android-flavor 에서 해당 건이 있었다.
+
 ## 왜 출처를 따로 적는가
 
 취약점 매칭과 대응(고칠 버전)은 도구가 자체 엔진으로 하기도 하고, 다른 도구를 백엔드로 불러 쓰기도 한다. 출처가 같은 두 도구의 점수가 같다면 그것은 "독립적으로 같은 결론에 도달"한 것이 아니라 "같은 엔진을 두 번 센 것"에 가깝다. 리더보드를 볼 때 이 차이를 알아야 한다.
@@ -113,6 +115,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 | 1 | 2026-06-30 | 최초 동결. OSV 는 npm, PyPI, Maven 만 적재(당시 fixture 생태계) |
 | 2 | 2026-07-03 | OSV 에 이미지 fixture 생태계(Debian, Alpine) 포함(refresh 개선). dependency-check 는 NVD API 갱신 실패(무키 접근 제한)로 마지막 성공 갱신본(2026-06-28)을 사용 — 이 과정에서 1회차 dc 동결분이 애초에 불완전했음이 드러나 교정(회차 검증의 가치). vulnComplete 3종 재검증 결과 정답 변화 없음. 배포판 식별자 환원(DEBIAN-CVE-*, DSA upstream) 도입. 개선 과제: NVD API 키 확보, refresh 에 동결 직후 표본 검증 추가 |
 | 3 | 2026-10-14 | 측정 도구를 tools.lock 고정 버전으로 교체(도구 버전 고정 절 참고). grype DB 빌드 2026-10-13, trivy DB 2026-10-13. dependency-check 는 NVD API 키가 없어 2회차 데이터(마지막 성공 갱신 2026-06-28)를 `SCAB_VULN_DB_REUSE_DC` 로 재사용 — 이 도구만 DB 시점이 약 3.5개월 이르다. vulnComplete 3종 재검증: image-debian-backport 에 Debian 보안 추적기로 확인한 CVE 23건 추가(42건에서 65건), npm-vuln-pinned 와 image-log4shell 은 정답 변화 없음 |
+| 4 | 2026-11-14 | 도구 버전 규칙을 동결일 기준 최신 정식판으로 바꿨다. grype DB 빌드 2026-11-13, trivy DB 2026-11-14. dependency-check 는 NVD API 키로 같은 날 데이터를 받았다(재사용 없음). 사내 프록시가 osv-scanner 의 DB 다운로드를 끊어 OSV 생태계 파일을 직접 받아 넣었고, dependency-check 의 NPM Audit API 응답도 끊겨 npm-vuln-pinned 의 그 칸은 오류로 남겼다. vulnComplete 재검증: npm-vuln-pinned 에서 CVE-2026-2950 을 뺐고(권고 수정으로 lodash 영향 범위가 4.17.23 이상으로 좁아짐), image-debian-backport 에 4건을 보탰다(65건에서 69건). OpenSSL 3.5 이상 전용 4건은 미적용으로 과탐 사유에 적었다. image-log4shell 은 변화 없음. 새 fixture go-vuln-subpackage 는 이 스냅샷으로 정답을 만들었다 |
 
 ### 한계
 
@@ -124,9 +127,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 
 측정 회차마다 도구 버전을 `tools.lock` 에 고정하고 `scripts/install-tools.sh` 로 전역 설치와 분리된 경로에 설치한다. 실행 기록(`run-info.json` 의 `toolsLock`)에 그 목록을, 각 결과(`outputs.json` 의 `toolVersion`)에 실제로 실행된 버전을 남긴다. 둘이 다르면 고정 경로가 적용되지 않은 것이다.
 
-버전 선정 규칙은 "DB 동결일 기준으로 출시 14일이 지난 정식 릴리스 중 가장 최신판"이다. 보안 도구 자체가 공급망 공격을 받은 사례가 있어(2026년 3월 trivy 악성 릴리스), 출시 직후 버전은 측정에 쓰지 않는다. 그 결과 리더보드는 도구의 최신판보다 2~4주 늦은 버전을 반영할 수 있다.
-
-2026-10 회차는 예외다. BomLens 만 최신판으로 다시 잰 불균형이 생겨, 2026-10-15 기준 최신 정식판으로 버전이 바뀐 도구를 모두 다시 쟀다(취약점 DB 스냅샷은 그대로). 출시 직후 버전을 쓴 만큼 각 판의 보안 권고를 확인하고 설치했다.
+버전 선정 규칙은 "DB 동결일 기준 최신 정식 릴리스"다(2026-11 회차부터). 2026-10 회차까지는 공급망 사고 직후 버전을 피하려고 "출시 14일이 지난 정식 릴리스 중 최신판"을 썼으나(2026년 3월 trivy 악성 릴리스 사례), 리더보드가 도구의 최신판보다 2~4주 늦어지는 문제가 있어 그만뒀다. 대신 설치할 때 각 판의 보안 권고를 확인하고, 배포처가 체크섬을 함께 내면 검증한다. 2026-10 회차는 14일 규칙의 예외로 2026-10-15 기준 최신 정식판을 썼다.
 
 BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭하며 그 DB 는 벤치마크의 동결 스냅샷을 쓰지 않는다(이미지 실행 시점의 DB). 측정일을 동결일과 가깝게 두어 차이를 줄인다.
 

@@ -1,0 +1,2 @@
+// SCA 벤치마크 fixture: Gradle 6.9.4 wrapper 를 쓰는 Java 프로젝트. 툴체인 선언과 lockfile 없음.
+rootProject.name = 'legacy-wrapper-demo'

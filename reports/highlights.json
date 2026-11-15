@@ -1,10 +1,10 @@
 {
-  "round": "2026-10",
+  "round": "2026-11",
   "items": [
-    "의존성 컴포넌트는 BomLens 가 8개 생태계 모두에서 1위이거나 공동 1위다. 2위는 생태계마다 다르다: Java 는 cdxgen 0.83, Node.js 는 ORT 0.84, Python 은 cdxgen 과 osv-scanner 0.93. lockfile 없는 PHP 는 BomLens 만, Ruby 는 BomLens 와 ORT 가 찾았다(cdxgen 은 호스트에 composer 와 최신 Ruby 가 없어 해석하지 못했다).",
-    "도달성(신설): 호출되지 않는 취약점을 거른 도구는 osv-scanner(소스), BomLens(소스와 바이너리), grype(바이너리 일부)다.",
-    "AI 모델 파일(신설): pickle 계열 위험 직렬화를 표시한 도구는 BomLens 하나다.",
-    "전 도구를 2026-10-15 기준 최신 정식판으로 측정했다(취약점 DB 스냅샷은 2026-10-14). 채점 규칙도 바꿨다: 라이선스는 찾은 컴포넌트만 대조하고, CycloneDX scope: excluded 와 type: file 항목은 컴포넌트로 세지 않는다.",
-    "2026-07 대비: cdxgen 의 Python 간접 의존성 해석이 좋아졌다(0.53 → 1.00). 이미지와 Gradle 계열은 채점 규칙이 바뀌어 직접 비교할 수 없다."
+    "의존성 컴포넌트는 BomLens 가 0.96 으로 가장 높고, cdxgen 0.76, ORT 0.70 이 뒤를 잇는다. 이번 회차에 보탠 Maven, Gradle fixture 6종에서 BomLens 는 5종이 1.00, 옛 Gradle Wrapper 가 0.95 다.",
+    "옛 Gradle Wrapper(Gradle 6.9.4)는 Gradle 이 요구하는 JDK 로 다시 실행하는 BomLens 만 해석했고, 다른 도구는 모두 0 이다.",
+    "cdxgen 13.7.0 은 Android 와 Gradle 해석이 좋아졌고, 호스트에 composer 와 최신 Ruby 를 갖춰 PHP, Ruby 도 찾았다(지난 회차 fixture 평균 0.70 에서 0.85).",
+    "도구는 2026-11-14 기준 최신 정식판(BomLens 1.15.0), 취약점 DB 는 2026-11-14 스냅샷으로 측정했다. dependency-check 도 이번 회차부터 같은 날 받은 NVD 데이터를 쓴다.",
+    "도달성, AI 모델 파일, 이미지와 바이너리 결과는 지난 회차와 같다."
   ]
 }

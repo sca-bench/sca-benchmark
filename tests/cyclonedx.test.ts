@@ -23,6 +23,8 @@ test("parseCycloneDX: scope excluded 는 배포물에 없다는 도구의 판단
     ],
   });
   assert.deepEqual(r.components.map((c) => c.name), ["junit", "b"]);
+  // optional 표시는 scope 오표시 채점에 쓰려고 남긴다.
+  assert.deepEqual(r.components.map((c) => c.optional ?? false), [true, false]);
 });
 
 test("parseCycloneDX: type file 항목은 purl 이 있어도 컴포넌트에서 뺀다", () => {

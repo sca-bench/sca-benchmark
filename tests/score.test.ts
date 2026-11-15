@@ -44,6 +44,31 @@ test("scoreComponents: 직접이라도 정답에 버전이 없으면 이름만 �
   assert.equal(s.metrics.f1, 1);
 });
 
+test("scoreComponents: 정답에 있는 구성요소에 붙은 scope: optional 을 scope 오표시로 센다(검출은 인정)", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    components: [
+      { purl: "pkg:golang/github.com/spf13/cobra@v1.8.0", version: "v1.8.0", licenses: [], scope: "direct" },
+      { purl: "pkg:golang/github.com/spf13/pflag", version: "", licenses: [], scope: "transitive" },
+    ],
+  });
+  // pflag 는 실제로 링크되는데 optional 로 표시했다. 정답 밖 구성요소의 optional 은 세지 않는다.
+  const out = mkOut({
+    components: [
+      comp("pkg:golang/github.com/spf13/cobra@v1.8.0"),
+      { ...comp("pkg:golang/github.com/spf13/pflag@v1.0.5"), optional: true },
+      { ...comp("pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0"), optional: true },
+    ],
+  });
+  const s = scoreComponents(exp, out);
+  assert.equal(s.metrics.recall, 1);
+  assert.equal(s.metrics.scopeMislabeled, 1);
+  assert.deepEqual(s.detail.scopeMislabeled, ["pkg:golang/github.com/spf13/pflag"]);
+  // optional 표시가 없으면 지표를 붙이지 않는다(0 으로 읽는다).
+  const clean = scoreComponents(exp, mkOut({ components: [comp("pkg:golang/github.com/spf13/cobra@v1.8.0"), comp("pkg:golang/github.com/spf13/pflag@v1.0.5")] }));
+  assert.equal(clean.metrics.scopeMislabeled, undefined);
+});
+
 test("scoreComponents: componentsComplete=false 면 recall 만 채점하고 과탐 목록을 비운다", () => {
   const exp = mkExpected({
     componentsComplete: false,

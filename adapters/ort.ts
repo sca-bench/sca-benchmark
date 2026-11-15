@@ -44,6 +44,17 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   return base;
 }
 
+/** ORT 가 이슈 때문에 종료 코드 2 로 끝났는가(실행 자체의 실패와 구분한다). */
+export function isOrtIssueExit(e: unknown): boolean {
+  return (e as { code?: unknown }).code === 2;
+}
+
+/** 오류 문구에서 JVM 경고 줄을 빼고 마지막 줄들을 남긴다(경고만 남으면 원인이 보이지 않는다). */
+export function ortErrorMessage(e: unknown): string {
+  const lines = (e as Error).message.split("\n").map((l) => l.trim()).filter((l) => l && !/^WARNING:/.test(l));
+  return lines.slice(-3).join(" ").slice(0, 200);
+}
+
 export const ortAdapter: Adapter = {
   tool: "ort",
   grade: 1,
@@ -89,7 +100,13 @@ export const ortAdapter: Adapter = {
       // allowDynamicVersions: lockfile 이 없는 입력(npm-nolock 등)에서 ORT 는 기본적으로 해석을 거부한다.
       // 이를 켜야 빌드 도구로 전이까지 해석한다(cdxgen/bomlens 가 nolock 을 해석하는 것과 같은 조건).
       // lockfile 이 있으면 버전이 이미 고정돼 이 옵션은 결과에 영향을 주지 않는다.
-      await run(ORT_BIN, ["-P", "ort.analyzer.allowDynamicVersions=true", ...(GRADLE_JAVA_HOME ? ["-P", `ort.analyzer.packageManagers.GradleInspector.options.javaHome=${GRADLE_JAVA_HOME}`] : []), "analyze", "-i", src, "-o", out, "-f", "JSON"], { env, cwd: work, timeoutMs: 20 * 60 * 1000 });
+      try {
+        await run(ORT_BIN, ["-P", "ort.analyzer.allowDynamicVersions=true", ...(GRADLE_JAVA_HOME ? ["-P", `ort.analyzer.packageManagers.GradleInspector.options.javaHome=${GRADLE_JAVA_HOME}`] : []), "analyze", "-i", src, "-o", out, "-f", "JSON"], { env, cwd: work, timeoutMs: 20 * 60 * 1000 });
+      } catch (e) {
+        // 종료 코드 2 는 해석하지 못한 의존성 같은 이슈가 기준 심각도를 넘었다는 뜻이고, 결과 파일은 정상으로 쓴다.
+        // 그 결과가 도구의 실제 출력이므로 채점한다(일부 의존성을 놓친 것은 미탐으로 드러난다).
+        if (!(isOrtIssueExit(e) && existsSync(path.join(out, "analyzer-result.json")))) throw e;
+      }
       // report: analyzer 결과를 CycloneDX 로 표현 → report/bom.cyclonedx.json
       await run(ORT_BIN, ["report", "-i", path.join(out, "analyzer-result.json"), "-o", rep, "-f", "CycloneDX"], { env, cwd: work, timeoutMs: 10 * 60 * 1000 });
       base.durationMs = Date.now() - started;
@@ -99,7 +116,7 @@ export const ortAdapter: Adapter = {
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
     } catch (e) {
-      base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+      base.error = ortErrorMessage(e);
     } finally {
       await rm(work, { recursive: true, force: true });
     }

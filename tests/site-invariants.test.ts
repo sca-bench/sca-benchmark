@@ -8,7 +8,7 @@ import path from "node:path";
 import os from "node:os";
 import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
-import { buildSite, measured, overviewCell, inputUnsupported, COL_REACH_KEPT, COL_REACH_FILTER, type OutputRow } from "../runner/site.js";
+import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, COL_REACH_KEPT, COL_REACH_FILTER, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
 import type { Score, Expected } from "../core/schema.js";
 import { validateExpected } from "../core/validate.js";
@@ -116,7 +116,9 @@ test("개요 값: 실행 대상이 아니거나 정답이 없는 칸은 평균�
   for (const col of [COL_REACH_KEPT, COL_REACH_FILTER]) {
     for (const tool of new Set(scores.filter((s) => s.axis === "reachability").map((s) => s.tool))) {
       const vals = reach.map((e) => overviewCell(tool, e, col, { scores, outputs })).filter((v): v is number => typeof v === "number");
-      const direct = scores.filter((s) => s.tool === tool && s.axis === "reachability").map((s) => col.get(s.metrics)).filter((v): v is number => v !== undefined);
+      // 개요는 분류별로 묶는다. 다른 분류의 fixture 가 도달성 축을 함께 재도(예: go-vuln-subpackage) 그 점수는 이 평균에 들지 않는다.
+      const reachNames = new Set(reach.map((e) => e.fixture));
+      const direct = scores.filter((s) => s.tool === tool && s.axis === "reachability" && reachNames.has(s.fixture)).map((s) => col.get(s.metrics)).filter((v): v is number => v !== undefined);
       assert.equal(vals.length, direct.length, `${tool} ${col.h}: 평균에 든 칸 수가 정답이 있는 fixture 수와 다르다`);
       if (vals.length) {
         const avg = (xs: number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -127,4 +129,11 @@ test("개요 값: 실행 대상이 아니거나 정답이 없는 칸은 평균�
   // 실행 대상이 아닌 도구(fixture tools 밖)는 미지원이다.
   const notListed = reach.find((e) => e.tools && !e.tools.includes("cdxgen") && e.vulnerabilities.some((v) => v.reachability === "affected"));
   if (notListed) assert.equal(overviewCell("cdxgen", notListed, COL_REACH_KEPT, { scores, outputs }), "unsupported");
+});
+
+test("생태계 분류: 의존성 fixture 는 모두 생태계 표에 들어 있다(빠지면 리더보드에서 기타로 묶인다)", () => {
+  for (const f of readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"))) {
+    const e = validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), f);
+    if (e.category === "dependency") assert.notEqual(ecoOf(e.fixture), "기타", `${e.fixture} 가 FIXTURE_ECO 에 없다`);
+  }
 });

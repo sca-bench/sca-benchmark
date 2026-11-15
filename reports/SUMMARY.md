@@ -1,49 +1,53 @@
-# SCA Benchmark 결과 요약 (공개, 2026-10 회차)
+# SCA Benchmark 결과 요약 (공개, 2026-11 회차)
 
 OpenChain Korea Work Group SCA Benchmark 공개 트랙(오픈소스 도구, 누구나 재현 가능)의 결과 요약이다. 점수는 `results/public` 의 JSON 에서 나오고, 리더보드는 `site/index.html` 이다. 표의 값은 카테고리 안 fixture 평균이다.
 
 ## 회차 정보
 
-- 측정일 2026-10-15(버전이 바뀌지 않은 OSV-SCALIBR, dependency-check, ScanCode Toolkit 은 2026-10-14 측정), 취약점 DB 스냅샷 2026-10-14(dependency-check 만 2026-06-28 데이터 재사용, NVD API 키 없음).
-- 측정 환경: macOS arm64, Colima(Docker). arm64 이미지가 없는 도구는 에뮬레이션으로 돈다.
-- 도구 버전(`tools.lock`, 2026-10-15 기준 최신 정식판): syft 1.54.1, grype 0.120.1, trivy 0.76.0, osv-scanner 2.7.0, osv-scalibr 0.5.3, cdxgen 13.4.0, ORT 96.0.0, dependency-check 13.0.0, ScanCode Toolkit 32.5.0, BomLens 1.13.4.
-- 버전 규칙: 기본 규칙은 "동결일 기준 출시 14일 이상 지난 최신판"이다. 이번 회차는 BomLens 만 최신판으로 다시 잰 불균형을 없애려고, 예외로 전 도구를 최신 정식판으로 다시 측정했다.
-- 채점 규칙(이번 회차부터): 라이선스 일치율은 도구가 찾은 컴포넌트만 대조한다. CycloneDX `scope: excluded` 와 `type: file` 항목은 컴포넌트로 세지 않는다. 자세한 근거는 docs/methodology.md.
-- fixture 31종: 의존성 18, 이미지 3, 바이너리와 펌웨어 3, 파일 라이선스 2, 도달성 4, AI 모델 파일 1.
+- 측정일 2026-11-14(BomLens 는 1.15.0 출시를 기다려 2026-11-15 측정), 취약점 DB 스냅샷 2026-11-14. dependency-check 도 이번 회차부터 NVD API 키로 같은 날 받은 데이터를 쓴다(지난 회차까지는 2026-06-28 데이터 재사용).
+- 측정 환경: macOS arm64, Colima(Docker). arm64 이미지가 없는 도구는 에뮬레이션으로 돈다. 호스트에 composer 2.11.2, Ruby 4.0.9, PHP, Java 25 를 새로 갖췄다.
+- 도구 버전(`tools.lock`, 동결일 기준 최신 정식판): syft 1.57.1, grype 0.121.3, trivy 0.76.2, osv-scanner 2.7.1, osv-scalibr 0.5.3, cdxgen 13.7.0, ORT 99.0.0, dependency-check 13.0.0, ScanCode Toolkit 32.5.0, BomLens 1.15.0.
+- 버전 규칙(이번 회차부터): 출시 14일 규칙을 없애고 DB 동결일 기준 최신 정식판을 쓴다. 자세한 근거는 docs/methodology.md.
+- fixture 38종: 의존성 25, 이미지 3, 바이너리와 펌웨어 3, 파일 라이선스 2, 도달성 4, AI 모델 파일 1. 이번 회차에 의존성 fixture 7종을 보탰다(Maven 2, Gradle 4, Go 1).
 
-## 의존성 (18종)
+## 의존성 (25종)
 
 | 도구 | 컴포넌트 | 라이선스 | 취약점 재현 | 대응 |
 |---|---|---|---|---|
-| BomLens | 0.95 | 1.00 | 1.00 | 1.00 |
-| ORT | 0.74 | 0.92 | — | — |
-| cdxgen | 0.70 | 1.00 | — | — |
-| osv-scanner | 0.54 | — | 0.71 | 0.71 |
-| trivy | 0.49 | 0.40 | 0.71 | 0.71 |
-| OSV-SCALIBR | 0.46 | — | — | — |
-| syft | 0.43 | 0.30 | — | — |
-| dependency-check | 0.25 | — | 0.43 | 0 |
-| grype | 0.18 | — | 0.71 | 0.71 |
+| BomLens | 0.96 | 1.00 | 1.00 | 1.00 |
+| cdxgen | 0.76 | 1.00 | - | - |
+| ORT | 0.70 | 0.89 | - | - |
+| osv-scanner | 0.48 | - | 0.75 | 0.75 |
+| trivy | 0.47 | 0.54 | 0.75 | 0.75 |
+| OSV-SCALIBR | 0.39 | - | - | - |
+| syft | 0.36 | 0.31 | - | - |
+| dependency-check | 0.19 | - | 0.40 | 0 |
+| grype | 0.16 | - | 0.75 | 0.75 |
 
-컴포넌트는 F1(정답이 직접 의존성만 담으면 재현율)이다. 라이선스는 도구가 찾은 컴포넌트 중 정답 라이선스와 맞는 비율이다(찾지 못한 컴포넌트는 컴포넌트 열에서 감점한다). 취약점 매처(grype, dependency-check)의 컴포넌트 값은 취약한 패키지만 내는 출력 특성을 반영한다.
+컴포넌트는 F1(정답이 직접 의존성만 담으면 재현율)이다. 라이선스는 도구가 찾은 컴포넌트 중 정답 라이선스와 맞는 비율이다(찾지 못한 컴포넌트는 컴포넌트 열에서 감점한다). 취약점 매처(grype, dependency-check)의 컴포넌트 값은 취약한 패키지만 내는 출력 특성을 반영한다. 새 fixture 7종이 대부분 Java 라 지난 회차(18종) 평균과 직접 비교하지 않는다.
 
-이번 회차에 추가한 의존성 fixture 6종에서 도구가 갈렸다.
+이번 회차에 추가한 fixture 에서 도구가 갈렸다.
 
-- 배포되지 않는 매니페스트(npm-nonshipped): BomLens 가 개발 의존성과 examples/, test/ 아래 하위 패키지의 의존성을 모두 빼 1.00. osv-scanner 는 하위 패키지는 빼고 개발 의존성은 남겨 0.80, syft 와 trivy 는 반대로 개발 의존성만 빼 0.67, cdxgen, ORT, OSV-SCALIBR 은 모두 담아 0.57.
-- 새 lockfile(bun.lock, pnpm-lock.yaml v9, uv.lock): trivy 가 셋 모두에서 개발 의존성을 정확히 뺐다(1.00). 다른 도구는 형식에 따라 개발 의존성을 포함했다(예: uv.lock 의 dev 그룹은 trivy 만 뺐고, ORT 는 uv.lock 을 읽지 못했다).
-- lockfile 없는 PHP, Ruby: 컨테이너에서 해석하는 BomLens 가 둘 다 찾았고, ORT 는 Ruby 만 찾았다. cdxgen 과 ORT 는 호스트에 composer, 최신 bundler 가 있어야 해석하는데 측정 환경에 없었다.
+- Maven 범위 혼합(maven-scope-mix, compile, optional, provided, system, test 범위를 섞은 war): trivy 와 BomLens 가 1.00. dependency-check 0.80, cdxgen 0.53, ORT 0.50 이고, 나머지는 war 에 들어가지 않는 범위의 의존성을 담거나 전이 의존성을 놓쳤다.
+- 같은 의존성을 두 번 선언한 POM(maven-duplicate-dependency, Maven 3.10 은 이 POM 을 거부한다): trivy 와 BomLens 가 1.00, ORT 와 osv-scanner 가 0.86. cdxgen 과 syft 는 전이 의존성을 해석하지 못하고, test 범위인 junit 을 두 버전 모두 냈다.
+- 옛 Gradle Wrapper(gradle-wrapper-legacy, Gradle 6.9.4): Gradle 이 요구하는 JDK 로 다시 실행하는 BomLens 만 0.95 이고 다른 도구는 모두 0 이다. Gradle 6.9.4 는 JDK 17 이상에서 빌드 스크립트를 컴파일하지 못한다.
+- Gradle 툴체인 25(gradle-toolchain25): BomLens 와 ORT 가 1.00, 나머지는 해석하지 못했다.
+- Gradle 하위 프로젝트(gradle-distinct-subproject, gradle-samename-subproject): BomLens 1.00, cdxgen 0.92. ORT 는 이름이 다른 경우 0.86, 루트와 이름이 같은 하위 프로젝트에서는 0 이다.
+- Go 하위 패키지 취약점(go-vuln-subpackage): 취약점은 grype, osv-scanner, trivy, BomLens 가 재현율 1.00, dependency-check 0.80 이다.
+
+지난 회차 fixture 로 한정해 보면 cdxgen 이 0.70 에서 0.85 로 올랐다. Android(0.41, 0.09 에서 0.79, 0.57)와 Gradle(0.86 에서 1.00)은 cdxgen 13.7.0 에서 좋아졌고, PHP 와 Ruby(0 에서 0.80, 0.75)는 호스트에 composer 와 최신 Ruby 를 갖춘 효과다. 다른 도구는 지난 회차와 같다.
 
 ## 컨테이너 이미지 (3종)
 
-syft, trivy, OSV-SCALIBR, BomLens 가 컴포넌트 1.00, cdxgen 0.91. cdxgen 은 이미지의 파일 항목(`type: file`)을 함께 내는데, 이번 회차부터 이를 컴포넌트로 세지 않는다. 남은 과탐은 설치된 패키지의 원본 소스 패키지(예: openssl)를 별도 구성요소로 낸 것이다.
+syft, trivy, OSV-SCALIBR, BomLens 가 컴포넌트 1.00, cdxgen 0.91 로 지난 회차와 같다.
 
-취약점은 trivy, grype, osv-scanner, BomLens 모두 재현율 1.00 이다. image-debian-backport 는 이번 회차에 Debian 보안 추적기로 확인한 CVE 23건을 정답에 보탰다(42건에서 65건).
+취약점은 trivy, grype, osv-scanner, BomLens 모두 재현율 1.00 이다. 정답을 2026-11-14 스냅샷으로 다시 검증했다. image-debian-backport 에 glibc 3건과 OpenSSL 1건을 보탰고(65건에서 69건), OpenSSL 3.5 이상에만 있는 4건은 이 이미지(3.0.17)에 해당하지 않아 과탐 사유로 적었다. image-log4shell 은 변화가 없다.
 
 ## 바이너리와 펌웨어 (3종)
 
-syft 와 BomLens 가 바이너리 2종을 모두 찾았다. firmware-busybox 는 BomLens 가 펌웨어를 풀어 1.00, syft 는 squashfs 를 풀지 못해 0 이다. 첫 측정에서는 어댑터가 펌웨어 이미지를 amd64 로 강제해 에뮬레이션에서 BomLens 가 0 이 됐는데, 이 이미지는 arm64 로도 발행돼 어댑터를 고치고 다시 쟀다.
+syft 와 BomLens 가 바이너리 2종을 모두 찾았다. firmware-busybox 는 BomLens 가 펌웨어를 풀어 1.00, syft 는 squashfs 를 풀지 못해 0 이다.
 
-## 도달성, VEX 판정 (Go 4종, 이번 회차 신설)
+## 도달성, VEX 판정 (Go 4종)
 
 | 도구 | 호출 취약점 유지 | 미호출 취약점 거름 |
 |---|---|---|
@@ -52,26 +56,23 @@ syft 와 BomLens 가 바이너리 2종을 모두 찾았다. firmware-busybox 는
 | grype | 1.00 | 0.50 |
 | trivy | 0.50 | 0 |
 
-osv-scanner 는 소스에서 호출 분석으로, grype 는 바이너리에서 링크 분석으로 거른다(osv-scanner 는 바이너리 입력을 받지 않는다). BomLens 는 1.13.4 의 `--reachability` 로 소스와 바이너리 모두에서 걸렀다. trivy 는 이 바이너리에서 Go 모듈을 찾지 못했다.
+지난 회차와 같다. osv-scanner 는 소스에서 호출 분석으로, grype 는 바이너리에서 링크 분석으로, BomLens 는 `--reachability` 로 소스와 바이너리 모두에서 거른다.
 
-## AI 모델 파일 (1종, 이번 회차 신설)
+## AI 모델 파일 (1종)
 
 | 도구 | 모델 검출 | 형식 식별 | 위험 직렬화 탐지 |
 |---|---|---|---|
 | BomLens | 1.00 | 1.00 | 1.00 |
 | cdxgen | 0.50 | 0.50 | 0 |
 
-cdxgen 은 GGUF, safetensors, ONNX 의 형식과 메타데이터를 정확히 읽었지만 pickle 과 PyTorch 파일은 잡지 않았다.
+## SBOM 품질 (CISA 2026 최소 요소 충족률)
 
-## SBOM 품질 (CISA 2026 최소 요소 충족률, 이번 회차 신설)
+cdxgen 0.82, BomLens 0.79, ORT 0.68, syft 0.62, trivy 0.62, OSV-SCALIBR 0.44. 구성요소가 없는 출력은 잴 대상이 없어 뺀다. 생산자(supplier, manufacturer)와 해시를 채우는 도구가 드물고, 작성자 서명은 어느 도구도 내지 않는다.
 
-cdxgen 0.84, BomLens 0.78, ORT 0.70, syft 0.62, trivy 0.62, OSV-SCALIBR 0.44. 구성요소가 없는 출력은 잴 대상이 없어 뺀다. 생산자(supplier, manufacturer)와 해시를 채우는 도구가 드물고, 작성자 서명은 어느 도구도 내지 않는다. 채웠는지만 보고 값이 맞는지는 보지 않는다.
+## 측정 중 고친 것
 
-## 1회차(2026-07) 대비 주요 변화
-
-- 좋아진 것: cdxgen 의 py-pinned 전이 해석(0.53 에서 1.00), BomLens 와 syft 의 go-mod 라이선스(0.5, 0 에서 1.00), ORT 의 Android 와 py-range 라이선스.
-- 나빠진 것: cdxgen 13.4.0 은 npm-nolock 에서 같은 패키지를 버전 없는 `pkg:generic/<이름>#node_modules/<이름>` 항목으로 한 번 더 내 1.00 에서 0.67 이 됐다.
-- 이미지와 Gradle 계열은 채점 규칙(`type: file` 제외)이 바뀌어 1회차 값과 직접 비교할 수 없다. 규칙을 바꾼 뒤 cdxgen 의 Gradle 계열은 0.86 으로 BomLens 와 같다.
+- ORT 는 해석하지 못한 의존성이 있으면 종료 코드 2 로 끝나지만 결과 파일은 정상으로 쓴다. 어댑터가 이를 실행 실패로 보고 점수에서 빼던 것을 고쳐, 그 결과를 채점한다(Maven 과 Gradle fixture 3종).
+- dependency-check 는 온라인 분석기가 네트워크 실패로 꺼져도 정상 종료한다. 이 경우를 일시 오류로 기록하도록 고쳤다. 이번 회차 npm-vuln-pinned 의 dependency-check 칸은 측정망의 프록시가 NPM Audit API 응답을 끊어 오류(⚠)로 남았다.
 
 ## 한계
 

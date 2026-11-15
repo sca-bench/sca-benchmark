@@ -11,6 +11,9 @@ export interface NormalizedComponent {
   version: string;
   licenses: string[]; // 정규화된 SPDX 식별자 또는 표현식
   scope: Scope;
+  // 도구가 CycloneDX scope: optional(런타임에 필요 없음)로 표시했는가. 배포물에 실제로 들어가는 구성요소에
+  // 이 표시가 붙으면 그것을 거르는 소비자(라이선스 고지, 취약점 게이트)가 실제 의존성을 놓친다.
+  optional?: boolean;
 }
 
 export interface NormalizedVuln {
@@ -111,5 +114,7 @@ export interface Score {
     truePositives: string[];
     falsePositives: string[];
     falseNegatives: string[];
+    // 컴포넌트 축: 정답(배포물)에 있는데 도구가 scope: optional 로 표시한 구성요소(정답 purl).
+    scopeMislabeled?: string[];
   };
 }

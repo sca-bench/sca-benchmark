@@ -33,7 +33,8 @@ trap 'rm -rf "$TMP"' EXIT
 fetch() { curl -fsSL --retry 3 -o "$2" "$1"; }
 
 # 이미 그 버전이 설치돼 있으면 건너뛴다(디렉터리 이름에 버전을 넣는다).
-installed() { [ -e "$TOOLS_HOME/$1" ]; }
+# 빈 폴더(설치 도중 실패한 흔적)는 설치되지 않은 것으로 본다.
+installed() { [ -n "$(ls -A "$TOOLS_HOME/$1" 2>/dev/null)" ]; }
 
 link() { ln -sf "$1" "$BIN/$2"; }
 
@@ -74,8 +75,12 @@ install_scalibr() {
   installed "$dir" || {
     command -v go >/dev/null || { echo "[ERROR] scalibr 설치에는 go 가 필요합니다." >&2; exit 1; }
     mkdir -p "$TOOLS_HOME/$dir"
-    GOBIN="$TOOLS_HOME/$dir" go install "github.com/google/osv-scalibr/binary/scalibr@v$v"
+    # 호스트 go 가 scalibr 가 선언한 판보다 새로우면 의존성 빌드가 깨질 수 있다(go 1.27 에서 grpc 와 x/net 불일치).
+    # 그 판의 go.mod 에 적힌 go 판을 툴체인으로 쓴다. 이미 GOTOOLCHAIN 을 줬으면 그대로 둔다.
+    gover=$(curl -fsSL "https://raw.githubusercontent.com/google/osv-scalibr/v$v/go.mod" | sed -n 's/^go //p' || true)
+    GOTOOLCHAIN=${GOTOOLCHAIN:-${gover:+go$gover}} GOBIN="$TOOLS_HOME/$dir" go install "github.com/google/osv-scalibr/binary/scalibr@v$v"
   }
+  [ -x "$TOOLS_HOME/$dir/scalibr" ] || { echo "[ERROR] scalibr 실행 파일이 없습니다: $TOOLS_HOME/$dir" >&2; exit 1; }
   link "$TOOLS_HOME/$dir/scalibr" scalibr
 }
 

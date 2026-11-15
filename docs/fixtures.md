@@ -6,7 +6,7 @@
 
 fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile 이 있으면 대부분 도구가 수렴해 비교가 덜 유의미하고, lockfile 이 없거나 빌드로만 전이가 풀리는 생태계(Gradle·Go 등)에서 빌드 이해 도구와 매니페스트 파서의 차이가 드러난다.
 
-## 현재 fixture (29종)
+## 현재 fixture (38종)
 
 | fixture | 생태계·입력 | lockfile | 겨냥 축 | 의의·발견 |
 |---|---|---|---|---|
@@ -17,6 +17,12 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | java-maven | Maven | 없음(pom) | 전이 해석, 취약점 | 매니페스트 파서 대 빌드 분석. Log4Shell 취약점 포함 |
 | gradle-nolock | Gradle | 없음 | 전이 검출 차이(최대 변별) | 빌드 의존이 강한 생태계. 빌드형(전이까지)·매니페스트(0)·미지원(osv)으로 갈린다. gradle wrapper 포함(일부 도구의 gradle 분석 요건) |
 | gradle-lock | Gradle | 있음(lock) | 컴포넌트 수렴 | gradle-nolock 의 lock 대조. lock 이 있으면 빌드 의존 생태계도 도구가 수렴한다 |
+| gradle-samename-subproject | Gradle(하위 프로젝트) | 없음 | 하위 프로젝트 의존성 해석 | 루트와 하위 프로젝트의 이름, group, version 이 같은 빌드. 정답은 :demo 의 runtimeClasspath(guava 와 전이 5개). 하위 프로젝트를 루트로 착각해 의존성을 요청하지 않는 도구는 0 이 된다 |
+| gradle-distinct-subproject | Gradle(하위 프로젝트) | 없음 | 하위 프로젝트 의존성 해석(대조) | gradle-samename-subproject 의 대조. 루트 이름만 demo-root 로 다르고 나머지는 같아 정답도 같다. 두 fixture 의 차이는 이름이 같다는 조건 하나에서 나온다 |
+| gradle-toolchain25 | Gradle(Java 25 툴체인) | 없음 | 툴체인 선언 빌드의 해석 | 실행 환경에 JDK 25 가 없으면 Gradle 의존성 해석 자체가 실패한다. 정답은 JDK 25 컨테이너의 runtimeClasspath(commons-lang3, guava 와 전이 5개) |
+| gradle-wrapper-legacy | Gradle(6.9.4 wrapper, 툴체인 선언 없음) | 없음 | wrapper 버전에 맞는 JDK 선택 | Gradle 6.9.4 는 JDK 17 이상에서 settings.gradle 컴파일부터 실패한다(Unsupported class file major version 61). 정답은 JDK 11 컨테이너의 runtimeClasspath(okhttp, commons-csv 와 전이 8개). JDK 11 이 없으면 ./gradlew 해석이 실패한다 |
+| maven-duplicate-dependency | Maven(중복 선언 POM) | 없음(pom) | 전이 해석 | 같은 의존성(junit, test)을 두 번 선언한 POM. Maven 3.10 은 거부하고 3.9 는 경고만 낸다. 정답은 Maven 3.9.16 의 runtime 의존성(guava 와 전이 5개). 해석에 실패하면 POM 의 직접 의존성(junit 포함)만 남는다 |
+| maven-scope-mix | Maven war(compile, optional, provided, system, test 혼합) | 없음(pom) | scope, optional 의 배포물 반영 | 정답은 Maven 3.9.16 mvn package 로 만든 war 의 WEB-INF/lib 5개(logback-classic, gson 과 전이 3개). 직접 선언한 optional(xz)은 runtime 해석에는 나오지만 maven-war-plugin 이 패키징하지 않아 제외하고, system scope jar 도 war 에 없어 제외한다 |
 | android-flavor | Android(Gradle+AGP, product flavor) | 없음 | 배포 변형 scope 변별 | AGP 8.5.2 + 플레이버 2종(free, paid). 플레이버가 있으면 배포 런타임 구성 이름이 freeReleaseRuntimeClasspath 로 바뀐다. 정답=알파벳순 첫 변형 free release APK 의 R8 후 4종(okhttp·gson 직접 + okio-jvm·kotlin-stdlib 전이). paid 전용 retrofit 은 free 정답에 없어 스코프 함정. 결과: bomlens·cdxgen 0.048(전체 그래프 — bomlens 는 PR #331 필터가 플레이버에서 grep\|\|cat idiom 버그로 폴백, docs/bomlens-android-flavor-issue.md). 배포 variant 로 스코핑하는 도구는 retrofit·도구체인 없이 free 정답에 근접(precision 0.5). android-app 대조로 "플레이버 유무"가 유일 변수 |
 | android-app | Android(Gradle+AGP) | 없음 | R8 축소 후 배포물 구성 precision | AGP 8.5.2 + AndroidX(AAR). 정답=R8 축소 켠 release APK 에 실제 클래스를 남기는 31종(직접 3 + 전이 28). release APK 를 빌드해 R8 mapping.txt 와 각 아티팩트 클래스를 교집합해 도출(componentsComplete=true). 해석되나 R8 로 전부 잘린 14종(core-ktx·viewpager·drawerlayout·listenablefuture·kotlin-stdlib-jdk7/8 등)은 제외 → 과탐 함정. 결과: cdxgen recall1 precision0.254(전 구성 그래프 과보고), syft·trivy·grype·dependency-check·osv 는 lockfile 없어 recall0. 배포 런타임 classpath 로만 스코핑하는 도구는 R8 로 잘린 14종만 과탐해 precision 이 높다(상한 약 0.689). 라이선스 Apache-2.0 31종(cdxgen 1.0). gradle wrapper 포함(일부 도구의 gradle 분석 요건) |
 | npm-vuln-pinned | npm(lodash 고정) | 있음 | 취약점 precision, 컴포넌트 | 취약 버전 고정 + 적용 CVE 전수(vulnComplete), CVE 별 GHSA 별칭 큐레이션(OSV 교차). 과탐을 측정 — osv, grype, dependency-check(GHSA 별칭 인정) 1.0, trivy 와 bomlens 는 별칭 미확인 식별자(NSWG) 과탐으로 0.857 |
@@ -27,10 +33,11 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | binary-busybox | 바이너리 ELF(busybox) | 해당 없음 | 바이너리 OSS 검출 | busybox.net 공식 static 릴리스(체크섬 고정). syft classifier·bomlens(내부 syft)가 검출(1.0). 시그니처/해시 기반 도구는 로컬 OSS 매칭 DB 유무로 갈린다 |
 | binary-go | 바이너리 ELF(Go) | 해당 없음 | 바이너리 OSS 검출(buildinfo) | static Go 바이너리. syft·bomlens 가 buildinfo 로 모듈 정확 검출(cobra·pflag recall 1). 시그니처 매칭 방식은 직접 모듈만 잡고 전이(pflag)는 미검출하는 격차가 있다 |
 | firmware-busybox | 펌웨어(squashfs) | 해당 없음 | 펌웨어 unpacking | busybox 담은 squashfs. bomlens(FIRMWARE 모드 unblob, amd64 에뮬)는 unpack 해 1.0, syft 는 squashfs 파일시스템을 못 풀어 0. 펌웨어 unpacking 능력이 변별 축 |
-| go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외 |
+| go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외. cdxgen 과 BomLens 1.14.4 이하는 `// indirect` 인 pflag 에 scope: optional 을 붙여 scopeMislabeled 가 1 이다(방법론의 scope 표시 절) |
 | go-reach-called | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 영향 함수(ParseAcceptLanguage)를 호출한다. 정답: CVE-2022-32149 affected, 빌드에 들어가지 않는 패키지(unicode/norm, secure/precis)의 두 CVE 는 not_affected. 근거는 go list -deps 와 바이너리 심볼 표 |
 | go-reach-uncalled | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 같은 모듈을 쓰되 영향 함수를 호출하지 않는다. 세 CVE 모두 not_affected. called 와 짝으로 "호출 여부"가 유일한 변수 |
 | go-reach-called-bin, go-reach-uncalled-bin | Go 바이너리(위 두 소스를 linux/amd64 로 빌드) | 해당 없음 | 도달성(VEX 판정) | 소스가 없을 때 바이너리의 심볼과 링크된 패키지로 판정하는지 |
+| go-vuln-subpackage | Go 소스(pgx/v5 v5.5.1 의 pgconn 만 import) | linux/amd64 실제 빌드 | 취약점 precision, 도달성 | 적용 권고 5건 전수(vulnComplete). CVE 별칭이 없는 GHSA-fqpg-rq76-99pq(GO-2024-2567, pgconn)를 GHSA, GO 식별자로 잇는지와, 같은 모듈의 하위 패키지별 권고를 구분하는지 본다. 링크되는 pgconn 의 두 건은 affected, 영향 함수가 없는 pgproto3 두 건과 빌드에 없는 internal/sanitize 한 건은 not_affected |
 | aibom-model-files | AI 모델 파일 6종(GGUF, safetensors, ONNX, pickle 2, PyTorch) | 해당 없음 | AIBOM(모델 검출, 형식, 위험 직렬화) | 표준 라이브러리로 만든 작은 파일. 위험 직렬화 2개(builtins.eval)와 안전한 pickle 1개로 형식 단위 판정과 내용 단위 판정을 가른다 |
 | npm-nonshipped | npm(lock) + examples/, test/ 하위 패키지 | 있음 | 배포물 구성 precision | 운영 의존성 debug, ms 만 정답. 개발 의존성과 예제, 테스트 매니페스트의 의존성(is-number, left-pad, kind-of)을 담으면 과탐 |
 | bun-lock | Bun(bun.lock) | 있음 | 새 lockfile 형식 | 텍스트 lockfile 을 읽는지. 개발 의존성 제외 |
@@ -51,7 +58,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | 라이선스(패키지 메타) | 부분 | 직접 의존성만, 전이는 제외 |
 | 라이선스(파일 단위) | 부분 | src-licenses·license-mix |
 | 취약점 recall | 충분 | 모든 취약점 fixture |
-| 취약점 precision(과탐) | 확보 | npm-vuln-pinned(매니페스트 입력)·image-log4shell(image 입력). 도구 DB 동결이 선결(아래) |
+| 취약점 precision(과탐) | 확보 | npm-vuln-pinned(매니페스트 입력)·image-log4shell(image 입력), go-vuln-subpackage(Go 소스, CVE 없는 권고와 하위 패키지 권고). 도구 DB 동결이 선결(아래) |
 | image 입력 취약점 | 확보 | image-log4shell(Log4Shell). 공개 도구 1.0 |
 | lockfile 유/무 대조 | npm 한정 | node-lock ↔ npm-nolock |
 | 빌드 의존 생태계 | 부분 | Maven, Gradle |

@@ -121,6 +121,7 @@ export function parseCycloneDX(bom: unknown): ParsedSbom {
         version: c.version ?? "",
         licenses: extractLicenses(c.licenses),
         scope,
+        ...(c.scope === "optional" ? { optional: true } : {}),
         isRoot,
       };
     })

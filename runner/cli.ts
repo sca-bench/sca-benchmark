@@ -373,7 +373,12 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
         await runTolerant("osv-scanner", ["scan", "image", "--offline-vulnerabilities", "--download-offline-databases", ref], { env: osvEnv })
           .catch(() => logger.warn(`  · osv-scanner image 생태계 적재 실패(계속): ${ref}`));
       }
-      tools.osv = { loaded: true, meta: { imageRefs } };
+      // 다운로드 실패(네트워크, 프록시)도 runTolerant 가 삼키므로, 소스 생태계 DB 가 실제로 있는지 확인한다.
+      const { readdir } = await import("node:fs/promises");
+      const ecos = await readdir(path.join(osvDir, "osv-scalibr")).catch(() => [] as string[]);
+      const missing = ["npm", "PyPI", "Maven", "Go"].filter((e) => !ecos.includes(e));
+      if (missing.length) throw new Error(`소스 생태계 DB 가 없다(${missing.join(", ")}). 네트워크나 프록시를 확인한다`);
+      tools.osv = { loaded: true, meta: { imageRefs, ecosystems: ecos } };
       logger.info(`  ✓ osv-scanner DB 적재(이미지 생태계 ${imageRefs.length}건 포함) → ${osvDir}`);
     } catch (e) {
       tools.osv = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
@@ -407,13 +412,32 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
       logger.warn(`  ✗ dependency-check 데이터 재사용 실패: ${tools.dc.error}`);
     }
   } else if (await which("dependency-check")) {
+    // NVD_API_KEY 가 있으면 권한 600 의 임시 설정 파일로 넘긴다(명령줄 인자는 프로세스 목록에 보인다).
+    const nvdKey = process.env.NVD_API_KEY?.trim();
+    let propDir: string | undefined;
     try {
-      await runTolerant("dependency-check", ["--updateonly", "--data", dcDir], { timeoutMs: 60 * 60 * 1000 });
+      const args = ["--updateonly", "--data", dcDir];
+      if (nvdKey) {
+        propDir = await mkdtempSafe();
+        const propFile = path.join(propDir, "dc.properties");
+        await writeFile(propFile, `nvd.api.key=${nvdKey}\n`, { mode: 0o600 });
+        args.push("--propertyfile", propFile);
+      } else {
+        logger.warn("  · NVD_API_KEY 없음: dependency-check 갱신이 몇 시간 걸리거나 실패할 수 있다");
+      }
+      await runTolerant("dependency-check", args, { timeoutMs: 60 * 60 * 1000 });
+      // 갱신이 실패해도(NVD 접속 불가, 인증서 오류 등) 빈 DB 파일이 남고 종료 코드를 무시하므로, 크기로 확인한다.
+      // NVD 전체를 담은 DB 는 수백 MB 이고, 빈 DB 는 수십 KB 다.
+      const { stat } = await import("node:fs/promises");
+      const dbSize = await stat(path.join(dcDir, "odc.mv.db")).then((s) => s.size).catch(() => 0);
+      if (dbSize < 50 * 1024 * 1024) throw new Error(`NVD 데이터가 비어 있다(odc.mv.db ${Math.round(dbSize / 1024)}KB). NVD 접속, 인증서, API 키를 확인한다`);
       tools.dc = { loaded: true, meta: { dataDate: date } };
       logger.info(`  ✓ dependency-check 데이터 적재 → ${dcDir}`);
     } catch (e) {
       tools.dc = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
       logger.warn(`  ✗ dependency-check 데이터 적재 실패: ${tools.dc.error}`);
+    } finally {
+      if (propDir) await (await import("node:fs/promises")).rm(propDir, { recursive: true, force: true });
     }
   } else {
     tools.dc = { loaded: false, error: "미설치" };

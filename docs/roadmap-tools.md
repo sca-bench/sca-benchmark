@@ -27,6 +27,10 @@
 - OWASP AIBOM Generator: Hugging Face 모델 ID 만 받는다. 이번 AIBOM fixture 는 로컬 모델 파일이라 적용할 수 없다. Hugging Face 모델 카드와 데이터셋 계보 fixture(네트워크와 시점 의존이라 스냅샷 방식이 필요)를 만들 때 붙인다.
 - Kubernetes bom, SafeDep vet: 출력이 SPDX 중심이거나 새 축에서 변별할 결과가 없어 보류.
 
+### 2026-12 회차 검토 결과
+
+- cve-bin-tool: 어댑터(adapters/cve-bin-tool.ts)는 만들었으나 등록을 미뤘다. NVD 1.1 JSON 피드가 폐기돼 json-mirror 방식은 빈 데이터를 받고, api2 방식은 사내망에서 NVD 통계 엔드포인트가 403 을 돌려줘 DB 를 만들지 못했다. 다음 회차에 사내망 밖(또는 NVD API 키를 쓰는 환경)에서 api2 방식으로 DB 를 만들어 동결하고, 되면 registry 에 등록해 펌웨어, 바이너리 fixture 에 측정한다(tests/registry.test.ts 의 DEFERRED 에서 뺀다). 그래도 안 되면 후보에서 뺀다.
+
 ## 생태계 네이티브 (선택)
 
 - pip-audit(PyPA), npm audit, bundler-audit 등. osv-scanner 가 상당 부분 대체.

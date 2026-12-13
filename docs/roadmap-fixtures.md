@@ -59,6 +59,8 @@
 
 OpenWrt 공식 릴리스 이미지 하나를 체크섬으로 고정한다. OpenWrt 릴리스는 이미지마다 포함 패키지와 버전을 적은 manifest 파일을 함께 내므로, 이를 정답 초안으로 쓰고 이미지를 풀어 실제 포함 여부를 대조한다. 도구 후보인 cve-bin-tool 과 같은 회차에 추가한다.
 
+2026-12 회차에 firmware-openwrt(OpenWrt 25.12.6 x86/64 공식 rootfs, .img.gz 그대로)를 추가했다. 공개 도구 3종(syft, osv-scalibr, bomlens)이 모두 컴포넌트 0개를 내 도구 간 차이가 없었다(gzip 으로 압축한 squashfs 를 풀지 못함). 다음 회차에 gzip 만 푼 squashfs(.img) 변형 fixture 를 하나 더 만들어, "압축만 풀어 주면 안의 패키지 기록(/lib/apk/db/installed)을 찾는가"를 따로 잰다. 현 fixture 는 실제 배포 파일을 그대로 다루는지 재는 용도로 유지한다. 변형의 입력 sha256 해시는 원본 해시와 함께 기록한다.
+
 ## 보류
 
 - Java, JavaScript 도달성: 지금 도달성 fixture 는 Go 뿐이다. 도달성을 판정하는 도구가 이 생태계를 지원하는지 먼저 확인하고, 지원하는 도구가 둘 이상일 때 called, uncalled 짝으로 만든다.

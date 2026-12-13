@@ -2,15 +2,15 @@
   "round": "2026-12",
   "items": [
     "공개 fixture 가 45종이 됐다. 이번 회차에 C/C++(Conan), 중간 규모 Go 앱, OpenWrt 펌웨어, 라이선스 메타데이터가 까다로운 Python 패키지, 취약 버전을 고정한 Maven, Python, npm 입력 7종을 더했다. 새 정답은 모두 작성자와 분리된 재도출로 검증했다.",
-    "의존성 컴포넌트 F1 평균은 BomLens 가 0.95 로 가장 높고, cdxgen 0.77, ORT 0.68 이 뒤를 잇는다. fixture 구성이 바뀌어 지난 회차 평균과 바로 비교하지 않는다.",
-    "취약점 recall 은 BomLens 1.00, Trivy 와 OSV-Scanner 0.85, Grype 0.81 이다. 라이선스 일치율은 cdxgen 1.00, BomLens 0.97 이다.",
+    "의존성 fixture 31종 평균에서 컴포넌트 F1 은 BomLens 0.96, cdxgen 0.64, ORT 0.59 순이다. fixture 구성이 바뀌어 지난 회차 평균과 바로 비교하지 않는다.",
+    "같은 평균에서 취약점 recall 은 BomLens 1.00, OSV-Scanner 와 Trivy 0.82, Grype 0.78 이고, 라이선스 일치율은 BomLens 0.97, cdxgen 0.79 이다.",
     "OpenWrt 펌웨어(gzip 으로 압축한 squashfs)에서는 공개 도구가 모두 컴포넌트를 찾지 못했다. 이번 회차부터 스캔 대상 이미지 자신을 컴포넌트로 낸 것은 채점에서 뺀다.",
     "도구는 2026-12-13 기준 최신 정식판(BomLens 1.15.13), 취약점 DB 는 2026-12-13 스냅샷으로 측정했다."
   ],
   "itemsEn": [
     "The public suite now has 45 fixtures. This round adds 7: C/C++ (Conan), a mid-size Go application, OpenWrt firmware, Python packages with hard license metadata, and pinned vulnerable versions for Maven, Python and npm. Every new ground truth was checked by an independent re-derivation.",
-    "For dependency components BomLens has the highest average F1 at 0.95, followed by cdxgen at 0.77 and ORT at 0.68. The fixture set changed, so these averages are not directly comparable with last round.",
-    "Vulnerability recall is 1.00 for BomLens, 0.85 for Trivy and OSV-Scanner, and 0.81 for Grype. License match rate is 1.00 for cdxgen and 0.97 for BomLens.",
+    "Averaged over the 31 dependency fixtures, component F1 is 0.96 for BomLens, 0.64 for cdxgen and 0.59 for ORT. The fixture set changed, so these averages are not directly comparable with last round.",
+    "On the same average, vulnerability recall is 1.00 for BomLens, 0.82 for OSV-Scanner and Trivy, and 0.78 for Grype; license match rate is 0.97 for BomLens and 0.79 for cdxgen.",
     "No public tool found any component in the OpenWrt firmware (gzip-compressed squashfs). From this round, a scanner reporting the scanned image itself as a component is no longer scored.",
     "Tools are the latest stable releases as of 2026-12-13 (BomLens 1.15.13), and the vulnerability database is the 2026-12-13 snapshot."
   ]

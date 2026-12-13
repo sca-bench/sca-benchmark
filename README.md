@@ -55,7 +55,7 @@ Transparency: the raw outputs that produced the scores are published under `resu
 
 ## Operator's interests
 
-The current operator is the maintainer of BomLens (an open project of SK Telecom), one of the tools being measured. To keep results from favoring the operator's tool, the following rules apply.
+The current operator is a maintainer of OWASP BomLens, one of the tools being measured. To keep results from favoring the operator's tool, the following rules apply.
 
 - Scoring axes are chosen from public standards (CISA, G7 AI SBOM minimum elements, and others) and this repository's roadmap, not from any tool's feature list. Axes on which the operator's tool loses are included in the same round.
 - Each round uses the public release of each tool as is. Improvements made after seeing the results are reflected in the next round, and no single tool is remeasured within a round.

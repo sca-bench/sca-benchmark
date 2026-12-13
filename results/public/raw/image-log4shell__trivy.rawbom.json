@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0673b32f-8cc1-4dae-9a3d-5bc25dc2038c",
+  "serialNumber": "urn:uuid:83445485-50a1-4352-bf42-65b60c038858",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:32:56+00:00",
+    "timestamp": "2026-12-13T01:23:04+00:00",
     "tools": {
       "components": [
         {
@@ -15,7 +15,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
@@ -93,6 +93,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "jar"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "java-archive:sha1:9141212b8507ab50a45525b545b39d224614528b"
         }
       ]
     }
@@ -575,6 +579,9 @@
           "url": "https://ubuntu.com/security/notices/USN-5222-1"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
+        },
+        {
           "url": "https://www.cve.org/CVERecord?id=CVE-2021-44832"
         },
         {
@@ -919,6 +926,9 @@
           "url": "https://ubuntu.com/security/notices/USN-5222-1"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
+        },
+        {
           "url": "https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/Log4Shell"
         },
         {
@@ -1002,6 +1012,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -1019,6 +1035,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2025-68161"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-68161"
         },
         {
           "url": "https://github.com/apache/logging-log4j2"
@@ -1049,6 +1068,9 @@
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2025-68161"
@@ -1115,6 +1137,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-34477"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34477"
         },
         {
           "url": "https://github.com/apache/logging-log4j2"
@@ -1212,6 +1237,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-34479"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34479"
+        },
+        {
           "url": "https://github.com/apache/logging-log4j2"
         },
         {
@@ -1305,6 +1333,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-34480"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34480"
         },
         {
           "url": "https://github.com/apache/logging-log4j2"

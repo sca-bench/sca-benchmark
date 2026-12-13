@@ -1,0 +1,1483 @@
+{
+  "fixture": "firmware-openwrt",
+  "lockfile": "n/a",
+  "review": {"method":"independent-agent","by":"정답을 보지 않은 에이전트가 공식 해시 확인 뒤 이미지를 풀어 apk 설치 기록에서 패키지를 독립 도출해 대조(182개 이름과 버전 모두 일치, kmod 와 메타 패키지 포함 기준도 같음)","date":"2026-12-13"},
+  "purpose": "실제 배포 펌웨어(OpenWrt 25.12.6 공식 릴리스의 x86/64 rootfs 이미지)를 도구가 풀어(gzip, squashfs) 안에 설치된 패키지 구성 182개를 찾는지 측정한다. firmware-busybox(busybox 하나를 담은 합성 squashfs)보다 규모와 형식이 실제 배포물에 가깝다.",
+  "derivation": {
+    "method": "커밋된 공식 이미지의 SHA256 을 확인하고 고정 컨테이너에서 gzip 을 풀어 unsquashfs 로 파일시스템을 푼 뒤, 패키지 관리자 apk 의 설치 기록(/lib/apk/db/installed)에서 설치 패키지 이름과 버전을 뽑는다. 각 패키지가 기록한 파일 1124개가 이미지 안에 모두 있는지도 확인한다. 바이너리는 실행하지 않는다.",
+    "environment": "alpine:3.18@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7 (linux/amd64), squashfs-tools 4.6.1-r1",
+    "script": "truth/firmware-openwrt/derive.sh",
+    "date": "2026-12-13"
+  },
+  "category": "firmware",
+  "buildTarget": "linux/amd64",
+  "input": {
+    "kind": "firmware",
+    "ref": "fixtures/firmware-openwrt/openwrt-25.12.6-x86-64-generic-squashfs-rootfs.img.gz"
+  },
+  "componentsComplete": false,
+  "axes": [
+    "component"
+  ],
+  "tools": [
+    "syft",
+    "bomlens",
+    "osv-scalibr"
+  ],
+  "notes": "OpenWrt 25.12.6(r33311-981c978eff) x86/64 generic 대상의 공식 rootfs 이미지 openwrt-25.12.6-x86-64-generic-squashfs-rootfs.img.gz(6,198,389 바이트, SHA256 c6fe3bdf61c231ba8680b948c4ea0226a4901b3a76bfd58e67a3623bd8e2bf08)를 https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/ 에서 받았다. 같은 디렉토리의 sha256sums 값과 일치하고, sha256sums.asc 의 GPG 서명이 OpenWrt Build System (Nitrokey3) 키(주 키 8A8BC12F46B836C0F9CDB36F1D53D1877742E911, 서명 부키 92C561DE55AE6552F3C736B82B0151090606D1D9, github.com/openwrt/keyring 의 gpg/0x1D53D1877742E911.asc)로 검증됐다. 형식은 gzip 으로 압축한 squashfs 파티션 이미지(압축 해제 시 104MiB, squashfs 5.8MiB)다. 25.12 부터 패키지 관리자가 opkg 에서 apk 로 바뀌어 정답은 /lib/apk/db/installed 에서 뽑았다(/usr/lib/opkg/status 는 없다). 정답 182개 = 설치 기록 전체이며, 그중 kmod-* 71개를 포함한다. kmod 를 넣은 근거: 커널 모듈 .ko 파일이 이 rootfs 안에 실제로 들어 있고(/lib/modules/6.12.112, 기록된 파일이 모두 존재함을 확인) apk 가 별도 패키지로 설치 기록을 남기므로 배포물 구성의 일부다. kernel 패키지(가상 패키지, 모듈 메타 파일만 rootfs 에 있음)와 펌웨어 블롭 패키지(bnx2-firmware 등)도 같은 기준으로 넣었다. 공식 manifest 파일(136개)은 장치 프로필과 무관한 기본 패키지 목록이라 장치용 kmod 와 펌웨어 블롭이 빠져 있어 정답 근거로 쓰지 않았다. scope 는 /etc/apk/world 에 명시된 149개를 direct, 나머지를 transitive 로 적었다(firmware 매칭에서는 scope 를 보지 않는다). purl 은 pkg:openwrt/<이름>@<apk 버전>(예: pkg:openwrt/busybox@1.37.0-r6)으로 통일했다. firmware 카테고리라 채점은 binaryKey 의 name@version 매칭이어서 도구가 내는 type, namespace(pkg:apk/openwrt/... 등) 차이는 흡수되지만, 이름과 버전은 apk 기록과 같아야 한다. 바이너리 시그니처로 식별하는 도구는 상위 프로젝트 이름과 버전(예: busybox 1.37.0, mbedtls 3.6.7)을 내므로 패키지 이름(libmbedtls21)이나 리비전(-r6)이 달라 일치하지 않는다. 그래서 과탐이 정답 밖 검출이 아니라 이름 형식 차이를 재게 되므로 componentsComplete=false(recall 만 채점)로 둔다. 라이선스는 apk 기록의 L: 값을 옮겨 적었고, SPDX 의 폐기 식별자 GPL-2.0, GPL-2.0+, LGPL-2.1, LGPL-2.1+ 는 각각 -only, -or-later 형식으로 바꿨으며 GPL-3.0-with-GCC-exception 은 그대로 두었다. 값이 없는 3개(bnx2-firmware, i915-firmware-dmc, r8169-firmware)는 비웠다. 이 값은 패키지 작성자의 선언이고 검증하지 않았으므로(예: musl 인 libc 에 GPL-3.0-with-GCC-exception 이 적혀 있다) 라이선스 축은 채점하지 않는다. 재배포 조건: 이미지는 GPL-2.0 등 여러 라이선스 구성물의 바이너리 묶음이라, 재배포하는 쪽은 해당 소스를 제공할 의무가 있다. 이 저장소는 이미지를 변경 없이 그대로 두고 대응 소스의 공식 위치를 안내한다: 빌드 시스템과 패키지 정의는 https://git.openwrt.org/?p=openwrt/openwrt.git;a=tag;h=refs/tags/v25.12.6 (github.com/openwrt/openwrt 의 v25.12.6 태그), 패키지 원본 소스 아카이브는 https://sources.openwrt.org/ 에 있다. 이미지 파일명 확장자가 .img.gz 라서 파일명이나 file 명령 결과로 펌웨어를 판별하는 도구는 펌웨어로 인식하지 못할 수 있다(공식 배포 형식 그대로 두었다). 이미지는 공식 배포물(.img.gz) 그대로 둔다. 압축 해제를 포함한 펌웨어 풀기가 측정 대상이고, 공식 sha256 해시와 서명으로 출처를 검증할 수 있기 때문이다(압축을 풀면 104MiB, squashfs 부분만 잘라 내면 공식 해시와 달라진다).",
+  "components": [
+    {
+      "purl": "pkg:openwrt/apk-mbedtls@3.0.5-r3",
+      "version": "3.0.5-r3",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/attendedsysupgrade-common@10",
+      "version": "10",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/base-files@1718~981c978eff",
+      "version": "1718~981c978eff",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/bnx2-firmware@20260221-r1",
+      "version": "20260221-r1",
+      "licenses": [],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/busybox@1.37.0-r6",
+      "version": "1.37.0-r6",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ca-bundle@20260816-r1",
+      "version": "20260816-r1",
+      "licenses": [
+        "GPL-2.0-or-later",
+        "MPL-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/cgi-io@2026.07.21~31cb3c89-r1",
+      "version": "2026.07.21~31cb3c89-r1",
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/dnsmasq@2.93-r1",
+      "version": "2.93-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/dropbear@2025.89-r3",
+      "version": "2025.89-r3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/e2fsprogs@1.47.3-r1",
+      "version": "1.47.3-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/firewall4@2025.03.17~b6e51575-r2",
+      "version": "2025.03.17~b6e51575-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/fstools@2026.05.23~16718b6e-r1",
+      "version": "2026.05.23~16718b6e-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/fwtool@2025.10.03~04cd252e-r1",
+      "version": "2025.10.03~04cd252e-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/getrandom@2025.10.30~6f78fa49-r1",
+      "version": "2025.10.30~6f78fa49-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/grub2-bios-setup@2.12-r1",
+      "version": "2.12-r1",
+      "licenses": [
+        "GPL-3.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/grub2-efi@2.12-r1",
+      "version": "2.12-r1",
+      "licenses": [
+        "GPL-3.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/grub2@2.12-r1",
+      "version": "2.12-r1",
+      "licenses": [
+        "GPL-3.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/i915-firmware-dmc@20260221-r1",
+      "version": "20260221-r1",
+      "licenses": [],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/jansson4@2.14.1-r1",
+      "version": "2.14.1-r1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/jshn@2026.06.19~7dd12784-r1",
+      "version": "2026.06.19~7dd12784-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/jsonfilter@2026.03.16~b9034210-r1",
+      "version": "2026.03.16~b9034210-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kernel@6.12.112~b4125196ecec75391093e1e2edeba490-r1",
+      "version": "6.12.112~b4125196ecec75391093e1e2edeba490-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-acpi-video@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-amazon-ena@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-amd-xgbe@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-backlight@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-bnx2@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-button-hotplug@6.12.112-r3",
+      "version": "6.12.112-r3",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-crypto-crc32c@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-crypto-hash@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-dma-buf@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-buddy@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-display-helper@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-exec@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-i915@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-kms-helper@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-suballoc-helper@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-ttm-helper@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm-ttm@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-drm@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-dwmac-intel@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-e1000@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-e1000e@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb-cfb-copyarea@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb-cfb-fillrect@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb-cfb-imgblt@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb-sys-fops@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb-sys-ram@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fb@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-forcedeth@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-fs-vfat@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-hwmon-core@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-i2c-algo-bit@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-i2c-core@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-igb@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-igc@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-input-core@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-ixgbe@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-lib-crc-ccitt@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-lib-crc32c@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-libphy@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-mdio-devres@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-mdio@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-mii@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-conntrack6@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-conntrack@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-flow@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-log6@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-log@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-nat@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-reject6@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nf-reject@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nfnetlink@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nft-core@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nft-fib@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nft-nat@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nft-offload@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nls-base@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nls-cp437@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nls-iso8859-1@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-nls-utf8@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-pcs-xpcs@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-phy-realtek@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-phylink@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-ppp@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-pppoe@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-pppox@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-pps@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-ptp@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-r8169@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-slhc@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-stmmac-core@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/kmod-tg3@6.12.112-r1",
+      "version": "6.12.112-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libblkid1@2.41.5-r1",
+      "version": "2.41.5-r1",
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libblobmsg-json20260213@2026.06.19~7dd12784-r1",
+      "version": "2026.06.19~7dd12784-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libc@1.2.5-r5",
+      "version": "1.2.5-r5",
+      "licenses": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libcomerr0@1.47.3-r1",
+      "version": "1.47.3-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libe2p2@1.47.3-r1",
+      "version": "1.47.3-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libext2fs2@1.47.3-r1",
+      "version": "1.47.3-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libf2fs6@1.16.0-r4",
+      "version": "1.16.0-r4",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libgcc1@14.3.0-r5",
+      "version": "14.3.0-r5",
+      "licenses": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libiwinfo-data@2026.05.26~66bdd1a0-r1",
+      "version": "2026.05.26~66bdd1a0-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libiwinfo20230701@2026.05.26~66bdd1a0-r1",
+      "version": "2026.05.26~66bdd1a0-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libjson-c5@0.18-r1",
+      "version": "0.18-r1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libjson-script20260213@2026.06.19~7dd12784-r1",
+      "version": "2026.06.19~7dd12784-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/liblucihttp-ucode@2023.03.15~9b5b683f-r1",
+      "version": "2023.03.15~9b5b683f-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/liblucihttp0@2023.03.15~9b5b683f-r1",
+      "version": "2023.03.15~9b5b683f-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libmbedtls21@3.6.7-r1",
+      "version": "3.6.7-r1",
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libmnl0@1.0.5-r1",
+      "version": "1.0.5-r1",
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libnftnl11@1.3.1-r1",
+      "version": "1.3.1-r1",
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libnl-tiny1@2025.12.02~40493a65-r1",
+      "version": "2025.12.02~40493a65-r1",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libpthread@1.2.5-r5",
+      "version": "1.2.5-r5",
+      "licenses": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/librt@1.2.5-r5",
+      "version": "1.2.5-r5",
+      "licenses": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libsmartcols1@2.41.5-r1",
+      "version": "2.41.5-r1",
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libss2@1.47.3-r1",
+      "version": "1.47.3-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libubox20260213@2026.06.19~7dd12784-r1",
+      "version": "2026.06.19~7dd12784-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libubus20251202@2026.06.28~24864e78-r2",
+      "version": "2026.06.28~24864e78-r2",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libuci20250120@2025.12.02~66127cd7-r1",
+      "version": "2025.12.02~66127cd7-r1",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libuclient20201210@2026.06.07~daad21fa-r1",
+      "version": "2026.06.07~daad21fa-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libucode20230711@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libudebug@2026.01.16~875e1a7a",
+      "version": "2026.01.16~875e1a7a",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libustream-mbedtls20201210@2026.03.01~99f1c0db-r1",
+      "version": "2026.03.01~99f1c0db-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/libuuid1@2.41.5-r1",
+      "version": "2.41.5-r1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/logd@2025.10.30~6f78fa49-r1",
+      "version": "2025.10.30~6f78fa49-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-app-attendedsysupgrade@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-app-firewall@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-app-package-manager@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-base@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-lib-uqr@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-light@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-mod-admin-full@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-mod-network@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-mod-status@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-mod-system@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-proto-ipv6@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-proto-ppp@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-ssl@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci-theme-bootstrap@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/luci@26.288.56989~75a306d",
+      "version": "26.288.56989~75a306d",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/mkf2fs@1.16.0-r4",
+      "version": "1.16.0-r4",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/mtd@27",
+      "version": "27",
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/netifd@2026.02.26~cbb83a18-r2",
+      "version": "2026.02.26~cbb83a18-r2",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/nftables-json@1.1.6-r2",
+      "version": "1.1.6-r2",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/odhcp6c@2026.06.27~10a52220-r3",
+      "version": "2026.06.27~10a52220-r3",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/odhcpd-ipv6only@2026.06.29~5d7be43f-r1",
+      "version": "2026.06.29~5d7be43f-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/openwrt-keyring@2025.12.10~f0670054-r1",
+      "version": "2025.12.10~f0670054-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/owut@2026.08.30~9b51eeec-r1",
+      "version": "2026.08.30~9b51eeec-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/partx-utils@2.41.5-r1",
+      "version": "2.41.5-r1",
+      "licenses": [
+        "GPL-2.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ppp-mod-pppoe@2.5.2-r4",
+      "version": "2.5.2-r4",
+      "licenses": [
+        "BSD-4-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ppp@2.5.2-r4",
+      "version": "2.5.2-r4",
+      "licenses": [
+        "BSD-4-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/procd-seccomp@2026.03.13~58eb263d-r1",
+      "version": "2026.03.13~58eb263d-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/procd-ujail@2026.03.13~58eb263d-r1",
+      "version": "2026.03.13~58eb263d-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/procd@2026.03.13~58eb263d-r1",
+      "version": "2026.03.13~58eb263d-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/px5g-mbedtls@11",
+      "version": "11",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/r8169-firmware@20260221-r1",
+      "version": "20260221-r1",
+      "licenses": [],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-file@2026.10.04~d99f703e-r1",
+      "version": "2026.10.04~d99f703e-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-iwinfo@2026.10.04~d99f703e-r1",
+      "version": "2026.10.04~d99f703e-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-luci@20240305-r1",
+      "version": "20240305-r1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-rpcsys@2026.10.04~d99f703e-r1",
+      "version": "2026.10.04~d99f703e-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-rrdns@20170710",
+      "version": "20170710",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd-mod-ucode@2026.10.04~d99f703e-r1",
+      "version": "2026.10.04~d99f703e-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/rpcd@2026.10.04~d99f703e-r1",
+      "version": "2026.10.04~d99f703e-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ubox@2025.10.30~6f78fa49-r1",
+      "version": "2025.10.30~6f78fa49-r1",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ubus@2026.06.28~24864e78-r2",
+      "version": "2026.06.28~24864e78-r2",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ubusd@2026.06.28~24864e78-r2",
+      "version": "2026.06.28~24864e78-r2",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/uci@2025.12.02~66127cd7-r1",
+      "version": "2025.12.02~66127cd7-r1",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/uclient-fetch@2026.06.07~daad21fa-r1",
+      "version": "2026.06.07~daad21fa-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-fs@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-html@1",
+      "version": "1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-log@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-math@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-ubus@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-uci@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-uclient@2026.06.07~daad21fa-r1",
+      "version": "2026.06.07~daad21fa-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode-mod-uloop@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/ucode@2026.01.16~85922056-r2",
+      "version": "2026.01.16~85922056-r2",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/uhttpd-mod-ubus@2026.08.24~373145f7-r1",
+      "version": "2026.08.24~373145f7-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/uhttpd@2026.08.24~373145f7-r1",
+      "version": "2026.08.24~373145f7-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/urandom-seed@3",
+      "version": "3",
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/urngd@2025.10.03~f17e33d9-r1",
+      "version": "2025.10.03~f17e33d9-r1",
+      "licenses": [
+        "GPL-2.0-only",
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/usign@2025.10.03~c4c72b1b-r1",
+      "version": "2025.10.03~c4c72b1b-r1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:openwrt/zlib@1.3.1-r1",
+      "version": "1.3.1-r1",
+      "licenses": [
+        "Zlib"
+      ],
+      "scope": "direct"
+    }
+  ],
+  "vulnerabilities": []
+}

@@ -1,11 +1,15 @@
 {
   "fixture": "java-maven",
+  "lockfile": "absent",
+  "purpose": "test, provided scope 를 배포물에서 빼고 런타임 전이까지 해석하는지 측정한다.",
+  "derivation": {"method":"임시 사본에서 mvn dependency:list -DincludeScope=runtime 으로 배포 런타임 클래스패스(compile, runtime scope)를 뽑는다.","environment":"maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320, Temurin 21.0.12.1, Maven 3.9.16, maven-dependency-plugin 3.8.1","script":"truth/java-maven/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": { "kind": "source", "ref": "fixtures/java-maven" },
-  "dbSnapshot": "2026-06-01",
+  "dbSnapshot": "2026-12-13",
   "componentsComplete": true,
   "vulnComplete": false,
-  "notes": "Java Maven 프로젝트(현실적 구성). compile/runtime scope 의존성 13개가 배포물(runtime 클래스패스)에 링크된다 — 직접 4개(log4j-core, guava, jackson-databind, commons-lang3)와 전이 9개(log4j-api, jackson-core, jackson-annotations, guava 의 failureaccess/listenablefuture/jsr305/checker-qual/error_prone_annotations/j2objc-annotations). test scope(junit-jupiter 트리)와 provided scope(lombok)는 배포 JAR 에 안 들어가 정답에서 제외 — Maven scope 인지를 재는 변별점이다. pom.xml 만 읽는 도구는 직접 선언(test/provided 포함)만 내 전이를 놓치고 test/provided 를 과탐하며, mvn 으로 해석하는 도구는 runtime scope 전이까지 정확히 낸다. componentsComplete=true(정답 = 임시 사본에서 mvn dependency:list -DincludeScope=runtime, mvn dependency:tree 로 검증, 2026-07-06). 취약점은 log4j-core 2.14.1 Log4Shell(CVE-2021-44228) recall 전용(vulnComplete=false, 적용 CVE 전수는 image-log4shell 담당). checker-qual 만 MIT, 나머지는 Apache-2.0.",
+  "notes": "Java Maven 프로젝트(현실적 구성). compile/runtime scope 의존성 13개가 배포물(runtime 클래스패스)에 링크된다 — 직접 4개(log4j-core, guava, jackson-databind, commons-lang3)와 전이 9개(log4j-api, jackson-core, jackson-annotations, guava 의 failureaccess/listenablefuture/jsr305/checker-qual/error_prone_annotations/j2objc-annotations). test scope(junit-jupiter 트리)와 provided scope(lombok)는 배포 JAR 에 안 들어가 정답에서 제외 — Maven scope 인지를 재는 변별점이다. pom.xml 만 읽는 도구는 직접 선언(test/provided 포함)만 내 전이를 놓치고 test/provided 를 과탐하며, mvn 으로 해석하는 도구는 runtime scope 전이까지 정확히 낸다. componentsComplete=true(정답 = 임시 사본에서 mvn dependency:list -DincludeScope=runtime, mvn dependency:tree 로 검증, 2026-07-06). 취약점은 log4j-core 2.14.1 Log4Shell(CVE-2021-44228) recall 전용(vulnComplete=false, 적용 CVE 전수는 image-log4shell 담당). checker-qual 만 MIT, 나머지는 Apache-2.0. 5회차 동결(2026-12-13) 재검증: 정답 CVE 1건(CVE-2021-44228) 유효(OSV 조회, 철회 없음, 영향 범위와 고침 버전 2.15.0 그대로).",
   "components": [
     { "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1", "version": "2.14.1", "licenses": ["Apache-2.0"], "scope": "direct" },
     { "purl": "pkg:maven/com.google.guava/guava@33.3.1-jre", "version": "33.3.1-jre", "licenses": ["Apache-2.0"], "scope": "direct" },

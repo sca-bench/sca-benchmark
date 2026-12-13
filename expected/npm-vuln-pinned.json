@@ -1,14 +1,18 @@
 {
   "fixture": "npm-vuln-pinned",
+  "lockfile": "present",
+  "purpose": "취약 버전(lodash 4.17.15)과 적용 CVE 전체를 고정해, 도구마다 취약점 과탐과 별칭(GHSA 등) 보고 방식이 얼마나 다른지 드러낸다.",
+  "derivation": {"method":"package-lock.json 그대로 npm ci --omit=dev --ignore-scripts 로 운영 의존성만 설치하고, 설치된 node_modules 의 패키지를 목록으로 뽑는다.","environment":"node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 (node v22.24.0, npm 10.9.9)","script":"truth/npm-vuln-pinned/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",
     "ref": "fixtures/npm-vuln-pinned"
   },
-  "dbSnapshot": "2026-11-14",
+  "dbSnapshot": "2026-12-13",
   "componentsComplete": true,
   "vulnComplete": true,
-  "notes": "npm 환경(lodash). 취약점 precision 과 컴포넌트를 함께 측정한다. lodash 4.17.15 를 lockfile 로 고정한다. 취약점은 적용 CVE 5개 전수(vulnComplete=true), 컴포넌트는 lodash 단일(componentsComplete=true). CVE 집합은 NVD/OSV 교차로 큐레이션했다: CVE-2020-8203, CVE-2020-28500, CVE-2021-23337, CVE-2025-13465, CVE-2026-4800. CVE-2019-10744 는 4.17.12 에서 고쳐져 4.17.15 에 미적용이라 제외한다. 각 CVE 의 GHSA 별칭을 aliases 로 큐레이션했다(osv-scanner 의 aliases 필드로 교차 확인). 별칭으로 보고하는 도구(dependency-check 의 NPM Audit 경로 등)도 같은 취약점을 찾은 것이므로 TP 로 인정한다. 별칭이 확인되지 않는 식별자(NSWG-ECO-516 등)는 여전히 FP 다. rootPurls: 스캔 대상 자기 자신(pkg:npm/vuln-pinned)을 컴포넌트로 내는 도구(syft)가 있어 매칭에서 제외한다. dbSnapshot 은 네 도구 DB 를 함께 동결한 날짜다. vuln-db refresh 로 같은 날 동결한 캐시를 SCAB_VULN_DB_DIR 로 공유하면 precision 이 안정된다(과거 날짜 재구성은 불가, 동결만 가능 — 방법론 문서의 취약점 DB 스냅샷 절 참조). 2회차 동결(2026-07-03) 재검증: 새 스냅샷 스캔이 정답과 완전 일치, 추가 적용 CVE 없음 — dbSnapshot 을 2회차로 갱신. 4회차 동결(2026-11-14) 재검증: CVE-2026-2950(GHSA-f23m-r3pf-42rh)을 정답에서 뺐다. 이 권고는 4.17.23 에 들어간 CVE-2025-13465 수정을 배열 경로로 우회하는 문제이고, 2026-11-03 권고 수정으로 lodash 영향 범위가 4.17.23 이상 4.18.1 미만으로 좁혀졌다. 그 수정이 없는 4.17.15 는 CVE-2025-13465 자체에 해당하고(정답에 있음) 이 우회 CVE 에는 해당하지 않는다. 새 스냅샷의 trivy, grype, osv-scanner 모두 이 CVE 를 내지 않았다. 추가 적용 CVE 없음.",
+  "notes": "npm 환경(lodash). 취약점 precision 과 컴포넌트를 함께 측정한다. lodash 4.17.15 를 lockfile 로 고정한다. 취약점은 적용 CVE 5개 전수(vulnComplete=true), 컴포넌트는 lodash 단일(componentsComplete=true). CVE 집합은 NVD/OSV 교차로 큐레이션했다: CVE-2020-8203, CVE-2020-28500, CVE-2021-23337, CVE-2025-13465, CVE-2026-4800. CVE-2019-10744 는 4.17.12 에서 고쳐져 4.17.15 에 미적용이라 제외한다. 각 CVE 의 GHSA 별칭을 aliases 로 큐레이션했다(osv-scanner 의 aliases 필드로 교차 확인). 별칭으로 보고하는 도구(dependency-check 의 NPM Audit 경로 등)도 같은 취약점을 찾은 것이므로 TP 로 인정한다. NSWG-ECO-516(Node.js Security WG, npm advisory 1523)은 HackerOne 보고서 712065 와 lodash PR 4759 를 근거로 하는 CVE-2020-8203 과 같은 취약점이라(OSV 의 GHSA-p6mc-m468-83gw 가 같은 HackerOne 보고서를 인용) 별칭으로 인정한다(2026-11-24 점검). 별칭이 확인되지 않는 식별자는 여전히 FP 다. rootPurls: 스캔 대상 자기 자신(pkg:npm/vuln-pinned)을 컴포넌트로 내는 도구(syft)가 있어 매칭에서 제외한다. dbSnapshot 은 네 도구 DB 를 함께 동결한 날짜다. vuln-db refresh 로 같은 날 동결한 캐시를 SCAB_VULN_DB_DIR 로 공유하면 precision 이 안정된다(과거 날짜 재구성은 불가, 동결만 가능 — 방법론 문서의 취약점 DB 스냅샷 절 참조). 2회차 동결(2026-07-03) 재검증: 새 스냅샷 스캔이 정답과 완전 일치, 추가 적용 CVE 없음 — dbSnapshot 을 2회차로 갱신. 4회차 동결(2026-11-14) 재검증: CVE-2026-2950(GHSA-f23m-r3pf-42rh)을 정답에서 뺐다. 이 권고는 4.17.23 에 들어간 CVE-2025-13465 수정을 배열 경로로 우회하는 문제이고, 2026-11-03 권고 수정으로 lodash 영향 범위가 4.17.23 이상 4.18.1 미만으로 좁혀졌다. 그 수정이 없는 4.17.15 는 CVE-2025-13465 자체에 해당하고(정답에 있음) 이 우회 CVE 에는 해당하지 않는다. 새 스냅샷의 trivy, grype, osv-scanner 모두 이 CVE 를 내지 않았다. 추가 적용 CVE 없음. 5회차 동결(2026-12-13) 재검증: 새 스냅샷의 trivy, grype, osv-scanner 가 낸 식별자가 모두 정답 5건과 그 별칭에 대응한다. 추가 적용 CVE 없음.",
   "components": [
     {
       "purl": "pkg:npm/lodash@4.17.15",
@@ -25,7 +29,8 @@
       "affectedPurl": "pkg:npm/lodash@4.17.15",
       "fixedVersion": "4.17.19",
       "aliases": [
-        "GHSA-p6mc-m468-83gw"
+        "GHSA-p6mc-m468-83gw",
+        "NSWG-ECO-516"
       ]
     },
     {
@@ -65,10 +70,6 @@
     "pkg:npm/vuln-pinned"
   ],
   "fpReasons": [
-    {
-      "id": "NSWG-ECO-516",
-      "reason": "비CVE 자체 식별자(nodejs-security-wg)로 정답 CVE 의 별칭으로 확인되지 않아 매칭되지 않는다"
-    },
     {
       "id": "CVE-2026-2950",
       "reason": "CVE-2025-13465 수정(4.17.23)을 우회하는 CVE 로, 권고 영향 범위가 4.17.23 이상 4.18.1 미만이다(2026-11-03 권고 수정). 4.17.15 에는 미적용이다. 수정 전 권고 데이터로 매칭한 과탐",

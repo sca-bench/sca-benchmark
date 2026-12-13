@@ -1,6 +1,6 @@
 // 채점 엔진 — 정답 데이터(Expected)와 도구 출력(ToolOutput)을 받아 축별 지표를 낸다.
 import type { Expected, ToolOutput, Score, Axis } from "./schema.js";
-import { matchSets, componentKey, licenseFamily, normalizeVulnId, type MatchResult } from "./normalize.js";
+import { matchSets, componentKey, licenseFamily, licenseSatisfied, splitLicenseExpression, normalizeVulnId, type MatchResult } from "./normalize.js";
 
 function prf(tp: number, fp: number, fn: number): { precision: number; recall: number; f1: number } {
   const precision = tp + fp === 0 ? 1 : tp / (tp + fp);
@@ -86,12 +86,27 @@ function excludeRoots(exp: Expected, comps: ToolOutput["components"]): ToolOutpu
   const keyOf = (p: string): string | null => componentKey(p, { ignoreVersion: true });
   const expectsSynthetic = exp.components.some((c) => keyOf(c.purl) === keyOf(synthetic));
   const rootList = [...(exp.rootPurls ?? []), ...(expectsSynthetic ? [] : [synthetic])];
-  if (!rootList.length) return comps;
+  const subjectDigest = inputImageDigest(exp);
+  if (!rootList.length && !subjectDigest) return comps;
   const roots = new Set(rootList.map((p) => keyOf(p)).filter((k): k is string => !!k));
   return comps.filter((c) => {
+    if (subjectDigest && isSubjectImage(c.purl, subjectDigest)) return false;
     const k = componentKey(c.purl, { ignoreVersion: true });
     return !(k && roots.has(k));
   });
+}
+
+/** 이미지 fixture 의 입력(input.ref)에 고정한 sha256 해시. 없으면 undefined. */
+function inputImageDigest(exp: Expected): string | undefined {
+  return exp.input?.ref?.match(/@(sha256:[0-9a-f]{64})/i)?.[1]?.toLowerCase();
+}
+
+/** 스캔한 이미지 자신을 가리키는 pkg:oci 컴포넌트인지(버전 자리의 sha256 해시가 입력과 같은지).
+ * 이미지 자신은 그 안에 든 구성요소가 아니라 스캔 대상이므로 rootPurls 처럼 TP 도 FP 도 아니게 한다. */
+function isSubjectImage(purl: string, digest: string): boolean {
+  if (!/^pkg:oci\//i.test(purl)) return false;
+  const version = decodeURIComponent(purl.split("?")[0]?.split("@")[1] ?? "").toLowerCase();
+  return version === digest;
 }
 
 export function scoreComponents(exp: Expected, out: ToolOutput): Score {
@@ -133,12 +148,14 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     const k = componentKey(c.purl, { ignoreVersion: true });
     if (!k) continue;
     const set = actByKey.get(k) ?? new Set<string>();
-    for (const l of c.licenses) set.add(licenseFamily(l));
+    for (const l of c.licenses) for (const t of splitLicenseExpression(l)) set.add(licenseFamily(t));
     actByKey.set(k, set);
   }
   let expectedTotal = 0;
   let denom = 0;
   let correct = 0;
+  // 오답 중 도구가 라이선스를 아예 내지 않은 경우(누락)를 따로 센다. 점수는 같고(누락도 오답) 표시만 나눈다.
+  let missing = 0;
   const falseNegatives: string[] = [];
   const truePositives: string[] = [];
   for (const c of exp.components) {
@@ -149,16 +166,17 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     if (!found && !detectionIsLicense) continue;
     const act = found ?? new Set<string>();
     denom++;
-    const ok = c.licenses.every((l) => act.has(licenseFamily(l)));
+    const ok = c.licenses.every((l) => licenseSatisfied(l, act));
     if (ok) {
       correct++;
       truePositives.push(`${c.purl} [${c.licenses.join(",")}]`);
     } else {
+      if (act.size === 0) missing++;
       falseNegatives.push(`${c.purl} 기대[${c.licenses.join(",")}] 실제[${[...act].join(",") || "없음"}]`);
     }
   }
   // 정답에 라이선스가 하나도 없으면 잴 것이 없어 1, 정답은 있는데 찾은 것이 없으면 지표를 내지 않는다.
-  const metrics: Record<string, number> = { evaluated: denom, expected: expectedTotal };
+  const metrics: Record<string, number> = { evaluated: denom, expected: expectedTotal, licenseMissing: missing };
   if (expectedTotal === 0) metrics.licenseMatchRate = 1;
   else if (denom > 0) metrics.licenseMatchRate = round(correct / denom);
   return mkScore(out, "license", metrics, {

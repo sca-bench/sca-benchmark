@@ -100,6 +100,17 @@ export interface Expected {
   // names: 도구가 모델 이름으로 쓸 수 있는 값(파일 이름에서 확장자를 뺀 것, 메타데이터의 모델 이름).
   models?: { file: string; names: string[]; format: string; dangerous: boolean }[];
   notes?: string;
+  // 아래 넷은 fixture 수용 기준(docs/fixture-quality-plan.md)의 기록이다. 채점에는 영향이 없다.
+  // purpose: 이 fixture 가 드러내려는 도구 차이(한 문장).
+  purpose?: string;
+  // lockfile: 입력에 lockfile 을 두는가. "absent" 면 테스트가 lockfile 과 설치 산출물의 혼입을 막는다.
+  // "n/a" 는 lockfile 개념이 없는 입력(이미지, 바이너리, 파일 단위 라이선스 등).
+  lockfile?: "present" | "absent" | "n/a";
+  // derivation: 정답을 만든 방법. script 는 저장소 기준 재도출 스크립트 경로(truth/<fixture>/ 아래).
+  derivation?: { method: string; environment?: string; script?: string; date: string };
+  // review: 작성자가 아닌 검토. method 가 independent-agent 면 초안을 보지 않은 에이전트가 정답을 따로
+  // 도출해 대조하고, 어긋난 항목을 별도 에이전트가 근거로 판정한 것이다.
+  review?: { method: "human" | "independent-agent"; by: string; date: string; notes?: string };
 }
 
 /** 한 (도구, fixture, 축) 채점 결과. */

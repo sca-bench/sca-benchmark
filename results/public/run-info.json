@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-11-15T15:45:27.647Z",
-  "dbSnapshot": "2026-11-14",
+  "generatedAt": "2026-12-13T02:11:22.109Z",
+  "dbSnapshot": "2026-12-13",
   "platform": "darwin-arm64",
   "nodeVersion": "v26.12.1",
   "toolsLock": {
-    "syft": "1.57.1",
-    "grype": "0.121.3",
-    "trivy": "0.76.2",
+    "syft": "1.57.2",
+    "grype": "0.122.1",
+    "trivy": "0.77.0",
     "osv-scanner": "2.7.1",
-    "scalibr": "0.5.3",
-    "cdxgen": "13.7.0",
-    "ort": "99.0.0",
+    "scalibr": "0.5.4",
+    "cdxgen": "13.9.0",
+    "ort": "101.0.0",
     "dependency-check": "13.0.0",
-    "bomlens": "1.15.0"
+    "bomlens": "1.15.13"
   },
   "toolDataDates": {},
-  "transientErrors": 1
+  "transientErrors": 2
 }

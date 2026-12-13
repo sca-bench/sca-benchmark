@@ -1,0 +1,67 @@
+{
+    "reportSchema": "1.1",
+    "scanInfo": {
+        "engineVersion": "13.0.0",
+        "dataSource": [
+{
+                "name": "NVD API Last Checked",
+                "timestamp": "2026-12-13T09:56:43+09"
+            }
+,{
+                "name": "NVD API Last Modified",
+                "timestamp": "2026-12-12T19:19:49Z"
+            }
+        ]
+
+
+    },
+    "projectInfo": {
+        "name": "cpp-conan",
+        "reportDate": "2026-12-13T01:19:46.258042Z",
+        "credits": {
+            "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
+            "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "NPM": "This report may contain data retrieved from the Github Advisory Database (via NPM Audit API): https://github.com/advisories/",
+            "RETIREJS": "This report may contain data retrieved from the RetireJS community: https://retirejs.github.io/retire.js/",
+            "OSSINDEX": "This report may contain data retrieved from the Sonatype Guide OSS Index API: https://www.sonatype.com/products/sonatype-guide/oss-index-users"
+        }
+    },
+    "dependencies": [
+{
+            "isVirtual": false,
+            "fileName": "scab_cpp_conan",
+            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/cpp-conan\/CMakeLists.txt"
+,"md5": "d3abda0f832c46f31caf2055b8b49157",
+            "sha1": "dd5a110206fc0ea85728aa801443770cae4becc0",
+            "sha256": "fb3d13fa2b79300236bc15b7a131c4dc68c840c472008a21d91a6250e0f651b1"            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "CmakeAnalyzer",
+                            "name": "hint",
+                            "value": "gnu"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "CMakeLists.txt",
+                            "name": "Project",
+                            "value": "scab_cpp_conan"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "CMakeLists.txt",
+                            "name": "Project",
+                            "value": "scab_cpp_conan"
+                    }
+                ],
+                "versionEvidence": [
+                ]
+            }
+
+        }    ]
+}

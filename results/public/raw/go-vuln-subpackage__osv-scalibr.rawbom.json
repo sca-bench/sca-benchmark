@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:01:12Z",
+    "timestamp": "2026-12-12T23:04:51Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "fabf1971-2152-4245-9b79-f80271a43c95",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "58f2aea8-d883-47c7-a095-38e84ef606b1",
+      "bom-ref": "d828c786-3946-4202-b1d3-53d3c16fb928",
       "type": "library",
       "name": "github.com/jackc/pgpassfile",
       "version": "1.0.0",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "cdc4b0cb-6301-488c-bcb4-57bb4e24ccfa",
+      "bom-ref": "2641cbff-cb8f-4f20-b5b1-55d1c94d0d28",
       "type": "library",
       "name": "github.com/jackc/pgservicefile",
       "version": "0.0.0-20221227161230-091c0ba34f0a",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "5c49b3dd-e0ac-44a1-80aa-3be60202c9be",
+      "bom-ref": "204f218b-4d30-4b12-a365-87fbdc3248de",
       "type": "library",
       "name": "github.com/jackc/pgx/v5",
       "version": "5.5.1",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "5e63ae2f-9c71-44c5-94a8-04c53b1322bf",
+      "bom-ref": "78ed5f18-888f-4254-97e8-ed12cdaae6db",
       "type": "library",
       "name": "golang.org/x/crypto",
       "version": "0.59.0",
@@ -86,25 +78,11 @@
       }
     },
     {
-      "bom-ref": "109e9909-4769-4f03-a607-17cdb0ecd3af",
+      "bom-ref": "023dfaa7-c4ca-48d9-86d9-4697046ee107",
       "type": "library",
       "name": "golang.org/x/text",
       "version": "0.44.0",
       "purl": "pkg:golang/golang.org/x/text@0.44.0",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "go.mod"
-          }
-        ]
-      }
-    },
-    {
-      "bom-ref": "c527b766-7839-4362-b1e3-78bafe657ba3",
-      "type": "library",
-      "name": "stdlib",
-      "version": "1.27.4",
-      "purl": "pkg:golang/stdlib@1.27.4",
       "evidence": {
         "occurrences": [
           {

@@ -1,0 +1,146 @@
+// fixture 수용 기준의 기계 점검(docs/fixture-quality-plan.md 1단계). 사람이 기억해야 했던 점검을 옮긴다.
+// - fixture 와 정답의 1:1 대응
+// - lockfile 없는 fixture 에 lockfile, 설치 산출물이 섞이지 않았는지(npm-nolock 잔여물 사고)
+// - 컨테이너에서 실행되는 스크립트가 LF 인지(CRLF gradlew 로 빈 SBOM 이 조용히 채점된 사고)
+// - 수용 기준 기록(purpose, lockfile, derivation, review)이 있는지
+// - 취약점 정답의 dbSnapshot 이 현재 회차 스냅샷과 같은지
+// - docs/fixtures.md 표가 실제 fixture 목록과 같은지
+// 기존 fixture 중 아직 기준을 채우지 못한 것은 tests/fixture-quality-exceptions.json 에 두고,
+// 그 목록은 줄어들기만 하게 한다(기준을 채운 fixture 가 목록에 남아 있으면 실패).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { validateExpected } from "../core/validate.js";
+import type { Expected } from "../core/schema.js";
+import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
+
+const FIXTURES_DIR = path.join(ROOT, "fixtures");
+const EXCEPTIONS = JSON.parse(readFileSync(path.join(ROOT, "tests", "fixture-quality-exceptions.json"), "utf8")) as {
+  acceptance: string[];
+  dbSnapshot: string[];
+};
+
+function loadAll(): Expected[] {
+  return readdirSync(EXPECTED_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), path.join(EXPECTED_DIR, f)));
+}
+const ALL = loadAll();
+
+function gitFiles(rel: string, others = false): string[] {
+  const args = others ? ["ls-files", "--others", "--exclude-standard", "--", rel] : ["ls-files", "--", rel];
+  return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+}
+
+/** 입력을 저장소 안 디렉토리로 갖는 fixture 의 경로(이미지 참조 등은 undefined). */
+function localDir(e: Expected): string | undefined {
+  const p = path.join(ROOT, e.input.ref);
+  return e.input.ref.startsWith("fixtures/") && existsSync(p) && statSync(p).isDirectory() ? p : undefined;
+}
+
+const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|poetry\.lock|Pipfile\.lock|uv\.lock|pdm\.lock|Gemfile\.lock|composer\.lock|Cargo\.lock|gradle\.lockfile|[^/]+\.lockfile|packages\.lock\.json|conan\.lock|vcpkg-lock\.json)$/;
+/** 요구 사항 줄이 모두 name==version 인 requirements*.txt(pip freeze 형식)는 lockfile 역할을 한다. */
+function isPinnedRequirements(rel: string): boolean {
+  if (!/(^|\/)requirements[^/]*\.txt$/.test(rel)) return false;
+  const reqs = readFileSync(path.join(ROOT, rel), "utf8").split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean);
+  return reqs.length > 0 && reqs.every((l) => /^[A-Za-z0-9][A-Za-z0-9._-]*(\[[^\]]*\])?==[^\s;=<>!~]+(\s*;.*)?$/.test(l));
+}
+const INSTALL_DIRS = ["node_modules", ".venv", "vendor", ".gradle", "build", "target"];
+
+test("정답과 fixture 디렉토리가 1:1 로 짝을 이룬다", () => {
+  const names = new Set(ALL.map((e) => e.fixture));
+  for (const e of ALL) {
+    if (e.input.ref.startsWith("fixtures/")) {
+      assert.ok(existsSync(path.join(ROOT, e.input.ref)), `${e.fixture}: input.ref(${e.input.ref})가 없다`);
+    }
+  }
+  const dirs = readdirSync(FIXTURES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "holdout");
+  for (const d of dirs) assert.ok(names.has(d.name), `fixtures/${d.name} 에 대응하는 expected/${d.name}.json 이 없다`);
+});
+
+test("lockfile 이 없어야 하는 fixture 에 lockfile 과 설치 산출물이 없다", () => {
+  for (const e of ALL.filter((x) => x.lockfile === "absent")) {
+    const dir = localDir(e);
+    assert.ok(dir, `${e.fixture}: lockfile=absent 인데 저장소 안 입력 디렉토리가 아니다`);
+    const rel = path.relative(ROOT, dir!);
+    const files = [...gitFiles(rel), ...gitFiles(rel, true)];
+    const locks = files.filter((f) => LOCKFILE.test(f));
+    assert.deepEqual(locks, [], `${e.fixture}: lockfile 이 섞여 있다(도구 잔여물이거나 잘못 커밋된 파일)`);
+    // gitignore 된 설치 산출물(node_modules 등)도 디스크에 남아 있으면 다음 도구의 결과를 오염시킨다.
+    for (const d of INSTALL_DIRS) {
+      assert.ok(!existsSync(path.join(dir!, d)), `${e.fixture}: 설치 산출물 ${d}/ 가 남아 있다`);
+    }
+  }
+});
+
+test("lockfile 이 있어야 하는 fixture 는 실제로 lockfile 을 커밋했다", () => {
+  for (const e of ALL.filter((x) => x.lockfile === "present")) {
+    const dir = localDir(e);
+    assert.ok(dir, `${e.fixture}: lockfile=present 인데 저장소 안 입력 디렉토리가 아니다`);
+    const files = gitFiles(path.relative(ROOT, dir!));
+    assert.ok(files.some((f) => LOCKFILE.test(f) || /(^|\/)go\.sum$/.test(f) || isPinnedRequirements(f)), `${e.fixture}: lockfile=present 인데 커밋된 lockfile 이 없다`);
+  }
+});
+
+test("fixture 의 셸 스크립트와 gradlew 는 LF 다", () => {
+  for (const f of gitFiles("fixtures")) {
+    if (!/(^|\/)(gradlew|[^/]+\.sh)$/.test(f)) continue;
+    const buf = readFileSync(path.join(ROOT, f));
+    assert.ok(!buf.includes(0x0d), `${f}: CRLF 가 들어 있다(컨테이너 안에서 bad interpreter 로 실행 실패)`);
+  }
+});
+
+test("수용 기준 기록(purpose, lockfile, derivation, review)이 있다(예외 목록 제외)", () => {
+  const missing = (e: Expected): string[] =>
+    (["purpose", "lockfile", "derivation", "review"] as const).filter((k) => e[k] === undefined);
+  const names = new Set(ALL.map((e) => e.fixture));
+  for (const n of EXCEPTIONS.acceptance) assert.ok(names.has(n), `예외 목록의 ${n} 은 없는 fixture 다`);
+  for (const e of ALL) {
+    const m = missing(e);
+    if (EXCEPTIONS.acceptance.includes(e.fixture)) {
+      assert.ok(m.length > 0, `${e.fixture}: 기준을 모두 채웠으니 예외 목록에서 빼야 한다`);
+    } else {
+      assert.deepEqual(m, [], `${e.fixture}: 수용 기준 기록이 빠졌다`);
+    }
+  }
+});
+
+test("derivation.script 가 가리키는 재도출 스크립트가 있다", () => {
+  for (const e of ALL) {
+    const s = e.derivation?.script;
+    if (!s) continue;
+    assert.ok(existsSync(path.join(ROOT, s)), `${e.fixture}: derivation.script(${s})가 없다`);
+    assert.ok(!s.startsWith("fixtures/"), `${e.fixture}: 재도출 스크립트를 fixture 안에 두면 스캔 입력에 섞인다`);
+  }
+});
+
+test("취약점 정답의 dbSnapshot 은 현재 회차 스냅샷과 같다(예외 목록 제외)", () => {
+  const runInfo = JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "run-info.json"), "utf8")) as { dbSnapshot?: string };
+  assert.ok(runInfo.dbSnapshot, "results/public/run-info.json 에 dbSnapshot 이 없다");
+  for (const e of ALL.filter((x) => x.vulnerabilities.length > 0)) {
+    const ok = e.dbSnapshot === runInfo.dbSnapshot;
+    if (EXCEPTIONS.dbSnapshot.includes(e.fixture)) {
+      assert.ok(!ok, `${e.fixture}: 스냅샷이 맞았으니 dbSnapshot 예외 목록에서 빼야 한다`);
+    } else {
+      assert.equal(e.dbSnapshot, runInfo.dbSnapshot, `${e.fixture}: 정답의 dbSnapshot 이 회차 스냅샷과 다르다(재검증 필요)`);
+    }
+  }
+});
+
+test("docs/fixtures.md 표의 fixture 목록이 실제 목록과 같다", () => {
+  const md = readFileSync(path.join(ROOT, "docs", "fixtures.md"), "utf8");
+  const start = md.indexOf("## 현재 fixture");
+  const end = md.indexOf("\n## ", start + 1);
+  const section = md.slice(start, end < 0 ? undefined : end);
+  const listed = new Set<string>();
+  for (const line of section.split("\n")) {
+    const m = /^\| ([a-z0-9][a-z0-9, -]*?) \|/.exec(line);
+    if (!m || m[1] === "fixture") continue;
+    for (const n of m[1]!.split(",")) listed.add(n.trim());
+  }
+  const actual = new Set(ALL.map((e) => e.fixture));
+  assert.deepEqual([...listed].filter((n) => !actual.has(n)).sort(), [], "문서에만 있는 fixture");
+  assert.deepEqual([...actual].filter((n) => !listed.has(n)).sort(), [], "문서에 빠진 fixture");
+});

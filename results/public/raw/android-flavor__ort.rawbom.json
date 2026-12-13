@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:f77be7ad-d8c8-4864-96b1-a898017d9b43",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:6395454f-baf8-4e25-bd81-c10438d6f684",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T07:35:33Z",
+    "timestamp" : "2026-12-12T22:43:49Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@5ac1eed39f5fe9195746ee8593f1c128d515a2fa",
       "name" : "android-flavor",
       "version" : "",
       "properties" : [
@@ -93,12 +93,6 @@
       "version" : "31.5.2",
       "description" : "",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "1946e7f75bc1615b4abfc0f83899934dfcbdf1fc"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -154,12 +148,6 @@
       "version" : "31.5.2",
       "description" : "common library used by other Android tools libraries.",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "4b2b3a9cca24af535bfb0050d253a219a69c9039"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -215,12 +203,6 @@
       "version" : "31.5.2",
       "description" : "Library providing APIs to talk to Android devices",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "cec99d30da3f854bde3d734fabca09400097e4bd"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -276,12 +258,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages to control Android Emulator",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "676639cfdef901494062f727124ded82f7de9748"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -337,12 +313,6 @@
       "version" : "31.5.2",
       "description" : "Library providing UTP plugins to talk to AGP",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "5884fcfeeeb2215f471ca7ca0994c379373aa9d6"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -398,12 +368,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to provide Android device using ddmlib",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "732647a1df2d9405dbbc944ccb1a9153d7dc3e3a"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -459,12 +423,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to provide a Gradle managed virtual Android device",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "79c408bf7ee123a294258ececc3cd7498827ec39"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -520,12 +478,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to provide a Gradle managed virtual Android devices",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "9f4923a6c0e213f00c1cc31720d1535f2d8517fe"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -581,12 +533,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to copy additional test output to host machine",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "c229f115f7fd43d65c9e81255e330bd1787ed760"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -642,12 +588,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to export additional test outputs",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "c02332c53d95a3e0ccd7ad9d6d97f8fec5d1a469"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -703,12 +643,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to install test APKs on Android devices",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "56d87b25ee352d0bb7c85302e15f58c91e1306e1"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -764,12 +698,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to install APKs",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "0eab0d04ab0181f625bd2c22a800ccc12d6e555c"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -825,12 +753,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to export test coverage data",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "dc0d6df3534ce236c8a39464b2275e14f06b002f"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -886,12 +808,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to export test coverage data",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "c780344aab70a33c454ad697295e12278fed16db"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -947,12 +863,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to export additional Android device information",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "450717d7883a44129f92906e522af0c6ddf7d72f"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1008,12 +918,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf message used in a UTP plugin to export additional Android device information",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "a6577c68658a19f36242accb813c0ed9b30977b1"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1069,12 +973,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin that provides access to the gRPC endpoint of the emulator.",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "8d9fcc0ff4aae4f3fce9e6fca29e88f9de4f1c29"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1130,12 +1028,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf message used in UTP plugin to make the emulator gRPC endpoint .",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "faaddb0258a839e6ab89fe2acbe20ce29b403b43"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1191,12 +1083,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to export logcat information",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "35a3aba085a338d0dc8359b5aa0b7c676ad32c32"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1252,12 +1138,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf message used in a UTP plugin to export logcat information",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "d8f873c14c5c65746b97801c2c6cae506d0b3d29"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1313,12 +1193,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to take a device snapshot on test failures.",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "d7d0c9ff36384fcefe1f446166f10929182d5eeb"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1374,12 +1248,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf message used in UTP plugin to take a device snapshot on test failures.",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "8ef946d4477f3b40b3bcb7d151131483b6d77d67"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1435,12 +1303,6 @@
       "version" : "31.5.2",
       "description" : "A UTP plugin to listen test results",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "37babc64c238f4ab6423c99d68bea6fb8f9de523"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1496,12 +1358,6 @@
       "version" : "31.5.2",
       "description" : "A protobuf messages used in a UTP plugin to listen test results",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "f51d5e35aa252438265500d79fc2d314b7555b94"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -1557,12 +1413,6 @@
       "version" : "31.5.2",
       "description" : "",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "4d673340a5a7e6d30e886409f9c5e8e38f404856"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -2277,12 +2127,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "e1411a8698b93ee1976b56e1b350d2d31536c60f"
-        }
-      ],
       "purl" : "pkg:maven/com.google.testing.platform/android-device-provider-local@0.0.9-alpha02",
       "externalReferences" : [
         {
@@ -2321,12 +2165,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "f56a796511ffef3c7ed631f0bd0314a1cf05a5a2"
-        }
-      ],
       "purl" : "pkg:maven/com.google.testing.platform/android-driver-instrumentation@0.0.9-alpha02",
       "externalReferences" : [
         {
@@ -2365,12 +2203,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "228d7ecef76dd26f9dcbd75cc975d1c5ecbe08b2"
-        }
-      ],
       "purl" : "pkg:maven/com.google.testing.platform/android-test-plugin@0.0.9-alpha02",
       "externalReferences" : [
         {
@@ -2409,12 +2241,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "8d72767495b76dfdfe1a4f02bab67cb035da816d"
-        }
-      ],
       "purl" : "pkg:maven/com.google.testing.platform/core@0.0.9-alpha02",
       "externalReferences" : [
         {
@@ -2453,12 +2279,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "ee54219cbb4a7fb83cdc528e9a85e0383f3ee726"
-        }
-      ],
       "licenses" : [
         {
           "license" : {
@@ -2514,12 +2334,6 @@
       "version" : "0.0.9-alpha02",
       "description" : "The AndroidX Test Library provides an extensive framework for testing Android apps",
       "scope" : "required",
-      "hashes" : [
-        {
-          "alg" : "SHA-1",
-          "content" : "0f43549bd43bd4df370cfa9bcf93793e7b9cb217"
-        }
-      ],
       "purl" : "pkg:maven/com.google.testing.platform/launcher@0.0.9-alpha02",
       "externalReferences" : [
         {
@@ -5158,6 +4972,9 @@
         }
       ],
       "purl" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.6.4",
+      "pedigree" : {
+        "notes" : "This component is metadata only."
+      },
       "externalReferences" : [
         {
           "type" : "website",
@@ -5172,6 +4989,10 @@
         {
           "name" : "ort:dependencyType",
           "value" : "transitive"
+        },
+        {
+          "name" : "ort:metadataOnly",
+          "value" : "true"
         }
       ]
     },
@@ -5307,7 +5128,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@5ac1eed39f5fe9195746ee8593f1c128d515a2fa",
       "dependsOn" : [
         "Maven:com.android.tools.utp:android-test-plugin-host-device-info:31.5.2",
         "Maven:com.android.tools.utp:android-device-provider-ddmlib:31.5.2",

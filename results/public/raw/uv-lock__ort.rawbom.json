@@ -1,25 +1,25 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:867c1178-3888-4826-a16d-877f32007ce2",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:7c73035e-42ee-437b-8ed7-dca77ac15b97",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:35:53Z",
+    "timestamp" : "2026-12-13T00:42:28Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "sca-benchmark-internal",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "Unmanaged::sca-benchmark-internal:4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "Unmanaged::sca-benchmark-internal:deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "sca-benchmark-internal",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:unmanaged/sca-benchmark-internal@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "purl" : "pkg:unmanaged/sca-benchmark-internal@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",

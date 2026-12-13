@@ -94,6 +94,25 @@ test("scoreComponents: 빈 출력은 precision=1 이지만 recall=0 이라 f1=0 
   assert.equal(s.metrics.f1, 0);
 });
 
+test("scoreComponents: 입력 이미지 자신(pkg:oci, 같은 sha256 해시)은 TP 도 FP 도 아니다", () => {
+  const d = "fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7";
+  const exp = mkExpected({
+    componentsComplete: true,
+    input: { kind: "image", ref: `alpine:3.18@sha256:${d}` },
+    components: [{ purl: "pkg:apk/alpine/musl", version: "1.2.4-r2", licenses: [], scope: "direct" }],
+  });
+  const out = mkOut({
+    components: [
+      comp(`pkg:oci/alpine@sha256%3A${d}?arch=amd64&repository_url=docker.io/library/alpine&tag=3.18`),
+      comp("pkg:oci/other@sha256%3A0000000000000000000000000000000000000000000000000000000000000000"), // 다른 이미지는 그대로 과탐
+      comp("pkg:apk/alpine/musl@1.2.4-r2"),
+    ],
+  });
+  const s = scoreComponents(exp, out);
+  assert.equal(s.detail.falsePositives.length, 1);
+  assert.ok(s.detail.falsePositives[0]!.startsWith("pkg:oci/other@"));
+});
+
 test("scoreComponents: rootPurls 는 이름 단위로 걸러 TP 도 FP 도 아니게 한다", () => {
   const exp = mkExpected({
     componentsComplete: true,
@@ -138,6 +157,27 @@ test("scoreLicenses: 패밀리 일치로 판정하고, 분모는 정답에 라�
   const s = scoreLicenses(exp, out);
   assert.equal(s.metrics.evaluated, 2);
   assert.equal(s.metrics.licenseMatchRate, 0.5);
+});
+
+test("scoreLicenses: 라이선스를 내지 않은 누락은 오답으로 세고 licenseMissing 에 따로 센다", () => {
+  const exp = mkExpected({
+    components: [
+      { purl: "pkg:pypi/a", version: "", licenses: ["MIT"], scope: "direct" },
+      { purl: "pkg:pypi/b", version: "", licenses: ["MIT"], scope: "direct" },
+      { purl: "pkg:pypi/c", version: "", licenses: ["MIT"], scope: "direct" },
+    ],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:pypi/a@1", { licenses: ["MIT"] }), // 정답
+      comp("pkg:pypi/b@1", { licenses: ["GPL-2.0-only"] }), // 오답
+      comp("pkg:pypi/c@1", { licenses: [] }), // 누락
+    ],
+  });
+  const s = scoreLicenses(exp, out);
+  assert.equal(s.metrics.evaluated, 3);
+  assert.equal(s.metrics.licenseMatchRate, 0.333);
+  assert.equal(s.metrics.licenseMissing, 1);
 });
 
 test("scoreLicenses: 정답 라이선스가 하나도 없으면 licenseMatchRate=1 (채점 대상 없음)", () => {

@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:a89bf5a9-65fc-49ff-88c6-8f25168becac",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:b07bae43-e8b2-47ea-9190-0950190aca8c",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:29:36Z",
+    "timestamp" : "2026-12-13T02:11:11Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3c64d1af4280c8fa5d4cb207d5e6380b011b36a0",
       "group" : "",
       "name" : "Gemfile",
       "version" : "",
@@ -341,7 +341,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3c64d1af4280c8fa5d4cb207d5e6380b011b36a0",
       "dependsOn" : [
         "Gem::mustermann:3.0.0",
         "Gem::rack:3.0.8",

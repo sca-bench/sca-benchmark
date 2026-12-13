@@ -1,5 +1,9 @@
 {
   "fixture": "ruby-nolock",
+  "lockfile": "absent",
+  "purpose": "Gemfile.lock 없이 Gemfile 만 있을 때 default 그룹 의존성과 전이를 찾고 development, test 그룹을 빼는지 측정한다.",
+  "derivation": {"method":"bundle lock 으로 Gemfile.lock 을 해석한 뒤 Gemfile 의 default 그룹에서 출발해 lockfile 의존 관계를 따라간 폐쇄 집합을 뽑는다(bundler 자신 제외).","environment":"ruby:3.3-slim@sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c","script":"truth/ruby-nolock/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

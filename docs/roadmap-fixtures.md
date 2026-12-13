@@ -1,18 +1,64 @@
 # fixture 추가 로드맵
 
-상세한 현황·설계 원칙은 `docs/fixtures.md` 를 참조한다. 이 문서는 방침과 다음 후보만 요약한다.
+현재 fixture 목록과 각 fixture 의 의의는 `docs/fixtures.md`, 추가 순서와 선행 조건, 수용 기준은 `docs/fixture-quality-plan.md` 를 본다. 이 문서는 추가할 후보와 각 후보의 설계만 다룬다.
 
-방침: 벤치마크 차이 도출을 위해 가급적 lockfile-less 로 두되, 현실에서 흔한 경우를 참고한다. 축마다 변수를 하나씩 고정한다.
+방침은 그대로다. 축마다 변수를 하나씩 고정하고, 도구가 갈리는 입력을 고르되 현실에서 흔한 경우를 참고한다. 새 유형을 추가할 때는 같은 유형의 비공개 검증 fixture 를 하나 함께 만든다.
 
-## 완료 (14종)
+## 후보
 
-node-lock, npm-nolock, py-pinned, py-range, java-maven, gradle-nolock, gradle-lock, npm-vuln-pinned, src-licenses, license-mix, container-image, image-log4shell, binary-busybox, binary-go.
+순서는 `docs/fixture-quality-plan.md` 5단계와 같다.
 
-이전 로드맵의 Gradle lockfile 대조쌍(→gradle-lock), 라이선스 전용(→license-mix), Python 범위(→py-range), 컨테이너 이미지(→container-image·image-log4shell)를 모두 반영했다.
+### 1. 취약점 정답이 완전한 소스 fixture
 
-## 다음 후보 (우선순위)
+겨냥 축은 취약점 precision 이다. 지금 정답이 완전한 fixture 는 4종(npm-vuln-pinned, go-vuln-subpackage, image-log4shell, image-debian-backport)이고, 소스 입력은 npm 과 Go 뿐이다. 나머지 취약점 fixture 는 CVE 1개로 recall 만 보며, java-maven 과 node-lock 은 모든 도구가 1.00 이라 변별하지 못한다.
 
-1. **Go, Rust** — 생태계 다양화. Go 는 go.sum 이 결정적이라 우선순위가 낮고, Rust 는 라이브러리 관례상 lockfile-less 가 흔하다.
-2. **펌웨어 확장** — 평 ELF 바이너리(binary-busybox, binary-go)는 열었다(syft classifier, buildinfo). .bin/.img/.squashfs 펌웨어(unblob, cve-bin-tool)로 확장한다.
-3. **복사해 포함한 의존성 코드** — 소스에 직접 복사돼 들어온 외부 코드 검출 축. scanoss(무료 key 제약) 같은 스니펫 매칭 도구와 한 세트. 공개 OSS 생태계가 얇아 후순위.
-4. (완료) 취약 이미지 확장 → **image-debian-backport** — OS 패키지 백포트 변별. 이후 리비전에서 고쳐진 CVE 와 수정판 없는 CVE 를 정답으로 채점하고, 대응은 Debian 백포트 리비전으로 잰다.
+생태계마다 하나씩, 오탐을 유도하는 사례를 넣는다. 컴포넌트 축과 섞이지 않도록 lockfile 이나 고정 버전으로 컴포넌트를 고정하고 취약점만 변수로 둔다.
+
+- Maven: 취약 버전 의존성 하나와, 다른 권고의 수정 버전과 정확히 같은 버전을 쓰는 의존성 하나를 함께 둔다. 수정 버전을 취약하다고 보고하는 도구를 가려낸다.
+- npm: 권고의 영향 범위 경계 바로 바깥 버전과, 철회된(withdrawn) 권고가 걸린 버전을 둔다. 철회된 권고를 보고하면 오탐으로 채점한다.
+- Python: 패키지 이름 정규화(대소문자, 하이픈과 밑줄)와 버전 표기 정규화(1.0 과 1.0.0)가 매칭에 영향을 주는 사례를 둔다.
+
+정답은 OSV, NVD, GHSA 를 전수 조회해 회차 DB 스냅샷 기준으로 큐레이션하고 `vulnComplete=true` 로 둔다. 선행 조건은 없다.
+
+### 2. 라이선스 난제 fixture
+
+겨냥 축은 라이선스 정확성이다. 지금 라이선스 점수는 대부분 1.00 아니면 0.00 이고, 0.00 은 주로 라이선스를 출력하지 않는 도구다. 컴포넌트는 lockfile 로 고정하고 라이선스만 변수로 둔다.
+
+- 이중 라이선스(예: MIT OR Apache-2.0)를 선언한 패키지
+- 버전 사이에 라이선스가 바뀐 패키지의, 바뀌기 전 버전
+- 패키지 메타의 선언 라이선스와 동봉된 LICENSE 파일이 다른 패키지
+- 라이선스 메타가 없는 패키지(정답은 NOASSERTION)
+
+선행 조건은 라이선스를 출력하지 않는 도구의 "해당 없음" 처리다(`docs/fixture-quality-plan.md` 3단계). 이것이 정해지지 않으면 난제를 넣어도 출력 여부만 다시 재게 된다.
+
+### 3. 중간 규모 실제 프로젝트
+
+겨냥 축은 실제 규모에서의 컴포넌트 recall, precision 이다. 지금 정답 컴포넌트가 3개 이하인 fixture 가 23종이고, 가장 큰 android-app 도 31개다.
+
+주요 생태계(npm, Python, Maven 또는 Gradle, Go)마다 실제 오픈소스 프로젝트 하나를 특정 커밋으로 고정한다. 프로젝트 선정 기준은 다음과 같다.
+
+- 전이 의존성을 포함해 컴포넌트가 100~500개 정도다.
+- 고정된 컨테이너에서 빌드가 재현된다.
+- 라이선스상 fixture 로 저장소에 포함할 수 있다.
+- 실무에서 흔한 구조(다중 모듈, 운영과 개발 의존성 구분)를 갖는다.
+
+정답은 실제 빌드 산출물에서 재도출 스크립트로 초안을 뽑고, 사람은 도구 출력과 어긋나는 항목만 검토한다. 선행 조건은 큰 fixture 의 정답 절차(2단계)와 집계 기준(3단계)이다.
+
+### 4. 복사해 포함한 오픈소스 코드와 C/C++
+
+겨냥 축은 매니페스트 없이 들어온 컴포넌트의 검출이다. 방법론이 "도구가 갈리는 입력"으로 꼽은 항목인데 해당 fixture 가 없다.
+
+- 복사해 포함한 코드: 오픈소스 라이브러리의 소스 파일을 프로젝트 트리(예: `third_party/`)에 복사해 둔다. 파일 전체를 복사한 경우와 일부 함수만 옮긴 경우를 나눈다. 정답은 원본 프로젝트와 버전이다.
+- C/C++: CMake 프로젝트에 vcpkg 또는 Conan 매니페스트로 의존성을 선언한 경우와, 패키지 관리자 없이 라이브러리 소스를 함께 빌드하는 경우를 대조로 둔다. 정답은 빌드에 실제로 링크된 라이브러리다.
+
+만들기 전에 변별할 대상이 있는지 확인한다. 스니펫 매칭 도구는 외부 knowledgebase 에 의존해 재현 가능 등급에 넣기 어렵고(ScanOSS 검토 결과), 지금 공개 도구가 모두 0 이면 fixture 가 순위에 정보를 더하지 못한다. 이 경우 도구 후보와 함께 추가한다.
+
+### 5. OpenWrt 펌웨어
+
+겨냥 축은 펌웨어 unpacking 과 그 안의 패키지 검출이다. 지금 펌웨어 fixture 는 busybox 하나를 담은 squashfs 뿐이다.
+
+OpenWrt 공식 릴리스 이미지 하나를 체크섬으로 고정한다. OpenWrt 릴리스는 이미지마다 포함 패키지와 버전을 적은 manifest 파일을 함께 내므로, 이를 정답 초안으로 쓰고 이미지를 풀어 실제 포함 여부를 대조한다. 도구 후보인 cve-bin-tool 과 같은 회차에 추가한다.
+
+## 보류
+
+- Java, JavaScript 도달성: 지금 도달성 fixture 는 Go 뿐이다. 도달성을 판정하는 도구가 이 생태계를 지원하는지 먼저 확인하고, 지원하는 도구가 둘 이상일 때 called, uncalled 짝으로 만든다.

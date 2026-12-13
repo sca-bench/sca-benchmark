@@ -1,14 +1,18 @@
 {
   "fixture": "py-pinned",
+  "lockfile": "absent",
+  "purpose": "requirements.txt 에 직접 의존성만 핀으로 고정한 프로젝트에서 매니페스트만 읽는 도구와 설치로 전이까지 해석하는 도구의 차이를 드러낸다.",
+  "derivation": {"method":"깨끗한 venv 에 pip 로 requirements.txt 를 설치하고 설치된 배포판 목록(pip, setuptools, wheel 제외)을 뽑는다. 전이는 정답이 이름만 담아 버전 표류는 불일치로 보지 않는다.","environment":"python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 (linux/amd64)","script":"truth/py-pinned/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",
     "ref": "fixtures/py-pinned"
   },
-  "dbSnapshot": "2026-06-01",
+  "dbSnapshot": "2026-12-13",
   "vulnComplete": false,
   "componentsComplete": true,
-  "notes": "Python requirements.txt(lockfile 없음). 직접 의존성 4개만 버전 핀(flask 2.0.1, requests 2.25.1, urllib3 1.26.4, jinja2 3.0.1)이고 전이 7개는 핀되지 않아 최신으로 드리프트한다. 정답은 깨끗한 pip 해석 기준 완전 폐쇄 11개(componentsComplete=true), 직접은 버전까지 전이는 이름으로 매칭(하이브리드). 이렇게 해야 직접만 파싱하는 도구(recall 4/11)와 전이까지 해석하는 도구(11/11)가 구분되고 빌드환경 과탐(빌드 도구가 끌어오는 cryptography 스택 등)이 precision 으로 드러난다. 라이선스는 직접 4개에만 두어 라이선스 축은 그대로 둔다(전이는 licenses 빈 배열이라 라이선스 채점 제외). 정답 도출 절차(2026-07-03 재검증 일치): python3 -m venv 로 격리 환경을 만들고 pip install -r requirements.txt 후 pip list — 11종. 직접 4종은 핀 버전 그대로, 전이 7종은 설치 시점에 버전이 표류하므로 이름만 담는다(하이브리드 매칭). 재검증 시점의 전이 버전(werkzeug 3.1.8 등)이 큐레이션 시점과 달라도 이름 집합은 동일함을 확인.",
+  "notes": "Python requirements.txt(lockfile 없음). 직접 의존성 4개만 버전 핀(flask 2.0.1, requests 2.25.1, urllib3 1.26.4, jinja2 3.0.1)이고 전이 7개는 핀되지 않아 최신으로 드리프트한다. 정답은 깨끗한 pip 해석 기준 완전 폐쇄 11개(componentsComplete=true), 직접은 버전까지 전이는 이름으로 매칭(하이브리드). 이렇게 해야 직접만 파싱하는 도구(recall 4/11)와 전이까지 해석하는 도구(11/11)가 구분되고 빌드환경 과탐(빌드 도구가 끌어오는 cryptography 스택 등)이 precision 으로 드러난다. 라이선스는 직접 4개에만 두어 라이선스 축은 그대로 둔다(전이는 licenses 빈 배열이라 라이선스 채점 제외). 정답 도출 절차(2026-07-03 재검증 일치): python3 -m venv 로 격리 환경을 만들고 pip install -r requirements.txt 후 pip list — 11종. 직접 4종은 핀 버전 그대로, 전이 7종은 설치 시점에 버전이 표류하므로 이름만 담는다(하이브리드 매칭). 재검증 시점의 전이 버전(werkzeug 3.1.8 등)이 큐레이션 시점과 달라도 이름 집합은 동일함을 확인. 5회차 동결(2026-12-13) 재검증: 정답 CVE 1건(CVE-2021-33503) 유효(OSV 조회, 철회 없음, 영향 범위와 고침 버전 1.26.5 그대로).",
   "components": [
     {
       "purl": "pkg:pypi/flask@2.0.1",

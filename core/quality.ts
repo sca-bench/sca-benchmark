@@ -116,7 +116,15 @@ export function assessQuality(input: unknown): QualityResult {
   const bom = (input ?? {}) as CdxBom;
   const tools = toolsOf(bom);
   const meta: Record<MetaField, boolean> = {
-    author: (bom.metadata?.authors ?? []).some((a) => nonEmpty(a.name) || nonEmpty(a.email)),
+    // 도구 이름(또는 "도구 이름 버전")만 작성자로 채운 경우는 사람이나 조직이 정한 작성자가 아니라 도구 정보와 같은 값이라 인정하지 않는다.
+    author: (bom.metadata?.authors ?? []).some((a) => {
+      const name = (a.name ?? "").trim().toLowerCase();
+      const isToolName = name !== "" && tools.some((t) => {
+        const tn = (t.name ?? "").trim().toLowerCase();
+        return tn !== "" && (name === tn || name === `${tn} ${(t.version ?? "").trim().toLowerCase()}`.trim());
+      });
+      return (nonEmpty(a.name) && !isToolName) || nonEmpty(a.email);
+    }),
     authorSignature: bom.signature !== undefined && bom.signature !== null,
     dataFormat: nonEmpty(bom.bomFormat) && nonEmpty(bom.specVersion),
     generationContext: (bom.metadata?.lifecycles ?? []).length > 0,

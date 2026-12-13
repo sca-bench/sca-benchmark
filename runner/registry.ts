@@ -33,6 +33,8 @@ export const OSS_ADAPTERS: Adapter[] = [
   scancodeAdapter,
   // 의존성 분석 + 라이선스(analyze → CycloneDX): ORT(OSS Review Toolkit, Linux Foundation)
   ortAdapter,
+  // cve-bin-tool(adapters/cve-bin-tool.ts)은 아직 등록하지 않는다. 3.4 가 NVD 데이터를 받는 두 경로가 모두 막혀
+  // (1.1 피드 미러가 비었고, API 방식이 먼저 부르는 NVD 통계 주소가 403) 취약점 DB 를 동결할 수 없다.
 ];
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

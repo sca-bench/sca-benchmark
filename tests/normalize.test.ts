@@ -6,6 +6,8 @@ import {
   componentKey,
   normalizeLicense,
   licenseFamily,
+  splitLicenseExpression,
+  licenseSatisfied,
   matchSets,
   normalizeVulnId,
 } from "../core/normalize.js";
@@ -98,4 +100,20 @@ test("matchSets: 정규 키로 TP/FP/FN 을 나눈다", () => {
   assert.deepEqual(r.truePositives, ["pkg:npm/lodash@4.17.21"]);
   assert.deepEqual(r.falseNegatives, ["pkg:npm/minimist@1.2.5"]);
   assert.deepEqual(r.falsePositives, ["pkg:npm/express@4.18.0"]);
+});
+
+test("splitLicenseExpression: SPDX 식만 항으로 나누고 공백 있는 이름은 그대로 둔다", () => {
+  assert.deepEqual(splitLicenseExpression("MIT OR Apache-2.0"), ["MIT", "Apache-2.0"]);
+  assert.deepEqual(splitLicenseExpression("(BSD-3-Clause AND MIT)"), ["BSD-3-Clause", "MIT"]);
+  assert.deepEqual(splitLicenseExpression("GPL-2.0-only WITH Classpath-exception-2.0"), ["GPL-2.0-only WITH Classpath-exception-2.0"]);
+  assert.deepEqual(splitLicenseExpression("GPL-2.0-only WITH Classpath-exception-2.0 OR MIT"), ["GPL-2.0-only", "MIT"]);
+  assert.deepEqual(splitLicenseExpression("BSD License"), ["BSD License"]);
+  // 소문자 or 는 연산자가 아니다(PyPI 분류자 문구)
+  assert.deepEqual(splitLicenseExpression("GNU Lesser General Public License v2 or later (LGPLv2+)"), ["GNU Lesser General Public License v2 or later (LGPLv2+)"]);
+});
+
+test("licenseSatisfied: OR 는 한 항, AND 는 모든 항이 있어야 한다", () => {
+  assert.equal(licenseSatisfied("MIT OR Apache-2.0", new Set(["mit"])), true);
+  assert.equal(licenseSatisfied("MIT AND Apache-2.0", new Set(["mit"])), false);
+  assert.equal(licenseSatisfied("MIT AND Apache-2.0", new Set(["mit", "apache"])), true);
 });

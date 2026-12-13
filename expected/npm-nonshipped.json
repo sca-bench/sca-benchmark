@@ -1,5 +1,9 @@
 {
   "fixture": "npm-nonshipped",
+  "lockfile": "present",
+  "purpose": "저장소 안의 개발 의존성과 예제, 테스트용 하위 매니페스트를 배포물로 오인해 함께 보고하는 도구의 과탐을 드러낸다.",
+  "derivation": {"method":"배포 대상인 루트 패키지만 package-lock.json 그대로 npm ci --omit=dev --ignore-scripts 로 설치하고(examples, test 아래 매니페스트는 설치하지 않음), 설치된 node_modules 의 패키지를 목록으로 뽑는다.","environment":"node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 (node v22.24.0, npm 10.9.9)","script":"truth/npm-nonshipped/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

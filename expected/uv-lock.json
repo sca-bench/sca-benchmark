@@ -1,5 +1,9 @@
 {
   "fixture": "uv-lock",
+  "lockfile": "present",
+  "purpose": "uv.lock 을 읽어 운영 의존성만 내고 개발 그룹과 가상 루트 프로젝트를 빼는지에서 도구 차이를 드러낸다.",
+  "derivation": {"method":"uv export --frozen --no-dev 로 uv.lock 을 다시 해석하지 않고 운영 설치 집합을 뽑는다(uv sync --frozen --no-dev 가 설치하는 집합과 같다).","environment":"ghcr.io/astral-sh/uv:0.5.11-python3.12-bookworm-slim@sha256:096c3761e41782bdb2818381a8202153d39e0618a9e12c757a2c46327c1aa83c","script":"truth/uv-lock/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

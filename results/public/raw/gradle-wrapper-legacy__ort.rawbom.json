@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:1c41d0b9-6c46-4063-ab39-baf730b744a5",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:e638e513-b224-460a-9a10-c0e640ad8411",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-15T15:44:59Z",
+    "timestamp" : "2026-12-12T23:16:23Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7ed391d55eeb4a81ba0e1c46d828920f281fab19",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@d11ace9d86f883b0cd3eda0cd3063eb659ffb237",
       "group" : "",
       "name" : "build.gradle",
       "version" : "",

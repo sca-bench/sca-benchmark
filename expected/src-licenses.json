@@ -1,5 +1,9 @@
 {
   "fixture": "src-licenses",
+  "lockfile": "n/a",
+  "purpose": "패키지 메타데이터 없이 소스 파일 헤더에만 적힌 라이선스 4종을 도구가 파일을 직접 읽어 검출하는지 측정한다.",
+  "derivation": {"method":"fixture 의 모든 소스 파일에서 SPDX-License-Identifier 헤더를 grep 으로 읽어 라이선스 집합을 만들고 정답 합성 컴포넌트의 licenses 와 집합으로 비교한다.","environment":"POSIX sh, grep, sed, node(정답 JSON 읽기)","script":"truth/src-licenses/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "source",
   "input": {
     "kind": "source",

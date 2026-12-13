@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:31:47Z",
+    "timestamp": "2026-12-12T23:17:58Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "4cdf2d7f-b86c-4526-999d-01ab2b9ce463",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "37499aca-314f-4c46-8378-7f9887c757fa",
+      "bom-ref": "293ca9e4-f8d9-475c-a9c1-6d308ad94e38",
       "type": "library",
       "name": "base-files",
       "version": "12.4+deb12u12",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "bce65484-0108-48aa-bd2f-e3c5df255425",
+      "bom-ref": "db4b6144-5a73-4da9-8b69-c575bd20d270",
       "type": "library",
       "name": "libc6",
       "version": "2.36-9+deb12u13",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "f82be4bf-b5b3-4400-97fe-4f432501dc22",
+      "bom-ref": "47c21430-fb71-443d-9c43-e51e2dc4962c",
       "type": "library",
       "name": "libssl3",
       "version": "3.0.17-1~deb12u3",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "c7d359e8-f150-4766-9038-978b09307245",
+      "bom-ref": "cb187477-3488-46bc-a97c-7f7292c908e9",
       "type": "library",
       "name": "media-types",
       "version": "10.0.0",
@@ -86,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "2141eeb7-f9a8-4374-b0ca-fa6d66e29cb1",
+      "bom-ref": "9b2f1cde-2cac-4d0b-888b-22f221e9fe94",
       "type": "library",
       "name": "netbase",
       "version": "6.4",
@@ -100,7 +92,7 @@
       }
     },
     {
-      "bom-ref": "4078748b-608a-47e0-b736-8f56b1b04d5d",
+      "bom-ref": "ba6c5582-7f47-4db8-9e52-fb0f04718d12",
       "type": "library",
       "name": "tzdata",
       "version": "2025b-0+deb12u2",

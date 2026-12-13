@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:529903b1-4ff3-4afa-a194-70a9cc1d146e",
+  "serialNumber": "urn:uuid:d18d7bfc-841d-4e9a-a071-47ee2a38686a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:46:58+00:00",
+    "timestamp": "2026-12-13T01:19:25+00:00",
     "tools": {
       "components": [
         {
@@ -15,7 +15,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
@@ -58,7 +58,7 @@
   },
   "components": [
     {
-      "bom-ref": "3448bbd1-0a54-4693-9383-30a851dddd0d",
+      "bom-ref": "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1",
       "type": "operating-system",
       "name": "alpine",
       "version": "3.18.12",
@@ -113,6 +113,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:602007ee374ed96f35e9bf39b1487d67c6afe027"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "alpine-baselayout"
         },
@@ -160,6 +164,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:cf0bca32762cd5be9974f4c127467b0f93f78f20"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -211,6 +219,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:ec3a3d5ef4c7a168d09516097bb3219ca77c1534"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "alpine-keys"
         },
@@ -258,6 +270,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:063a74de9b26b30bebf1b18689c80a8cf8a4b25d"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -309,6 +325,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:6c284c629355780f938e01e0df92299509bcfd8e"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "busybox"
         },
@@ -356,6 +376,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:89eac62a5df7018d7bc99768f1837ecfc35e30f8"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -412,6 +436,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:e3a6eddb185b9bd8fa39fe1e97fbc71054d20a9f"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "ca-certificates"
         },
@@ -466,6 +494,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:2e59dafeb8bca0786540846c686f121ae8348a42"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "libc-dev"
         },
@@ -515,6 +547,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:a9ed07c030e759d90aa7a69c9c07c544c67a024e"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "openssl"
         },
@@ -562,6 +598,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:3ec933ba7849024ae91aa8488760c1425e41a2da"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -623,6 +663,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:a4bd0b278b20f5d4640eb578257962ea57167fd7"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "musl"
         },
@@ -670,6 +714,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:449b70381fba11ddc6801fe72041b71eba392e81"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -721,6 +769,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:e27abda38faea3635a2db4d50d007751ea280b43"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "pax-utils"
         },
@@ -768,6 +820,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "alpine"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:c78cc63e56e367fed9b18300b593da1964e86ff9"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -819,6 +875,10 @@
           "value": "alpine"
         },
         {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "apk-installed-db:sha1:2656e848992b378aa40dca24af8cde9e97161174"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "zlib"
         },
@@ -831,7 +891,7 @@
   ],
   "dependencies": [
     {
-      "ref": "3448bbd1-0a54-4693-9383-30a851dddd0d",
+      "ref": "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1",
       "dependsOn": [
         "pkg:apk/alpine/alpine-baselayout@3.4.3-r1?arch=x86_64&distro=3.18.12",
         "pkg:apk/alpine/alpine-keys@2.4-r1?arch=x86_64&distro=3.18.12",
@@ -934,7 +994,7 @@
     {
       "ref": "pkg:oci/alpine@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7?arch=amd64&repository_url=index.docker.io%2Flibrary%2Falpine",
       "dependsOn": [
-        "3448bbd1-0a54-4693-9383-30a851dddd0d"
+        "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1"
       ]
     }
   ],

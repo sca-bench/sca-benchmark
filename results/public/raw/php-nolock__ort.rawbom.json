@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:d570aa1e-02c0-49ab-bb31-b748419f698a",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:36e04a8b-6ea0-462f-bf0b-600647e22627",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:29:02Z",
+    "timestamp" : "2026-12-13T01:13:00Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@36216aa5e64d43ce63ff6b9bad091b84b7a13b8c",
       "group" : "scab",
       "name" : "php-nolock",
       "version" : "",
@@ -235,7 +235,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@36216aa5e64d43ce63ff6b9bad091b84b7a13b8c",
       "dependsOn" : [
         "Composer:symfony:polyfill-ctype:1.28.0",
         "Composer:monolog:monolog:3.5.0"

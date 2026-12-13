@@ -1,5 +1,9 @@
 {
   "fixture": "gradle-wrapper-legacy",
+  "lockfile": "absent",
+  "purpose": "툴체인 선언 없이 wrapper 판에 맞는 JDK 를 골라야 해석되는 빌드에서 의존성을 해석해 내는지 측정한다.",
+  "derivation": {"method":"Gradle 6.9.4 가 동작하는 JDK 11 컨테이너의 임시 사본에서 fixture 의 Gradle wrapper 로 runtimeClasspath 를 해석해 클래스패스의 jar 를 뽑는다.","environment":"eclipse-temurin:11-jdk@sha256:a03ee444ecf147b139b84f7b920ce004a4197a3fae368c7a9ddf01e76e0ed339, JDK 11.0.33.1, Gradle 6.9.4(wrapper)","script":"truth/gradle-wrapper-legacy/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

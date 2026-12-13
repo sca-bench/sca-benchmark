@@ -1,25 +1,25 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:e2a294af-c8d0-40e8-ac45-3b82e1aff4c7",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:c6b025a2-3ed2-45d2-9c83-41f90cd09d2c",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T07:51:47Z",
+    "timestamp" : "2026-12-12T23:02:42Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "group" : "",
       "name" : "scab-go-mod",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "GoMod::scab-go-mod:4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "GoMod::scab-go-mod:3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "group" : "",
       "name" : "scab-go-mod",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:gomod/scab-go-mod@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "purl" : "pkg:gomod/scab-go-mod@3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -124,7 +124,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3bb843a404a60f2e9b0824bbc72357d6f686c970",
       "dependsOn" : [
         "Go::github.com/spf13/cobra:1.8.0"
       ]

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:53b62206-fbb7-4f06-8a6d-c0147e0e14df",
+  "serialNumber": "urn:uuid:63910d41-cc79-44e9-8374-98bf843c0b49",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:34:33+00:00",
+    "timestamp": "2026-12-13T01:23:09+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "c3dfdf84-56a2-44a5-93df-f9aab414f6ef",
+      "bom-ref": "598ee46e-0f47-45a4-9d7a-c0acefe3b14f",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/java-maven",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "b28d343e-a6fa-4e41-8995-f30944a3028d",
+      "bom-ref": "73050f6c-6dac-4fc1-8b95-b61239de52c7",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -393,15 +393,15 @@
   ],
   "dependencies": [
     {
-      "ref": "b28d343e-a6fa-4e41-8995-f30944a3028d",
+      "ref": "598ee46e-0f47-45a4-9d7a-c0acefe3b14f",
       "dependsOn": [
-        "pkg:maven/com.example/java-maven@1.0.0"
+        "73050f6c-6dac-4fc1-8b95-b61239de52c7"
       ]
     },
     {
-      "ref": "c3dfdf84-56a2-44a5-93df-f9aab414f6ef",
+      "ref": "73050f6c-6dac-4fc1-8b95-b61239de52c7",
       "dependsOn": [
-        "b28d343e-a6fa-4e41-8995-f30944a3028d"
+        "pkg:maven/com.example/java-maven@1.0.0"
       ]
     },
     {
@@ -944,6 +944,9 @@
           "url": "https://ubuntu.com/security/notices/USN-5222-1"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
+        },
+        {
           "url": "https://www.cve.org/CVERecord?id=CVE-2021-44832"
         },
         {
@@ -1288,6 +1291,9 @@
           "url": "https://ubuntu.com/security/notices/USN-5222-1"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
+        },
+        {
           "url": "https://wiki.ubuntu.com/SecurityTeam/KnowledgeBase/Log4Shell"
         },
         {
@@ -1487,6 +1493,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -1504,6 +1516,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2025-68161"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-68161"
         },
         {
           "url": "https://github.com/apache/logging-log4j2"
@@ -1536,6 +1551,9 @@
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68161"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9274-1"
+        },
+        {
           "url": "https://www.cve.org/CVERecord?id=CVE-2025-68161"
         }
       ],
@@ -1562,9 +1580,15 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -1592,12 +1616,24 @@
         },
         {
           "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7.5,
           "severity": "high",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -1611,10 +1647,13 @@
         770
       ],
       "description": "Allocation of resources without limits or throttling (CWE-770) during Java object deserialization in Google Guava versions 4.0 through 33.7.1 allows an attacker to cause a Denial of Service via OutOfMemoryError. When deserializing CompactHashMap, CompactHashSet, or MapMakerInternalMap instances, Guava eagerly allocates an array based on a caller-specified size parameter without throttling, permitting memory exhaustion from crafted serialization streams.",
-      "recommendation": "Upgrade com.google.guava:guava to version 33.7.2",
+      "recommendation": "Upgrade com.google.guava:guava to version 33.7.2-android",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-102554"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98498"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-102554"
@@ -1624,6 +1663,24 @@
         },
         {
           "url": "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150495"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548685"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548685"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102554"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98498.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98498"
         },
         {
           "url": "https://github.com/advisories/GHSA-xxph-c9ww-hj94"
@@ -1641,7 +1698,16 @@
           "url": "https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94"
         },
         {
+          "url": "https://linux.oracle.com/cve/CVE-2026-102554.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98602.html"
+        },
+        {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102554"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9206-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-102554"
@@ -1895,6 +1961,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-34477"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34477"
+        },
+        {
           "url": "https://github.com/apache/logging-log4j2"
         },
         {
@@ -1990,6 +2059,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-34479"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34479"
+        },
+        {
           "url": "https://github.com/apache/logging-log4j2"
         },
         {
@@ -2083,6 +2155,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-34480"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-34480"
         },
         {
           "url": "https://github.com/apache/logging-log4j2"
@@ -2183,6 +2258,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-49844"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-49844"
+        },
+        {
           "url": "https://github.com/apache/logging-log4j2"
         },
         {
@@ -2261,6 +2339,12 @@
         {
           "source": {
             "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "photon"
           },
           "severity": "high"
         },
@@ -2405,6 +2489,12 @@
         {
           "source": {
             "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "photon"
           },
           "severity": "high"
         },
@@ -2711,6 +2801,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -2735,10 +2831,16 @@
           "url": "https://github.com/FasterXML/jackson-databind/commit/0e1b0b211f7a53baa62ba2f4c9bd006c7bf4d5fa"
         },
         {
+          "url": "https://github.com/FasterXML/jackson-databind/commit/0e1b0b211f7a53baa62ba2f4c9bd006c7bf4d5fa%20%28jackson-databind-3.1.4%29"
+        },
+        {
           "url": "https://github.com/FasterXML/jackson-databind/issues/5962"
         },
         {
           "url": "https://github.com/FasterXML/jackson-databind/issues/5964"
+        },
+        {
+          "url": "https://github.com/FasterXML/jackson-databind/pull/5964"
         },
         {
           "url": "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-5jmj-h7xm-6q6v"
@@ -2877,6 +2979,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -3058,6 +3166,12 @@
         },
         {
           "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7.5,
@@ -3199,6 +3313,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -3221,6 +3341,9 @@
         },
         {
           "url": "https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd"
+        },
+        {
+          "url": "https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd%20%28jackson-databind-2.18.9%29"
         },
         {
           "url": "https://github.com/FasterXML/jackson-databind/pull/6058"
@@ -3294,6 +3417,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -3377,7 +3506,7 @@
           "source": {
             "name": "alma"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -3402,6 +3531,12 @@
         },
         {
           "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 5.9,
@@ -3413,7 +3548,7 @@
           "source": {
             "name": "rocky"
           },
-          "severity": "medium"
+          "severity": "high"
         }
       ],
       "cwes": [
@@ -3427,10 +3562,13 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-89407"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:86706"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98493"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-89407"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-89407"
         },
         {
           "url": "https://bugzilla.redhat.com/2538720"
@@ -3454,10 +3592,13 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89425"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-86706.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98493.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:86706"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98493"
+        },
+        {
+          "url": "https://getsafety.com/vulnerabilities/SFTY-20260922-89449/CVE-2026-89407"
         },
         {
           "url": "https://github.com/FasterXML/jackson-core"
@@ -3484,7 +3625,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-89407.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-92408.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98606.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89407"
@@ -3518,7 +3659,7 @@
           "source": {
             "name": "alma"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -3543,6 +3684,12 @@
         },
         {
           "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7.5,
@@ -3554,7 +3701,7 @@
           "source": {
             "name": "rocky"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -3574,7 +3721,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-89425"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:86706"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98493"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-89425"
@@ -3604,10 +3751,10 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89425"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-86706.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98493.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:86706"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98493"
         },
         {
           "url": "https://github.com/FasterXML/jackson-core"
@@ -3631,7 +3778,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-89425.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-90909.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98606.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89425"
@@ -3675,6 +3822,12 @@
           "severity": "high",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -3794,6 +3947,12 @@
         },
         {
           "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7.5,
@@ -3824,7 +3983,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-91777"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:85231"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98492"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-91777"
@@ -3845,10 +4004,10 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-91777"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-85231.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98492.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:85231"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98492"
         },
         {
           "url": "https://github.com/FasterXML/jackson-databind"
@@ -3884,7 +4043,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-91777.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-90909.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98606.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91777"

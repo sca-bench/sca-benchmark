@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:39:58Z",
+    "timestamp": "2026-12-13T01:12:19Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "bacdd008-463a-4e30-949a-76806bdca782",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "7baca8d9-64d4-4422-9e26-a8e4c89eb595",
+      "bom-ref": "54ced797-bfe3-426a-bc87-8b473157d722",
       "type": "library",
       "name": "debug",
       "version": "4.3.4",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "13d9b653-2bff-494b-a82c-4767b5958ab3",
+      "bom-ref": "a1c245bd-3e4a-4876-a2fe-da071427e966",
       "type": "library",
       "name": "is-number",
       "version": "7.0.0",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "fddf2f96-05c7-49b9-b157-4b4eef6ef260",
+      "bom-ref": "a2c9fcaa-f83b-4603-876f-44742e1787cb",
       "type": "library",
       "name": "ms",
       "version": "2.1.2",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "8af917cd-e751-4ff7-a1b8-373e590b7776",
+      "bom-ref": "41324618-5198-43dd-be28-17e6765ca485",
       "type": "library",
       "name": "scab-bun-lock",
       "version": "1.0.0",

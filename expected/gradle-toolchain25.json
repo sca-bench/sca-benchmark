@@ -1,5 +1,9 @@
 {
   "fixture": "gradle-toolchain25",
+  "lockfile": "absent",
+  "purpose": "실행 환경에 선언된 툴체인 JDK 가 없으면 해석이 실패하는 빌드에서 의존성을 해석해 내는지 측정한다.",
+  "derivation": {"method":"Java 25 툴체인을 만족하는 JDK 25 컨테이너의 임시 사본에서 fixture 의 Gradle wrapper 로 runtimeClasspath 를 해석해 클래스패스의 jar 를 뽑는다.","environment":"eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677, JDK 25.0.5.1, Gradle 9.3.1(wrapper)","script":"truth/gradle-toolchain25/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

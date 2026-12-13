@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:5cb7bace-bf1e-4b8b-81ee-3a49a0628f7f",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:d942e706-a402-4c11-962f-bd31e0c599d1",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T07:27:20Z",
+    "timestamp" : "2026-12-13T01:19:02Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@36216aa5e64d43ce63ff6b9bad091b84b7a13b8c",
       "name" : "android-app",
       "version" : "",
       "properties" : [
@@ -7415,6 +7415,9 @@
         }
       ],
       "purl" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.6.1",
+      "pedigree" : {
+        "notes" : "This component is metadata only."
+      },
       "externalReferences" : [
         {
           "type" : "website",
@@ -7429,6 +7432,10 @@
         {
           "name" : "ort:dependencyType",
           "value" : "transitive"
+        },
+        {
+          "name" : "ort:metadataOnly",
+          "value" : "true"
         }
       ]
     },
@@ -7476,6 +7483,9 @@
         }
       ],
       "purl" : "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.6.4",
+      "pedigree" : {
+        "notes" : "This component is metadata only."
+      },
       "externalReferences" : [
         {
           "type" : "website",
@@ -7490,6 +7500,10 @@
         {
           "name" : "ort:dependencyType",
           "value" : "transitive"
+        },
+        {
+          "name" : "ort:metadataOnly",
+          "value" : "true"
         }
       ]
     },
@@ -7747,7 +7761,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@36216aa5e64d43ce63ff6b9bad091b84b7a13b8c",
       "dependsOn" : [
         "Maven:com.android.tools.utp:android-test-plugin-host-device-info:31.5.2",
         "Maven:com.android.tools.utp:android-device-provider-ddmlib:31.5.2",

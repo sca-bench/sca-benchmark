@@ -111,3 +111,11 @@ test("구성요소가 없는 SBOM 은 품질 집계에서 뺀다", async () => {
   const rows = await collectQuality([dir], new Set(["fx"]));
   assert.deepEqual(rows.map((r) => r.tool), ["one"]);
 });
+
+test("도구 이름만 채운 작성자는 작성자로 인정하지 않는다", () => {
+  const base = { bomFormat: "CycloneDX", specVersion: "1.6", components: [] };
+  const withTool = (authors: unknown) => assessQuality({ ...base, metadata: { tools: { components: [{ name: "BomLens", version: "1.15.3" }] }, authors } });
+  assert.equal(withTool([{ name: "BomLens 1.15.3" }]).meta.author, false);
+  assert.equal(withTool([{ name: "bomlens" }]).meta.author, false);
+  assert.equal(withTool([{ name: "Example Corp" }]).meta.author, true);
+});

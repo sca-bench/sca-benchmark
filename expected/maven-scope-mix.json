@@ -1,5 +1,9 @@
 {
   "fixture": "maven-scope-mix",
+  "lockfile": "absent",
+  "purpose": "optional, provided, system, test scope 를 war 배포물 기준으로 구분하는지 측정한다.",
+  "derivation": {"method":"임시 사본에서 mvn -DskipTests package 로 war 를 만들고 WEB-INF/lib 에 들어간 jar 를 dependency:list 결과와 맞춰 뽑는다.","environment":"maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584, Temurin 17, Maven 3.9.16, maven-war-plugin 3.4.0, maven-dependency-plugin 3.8.1","script":"truth/maven-scope-mix/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

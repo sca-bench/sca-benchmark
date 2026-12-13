@@ -11,6 +11,9 @@ import { OSS_ADAPTERS } from "../runner/registry.js";
 import { ROOT } from "./helpers.js";
 
 const NON_ADAPTER = new Set(["types.ts", "util.ts", "community.ts", "vulndb.ts"]);
+// 어댑터는 있으나 일부러 등록을 미룬 도구. 이유를 runner/registry.ts 주석에 적고, 등록하면 여기서 뺀다.
+// cve-bin-tool: NVD 데이터를 받을 경로가 막혀 2026-12 회차에 DB 를 만들지 못했다.
+const DEFERRED = new Set(["cve-bin-tool"]);
 const AXES = new Set(["component", "license", "vulnerability", "binary-firmware", "sbom-ingest", "aibom"]);
 const KINDS = new Set(["source", "sbom", "binary", "firmware", "image"]);
 
@@ -32,6 +35,10 @@ async function discoverAdapters(): Promise<{ file: string; adapter: Adapter }[]>
 test("adapters/*.ts 의 모든 어댑터가 registry 에 등록돼 있다(누락 시 조용히 사라짐)", async () => {
   const registered = new Set(OSS_ADAPTERS.map((a) => a.tool));
   for (const { file, adapter } of await discoverAdapters()) {
+    if (DEFERRED.has(adapter.tool)) {
+      assert.ok(!registered.has(adapter.tool), `${adapter.tool}: 등록됐으니 DEFERRED 에서 뺀다`);
+      continue;
+    }
     assert.ok(registered.has(adapter.tool), `${file}: 어댑터 "${adapter.tool}" 가 runner/registry.ts OSS_ADAPTERS 에 없다`);
   }
 });

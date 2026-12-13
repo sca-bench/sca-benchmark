@@ -583,10 +583,9 @@
               },
               "details": "Memory-safety vulnerability in github.com/jackc/pgx/v5.",
               "id": "GO-2026-4771",
-              "modified": "2026-07-17T10:29:27.547954010Z",
+              "modified": "2026-11-23T21:12:28.480890207Z",
               "published": "2026-04-07T14:58:41Z",
               "related": [
-                "CGA-7v58-q3h2-qfr7",
                 "RHSA-2026:36796",
                 "RHSA-2026:41019"
               ],
@@ -640,10 +639,9 @@
               },
               "details": "Memory-safety vulnerability in github.com/jackc/pgx/v5.",
               "id": "GO-2026-4772",
-              "modified": "2026-07-17T10:29:27.835853208Z",
+              "modified": "2026-11-23T21:12:28.185019624Z",
               "published": "2026-04-07T14:58:41Z",
               "related": [
-                "CGA-93c9-w6q6-9vf3",
                 "RHSA-2026:13907",
                 "RHSA-2026:19137",
                 "RHSA-2026:36796",

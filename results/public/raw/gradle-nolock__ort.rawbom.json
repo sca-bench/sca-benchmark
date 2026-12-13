@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:be4b2b6f-57de-4c33-b481-6d3360518a4b",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:ce797e8b-8ac8-4c7a-9f55-b79fe37e7ac7",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T08:17:52Z",
+    "timestamp" : "2026-12-12T23:10:19Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7a6f43efbe2d6fe88b6e46217fbaf6c143b2fb9c",
       "group" : "",
       "name" : "gradle-nolock",
       "version" : "",
@@ -104,6 +104,9 @@
         }
       ],
       "purl" : "pkg:maven/com.fasterxml.jackson/jackson-bom@2.13.0",
+      "pedigree" : {
+        "notes" : "This component is metadata only."
+      },
       "externalReferences" : [
         {
           "type" : "website",
@@ -118,6 +121,10 @@
         {
           "name" : "ort:dependencyType",
           "value" : "transitive"
+        },
+        {
+          "name" : "ort:metadataOnly",
+          "value" : "true"
         }
       ]
     },
@@ -332,7 +339,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7a6f43efbe2d6fe88b6e46217fbaf6c143b2fb9c",
       "dependsOn" : [
         "Maven:com.fasterxml.jackson.core:jackson-databind:2.13.0"
       ]

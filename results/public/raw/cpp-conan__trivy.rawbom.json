@@ -1,0 +1,42 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0521ac22-55eb-4bd3-ae39-5ca058b7f242",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-13T01:19:43+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "617b28af-e29c-490f-886f-6bd19225e44e",
+      "type": "application",
+      "name": "~/projects/sca-benchmark-internal/fixtures/cpp-conan",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "617b28af-e29c-490f-886f-6bd19225e44e",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

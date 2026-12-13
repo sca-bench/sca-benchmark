@@ -1,0 +1,14 @@
+{
+  "name": "vuln-transitive",
+  "version": "1.0.0",
+  "description": "SCA 벤치마크 fixture, 전이 의존성의 취약 버전 고정으로 전이 취약점 검출과 과탐 측정",
+  "private": true,
+  "dependencies": {
+    "loader-utils": "1.4.2",
+    "make-dir": "3.1.0",
+    "mkdirp": "0.5.1"
+  },
+  "devDependencies": {
+    "lodash": "4.17.20"
+  }
+}

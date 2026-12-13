@@ -1,9 +1,13 @@
 {
   "fixture": "rust-cargo",
+  "lockfile": "absent",
+  "purpose": "Cargo.lock 없는 바이너리 crate 에서 도구가 직접 의존성을 찾는지 측정한다(범위 표류 때문에 직접 의존성 이름으로 한정).",
+  "derivation": {"method":"cargo generate-lockfile 로 해석한 뒤 cargo tree 로 x86_64-unknown-linux-gnu 대상 normal 의존성(dev, build 의존성 제외)을 뽑고 직접 의존성 이름을 낸다.","environment":"rust:1.83-slim@sha256:540c902e99c384163b688bbd8b5b8520e94e7731b27f7bd0eaa56ae1960627ab","script":"truth/rust-cargo/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": { "kind": "source", "ref": "fixtures/rust-cargo" },
   "componentsComplete": false,
-  "notes": "Rust 소스(Cargo.toml 만, Cargo.lock 없이 — 라이브러리 관례상 lockfile-less). 이게 변별의 핵심: syft 는 Cargo.lock 이 없으면 검출 0(실측 확인), Cargo.toml 을 직접 파싱하는 도구(cdxgen 등)나 cargo build/해석 도구만 crate 를 잡는다. Cargo.toml 의 serde=\"1.0\" 은 semver 범위라 실제 버전이 드리프트하므로 이름만 매칭한다(componentsComplete=false, recall 만). purl 은 pkg:cargo/<crate>. lockfile 없는 npm-nolock 과 같은 원리로 매니페스트-only 파서와 해석 도구를 가른다.",
+  "notes": "Rust 소스(Cargo.toml 만 두고 Cargo.lock 은 일부러 뺐다. 바이너리 crate 라 실제 프로젝트라면 lockfile 을 커밋하는 것이 관례지만, lockfile 없는 입력을 측정하려고 뺐다). 이게 변별의 핵심: syft 는 Cargo.lock 이 없으면 검출 0(실측 확인), Cargo.toml 을 직접 파싱하는 도구(cdxgen 등)나 cargo build/해석 도구만 crate 를 잡는다. Cargo.toml 의 serde=\"1.0\" 은 semver 범위라 실제 버전이 드리프트하므로 이름만 매칭한다(componentsComplete=false, recall 만). purl 은 pkg:cargo/<crate>. lockfile 없는 npm-nolock 과 같은 원리로 매니페스트-only 파서와 해석 도구를 가른다.",
   "components": [
     { "purl": "pkg:cargo/serde", "version": "", "licenses": [], "scope": "direct" }
   ],

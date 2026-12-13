@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:43:00Z",
+    "timestamp": "2026-12-12T23:25:27Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "22fec070-1165-4e24-989a-522b927d095d",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "95bf0b9e-51fa-45d2-88c0-e3304401e281",
+      "bom-ref": "016ff221-21c6-46d6-9777-380b16840ac8",
       "type": "library",
       "name": "ch.qos.logback:logback-classic",
       "version": "1.5.12",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "344cbd67-a6a8-4318-9b91-77e8ee5889b5",
+      "bom-ref": "a797fdb3-562b-437f-b111-e8cf3e1b78b0",
       "type": "library",
       "name": "com.example.legacy:legacy-codec",
       "version": "1.0",
@@ -61,7 +53,7 @@
       }
     },
     {
-      "bom-ref": "55e6eb1a-14af-48dc-8e4f-703ce59e7d3d",
+      "bom-ref": "9e8ae10d-f8f0-4178-9a2a-48c77752adac",
       "type": "library",
       "name": "com.example.legacy:legacy-codec",
       "version": "1.0",
@@ -75,7 +67,7 @@
       }
     },
     {
-      "bom-ref": "9e123c53-be12-48b4-b4aa-a223f00e379a",
+      "bom-ref": "cf098879-eda1-4648-b945-6a8ce4f3a539",
       "type": "library",
       "name": "com.google.code.gson:gson",
       "version": "2.11.0",
@@ -89,7 +81,7 @@
       }
     },
     {
-      "bom-ref": "d086b391-efcf-4198-84ab-599bf575f21a",
+      "bom-ref": "324f722d-0c23-4352-b62f-7b2add77833e",
       "type": "library",
       "name": "jakarta.servlet:jakarta.servlet-api",
       "version": "6.0.0",
@@ -103,7 +95,7 @@
       }
     },
     {
-      "bom-ref": "bba80906-8b1f-4aea-809f-6bd30f508985",
+      "bom-ref": "dd17ea75-dd6e-4dfe-b3fb-fbf46749a437",
       "type": "library",
       "name": "org.junit.jupiter:junit-jupiter",
       "version": "5.11.3",
@@ -117,7 +109,7 @@
       }
     },
     {
-      "bom-ref": "a87fd055-6cb0-4cac-a05d-f8641ad9e843",
+      "bom-ref": "f7ff6356-2afe-4d79-87cf-2014112d0ff5",
       "type": "library",
       "name": "org.tukaani:xz",
       "version": "1.10",

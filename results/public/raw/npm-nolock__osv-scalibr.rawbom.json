@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:47:47Z",
+    "timestamp": "2026-12-12T23:42:16Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "59152722-fd4b-48ea-ac61-6d2b81e03ae8",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "af3f39fa-276e-406e-a391-ed747cab781d",
+      "bom-ref": "82f8ba0d-7cd8-44ed-a47d-e5ad51cd1467",
       "type": "library",
       "name": "npm-nolock",
       "version": "1.0.0",

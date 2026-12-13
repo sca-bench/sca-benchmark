@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:a2b9091b-e765-48f3-ae37-2baaaa2a36a5",
+  "serialNumber": "urn:uuid:ac892233-3bab-4f0b-9cf4-2d33f24983e9",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:45:02+00:00",
+    "timestamp": "2026-12-13T01:23:55+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "c8481cd6-9669-4f9d-88cc-12ffefb0a525",
+      "bom-ref": "642c83d0-1b72-46a5-94e9-c3608b9e4dc8",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/node-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "f338a8bb-5aa5-469c-8144-39d8373c6e33",
+      "bom-ref": "98a019bd-5ed7-48c7-bf1c-2bf288001475",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -122,13 +122,13 @@
   ],
   "dependencies": [
     {
-      "ref": "c8481cd6-9669-4f9d-88cc-12ffefb0a525",
+      "ref": "642c83d0-1b72-46a5-94e9-c3608b9e4dc8",
       "dependsOn": [
-        "f338a8bb-5aa5-469c-8144-39d8373c6e33"
+        "98a019bd-5ed7-48c7-bf1c-2bf288001475"
       ]
     },
     {
-      "ref": "f338a8bb-5aa5-469c-8144-39d8373c6e33",
+      "ref": "98a019bd-5ed7-48c7-bf1c-2bf288001475",
       "dependsOn": [
         "pkg:npm/debug@4.3.1",
         "pkg:npm/minimist@1.2.5"

@@ -235,7 +235,17 @@ export const bomlensAdapter: Adapter = {
       // (예전에는 amd64 를 강제했는데, arm64 호스트에서 에뮬레이션으로 돌아 이미지 안의 syft 가 비정상 종료했다.)
       // Windows 의 docker 마운트 경로 변환(MSYS)은 scan-sbom.sh 가 MSYS 감지로 docker 호출마다 자체 처리하므로
       // (bomlens 쪽 수정, main 3a35d27) 어댑터에서 MSYS_NO_PATHCONV 를 주입하지 않는다.
-      const env = { ...process.env, FETCH_LICENSE: "true", ...bomlensImageEnv() };
+      // 재현성: 1.15.1 부터 BomLens 는 호스트의 Maven(~/.m2)과 Gradle 캐시를 읽기 전용으로 쓰고, 1.13.7 부터 Trivy DB 를
+      // 호스트 폴더(~/.cache/bomlens/trivy)에 캐시한다. 기계마다 결과와 DB 날짜가 달라지지 않게 둘 다 끄거나 고정한다.
+      // SCAB_BOMLENS_TRIVY_CACHE 를 주면 그 폴더를, 없으면 작업 디렉토리 안의 폴더를 Trivy 캐시로 쓴다(회차 단위로 비운다).
+      const env = {
+        ...process.env,
+        FETCH_LICENSE: "true",
+        BOMLENS_MAVEN_USER_REPOSITORY: "false",
+        BOMLENS_GRADLE_USER_CACHE: "false",
+        SBOM_TRIVY_CACHE: process.env.SCAB_BOMLENS_TRIVY_CACHE ?? path.join(WORK, ".trivy-cache"),
+        ...bomlensImageEnv(),
+      };
       // 도달성 fixture 에서는 판정을 켠다. 이 옵션을 모르는 판(1.13.2 이하)에 넘기면 스캔이 실패하므로,
       // 실행할 scan-sbom.sh 가 옵션을 아는 경우에만 넘긴다.
       const reach = input.axes?.includes("reachability") && (await scanShSupports("--reachability")) ? ["--reachability"] : [];
@@ -292,7 +302,21 @@ export const bomlensAdapter: Adapter = {
       } catch {
         /* 파일 라이선스 없음(opt-in 이미지 아니거나 미검출) */
       }
-      const combined = JSON.stringify({ bom, security, scancode });
+      // 해석 품질 정보: 점수 변동의 원인(정적/빌드 경로, 실패한 단계, 결과 완전성 등급)을 가를 수 있게 raw 에 함께 둔다.
+      // 1.15.2 부터 {P}_{V}_scan.log 가 생긴다. 오류 메시지는 마지막 세 줄뿐이라 로그 끝부분을 보존한다.
+      let completeness: unknown = null;
+      try {
+        completeness = JSON.parse(await readFile(path.join(dir, `${input.fixture}_${VERSION}_completeness.json`), "utf8"));
+      } catch {
+        /* 완전성 리포트 없음(옛 판) */
+      }
+      let scanLogTail: string | null = null;
+      try {
+        scanLogTail = (await readFile(path.join(dir, `${input.fixture}_${VERSION}_scan.log`), "utf8")).split(/\r?\n/).slice(-80).join("\n");
+      } catch {
+        /* 스캔 로그 없음(옛 판) */
+      }
+      const combined = JSON.stringify({ bom, security, scancode, completeness, scanLogTail });
       base.rawPath = await saveRaw(ctx.rawDir, "bomlens", input.fixture, combined);
       const parsed = parseRaw(combined, input.fixture);
       base.components = parsed.components;

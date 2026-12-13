@@ -1,5 +1,9 @@
 {
   "fixture": "bun-lock",
+  "lockfile": "present",
+  "purpose": "Bun 의 텍스트 lockfile(bun.lock)을 읽어 전이 의존성까지 찾고 개발 의존성을 빼는지에서 도구 차이를 드러낸다.",
+  "derivation": {"method":"bun.lock 그대로 bun 으로 운영 의존성만 설치하고(--frozen-lockfile --production --ignore-scripts), 설치된 node_modules 의 패키지를 목록으로 뽑는다.","environment":"oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b (bun 1.4.5)","script":"truth/bun-lock/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

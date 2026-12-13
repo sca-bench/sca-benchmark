@@ -1,25 +1,25 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:676fdda9-76e6-41f4-b5d9-7d0503683c98",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:ca291bab-480b-4660-9fec-cc7e98330c9c",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:35:10Z",
+    "timestamp" : "2026-12-13T00:36:28Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "PIP::requirements.txt:4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "PIP::requirements.txt:deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:pip/requirements.txt@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "purl" : "pkg:pip/requirements.txt@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -111,7 +111,7 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "PyPI::certifi:2026.10.23",
+      "bom-ref" : "PyPI::certifi:2026.11.20",
       "supplier" : {
         "contact" : [
           {
@@ -126,13 +126,13 @@
       ],
       "group" : "",
       "name" : "certifi",
-      "version" : "2026.10.23",
+      "version" : "2026.11.20",
       "description" : "Python package for providing Mozilla's CA Bundle.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "SHA-256",
-          "content" : "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+          "content" : "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
         }
       ],
       "licenses" : [
@@ -152,7 +152,7 @@
           }
         }
       ],
-      "purl" : "pkg:pypi/certifi@2026.10.23",
+      "purl" : "pkg:pypi/certifi@2026.11.20",
       "externalReferences" : [
         {
           "type" : "website",
@@ -172,7 +172,7 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "PyPI::charset-normalizer:3.5.2",
+      "bom-ref" : "PyPI::charset-normalizer:3.5.3",
       "supplier" : {
         "contact" : [
           {
@@ -187,13 +187,13 @@
       ],
       "group" : "",
       "name" : "charset-normalizer",
-      "version" : "3.5.2",
+      "version" : "3.5.3",
       "description" : "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "SHA-256",
-          "content" : "b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685"
+          "content" : "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
         }
       ],
       "licenses" : [
@@ -213,7 +213,7 @@
           }
         }
       ],
-      "purl" : "pkg:pypi/charset-normalizer@3.5.2",
+      "purl" : "pkg:pypi/charset-normalizer@3.5.3",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -313,7 +313,7 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "PyPI::idna:3.20",
+      "bom-ref" : "PyPI::idna:3.22",
       "supplier" : {
         "contact" : [
           {
@@ -328,13 +328,13 @@
       ],
       "group" : "",
       "name" : "idna",
-      "version" : "3.20",
+      "version" : "3.22",
       "description" : "# Internationalized Domain Names in Applications (IDNA)",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "SHA-256",
-          "content" : "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+          "content" : "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
         }
       ],
       "licenses" : [
@@ -354,7 +354,7 @@
           }
         }
       ],
-      "purl" : "pkg:pypi/idna@3.20",
+      "purl" : "pkg:pypi/idna@3.22",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -624,7 +624,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "dependsOn" : [
         "PyPI::flask:3.1.3",
         "PyPI::requests:2.34.2"
@@ -656,9 +656,9 @@
     {
       "ref" : "PyPI::requests:2.34.2",
       "dependsOn" : [
-        "PyPI::certifi:2026.10.23",
-        "PyPI::charset-normalizer:3.5.2",
-        "PyPI::idna:3.20",
+        "PyPI::certifi:2026.11.20",
+        "PyPI::charset-normalizer:3.5.3",
+        "PyPI::idna:3.22",
         "PyPI::urllib3:2.8.0"
       ]
     }

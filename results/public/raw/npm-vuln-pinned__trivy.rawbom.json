@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0f5c2fa5-a47d-47e6-b578-1450e428a6e7",
+  "serialNumber": "urn:uuid:dd0743bd-170c-4681-b019-5333b2f64530",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:57:33+00:00",
+    "timestamp": "2026-12-13T01:24:14+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "58c6eca6-380f-4cb0-ad53-3329e14beb1f",
+      "bom-ref": "06e98238-04ac-4a0a-808b-f25eb73292b8",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/npm-vuln-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "bd928c0a-5c52-4b9c-8f73-a3b193c46702",
+      "bom-ref": "9c2c39d7-a743-4554-afa0-96a7214d7d3d",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -67,13 +67,13 @@
   ],
   "dependencies": [
     {
-      "ref": "58c6eca6-380f-4cb0-ad53-3329e14beb1f",
+      "ref": "06e98238-04ac-4a0a-808b-f25eb73292b8",
       "dependsOn": [
-        "bd928c0a-5c52-4b9c-8f73-a3b193c46702"
+        "9c2c39d7-a743-4554-afa0-96a7214d7d3d"
       ]
     },
     {
-      "ref": "bd928c0a-5c52-4b9c-8f73-a3b193c46702",
+      "ref": "9c2c39d7-a743-4554-afa0-96a7214d7d3d",
       "dependsOn": [
         "pkg:npm/lodash@4.17.15"
       ]
@@ -1266,6 +1266,12 @@
           "url": "https://access.redhat.com/errata/RHSA-2026:9742"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:97514"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:97539"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-4800"
         },
         {
@@ -1275,10 +1281,13 @@
           "url": "https://bugzilla.redhat.com/2453496"
         },
         {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2431740"
+          "url": "https://bugzilla.redhat.com/2453499"
         },
         {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2453496"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2453499"
         },
         {
           "url": "https://cna.openjsf.org/security-advisories.html"
@@ -1287,16 +1296,16 @@
           "url": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-13465"
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-2950"
         },
         {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-4800"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-19167.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-97539.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:24331"
+          "url": "https://errata.rockylinux.org/RLSA-2026:97514"
         },
         {
           "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
@@ -1317,7 +1326,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-4800.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-24331.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-97539.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-4800"

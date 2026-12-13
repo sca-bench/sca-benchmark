@@ -1,0 +1,14 @@
+[requires]
+fmt/11.2.0
+libpng/1.6.55
+bzip2/1.0.8
+
+[tool_requires]
+ninja/1.12.1
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[layout]
+cmake_layout

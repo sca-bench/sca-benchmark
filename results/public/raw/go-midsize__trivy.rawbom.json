@@ -1,0 +1,4488 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:4e5c37da-f1cb-4b45-a9ea-7a36eb42a27f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-13T01:19:46+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "df04fc94-04fd-4f9f-9239-b01fef738196",
+      "type": "application",
+      "name": "~/projects/sca-benchmark-internal/fixtures/go-midsize",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "28d50dd3-4dd3-45b1-a03c-c690522ca6ac",
+      "type": "application",
+      "name": "go.mod",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/charm.land/bubbles/v2@v2.2.2",
+      "type": "library",
+      "name": "charm.land/bubbles/v2",
+      "version": "v2.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9574c05fd791cd6e2df76afea46e2a4f3915d6f53aac83ba4da22811315feefe"
+        }
+      ],
+      "purl": "pkg:golang/charm.land/bubbles/v2@v2.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "charm.land/bubbles/v2@v2.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:9574c05fd791cd6e2df76afea46e2a4f3915d6f53aac83ba4da22811315feefe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
+      "type": "library",
+      "name": "charm.land/bubbletea/v2",
+      "version": "v2.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51ab12849f31df1552e517e71d127c79104a79740e7feba50be5b74779103bf9"
+        }
+      ],
+      "purl": "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "charm.land/bubbletea/v2@v2.1.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:51ab12849f31df1552e517e71d127c79104a79740e7feba50be5b74779103bf9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
+      "type": "library",
+      "name": "charm.land/glamour/v2",
+      "version": "v2.0.2-0.20261125143641-1dec67b96dcb",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5d0b991d56b33258e4ab2860e5c012e27dbadc1d2e8cd4dc2a299a46822f952"
+        }
+      ],
+      "purl": "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:e5d0b991d56b33258e4ab2860e5c012e27dbadc1d2e8cd4dc2a299a46822f952"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/charm.land/glow/v3",
+      "type": "library",
+      "name": "charm.land/glow/v3",
+      "purl": "pkg:golang/charm.land/glow/v3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "charm.land/glow/v3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+      "type": "library",
+      "name": "charm.land/lipgloss/v2",
+      "version": "v2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17ebca5a2b3d2b3dcc151b1b20248316d4f567054bfbc7fedfa0ed83e3a92b07"
+        }
+      ],
+      "purl": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "charm.land/lipgloss/v2@v2.1.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:17ebca5a2b3d2b3dcc151b1b20248316d4f567054bfbc7fedfa0ed83e3a92b07"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
+      "type": "library",
+      "name": "github.com/alecthomas/chroma/v2",
+      "version": "v2.14.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "477fb0ce99d402b19c433edf0844d00733b99fd20c362d77888b38e9a53857d1"
+        }
+      ],
+      "purl": "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/alecthomas/chroma/v2@v2.14.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:477fb0ce99d402b19c433edf0844d00733b99fd20c362d77888b38e9a53857d1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+      "type": "library",
+      "name": "github.com/atotto/clipboard",
+      "version": "v0.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "107d334959de64f4ae151d7506547d629a504d50db879fb5e8099c262e20d73e"
+        }
+      ],
+      "purl": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/atotto/clipboard@v0.1.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:107d334959de64f4ae151d7506547d629a504d50db879fb5e8099c262e20d73e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+      "type": "library",
+      "name": "github.com/aymanbagabas/go-osc52/v2",
+      "version": "v2.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f0a511db14c7192c456be360f8a7b5c1aa3caec501f948c884ac34f85a42769"
+        }
+      ],
+      "purl": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/aymanbagabas/go-osc52/v2@v2.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1f0a511db14c7192c456be360f8a7b5c1aa3caec501f948c884ac34f85a42769"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+      "type": "library",
+      "name": "github.com/aymerick/douceur",
+      "version": "v0.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32ffa601e1f543e9fd16bfa8c9a98e94091434f58f940f0f3c6474400698b8f9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/aymerick/douceur@v0.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:32ffa601e1f543e9fd16bfa8c9a98e94091434f58f940f0f3c6474400698b8f9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
+      "type": "library",
+      "name": "github.com/bits-and-blooms/bitset",
+      "version": "v1.24.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9cadfb59515048c1fb3e9be9e1a020403d3f993d9663b62f126c76c3410919e"
+        }
+      ],
+      "purl": "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/bits-and-blooms/bitset@v1.24.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a9cadfb59515048c1fb3e9be9e1a020403d3f993d9663b62f126c76c3410919e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
+      "type": "library",
+      "name": "github.com/caarlos0/env/v11",
+      "version": "v11.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "700acf582d79856984b7e81693b6018bb9445d35c2be96927428991365f99820"
+        }
+      ],
+      "purl": "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/caarlos0/env/v11@v11.3.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:700acf582d79856984b7e81693b6018bb9445d35c2be96927428991365f99820"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+      "type": "library",
+      "name": "github.com/charmbracelet/colorprofile",
+      "version": "v0.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40f6b521691823e00e07e7c4fa683fe7fe0744c65c6977b1f6de4a5fbea2db44"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/colorprofile@v0.4.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:40f6b521691823e00e07e7c4fa683fe7fe0744c65c6977b1f6de4a5fbea2db44"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+      "type": "library",
+      "name": "github.com/charmbracelet/lipgloss",
+      "version": "v1.1.1-0.20250404203927-76690c660834",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "651eded2ba3e4996622190fb9ac27203e36390234d6afba23c12e07ab6cece21"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:651eded2ba3e4996622190fb9ac27203e36390234d6afba23c12e07ab6cece21"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/log@v0.4.2",
+      "type": "library",
+      "name": "github.com/charmbracelet/log",
+      "version": "v0.4.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "858b7c423e9af322e7bd1fa1eccc2c26ffd7be60495e2b9e51c237708c6cca28"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/log@v0.4.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/log@v0.4.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:858b7c423e9af322e7bd1fa1eccc2c26ffd7be60495e2b9e51c237708c6cca28"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
+      "type": "library",
+      "name": "github.com/charmbracelet/ultraviolet",
+      "version": "v0.0.0-20261008173134-6b8d4baf91b4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84848bcd46f072f25b1a8351e80dcbfd3a60b9146700206664e79ef0b7072c9c"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:84848bcd46f072f25b1a8351e80dcbfd3a60b9146700206664e79ef0b7072c9c"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/ansi",
+      "version": "v0.11.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a3717dfeac093ef300d7fe36345f0ad9b2dc648d170b9185374efc336568910"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/ansi@v0.11.10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1a3717dfeac093ef300d7fe36345f0ad9b2dc648d170b9185374efc336568910"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/cellbuf",
+      "version": "v0.0.15",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "babde9672d28eb3fd1ec4ca5113f3bec20716a21354a9d46331a053c0233b4f2"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/cellbuf@v0.0.15"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:babde9672d28eb3fd1ec4ca5113f3bec20716a21354a9d46331a053c0233b4f2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/editor",
+      "version": "v0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7af7f769be5c114ecf6e6223de016aeec2c1ea4c5cc7853bd039dfd65525fdf"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/editor@v0.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a7af7f769be5c114ecf6e6223de016aeec2c1ea4c5cc7853bd039dfd65525fdf"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/exp/slice",
+      "version": "v0.0.0-20250327172914-2fdc97757edf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "acb1b461be8c4120ca741e766865f9e494f5a22d0fd0ab9a8fbc22d5b2d4a672"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:acb1b461be8c4120ca741e766865f9e494f5a22d0fd0ab9a8fbc22d5b2d4a672"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/term",
+      "version": "v0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c55453fd2d9970a76184eb923f8b7970b8b9a3e271925b2810e6c14a07e06519"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/term@v0.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c55453fd2d9970a76184eb923f8b7970b8b9a3e271925b2810e6c14a07e06519"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/termios",
+      "version": "v0.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a374366d3f1eab31a718f39885ea184bc78495e4f9655358372f096b08da3596"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/termios@v0.1.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a374366d3f1eab31a718f39885ea184bc78495e4f9655358372f096b08da3596"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+      "type": "library",
+      "name": "github.com/charmbracelet/x/windows",
+      "version": "v0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2287da9e6baf6b19ca1ee574e2c0b4781cbfb261ba9082ab586dbf8d89f61ae3"
+        }
+      ],
+      "purl": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/charmbracelet/x/windows@v0.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:2287da9e6baf6b19ca1ee574e2c0b4781cbfb261ba9082ab586dbf8d89f61ae3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+      "type": "library",
+      "name": "github.com/clipperhouse/displaywidth",
+      "version": "v0.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94173a918e38545c3e4c3c7823ca298bf12d2fd9b6d16484160c08c0ef9454cf"
+        }
+      ],
+      "purl": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/clipperhouse/displaywidth@v0.11.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:94173a918e38545c3e4c3c7823ca298bf12d2fd9b6d16484160c08c0ef9454cf"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+      "type": "library",
+      "name": "github.com/clipperhouse/uax29/v2",
+      "version": "v2.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa0b38a0167680f7d5aca3ed8706cccd664368014f1982bbd85d0d26fdafed59"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/clipperhouse/uax29/v2@v2.7.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:fa0b38a0167680f7d5aca3ed8706cccd664368014f1982bbd85d0d26fdafed59"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
+      "type": "library",
+      "name": "github.com/dlclark/regexp2",
+      "version": "v1.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bf9eb72839aed95e5a686bff753775fb98cdebf1e22530104966fb33fe6c4a2"
+        }
+      ],
+      "purl": "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/dlclark/regexp2@v1.11.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1bf9eb72839aed95e5a686bff753775fb98cdebf1e22530104966fb33fe6c4a2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+      "type": "library",
+      "name": "github.com/dustin/go-humanize",
+      "version": "v1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75b293aef0f492571b055fe1e0058974cb99a202400a8325bd62166796f6c568"
+        }
+      ],
+      "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/dustin/go-humanize@v1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:75b293aef0f492571b055fe1e0058974cb99a202400a8325bd62166796f6c568"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
+      "type": "library",
+      "name": "github.com/fsnotify/fsnotify",
+      "version": "v1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d8c97e3893736d8093cecc6dbfcbca4850fd3db2639a1605d7893f8ca0bb4bd9"
+        }
+      ],
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/fsnotify/fsnotify@v1.9.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d8c97e3893736d8093cecc6dbfcbca4850fd3db2639a1605d7893f8ca0bb4bd9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
+      "type": "library",
+      "name": "github.com/go-logfmt/logfmt",
+      "version": "v0.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c06618bb7ba271876a5d582861bbe792b3d55e4b8b335a7589fba00cc11d462e"
+        }
+      ],
+      "purl": "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/go-logfmt/logfmt@v0.6.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c06618bb7ba271876a5d582861bbe792b3d55e4b8b335a7589fba00cc11d462e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
+      "type": "library",
+      "name": "github.com/go-viper/mapstructure/v2",
+      "version": "v2.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "101b33b6cb22991fc238d2d2659d3813ca80931358ab8429f4bbc7f76c19520b"
+        }
+      ],
+      "purl": "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/go-viper/mapstructure/v2@v2.4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:101b33b6cb22991fc238d2d2659d3813ca80931358ab8429f4bbc7f76c19520b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/gorilla/css@v1.0.1",
+      "type": "library",
+      "name": "github.com/gorilla/css",
+      "version": "v1.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ed35a048821a7a266bd69f16d92803682f2b974cf678700325a3a4728656cef"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/gorilla/css@v1.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/gorilla/css@v1.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:9ed35a048821a7a266bd69f16d92803682f2b974cf678700325a3a4728656cef"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+      "type": "library",
+      "name": "github.com/inconshreveable/mousetrap",
+      "version": "v1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/inconshreveable/mousetrap@v1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+      "type": "library",
+      "name": "github.com/lucasb-eyer/go-colorful",
+      "version": "v1.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d443be581ef7f841fc1156f396b1b728b01f132a505951c806a9537feda136cb"
+        }
+      ],
+      "purl": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/lucasb-eyer/go-colorful@v1.4.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d443be581ef7f841fc1156f396b1b728b01f132a505951c806a9537feda136cb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+      "type": "library",
+      "name": "github.com/mattn/go-isatty",
+      "version": "v0.0.20",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/mattn/go-isatty@v0.0.20"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+      "type": "library",
+      "name": "github.com/mattn/go-runewidth",
+      "version": "v0.0.31",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d68095e11793968b0305ceab611c3970bf12ff8cbc8afe68465e12279201830a"
+        }
+      ],
+      "purl": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/mattn/go-runewidth@v0.0.31"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d68095e11793968b0305ceab611c3970bf12ff8cbc8afe68465e12279201830a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
+      "type": "library",
+      "name": "github.com/microcosm-cc/bluemonday",
+      "version": "v1.0.27",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "329114a2d9259300922de1fe41dc7554980da8b969636297c1714cd3cca065f9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/microcosm-cc/bluemonday@v1.0.27"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:329114a2d9259300922de1fe41dc7554980da8b969636297c1714cd3cca065f9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+      "type": "library",
+      "name": "github.com/mitchellh/go-homedir",
+      "version": "v1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96e905f738971710c53e4035becaf9ce97355ee3c39ffc059edab9986fb81346"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/mitchellh/go-homedir@v1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:96e905f738971710c53e4035becaf9ce97355ee3c39ffc059edab9986fb81346"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
+      "type": "library",
+      "name": "github.com/muesli/cancelreader",
+      "version": "v0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc8e0ab780508ce479e0d6afaa70e8831fcc22858115ad12b4f03c10b5171e60"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/cancelreader@v0.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:dc8e0ab780508ce479e0d6afaa70e8831fcc22858115ad12b4f03c10b5171e60"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/gitcha@v0.3.0",
+      "type": "library",
+      "name": "github.com/muesli/gitcha",
+      "version": "v0.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8f26454aac35d5074560467ff2571d82a925520c63127a9cefa21b02acf62d4"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/gitcha@v0.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/gitcha@v0.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:f8f26454aac35d5074560467ff2571d82a925520c63127a9cefa21b02acf62d4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
+      "type": "library",
+      "name": "github.com/muesli/go-app-paths",
+      "version": "v0.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36a1b8104670348841abfa511207c19a00e6b778754a6af53236625dba595272"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/go-app-paths@v0.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:36a1b8104670348841abfa511207c19a00e6b778754a6af53236625dba595272"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
+      "type": "library",
+      "name": "github.com/muesli/mango-cobra",
+      "version": "v1.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd0cb91af3e0de774e4a976ec6eb6a16820d856937bc3e4ad9d5e8e44f29a9e7"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/mango-cobra@v1.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:bd0cb91af3e0de774e4a976ec6eb6a16820d856937bc3e4ad9d5e8e44f29a9e7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
+      "type": "library",
+      "name": "github.com/muesli/mango-pflag",
+      "version": "v0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5000ea6d88295324680636b783a2d42fedcb12b8e9b0ec1a0bdcb0bc159eed28"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/mango-pflag@v0.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:5000ea6d88295324680636b783a2d42fedcb12b8e9b0ec1a0bdcb0bc159eed28"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/mango@v0.2.0",
+      "type": "library",
+      "name": "github.com/muesli/mango",
+      "version": "v0.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88d35cd1ce552d0e9fb0c800a864287c1c8d5011f64369c46c3e93688fb9cb24"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/mango@v0.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/mango@v0.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:88d35cd1ce552d0e9fb0c800a864287c1c8d5011f64369c46c3e93688fb9cb24"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/reflow@v0.3.0",
+      "type": "library",
+      "name": "github.com/muesli/reflow",
+      "version": "v0.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "205b0de8af4d7c6b637a08053feebc2387212d9576c882ac5c914d67e79687ab"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/reflow@v0.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/reflow@v0.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:205b0de8af4d7c6b637a08053feebc2387212d9576c882ac5c914d67e79687ab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/roff@v0.1.0",
+      "type": "library",
+      "name": "github.com/muesli/roff",
+      "version": "v0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "603d256a50a8b6662e1791e166588a5a5231ec81218977927eaee136316a185f"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/roff@v0.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/roff@v0.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:603d256a50a8b6662e1791e166588a5a5231ec81218977927eaee136316a185f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/muesli/termenv@v0.16.0",
+      "type": "library",
+      "name": "github.com/muesli/termenv",
+      "version": "v0.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b902550df5d10d079eebb1b9e43f27dd1ae5889649b32636c57f44dfe455947"
+        }
+      ],
+      "purl": "pkg:golang/github.com/muesli/termenv@v0.16.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/muesli/termenv@v0.16.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:4b902550df5d10d079eebb1b9e43f27dd1ae5889649b32636c57f44dfe455947"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
+      "type": "library",
+      "name": "github.com/pelletier/go-toml/v2",
+      "version": "v2.2.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b27bd5ee850ea0be7e61dbcf958a52abacfa1055a9f0e4f330fd3074b7911ce"
+        }
+      ],
+      "purl": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/pelletier/go-toml/v2@v2.2.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:9b27bd5ee850ea0be7e61dbcf958a52abacfa1055a9f0e4f330fd3074b7911ce"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
+      "type": "library",
+      "name": "github.com/rivo/uniseg",
+      "version": "v0.4.8-0.20261110175422-3a370411ca06",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b77741aaa42fffdad4d5f1ce37b5548d9944bf35a4742545f2aa2814b9ce82a"
+        }
+      ],
+      "purl": "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:7b77741aaa42fffdad4d5f1ce37b5548d9944bf35a4742545f2aa2814b9ce82a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
+      "type": "library",
+      "name": "github.com/sabhiram/go-gitignore",
+      "version": "v0.0.0-20180611051255-d3107576ba94",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b4e1e4b42640085597da24b8e56bd74dc642423e2288199970f407ce873383d"
+        }
+      ],
+      "purl": "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1b4e1e4b42640085597da24b8e56bd74dc642423e2288199970f407ce873383d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
+      "type": "library",
+      "name": "github.com/sagikazarmark/locafero",
+      "version": "v0.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d62bab26098cf46dcf03f23ec166083b0ff94b206dc5aa5e1c3720f800081577"
+        }
+      ],
+      "purl": "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/sagikazarmark/locafero@v0.11.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d62bab26098cf46dcf03f23ec166083b0ff94b206dc5aa5e1c3720f800081577"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+      "type": "library",
+      "name": "github.com/sahilm/fuzzy",
+      "version": "v0.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ee072112492df69d50fcd6fafab4798a980ffccdd7bb804fb1e422f1af35cf5"
+        }
+      ],
+      "purl": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/sahilm/fuzzy@v0.1.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:8ee072112492df69d50fcd6fafab4798a980ffccdd7bb804fb1e422f1af35cf5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+      "type": "library",
+      "name": "github.com/sourcegraph/conc",
+      "version": "v0.3.1-0.20240121214520-5f936abd7ae8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa3ba61cd0345ab7a585eeb88bc17a1cd952f29928c8cbf9b2b786c76472e51c"
+        }
+      ],
+      "purl": "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:fa3ba61cd0345ab7a585eeb88bc17a1cd952f29928c8cbf9b2b786c76472e51c"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/spf13/afero@v1.15.0",
+      "type": "library",
+      "name": "github.com/spf13/afero",
+      "version": "v1.15.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ff60108b58025d15625337d70b8625d7703ee6cca9fd0e6f3a74d9dfc90c352"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/afero@v1.15.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/spf13/afero@v1.15.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:6ff60108b58025d15625337d70b8625d7703ee6cca9fd0e6f3a74d9dfc90c352"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/spf13/cast@v1.10.0",
+      "type": "library",
+      "name": "github.com/spf13/cast",
+      "version": "v1.10.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "876c74bb6b2173542e2c77f18be71326fb37d3e6401ce19189cf2ec864c35b16"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/cast@v1.10.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/spf13/cast@v1.10.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:876c74bb6b2173542e2c77f18be71326fb37d3e6401ce19189cf2ec864c35b16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+      "type": "library",
+      "name": "github.com/spf13/cobra",
+      "version": "v1.10.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0cc4d3a27c799bae4873418ea11636735e9609b1f138ec3ac717b3b8b681a5c5"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/spf13/cobra@v1.10.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:0cc4d3a27c799bae4873418ea11636735e9609b1f138ec3ac717b3b8b681a5c5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "type": "library",
+      "name": "github.com/spf13/pflag",
+      "version": "v1.0.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e04061d8a01807068e363e9bd987b51a21dfc23ab244ea05e11c183bebcfc059"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/spf13/pflag@v1.0.10"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:e04061d8a01807068e363e9bd987b51a21dfc23ab244ea05e11c183bebcfc059"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/spf13/viper@v1.21.0",
+      "type": "library",
+      "name": "github.com/spf13/viper",
+      "version": "v1.21.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c794bed04536ecb6e9869e142a6d42fb5a103beacac77eaf7c2a1a55e6cb1525"
+        }
+      ],
+      "purl": "pkg:golang/github.com/spf13/viper@v1.21.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/spf13/viper@v1.21.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c794bed04536ecb6e9869e142a6d42fb5a103beacac77eaf7c2a1a55e6cb1525"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+      "type": "library",
+      "name": "github.com/srwiley/oksvg",
+      "version": "v0.0.0-20221011165216-be6e8873101c",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "926f06a6842eb74e5e6371a261611e75b4d3d2a9d2c6b0a3b156dbef2298d4a1"
+        }
+      ],
+      "purl": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:926f06a6842eb74e5e6371a261611e75b4d3d2a9d2c6b0a3b156dbef2298d4a1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+      "type": "library",
+      "name": "github.com/srwiley/rasterx",
+      "version": "v0.0.0-20220730225603-2ab79fcdd4ef",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a1e90f80654c4304256a76423c152a45c990ed09505cd9599e8dd36b9b9ad14"
+        }
+      ],
+      "purl": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:0a1e90f80654c4304256a76423c152a45c990ed09505cd9599e8dd36b9b9ad14"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+      "type": "library",
+      "name": "github.com/subosito/gotenv",
+      "version": "v1.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4d9530dcd454ece2abb40c3abb004b533cdc3a4959bbb8132c50252300121ff"
+        }
+      ],
+      "purl": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/subosito/gotenv@v1.6.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:f4d9530dcd454ece2abb40c3abb004b533cdc3a4959bbb8132c50252300121ff"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/xo/terminfo@v1.0.0",
+      "type": "library",
+      "name": "github.com/xo/terminfo",
+      "version": "v1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d99a58cea5b3cb2cad8e4dd33fa68954386430091cf7dff5c4a41d0374c34c16"
+        }
+      ],
+      "purl": "pkg:golang/github.com/xo/terminfo@v1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/xo/terminfo@v1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d99a58cea5b3cb2cad8e4dd33fa68954386430091cf7dff5c4a41d0374c34c16"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
+      "type": "library",
+      "name": "github.com/yuin/goldmark-emoji",
+      "version": "v1.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10c556c8218f95725f517057a6e32efa28b74c86b16d5067117f6e6830b87089"
+        }
+      ],
+      "purl": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/yuin/goldmark-emoji@v1.0.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:10c556c8218f95725f517057a6e32efa28b74c86b16d5067117f6e6830b87089"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+      "type": "library",
+      "name": "github.com/yuin/goldmark",
+      "version": "v1.8.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "afa37969f579aa3ff94b8513721f1a8191c9f14c4d08cc17ed68e49096a6d8d0"
+        }
+      ],
+      "purl": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/yuin/goldmark@v1.8.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:afa37969f579aa3ff94b8513721f1a8191c9f14c4d08cc17ed68e49096a6d8d0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
+      "type": "library",
+      "name": "go.yaml.in/yaml/v3",
+      "version": "v3.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5fab7da27b626fd94c5715d2c9761de35ee3b35a22f57e8d1bbbf15bb8aa5b7"
+        }
+      ],
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "go.yaml.in/yaml/v3@v3.0.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:b5fab7da27b626fd94c5715d2c9761de35ee3b35a22f57e8d1bbbf15bb8aa5b7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+      "type": "library",
+      "name": "golang.org/x/exp",
+      "version": "v0.0.0-20240604190554-fc45aab8b7f8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e86173460128541b79bf7a1364e2215cb6e8465fff91d59a5f278fe26bcd093"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:2e86173460128541b79bf7a1364e2215cb6e8465fff91d59a5f278fe26bcd093"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/image@v0.45.0",
+      "type": "library",
+      "name": "golang.org/x/image",
+      "version": "v0.45.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14c6f59d36c7e47f6f179e52ae2407805c391a734bf4983a2f6e41c172b3841d"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/image@v0.45.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/image@v0.45.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:14c6f59d36c7e47f6f179e52ae2407805c391a734bf4983a2f6e41c172b3841d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/net@v0.56.0",
+      "type": "library",
+      "name": "golang.org/x/net",
+      "version": "v0.56.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "470f23fe11731af2546703415e702d7f9b150d5b7eeb948ad82ec8c42c59b79a"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/net@v0.56.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:470f23fe11731af2546703415e702d7f9b150d5b7eeb948ad82ec8c42c59b79a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/sync@v0.22.0",
+      "type": "library",
+      "name": "golang.org/x/sync",
+      "version": "v0.22.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4998e96de2e6ac2938c614526453595b980551e09e1608de92f23ffa07d271e9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sync@v0.22.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/sync@v0.22.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:4998e96de2e6ac2938c614526453595b980551e09e1608de92f23ffa07d271e9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "type": "library",
+      "name": "golang.org/x/sys",
+      "version": "v0.47.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/sys@v0.47.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/term@v0.44.0",
+      "type": "library",
+      "name": "golang.org/x/term",
+      "version": "v0.44.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2b2ef0d10ad363d20664c885e10b239bd8e0331212d5a9ce01fa1aec061ae67"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/term@v0.44.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/term@v0.44.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:d2b2ef0d10ad363d20664c885e10b239bd8e0331212d5a9ce01fa1aec061ae67"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.41.0",
+      "type": "library",
+      "name": "golang.org/x/text",
+      "version": "v0.41.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bf3fec780d259d7f3b3ad86ed9fff42f6e11720ad70fdfd81534ae1a38f7ac7f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/text@v0.41.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "golang.org/x/text@v0.41.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:bf3fec780d259d7f3b3ad86ed9fff42f6e11720ad70fdfd81534ae1a38f7ac7f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
+      "type": "library",
+      "name": "gopkg.in/check.v1",
+      "version": "v1.0.0-20201130134442-10cb98267c6c",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1de8bfe000df756a8993564cc54369aa7b4dc1a59cba0ac18c088796aa918959"
+        }
+      ],
+      "purl": "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:1de8bfe000df756a8993564cc54369aa7b4dc1a59cba0ac18c088796aa918959"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/mvdan.cc/sh/v3@v3.13.1",
+      "type": "library",
+      "name": "mvdan.cc/sh/v3",
+      "version": "v3.13.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0cfdd37e06610e44fb95ead4767a7a3d318acb1c73cfa4fe70e958ff112f7d69"
+        }
+      ],
+      "purl": "pkg:golang/mvdan.cc/sh/v3@v3.13.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "mvdan.cc/sh/v3@v3.13.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:0cfdd37e06610e44fb95ead4767a7a3d318acb1c73cfa4fe70e958ff112f7d69"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "28d50dd3-4dd3-45b1-a03c-c690522ca6ac",
+      "dependsOn": [
+        "pkg:golang/charm.land/glow/v3"
+      ]
+    },
+    {
+      "ref": "df04fc94-04fd-4f9f-9239-b01fef738196",
+      "dependsOn": [
+        "28d50dd3-4dd3-45b1-a03c-c690522ca6ac"
+      ]
+    },
+    {
+      "ref": "pkg:golang/charm.land/bubbles/v2@v2.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/charm.land/glow/v3",
+      "dependsOn": [
+        "pkg:golang/charm.land/bubbles/v2@v2.2.2",
+        "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
+        "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
+        "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
+        "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
+        "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
+        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+        "pkg:golang/github.com/charmbracelet/log@v0.4.2",
+        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
+        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
+        "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+        "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
+        "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+        "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
+        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
+        "pkg:golang/github.com/gorilla/css@v1.0.1",
+        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+        "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
+        "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+        "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
+        "pkg:golang/github.com/muesli/gitcha@v0.3.0",
+        "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
+        "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
+        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
+        "pkg:golang/github.com/muesli/mango@v0.2.0",
+        "pkg:golang/github.com/muesli/reflow@v0.3.0",
+        "pkg:golang/github.com/muesli/roff@v0.1.0",
+        "pkg:golang/github.com/muesli/termenv@v0.16.0",
+        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
+        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
+        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
+        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
+        "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+        "pkg:golang/github.com/spf13/afero@v1.15.0",
+        "pkg:golang/github.com/spf13/cast@v1.10.0",
+        "pkg:golang/github.com/spf13/cobra@v1.10.2",
+        "pkg:golang/github.com/spf13/pflag@v1.0.10",
+        "pkg:golang/github.com/spf13/viper@v1.21.0",
+        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+        "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+        "pkg:golang/github.com/xo/terminfo@v1.0.0",
+        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
+        "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
+        "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+        "pkg:golang/golang.org/x/image@v0.45.0",
+        "pkg:golang/golang.org/x/sync@v0.22.0",
+        "pkg:golang/golang.org/x/sys@v0.47.0",
+        "pkg:golang/golang.org/x/term@v0.44.0",
+        "pkg:golang/golang.org/x/text@v0.41.0",
+        "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
+        "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
+      ]
+    },
+    {
+      "ref": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/log@v0.4.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/gorilla/css@v1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+      "dependsOn": [
+        "pkg:golang/golang.org/x/sys@v0.47.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
+      "dependsOn": [
+        "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+        "pkg:golang/golang.org/x/net@v0.56.0"
+      ]
+    },
+    {
+      "ref": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/gitcha@v0.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/mango@v0.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/reflow@v0.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/roff@v0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/muesli/termenv@v0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/afero@v1.15.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/cast@v1.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/spf13/viper@v1.21.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/xo/terminfo@v1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/image@v0.45.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sync@v0.22.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/sys@v0.47.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/term@v0.44.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/text@v0.41.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/mvdan.cc/sh/v3@v3.13.1",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-39821",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "critical"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 8.2,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "high"
+        }
+      ],
+      "cwes": [
+        1289
+      ],
+      "description": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna package. For example, a program which performs privilege checks on the ASCII hostname may reject \"example.com\" but permit \"xn--example-.com\". If that program subsequently converts the ASCII hostname to Unicode, it will inadvertently permits access to the Unicode name \"example.com\".",
+      "recommendation": "Upgrade golang.org/x/net to version 0.57.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-39821"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:23262"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:23264"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:26546"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:26547"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:30650"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:30651"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:30853"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:30854"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:30855"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33155"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33160"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33163"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33173"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33183"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33524"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:33531"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:34342"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:34357"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:34359"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:34364"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:34789"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35826"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35827"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35828"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35829"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35830"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35831"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35993"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:35994"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36105"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36167"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36207"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36648"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36651"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36796"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36797"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36808"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36820"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:36883"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:37387"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:37435"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:37436"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:38995"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:39005"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:39573"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:39879"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:40118"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:40262"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:40945"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41019"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41030"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41031"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41036"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41055"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41066"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41928"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:41930"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42043"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42047"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42048"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42049"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42050"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42051"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42078"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42079"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42080"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42082"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42132"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42142"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42146"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42150"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42151"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42240"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42644"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42796"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:42852"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:43038"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:43052"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:43692"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:44622"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:44624"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:46395"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:47149"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:47735"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:47737"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:47952"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:49702"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:49712"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:50300"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:50843"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:51033"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:51112"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:51187"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:51194"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:51341"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:52826"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:53374"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:53412"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:53413"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:53415"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:53530"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54191"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54274"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54283"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54284"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54285"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54286"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54287"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54395"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54401"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54435"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54441"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54531"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54580"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:54757"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:56143"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:56223"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:56340"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:56431"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:57194"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:57541"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:57649"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:57845"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:59546"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:59549"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:59562"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:60315"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:60354"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:60387"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:60520"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:61245"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:61253"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:62549"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:63134"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65126"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65153"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65359"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65534"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65851"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:65886"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:66016"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:66022"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:66350"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:66432"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67149"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67159"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67160"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67287"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67319"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:67517"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:68504"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-39821"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-39821"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2467809"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2467820"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2480756"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2484204"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515815"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515820"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515827"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515838"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515839"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2515840"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2456333"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2456339"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2467809"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2467820"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2467822"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2480756"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2484204"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515815"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515820"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515827"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515838"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515839"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515840"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-32280"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-32281"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33811"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39820"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-39821"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42499"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42504"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56859"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-65153.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:65886"
+        },
+        {
+          "url": "https://go.dev/cl/767220"
+        },
+        {
+          "url": "https://go.dev/cl/796421"
+        },
+        {
+          "url": "https://go.dev/issue/78760"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/94pEornpRlI"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/iI-mYSI0lu8"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-39821.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-97386.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39821"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-5026"
+        },
+        {
+          "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-39821.json"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8416-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8883-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8883-2"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8900-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8914-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-39821"
+        }
+      ],
+      "published": "2026-05-22T16:16:20+00:00",
+      "updated": "2026-11-23T21:17:03+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78659",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "bitnami"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        405
+      ],
+      "description": "When \"Trailer\" headers are sent by a client, the HTTP server internally uses the header values to populate the Request.Trailer map passed to the server handler. Because Request.Trailer is a map, each entry incurs memory overhead. For HTTP/2 servers, a malicious client can exploit this by sending a \"Trailer\" header that declares a large number of fields, causing the server to allocate a disproportionate amount of memory while bypassing Server.MaxHeaderValueCount and Server.MaxHeaderBytes limits. This exploit is not applicable for HTTP/1 servers, which do not support multiplexing a large number of requests over one TCP connection, and whose Server.MaxHeaderBytes are calculated differently.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.60.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78659"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:86196"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-78659"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-78659"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2556068"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548335"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548337"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548338"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548339"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548340"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548342"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548343"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548345"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548346"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548347"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2556068"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56866"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78659"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78660"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78663"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94439"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94444"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94447"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94448"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97030"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-86196.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:86196"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/81857"
+        },
+        {
+          "url": "https://go.dev/cl/847185"
+        },
+        {
+          "url": "https://go.dev/cl/847314"
+        },
+        {
+          "url": "https://go.dev/issue/81857"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-78659.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-104779.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78659"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6603"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8935-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78659"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/10/08/9"
+        }
+      ],
+      "published": "2026-10-08T23:17:03+00:00",
+      "updated": "2026-10-09T16:35:35+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78660",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "bitnami"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        444
+      ],
+      "description": "Historically, we have been rather lax about malformed framing-related headers in our HTTP/2 implementation, as they cannot interfere with HTTP/2 framing. However, this makes it possible for our HTTP/2 implementation to forward responses containing such headers to an HTTP/1 client when acting as a reverse proxy. If the HTTP/1 client also does not behave strictly enough, this can result in response smuggling.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.60.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78660"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:90424"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:90462"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-78660"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-78660"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2528050"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2556068"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2402034"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2556068"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-11395"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78660"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-90424.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:90462"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/81115"
+        },
+        {
+          "url": "https://go.dev/cl/835145"
+        },
+        {
+          "url": "https://go.dev/cl/836385"
+        },
+        {
+          "url": "https://go.dev/issue/81115"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-78660.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-103499.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78660"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6610"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8935-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78660"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/10/08/9"
+        }
+      ],
+      "published": "2026-10-08T23:17:03+00:00",
+      "updated": "2026-10-09T17:16:49+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78661",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        407
+      ],
+      "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.62.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78661"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-78661"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-78661"
+        },
+        {
+          "url": "https://go.dev/cl/849365"
+        },
+        {
+          "url": "https://go.dev/issue/82224"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6860"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78661"
+        }
+      ],
+      "published": "2026-10-27T22:18:05+00:00",
+      "updated": "2026-11-04T17:17:37+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78663",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "bitnami"
+          },
+          "score": 9.1,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        675
+      ],
+      "description": "The HTTP/2 server can refund connection-level flow control twice for the same data: Once when a client resets a stream (refunding data for any sent-but-unread portion of the stream), and again when a request handler reads the buffered data. A malicious client can exploit this to bypass the configured connection-level flow control limit (MaxReceiveBufferPerConnection). Total buffered data is still limited by the concurrent stream limit and stream-level flow control.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.60.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78663"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:86196"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-78663"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-78663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2556068"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548335"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548337"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548338"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548339"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548340"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548342"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548343"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548345"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548346"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548347"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2556068"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56866"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78659"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78660"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78663"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94439"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94444"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94447"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94448"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97030"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-86196.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:86196"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/81743"
+        },
+        {
+          "url": "https://go.dev/cl/847187"
+        },
+        {
+          "url": "https://go.dev/cl/847310"
+        },
+        {
+          "url": "https://go.dev/issue/81743"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78663"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6612"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8935-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78663"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/10/08/9"
+        }
+      ],
+      "published": "2026-10-08T23:17:03+00:00",
+      "updated": "2026-10-09T17:16:49+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78669",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "bitnami"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        405
+      ],
+      "description": "A malicious HTTP/2 peer can cause excessive CPU consumption in the client or server by opening a large number of streams and then sending many small SETTINGS frames containing SETTINGS_INITIAL_WINDOW_SIZE values.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.60.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-78669"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:93617"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98479"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-78669"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-78669"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2556068"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515815"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515820"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515827"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515838"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515839"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2556068"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-33818"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56853"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56858"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56860"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56862"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-93617.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98479"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/81742"
+        },
+        {
+          "url": "https://go.dev/cl/847186"
+        },
+        {
+          "url": "https://go.dev/cl/847308"
+        },
+        {
+          "url": "https://go.dev/issue/81742"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-78669.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98617.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78669"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6611"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8935-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-78669"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/10/08/9"
+        }
+      ],
+      "published": "2026-10-08T23:17:04+00:00",
+      "updated": "2026-10-09T17:16:49+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97032",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "bitnami"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        362
+      ],
+      "description": "HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens because the server modifies the HPACK encoder from two goroutines without synchronization: one uses the encoder to encode a HEADERS frame as part of a response sent to a client and the other modifies the encoder's table size when handling a SETTINGS frame containing SETTINGS_HEADER_TABLE_SIZE that a client sends. A malicious client can repeatedly send a request while changing the header table size to crash the server.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.60.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-97032"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:86196"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-97032"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97032"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2556068"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548334"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548335"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548336"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548337"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548338"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548339"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548340"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548342"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548343"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548345"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548346"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548347"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2556068"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111943"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-56866"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78659"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78660"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78663"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78667"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78669"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94439"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94440"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94444"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94447"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-94448"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97030"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97031"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97032"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-86196.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:86196"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/81867"
+        },
+        {
+          "url": "https://go.dev/cl/847188"
+        },
+        {
+          "url": "https://go.dev/cl/847313"
+        },
+        {
+          "url": "https://go.dev/issue/81867"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97032"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6617"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-97032"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/10/08/9"
+        }
+      ],
+      "published": "2026-10-08T23:17:06+00:00",
+      "updated": "2026-10-15T16:18:24+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97044",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [],
+      "description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.64.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-97044"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97044"
+        },
+        {
+          "url": "https://go.dev/cl/851666"
+        },
+        {
+          "url": "https://go.dev/cl/851765"
+        },
+        {
+          "url": "https://go.dev/cl/868821"
+        },
+        {
+          "url": "https://go.dev/cl/868822"
+        },
+        {
+          "url": "https://go.dev/issue/82374"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-7051"
+        }
+      ],
+      "published": "2026-12-10T22:21:08+00:00",
+      "updated": "2026-12-10T22:21:08+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97045",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 6.1,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "cwes": [
+        79
+      ],
+      "description": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> fostered under <mtext>), causing a parser to resolve the subtree in a different foreign namespace upon re-parsing the rendered output. Continue walking the full ancestor chain and verify that every transition from a non-empty namespace occurs at an HTML integration point before emitting literal text.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.62.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-97045"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-97045"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97045"
+        },
+        {
+          "url": "https://go.dev/cl/855121"
+        },
+        {
+          "url": "https://go.dev/issue/82622"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97045"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-6866"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-97045"
+        }
+      ],
+      "published": "2026-10-27T22:19:22+00:00",
+      "updated": "2026-11-04T17:17:38+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97047",
+      "source": {
+        "name": "govulndb",
+        "url": "https://pkg.go.dev/vuln/"
+      },
+      "ratings": [],
+      "description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+      "recommendation": "Upgrade golang.org/x/net to version 0.64.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-97047"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97047"
+        },
+        {
+          "url": "https://go.dev/cl/862201"
+        },
+        {
+          "url": "https://go.dev/cl/868107"
+        },
+        {
+          "url": "https://go.dev/cl/868481"
+        },
+        {
+          "url": "https://go.dev/cl/868821"
+        },
+        {
+          "url": "https://go.dev/issue/82948"
+        },
+        {
+          "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+        },
+        {
+          "url": "https://pkg.go.dev/vuln/GO-2026-7052"
+        }
+      ],
+      "published": "2026-12-10T22:21:08+00:00",
+      "updated": "2026-12-10T22:21:08+00:00",
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@v0.56.0",
+          "versions": [
+            {
+              "version": "v0.56.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

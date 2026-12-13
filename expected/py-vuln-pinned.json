@@ -1,0 +1,246 @@
+{
+  "fixture": "py-vuln-pinned",
+  "lockfile": "present",
+  "purpose": "PyPI 생태계에서 취약 버전(requests 2.31.0, jinja2 3.1.2)과 적용 CVE 전체를 고정해, 도구마다 취약점 과탐과 미탐, 별칭 보고 방식이 얼마나 다른지 드러낸다.",
+  "derivation": {
+    "method": "깨끗한 venv 에 pip 로 requirements.txt(전이까지 == 고정)를 설치하고 설치된 배포판 목록(pip, setuptools, wheel 제외)을 뽑는다. pip check 로 버전 조합이 서로 맞는지, import 와 템플릿 렌더링 한 번으로 실제 실행되는지 함께 확인한다.",
+    "environment": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 (linux/amd64, pip 25.0.1)",
+    "script": "truth/py-vuln-pinned/derive.sh",
+    "date": "2026-12-13"
+  },
+  "category": "dependency",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/py-vuln-pinned"
+  },
+  "dbSnapshot": "2026-12-13",
+  "componentsComplete": true,
+  "vulnComplete": true,
+  "notes": "Python requirements.txt 에 직접 의존성 두 개(requests 2.31.0, jinja2 3.1.2)와 전이 다섯 개를 모두 == 로 고정했다(pip freeze 형식). Python 표준 lockfile 형식은 아니지만 전이까지 버전이 완전히 고정되어 설치 결과가 결정적이므로 lockfile 역할로 보고 lockfile 을 present 로 둔다. py-pinned(직접만 핀)와 달리 매니페스트만 읽는 도구도 전체 7개를 버전까지 낼 수 있어, 이 fixture 의 변별은 컴포넌트가 아니라 취약점 축에서 나온다. 전이 다섯 개(urllib3 2.8.0, idna 3.22, certifi 2026.11.20, charset-normalizer 3.5.3, markupsafe 3.0.4)는 2026-12-13 기준 최신판이라 적용 권고가 없다. 취약점은 적용 CVE 8건 전수다(vulnComplete=true): requests 3건(CVE-2024-35195, CVE-2024-47081, CVE-2026-25645), jinja2 5건(CVE-2024-22195, CVE-2024-34064, CVE-2024-56201, CVE-2024-56326, CVE-2025-27516). 큐레이션 방법: 동결 DB(2026-12-13)로 grype, trivy, osv-scanner 를 돌려 후보를 모으고(세 도구 모두 같은 8건), 동결 OSV PyPI 데이터(all.zip)에서 일곱 패키지에 걸린 레코드 전부(certifi 8, idna 4, jinja2 21, requests 16, urllib3 49, markupsafe 와 charset-normalizer 0)의 영향 범위를 설치 버전과 대조하고, grype DB 의 NVD CPE 레코드도 대조했다. 각 CVE 는 GHSA 와 PYSEC 레코드의 영향 범위로 판정했다. CVE-2024-56201 은 영향 범위가 3.0.0 이상 3.1.5 미만이라 3.1.2 에 적용된다. aliases 에는 GHSA 와 PYSEC 별칭을 담았다. 여덟 PYSEC 레코드 모두 CVE 별칭이 있어, PYSEC 레코드를 CVE 로 환원하는 도구(osv-scanner 어댑터 등)는 영향을 받지 않는다. PYSEC 식별자만으로 보고하는 도구가 확인되면 형식 검사에 PYSEC 를 더하고 aliases 로 옮긴다. 이 동결 DB 에는 CVE 가 없는 PYSEC 전용 권고나 GHSA 전용 권고가 일곱 패키지 버전에 걸리지 않는다. GHSA 전용 권고가 다음 회차에 생기면 go-vuln-subpackage 처럼 대표 식별자를 GHSA 로 둔다. PYSEC 전용 권고는 형식 검사가 PYSEC 를 대표 식별자로 받도록 고친 뒤 같은 방식으로 담는다. 제외 후보는 fpReasons 에 근거를 적었다(수정 버전 경계에 걸린 CVE, 다른 생태계의 같은 이름 패키지, 철회된 권고, 특정 버전 한정 CVE). 라이선스는 설치한 배포판의 메타데이터(License-Expression, License 필드)로 확인했다. rootPurls 는 두지 않는다(requirements.txt 만 있어 자기 자신을 낼 프로젝트 메타데이터가 없다).",
+  "components": [
+    {
+      "purl": "pkg:pypi/requests@2.31.0",
+      "version": "2.31.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "version": "3.1.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "version": "2.8.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/idna@3.22",
+      "version": "3.22",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "version": "2026.11.20",
+      "licenses": [
+        "MPL-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "version": "3.5.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "version": "3.0.4",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2024-35195",
+      "affectedPurl": "pkg:pypi/requests@2.31.0",
+      "fixedVersion": "2.32.0",
+      "aliases": [
+        "GHSA-9wx4-h78v-vm56",
+        "PYSEC-2026-1873"
+      ]
+    },
+    {
+      "cve": "CVE-2024-47081",
+      "affectedPurl": "pkg:pypi/requests@2.31.0",
+      "fixedVersion": "2.32.4",
+      "aliases": [
+        "GHSA-9hjg-9r4m-mvj7",
+        "PYSEC-2026-1872"
+      ]
+    },
+    {
+      "cve": "CVE-2026-25645",
+      "affectedPurl": "pkg:pypi/requests@2.31.0",
+      "fixedVersion": "2.33.0",
+      "aliases": [
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+      ]
+    },
+    {
+      "cve": "CVE-2024-22195",
+      "affectedPurl": "pkg:pypi/jinja2@3.1.2",
+      "fixedVersion": "3.1.3",
+      "aliases": [
+        "GHSA-h5c8-rqwp-cp95",
+        "PYSEC-2026-1473"
+      ]
+    },
+    {
+      "cve": "CVE-2024-34064",
+      "affectedPurl": "pkg:pypi/jinja2@3.1.2",
+      "fixedVersion": "3.1.4",
+      "aliases": [
+        "GHSA-h75v-3vvj-5mfj",
+        "PYSEC-2026-1474"
+      ]
+    },
+    {
+      "cve": "CVE-2024-56201",
+      "affectedPurl": "pkg:pypi/jinja2@3.1.2",
+      "fixedVersion": "3.1.5",
+      "aliases": [
+        "GHSA-gmj6-6f8f-6699",
+        "PYSEC-2026-1472"
+      ]
+    },
+    {
+      "cve": "CVE-2024-56326",
+      "affectedPurl": "pkg:pypi/jinja2@3.1.2",
+      "fixedVersion": "3.1.5",
+      "aliases": [
+        "GHSA-q2x7-8rv6-6q7h",
+        "PYSEC-2026-1475"
+      ]
+    },
+    {
+      "cve": "CVE-2025-27516",
+      "affectedPurl": "pkg:pypi/jinja2@3.1.2",
+      "fixedVersion": "3.1.6",
+      "aliases": [
+        "GHSA-cpwx-vrp4-4pq7",
+        "PYSEC-2026-1471"
+      ]
+    }
+  ],
+  "fpReasons": [
+    {
+      "id": "CVE-2023-32681",
+      "reason": "requests 2.31.0 에서 고쳐졌다(영향 범위 2.3.0 이상 2.31.0 미만). 수정 버전 경계를 포함으로 잘못 비교한 과탐",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-97687",
+      "reason": "urllib3 2.8.0 에서 고쳐졌다(영향 범위 1.26.0 이상 2.8.0 미만). 설치 버전 2.8.0 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-97688",
+      "reason": "urllib3 2.8.0 에서 고쳐졌다(영향 범위 2.6.2 이상 2.8.0 미만). 설치 버전 2.8.0 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-97689",
+      "reason": "urllib3 2.8.0 에서 고쳐졌다(영향 범위 1.10.3 이상 2.8.0 미만). 설치 버전 2.8.0 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-144304",
+      "reason": "certifi 2026.10.18 에서 고쳐졌다. 설치 버전 2026.11.20 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-45409",
+      "reason": "idna 3.15 에서 고쳐졌다. 설치 버전 3.22 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2026-117678",
+      "reason": "Erlang 의 idna 패키지(benoitc idna, Hex) 취약점이다. 이름만 같은 PyPI idna 에는 해당하지 않는다(NVD CPE 이름 매칭 과탐)",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2024-12224",
+      "reason": "Rust 의 idna 크레이트(servo idna) 취약점이다. 이름만 같은 PyPI idna 에는 해당하지 않는다(NVD CPE 이름 매칭 과탐)",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2019-8341",
+      "reason": "NVD 영향 범위가 Jinja2 2.10 하나이고, 메인테이너가 유효하지 않다고 본 분쟁 CVE 다. OSV, GHSA 에는 jinja2 권고가 없다. 3.1.2 에는 미적용",
+      "axis": "vulnerability"
+    },
+    {
+      "id": "CVE-2025-49142",
+      "reason": "Nautobot 의 취약점이다. jinja2 에 잘못 매긴 PYSEC-2025-74 는 2026-06-09 에 철회됐다",
+      "axis": "vulnerability"
+    }
+  ],
+  "fnReasons": [
+    {
+      "id": "pkg:pypi/requests@2.31.0",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/jinja2@3.1.2",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/urllib3@2.8.0",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/idna@3.22",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/certifi@2026.11.20",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/charset-normalizer@3.5.3",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:pypi/markupsafe@3.0.4",
+      "reason": "입력(requirements.txt)에 라이선스 메타데이터가 없다. 패키지 설치나 저장소 조회를 하지 않는 도구는 라이선스를 낼 수 없다",
+      "axis": "license"
+    }
+  ],
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 fixture 만으로 설치 컴포넌트와 CVE 를 독립 도출해 대조(컴포넌트 7개, 적용 CVE 8건, GHSA 와 PYSEC 별칭까지 일치)",
+    "date": "2026-12-13"
+  }
+}

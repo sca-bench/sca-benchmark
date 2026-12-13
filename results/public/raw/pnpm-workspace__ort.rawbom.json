@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:5bcb18d4-5933-4ca9-9b31-8c8704d234b0",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:5ad909de-648b-40d9-983a-f597092906bb",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:02:28Z",
+    "timestamp" : "2026-12-13T00:30:50Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "name" : "scab-pnpm-workspace",
       "version" : "1.0.0",
       "properties" : [
@@ -335,7 +335,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "dependsOn" : [
         "NPM::is-number:7.0.0",
         "NPM::debug:4.3.4",

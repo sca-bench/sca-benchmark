@@ -444,10 +444,38 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
     logger.info("  - dependency-check 미설치(건너뜀)");
   }
 
+  // cve-bin-tool: HOME 을 동결 디렉토리로 돌려 $HOME/.cache/cve-bin-tool/cve.db 를 만든다(어댑터가 같은 HOME 으로 읽는다).
+  // 기본으로 NVD(API 2.0)와 Red Hat 데이터만 쓴다. OSV 소스는 gsutil 을 요구하고, curl 소스는 curl 제품 전용이며,
+  // GitLab 권고와 PURL2CPE 는 큰 압축 파일을 받다가 프록시 환경에서 끊긴다(SCAB_CBT_DISABLE 로 바꿀 수 있다).
+  if (await which("cve-bin-tool")) {
+    const cbtHome = path.join(root, "cve-bin-tool", "home");
+    const empty = await mkdtempSafe();
+    try {
+      await mkdir(cbtHome, { recursive: true });
+      const disable = process.env.SCAB_CBT_DISABLE?.trim() || "OSV,CURL,EPSS,GAD,PURL2CPE";
+      // NVD 1.1 JSON 피드가 폐기돼 미러(json-mirror)가 비어 있다. NVD API 2.0 을 쓰고, 키(NVD_API_KEY 환경변수)가 있으면 빨라진다.
+      await runTolerant("cve-bin-tool", ["-u", "now", "-n", "api2", "-d", disable, "--disable-version-check", empty], {
+        env: { ...process.env, HOME: cbtHome },
+        timeoutMs: 2 * 60 * 60 * 1000,
+      });
+      const { stat } = await import("node:fs/promises");
+      const dbSize = await stat(path.join(cbtHome, ".cache", "cve-bin-tool", "cve.db")).then((s) => s.size).catch(() => 0);
+      // Red Hat 데이터만 들어가도 70MB 남짓이라, NVD 까지 들어갔는지 보려면 기준을 높게 둔다.
+      if (dbSize < 200 * 1024 * 1024) throw new Error(`cve.db 에 NVD 데이터가 없다(${Math.round(dbSize / 1024)}KB). 접속과 인증서를 확인한다`);
+      tools["cve-bin-tool"] = { loaded: true, meta: { dataDate: date, disabledSources: disable } };
+      logger.info(`  ✓ cve-bin-tool DB 적재 → ${cbtHome}`);
+    } catch (e) {
+      tools["cve-bin-tool"] = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
+      logger.warn(`  ✗ cve-bin-tool DB 적재 실패: ${tools["cve-bin-tool"].error}`);
+    } finally {
+      await rm(empty, { recursive: true, force: true });
+    }
+  }
+
   const snapshot = { date, generatedAt: new Date().toISOString(), root, tools };
   await writeFile(path.join(root, "snapshot.json"), JSON.stringify(snapshot, null, 2));
   const ok = Object.values(tools).filter((t) => t.loaded).length;
-  logger.info(`\n동결 완료: ${date} · 적재 성공 ${ok}/4 · ${path.join(root, "snapshot.json")}`);
+  logger.info(`\n동결 완료: ${date} · 적재 성공 ${ok}/${Object.keys(tools).length} · ${path.join(root, "snapshot.json")}`);
   logger.info("스캔 시 같은 SCAB_VULN_DB_DIR 을 설정하면 네 도구가 이 스냅샷을 쓴다.");
 }
 
@@ -487,6 +515,14 @@ if (cmd === "run") {
   await deploySite(path.resolve(out), { home: arg("--home") ?? "/", homeLabel: arg("--home-label") ?? "홈" });
 } else if (cmd === "site") {
   await buildSite(usePrivate);
+} else if (cmd === "truth-check") {
+  // 정답 재도출 대조. 불일치나 스크립트 실패가 하나라도 있으면 종료 코드 1.
+  const { truthCheck } = await import("./truth.js");
+  const res = await truthCheck(ROOT, holdoutFlag ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR, fixture);
+  const bad = res.filter((r) => r.status === "mismatch" || r.status === "script-failed");
+  const none = res.filter((r) => r.status === "no-script").length;
+  logger.info(`truth-check: 일치 ${res.length - bad.length - none}, 불일치 또는 실패 ${bad.length}, 스크립트 없음 ${none}`);
+  if (bad.length) process.exit(1);
 } else if (cmd === "vuln-db" && rest[0] === "refresh") {
   // 동결 대상 디렉토리는 'refresh' 뒤의 첫 비플래그 인자(없으면 SCAB_VULN_DB_DIR).
   const target = rest.slice(1).find((a) => !a.startsWith("--"));

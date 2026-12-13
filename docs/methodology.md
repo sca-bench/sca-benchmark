@@ -12,13 +12,32 @@
 
 근거는 fixtures.md(목적)와 CLAUDE.md(방법론). 이미지/바이너리 fixture 는 소스가 없을 때의 차선(역분석 능력) 측정이다.
 
+스캔 대상 자신은 채점하지 않는다(맞힌 것도 과탐도 아니다). 소스 fixture 의 메인 모듈은 정답의 `rootPurls` 로, 이미지 fixture 의 이미지 자신은 입력(`input.ref`)에 고정한 sha256 해시와 같은 해시를 가진 `pkg:oci` 컴포넌트로 가려 뺀다. 스캔 대상을 SBOM 의 `metadata.component` 에 두든 컴포넌트 목록에 넣든 표기 방식의 차이일 뿐, 그 안에 든 구성요소가 아니기 때문이다(2026-12 회차에 도입).
+
 ## 라이선스 일치율과 scope 표시
 
 라이선스 일치율은 도구가 찾은 컴포넌트에 한해 센다. 정답 컴포넌트를 찾지 못한 것은 컴포넌트 축에서 이미 감점되므로, 라이선스 축에서 다시 오답으로 세면 같은 미탐을 두 번 벌하게 된다(축마다 변수 하나만 잰다는 원칙). 찾은 컴포넌트가 하나도 없는 칸은 판정할 대상이 없어 평균에서 빠진다. 파일 단위 라이선스 fixture 는 예외다. 컴포넌트 축이 없고 라이선스를 찾는 것 자체가 측정 대상이므로, 찾지 못한 라이선스도 오답으로 센다. 적게 찾고 높은 일치율을 받는 경우가 가려지지 않도록 fixture 표에는 대조한 개수와 정답 개수를 함께 적는다.
 
+대조한 컴포넌트의 오답은 두 가지로 나뉜다. 도구가 라이선스를 냈지만 정답과 다른 경우(오답)와 라이선스를 아예 내지 않은 경우(누락)다. 점수에서는 둘 다 오답으로 센다. SBOM 을 받아 라이선스 의무를 판단하는 사람에게는 비어 있는 칸도 틀린 칸과 같이 다시 확인해야 할 대상이기 때문이다. 다만 원인과 대응이 다르므로(누락은 도구가 라이선스 수집을 하지 않는 경우가 많고, 오답은 판정 규칙 문제다) fixture 상세 표의 라이선스 칸에 누락 수를 따로 보인다(채점 지표 `licenseMissing`, 2026-12 회차부터).
+
 CycloneDX 의 `scope: excluded` 는 도구가 그 컴포넌트를 배포물에 들어가지 않는다(테스트, 빌드 전용)고 명시한 것이다. 정답 기준이 배포물 구성이므로 모든 도구에서 이 항목을 채점에서 뺀다. `scope: optional` 은 도구마다 쓰는 뜻이 달라(cdxgen 은 Android 런타임 의존성에도 붙인다) 그대로 센다. BomLens 는 내부 cdxgen 의 scope 표시(required, optional, excluded)를 써서 결과를 후처리하므로, 같은 엔진을 쓰는 cdxgen 과의 차이 중 일부는 이 후처리에서 나온다.
 
 다만 CycloneDX 명세에서 `optional` 은 런타임에 필요 없는 구성요소라는 뜻이라, 실제로 배포물에 들어가는 구성요소에 이 표시가 붙으면 `optional` 을 거르는 소비자(라이선스 고지, 취약점 게이트)가 실제 의존성을 놓친다. 그래서 검출은 인정하되, 정답에서 찾은 구성요소(TP) 중 도구가 `optional` 로 표시한 수를 컴포넌트 축의 `scopeMislabeled` 로 따로 센다(해당 건이 있을 때만 점수에 붙고, 없으면 0 으로 읽는다). 정답 밖 구성요소의 `optional` 은 세지 않는다. 실제 구성요소를 `excluded` 로 표시한 경우는 채점에서 빠져 이미 미탐으로 드러나므로 이 지표에 넣지 않는다. 2026-11 회차에는 cdxgen 만 해당 건이 있다(go-mod, go-vuln-subpackage 의 Go `// indirect` 모듈, android-app). 2026-10 회차에는 BomLens 도 android-app, android-flavor 에서 해당 건이 있었다.
+
+## 정답의 검증 절차
+
+정답은 도구 출력이 아니라 빌드와 설치 결과로 만든다. 2026-12 회차부터 모든 공개 fixture 의 정답이 다음 기록을 갖춘다(`tests/fixture-quality.test.ts` 가 검사한다).
+
+- `purpose`: 이 fixture 가 어떤 도구 차이를 드러내려는지.
+- `lockfile`: lockfile 이 있는지(present), 일부러 뺐는지(absent), 해당 없는지(n/a). absent 인 fixture 에 lockfile 이나 설치 산출물이 섞이면 테스트가 실패한다.
+- `derivation`: 정답을 도출한 방법, 고정 환경(컨테이너 이미지의 sha256 해시와 도구 버전), 다시 실행할 스크립트(`truth/<fixture>/derive.sh`), 날짜.
+- `review`: 누가 어떤 방법으로 검토했는지.
+
+재도출 스크립트는 fixture 를 임시 사본으로 복사해 고정 이미지 안에서 실제로 빌드하거나 설치하고, 배포물에 들어간 컴포넌트 목록을 낸다. `truth-check` 명령이 그 결과를 정답과 대조한다(정답 버전이 비어 있는 전이 컴포넌트는 이름만 비교한다). 회차마다 다시 돌려 정답이 낡지 않았는지 확인할 수 있다.
+
+2026-12 회차에는 사람 대신 정답 작성과 분리된 에이전트가 검토를 맡았다(`review.method` 가 `independent-agent`). 기존 38종은 정답 파일을 보지 않은 에이전트가 fixture 만 보고 재도출 스크립트를 작성했고, 38종 모두 정답과 일치했다. 새 fixture 는 작성 에이전트가 정답을 만들고, 그 정답을 보지 않는 다른 에이전트가 컴포넌트와 취약점을 처음부터 도출해 대조한다. 둘이 다르면 반박 전용 검토 에이전트가 근거를 따져 판정하고, 판정 근거를 정답의 notes 에 남긴다. 사람이 다시 확인하면 `review` 를 고쳐 적는다.
+
+사내망처럼 TLS 를 가로채는 프록시가 있는 환경에서는 `truth/lib/ca.sh` 가 호스트가 신뢰하는 CA 묶음을 컨테이너에 넘긴다. 연결 신뢰만 바꾸고 해석 결과에는 영향이 없다.
 
 ## 왜 출처를 따로 적는가
 
@@ -116,6 +135,16 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 | 2 | 2026-07-03 | OSV 에 이미지 fixture 생태계(Debian, Alpine) 포함(refresh 개선). dependency-check 는 NVD API 갱신 실패(무키 접근 제한)로 마지막 성공 갱신본(2026-06-28)을 사용 — 이 과정에서 1회차 dc 동결분이 애초에 불완전했음이 드러나 교정(회차 검증의 가치). vulnComplete 3종 재검증 결과 정답 변화 없음. 배포판 식별자 환원(DEBIAN-CVE-*, DSA upstream) 도입. 개선 과제: NVD API 키 확보, refresh 에 동결 직후 표본 검증 추가 |
 | 3 | 2026-10-14 | 측정 도구를 tools.lock 고정 버전으로 교체(도구 버전 고정 절 참고). grype DB 빌드 2026-10-13, trivy DB 2026-10-13. dependency-check 는 NVD API 키가 없어 2회차 데이터(마지막 성공 갱신 2026-06-28)를 `SCAB_VULN_DB_REUSE_DC` 로 재사용 — 이 도구만 DB 시점이 약 3.5개월 이르다. vulnComplete 3종 재검증: image-debian-backport 에 Debian 보안 추적기로 확인한 CVE 23건 추가(42건에서 65건), npm-vuln-pinned 와 image-log4shell 은 정답 변화 없음 |
 | 4 | 2026-11-14 | 도구 버전 규칙을 동결일 기준 최신 정식판으로 바꿨다. grype DB 빌드 2026-11-13, trivy DB 2026-11-14. dependency-check 는 NVD API 키로 같은 날 데이터를 받았다(재사용 없음). 사내 프록시가 osv-scanner 의 DB 다운로드를 끊어 OSV 생태계 파일을 직접 받아 넣었고, dependency-check 의 NPM Audit API 응답도 끊겨 npm-vuln-pinned 의 그 칸은 오류로 남겼다. vulnComplete 재검증: npm-vuln-pinned 에서 CVE-2026-2950 을 뺐고(권고 수정으로 lodash 영향 범위가 4.17.23 이상으로 좁아짐), image-debian-backport 에 4건을 보탰다(65건에서 69건). OpenSSL 3.5 이상 전용 4건은 미적용으로 과탐 사유에 적었다. image-log4shell 은 변화 없음. 새 fixture go-vuln-subpackage 는 이 스냅샷으로 정답을 만들었다 |
+| 5 | 2026-12-13 | grype DB 빌드 2026-12-12, trivy DB 2026-12-12. dependency-check 는 NVD API 로 같은 날 전체를 받았다(사내 TLS 가로채기는 사내 CA 를 넣은 Java truststore 로 처리). cve-bin-tool 은 어댑터를 만들었으나 NVD 1.1 JSON 피드 폐기와 NVD 통계 엔드포인트 접근 거부로 DB 를 만들지 못해 측정을 다음 회차로 미뤘다. vulnComplete 재검증: npm-vuln-pinned, image-log4shell, go-vuln-subpackage 는 변화 없음, image-debian-backport 에 glibc 9건과 OpenSSL 4건을 보탰다(69건에서 82건). OpenSSL CVE-2026-121481 은 CVE 레코드의 영향 범위가 4.x 뿐이라 미적용으로 두었으나 Debian 추적기가 bookworm 을 미해결로 두고 있어 다음 회차에 다시 본다. 새 vulnComplete fixture maven-vuln-pinned, py-vuln-pinned, npm-vuln-transitive 는 이 스냅샷으로 정답을 만들었다 |
+
+### 회차마다 fixture 를 어떻게 점검하나
+
+정답 점검은 한 번의 감사로 끝내지 않고 회차 절차에 넣는다.
+
+- 회차 시작 전: `npx tsx runner/cli.ts truth-check` 로 모든 fixture 의 정답을 다시 도출하고(비공개 검증 fixture 는 `--holdout`), 결과가 정답과 다른 fixture 는 원인을 밝혀 측정 전에 고친다. lockfile 없는 fixture 는 해석 시점에 따라 결과가 바뀔 수 있으므로 이 단계가 변동을 잡는다.
+- DB 스냅샷 갱신 시: 위 절차의 2번대로 취약점 정답을 재검증하고 `dbSnapshot` 을 올린다. 테스트가 현재 회차 스냅샷과 다른 `dbSnapshot` 을 실패로 처리한다.
+- 새 fixture 를 넣을 때: 정답 검증 절차(정답의 검증 절차 절)대로 작성자와 분리된 검토를 거치고 `review` 를 남긴다. 새 유형이면 같은 유형의 비공개 검증 fixture 를 함께 만든다.
+- 회차 종료 후: `npx tsx scripts/audit-fixtures.ts` 로 감사표(`docs/fixture-audit.md`)를 다시 만든다. 이 표는 fixture 마다 수용 기준 충족 여부와 도구 간 점수 분포를 보여 준다. 모든 도구의 점수가 같은 fixture 는 "기준선 확인용"으로 표시하고, 다음 회차에 유지할지 정한다.
 
 ### 한계
 

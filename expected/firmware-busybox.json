@@ -1,5 +1,9 @@
 {
   "fixture": "firmware-busybox",
+  "lockfile": "n/a",
+  "purpose": "squashfs 파일시스템 안에 든 busybox 를 도구가 펌웨어를 풀어 찾아내는지, 즉 펌웨어 unpacking 능력을 측정한다.",
+  "derivation": {"method":"커밋된 squashfs 의 SHA256 을 확인하고 고정 컨테이너에서 unsquashfs 로 풀어, 안에 든 모든 ELF 를 바이너리 안의 버전 문자열로 실행 없이 식별한다.","environment":"alpine:3.18@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7 (linux/amd64), squashfs-tools 4.6.1-r1","script":"truth/firmware-busybox/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "firmware",
   "input": { "kind": "firmware", "ref": "fixtures/firmware-busybox/rootfs.squashfs" },
   "componentsComplete": true,

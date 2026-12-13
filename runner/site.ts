@@ -130,14 +130,24 @@ const CATEGORY_NOTE: Record<CatKey, Spec> = {
 // lockfile 유무), 정답을 무엇으로 잡았고, 무엇이 도구를 가르는지. 새 fixture 를 추가하면 여기에도 적는다.
 const FIXTURE_DESC: Record<string, Spec> = {
   "rust-cargo": [
-    ["입력", "Rust 프로젝트. Cargo.toml 에 의존성 선언, 버전을 고정한 Cargo.lock 없음(라이브러리에서 흔한 방식)"],
+    ["입력", "Rust 바이너리 프로젝트. Cargo.toml 에 의존성 선언, 버전을 고정한 Cargo.lock 은 일부러 뺐다"],
     ["정답", "crate 이름으로 매칭. Cargo.toml 의 semver 범위라 실제 버전은 드리프트한다"],
     ["변별", "Cargo.lock 이 없어도 crate 를 잡는지. syft 는 검출 0"],
+  ],
+  "cpp-conan": [
+    ["입력", "C/C++ 프로젝트. Conan 2 conanfile.txt 에 라이브러리 3개와 빌드 도구(ninja), lockfile 없음, 정적 링크"],
+    ["정답", "실행 파일에 실제로 링크된 라이브러리 4개(전이 zlib 은 범위로 정해져 이름으로 매칭). 빌드 도구는 제외"],
+    ["변별", "C/C++ 패키지 관리자 입력을 읽는지, 전이 의존성을 찾는지, 빌드 도구를 빼는지"],
   ],
   "go-mod": [
     ["입력", "Go 프로젝트. go.mod 와 go.sum 에 버전까지 고정"],
     ["정답", "빌드 타깃 linux/amd64 에 실제 링크되는 것"],
     ["변별", "선언 전체를 내는지, 실제 링크만 내는지"],
+  ],
+  "go-midsize": [
+    ["입력", "실제 Go 프로그램(glow v3.1.0) 소스. go.mod 와 go.sum 에 버전까지 고정"],
+    ["정답", "빌드 타깃 linux/amd64 에 실제 링크되는 모듈 68개"],
+    ["변별", "규모가 있을 때 빠짐없이 찾는지, go.sum 에만 있는 windows 전용, 테스트 의존성을 빼는지"],
   ],
   "java-maven": [
     ["입력", "Java Maven 프로젝트"],
@@ -173,6 +183,26 @@ const FIXTURE_DESC: Record<string, Spec> = {
   "npm-vuln-pinned": [
     ["입력", "Node.js(npm) 프로젝트. 취약한 버전의 lodash 를 고정"],
     ["변별", "취약점을 찾고 고칠 버전을 제시하는지"],
+  ],
+  "maven-vuln-pinned": [
+    ["입력", "Maven 프로젝트. commons-fileupload 1.4, httpclient 4.5.12 를 고정하고 test scope 에 junit 4.12"],
+    ["정답", "런타임 컴포넌트 6개와 적용 CVE 5건 전부(전이 commons-io 2건 포함). junit 의 CVE 는 배포물에 없어 과탐"],
+    ["변별", "전이 의존성의 취약점을 찾는지, test scope 취약점을 빼는지"],
+  ],
+  "npm-vuln-transitive": [
+    ["입력", "Node.js(npm) 프로젝트. 취약하지 않은 직접 의존성 3개 아래 전이 의존성에 취약 버전을 고정(같은 이름의 중첩 설치 포함), 개발 의존성에 lodash"],
+    ["정답", "운영 컴포넌트 9개와 적용 CVE 전부. 개발 의존성의 CVE 와 철회된 권고는 과탐"],
+    ["변별", "전이와 중첩 설치의 취약점을 찾는지, 개발 의존성과 철회 권고를 빼는지"],
+  ],
+  "py-vuln-pinned": [
+    ["입력", "Python 프로젝트. requirements.txt 에 requests 2.31.0, jinja2 3.1.2 와 전이까지 == 로 고정"],
+    ["정답", "설치 컴포넌트 7개와 적용 CVE 8건 전부"],
+    ["변별", "취약점 과탐과 미탐, 고칠 버전 제시"],
+  ],
+  "license-metadata-hard": [
+    ["입력", "Python 프로젝트. uv.lock 으로 12개 고정. 라이선스 메타데이터가 비었거나 비표준이거나 LICENSE 본문과 다른 패키지"],
+    ["정답", "배포물의 LICENSE 본문 기준 라이선스(이중 라이선스, 예외 표현 포함). 라이선스 축만 채점"],
+    ["변별", "메타데이터 문자열을 그대로 옮기는지, 라이선스 파일을 읽어 판정하는지"],
   ],
   "py-pinned": [
     ["입력", "Python 프로젝트. requirements.txt 에 직접 의존성 4개만 버전 고정, 간접 7개는 고정하지 않음"],
@@ -248,6 +278,10 @@ const FIXTURE_DESC: Record<string, Spec> = {
   "firmware-busybox": [
     ["입력", "펌웨어 이미지. busybox 가 든 squashfs 파일시스템"],
     ["변별", "펌웨어를 풀어 안의 오픈소스를 찾는지"],
+  ],
+  "firmware-openwrt": [
+    ["입력", "OpenWrt 25.12.6 공식 릴리스의 x86/64 rootfs 이미지(gzip 으로 압축한 squashfs). 설치 패키지 182개"],
+    ["변별", "실제 배포 펌웨어를 풀어 패키지 관리자 기록의 구성을 찾는지"],
   ],
   "container-image": [
     ["입력", "Alpine 컨테이너 이미지"],
@@ -336,20 +370,21 @@ function toolNameCell(tool: string): string {
 // 축을 하나로 맞춘다: 소스는 언어 생태계, 그 외는 입력 형태. lockfile 유무처럼 같은 언어 안에서
 // 갈리는 조건은 행을 나누지 않고 변별점 열에 적는다(같은 언어를 쓰는 사람이 한 행에서 다 보게).
 const GUIDE: { group: string; situation: string; fixtures: string[]; note: string }[] = [
-  { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock"], note: "빌드 해석 여부와 scope 구분. lockfile 이 없으면 크게 갈린다" },
+  { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock", "maven-vuln-pinned"], note: "빌드 해석 여부와 scope 구분. lockfile 이 없으면 크게 갈린다" },
   { group: "소스코드", situation: "Android (Gradle)", fixtures: ["android-app", "android-flavor"], note: "배포본에 실제 포함되는 의존성만 가려내는지" },
-  { group: "소스코드", situation: "Node.js (npm)", fixtures: ["node-lock", "npm-nolock", "npm-vuln-pinned"], note: "lockfile 이 있으면 도구가 수렴하고, 없으면 설치 해석에서 갈린다" },
+  { group: "소스코드", situation: "Node.js (npm)", fixtures: ["node-lock", "npm-nolock", "npm-vuln-pinned", "npm-vuln-transitive"], note: "lockfile 이 있으면 도구가 수렴하고, 없으면 설치 해석에서 갈린다" },
   { group: "소스코드", situation: "Node.js (pnpm 워크스페이스, Bun)", fixtures: ["pnpm-workspace", "bun-lock"], note: "새 lockfile 형식을 읽는지, 개발 의존성을 빼는지" },
   { group: "소스코드", situation: "예제, 테스트 디렉터리가 섞인 저장소", fixtures: ["npm-nonshipped"], note: "배포되지 않는 매니페스트와 개발 의존성을 빼는지" },
-  { group: "소스코드", situation: "Python (requirements.txt)", fixtures: ["py-pinned", "py-range"], note: "간접 의존성과 버전 범위 해석" },
-  { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지" },
+  { group: "소스코드", situation: "Python (requirements.txt)", fixtures: ["py-pinned", "py-range", "py-vuln-pinned"], note: "간접 의존성과 버전 범위 해석, 취약점 판정" },
+  { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock", "license-metadata-hard"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지, 메타데이터가 부실한 라이선스를 판정하는지" },
   { group: "소스코드", situation: "PHP, Ruby (lockfile 없음)", fixtures: ["php-nolock", "ruby-nolock"], note: "lockfile 없이 의존성을 해석하는지, 개발 의존성을 빼는지" },
-  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod"], note: "실제 링크와 선언 전체의 차이" },
+  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod", "go-midsize"], note: "실제 링크와 선언 전체의 차이, 실제 프로그램 규모에서의 재현율" },
+  { group: "소스코드", situation: "C/C++ (Conan)", fixtures: ["cpp-conan"], note: "conanfile 을 읽는지, 전이 의존성을 찾는지, 빌드 도구를 빼는지" },
   { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
   { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
   { group: "빌드 산출물", situation: "컨테이너 이미지", fixtures: ["container-image", "image-debian-backport", "image-log4shell"], note: "OS 패키지 검출, 백포트 반영, 앱 계층 취약점" },
   { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go"], note: "파일 식별과 빌드 정보 읽기" },
-  { group: "빌드 산출물", situation: "펌웨어", fixtures: ["firmware-busybox"], note: "펌웨어 파일시스템을 푸는지" },
+  { group: "빌드 산출물", situation: "펌웨어", fixtures: ["firmware-busybox", "firmware-openwrt"], note: "펌웨어 파일시스템을 풀어 안의 구성을 찾는지" },
   { group: "AI", situation: "AI 모델 파일(형식 혼재, 위험 직렬화 포함)", fixtures: ["aibom-model-files"], note: "모델 구성요소, 형식, 위험 직렬화 표시" },
   { group: "취약점 판정", situation: "취약한 모듈을 쓰지만 영향 함수 호출 여부가 다름(Go)", fixtures: ["go-reach-called", "go-reach-uncalled", "go-reach-called-bin", "go-reach-uncalled-bin"], note: "호출 분석과 링크 분석으로 VEX not_affected 를 판정하는지" },
 ];
@@ -444,7 +479,7 @@ export function overviewCell(
 // 의존성 카테고리는 생태계별로 보여야 자기 환경에 맞는 도구를 고를 수 있다(묶음 평균은 fixture 가 많은
 // 생태계로 기운다). 생태계 안에서는 lockfile 유무로 다시 나눈다. 새 의존성 fixture 는 여기에 넣는다.
 type LockCond = "lock" | "nolock" | "repo";
-const ECO_ORDER = ["Java", "Android", "Node.js", "Python", "Go", "Rust", "PHP", "Ruby"] as const;
+const ECO_ORDER = ["Java", "Android", "Node.js", "Python", "Go", "Rust", "PHP", "Ruby", "C/C++"] as const;
 const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockCond }> = {
   "java-maven": { eco: "Java", cond: "nolock" }, "gradle-lock": { eco: "Java", cond: "lock" }, "gradle-nolock": { eco: "Java", cond: "nolock" },
   "maven-scope-mix": { eco: "Java", cond: "nolock" }, "maven-duplicate-dependency": { eco: "Java", cond: "nolock" },
@@ -454,8 +489,10 @@ const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockC
   "node-lock": { eco: "Node.js", cond: "lock" }, "npm-vuln-pinned": { eco: "Node.js", cond: "lock" }, "pnpm-workspace": { eco: "Node.js", cond: "lock" },
   "bun-lock": { eco: "Node.js", cond: "lock" }, "npm-nolock": { eco: "Node.js", cond: "nolock" }, "npm-nonshipped": { eco: "Node.js", cond: "repo" },
   "py-pinned": { eco: "Python", cond: "nolock" }, "py-range": { eco: "Python", cond: "nolock" }, "uv-lock": { eco: "Python", cond: "lock" },
-  "go-mod": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
-  "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" },
+  "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
+  "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" }, "cpp-conan": { eco: "C/C++", cond: "nolock" },
+  "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
+  "license-metadata-hard": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
 };
 const COND_LABEL: Record<LockCond, string> = { lock: "lockfile 있음", nolock: "lockfile 없음", repo: "저장소 구조" };
 const COND_NOTE: Record<LockCond, string> = {
@@ -820,6 +857,11 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
       const lic = r.lic?.metrics.licenseMatchRate !== undefined && licNum !== undefined && licDen !== undefined && licDen > 0 && licExp !== undefined && licExp > licDen
         ? `<td class="cnt">${licNum}<span class="den">/${licDen}</span><span class="den2" title="정답 라이선스 ${licExp}개 중 도구가 찾은 컴포넌트 ${licDen}개만 대조했다">정답 ${licExp}</span></td>`
         : countCell(r.lic?.metrics.licenseMatchRate, licNum, licDen);
+      // 오답 중 라이선스를 아예 내지 않은 수(누락)를 오답과 나눠 보인다. 점수에는 둘 다 오답으로 들어간다.
+      const licMiss = r.lic?.metrics.licenseMissing ?? 0;
+      const licCell = licMiss > 0
+        ? lic.replace(/<\/td>$/, `<span class="den2" title="틀린 ${(licDen ?? 0) - (licNum ?? 0)}개 중 ${licMiss}개는 도구가 라이선스를 내지 않은 누락이다(점수에는 오답으로 들어간다)">누락 ${licMiss}</span></td>`)
+        : lic;
       const vtp = r.vuln?.detail.truePositives.length ?? 0;
       const vfn = r.vuln?.detail.falseNegatives.length ?? 0;
       const vulnRec = countCell(r.vuln?.metrics.recall, vtp, r.vuln ? vtp + vfn : undefined);
@@ -830,7 +872,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
       const remNum = remDen !== undefined && remRate !== undefined ? Math.round(remRate * remDen) : undefined;
       const rem = countCell(remRate, remNum, remDen);
       const dur = outputs.find((x) => x.tool === r.t && x.fixture === fixture && !x.error)?.durationMs;
-      const metricsRow = `<tr class="trow" tabindex="0" role="button" title="클릭하면 이 도구의 검출/미탐/과탐을 펼칩니다"><td class="tool"><span class="caret">▸</span>${esc(r.t)}${noInputErr(r.t)}</td>${compPrec}${compRec}${pct(r.comp?.metrics.f1, "f1")}${lic}${vulnRec}${rem}<td>${gradeBadge(r.grade)}</td><td class="ver">${dur !== undefined ? fmtTime(dur) : "—"}</td></tr>`;
+      const metricsRow = `<tr class="trow" tabindex="0" role="button" title="클릭하면 이 도구의 검출/미탐/과탐을 펼칩니다"><td class="tool"><span class="caret">▸</span>${esc(r.t)}${noInputErr(r.t)}</td>${compPrec}${compRec}${pct(r.comp?.metrics.f1, "f1")}${licCell}${vulnRec}${rem}<td>${gradeBadge(r.grade)}</td><td class="ver">${dur !== undefined ? fmtTime(dur) : "—"}</td></tr>`;
       const detailRow = `<tr class="dd-row" hidden><td colspan="${COLDEF.length}">${detailByTool.get(r.t) ?? ""}</td></tr>`;
       return metricsRow + detailRow;
     }).join("");
@@ -1124,7 +1166,7 @@ const REASONS: Reason[] = [
       ["사정", "일부 도구는 GHSA, NSWG-ECO-516 같은 식별자로 보고한다"],
       ["규칙", "정답의 각 CVE 에 사람이 큐레이션한 별칭(aliases)을 두고 별칭 일치를 정탐으로 인정"],
       ["사례", "npm-vuln-pinned 에서 dependency-check(NPM Audit 경로, GHSA 만 보고)가 재현율 1, 정밀도 1. 고칠 버전은 주지 않아 대응 0"],
-      ["한계", "별칭이 확인되지 않는 식별자(NSWG 등)는 과탐으로 남는다. trivy, bomlens 0.857"],
+      ["한계", "별칭이 확인되지 않는 식별자는 과탐으로 남는다. NSWG-ECO-516 은 근거를 확인해 CVE-2020-8203 의 별칭으로 인정했다(trivy, bomlens 정밀도 1)"],
     ],
   },
   {

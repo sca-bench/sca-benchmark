@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8831b491-195e-412c-a1bd-d805460aadca",
+  "serialNumber": "urn:uuid:25680f68-d0fb-4760-a135-1c852d02e791",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:29:04+00:00",
+    "timestamp": "2026-12-13T01:22:45+00:00",
     "tools": {
       "components": [
         {
@@ -15,7 +15,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
@@ -110,7 +110,7 @@
   },
   "components": [
     {
-      "bom-ref": "74778cff-1be0-4f4e-862b-8d5817428117",
+      "bom-ref": "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5",
       "type": "operating-system",
       "name": "debian",
       "version": "12.12",
@@ -159,6 +159,10 @@
           "value": "debian"
         },
         {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "base-files"
         },
@@ -205,6 +209,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -269,6 +277,10 @@
           "value": "debian"
         },
         {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "openssl"
         },
@@ -316,6 +328,10 @@
           "value": "debian"
         },
         {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "media-types"
         },
@@ -357,6 +373,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "debian"
+        },
+        {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
         },
         {
           "name": "aquasecurity:trivy:SrcName",
@@ -402,6 +422,10 @@
           "value": "debian"
         },
         {
+          "name": "aquasecurity:trivy:RepositoryClass",
+          "value": "official"
+        },
+        {
           "name": "aquasecurity:trivy:SrcName",
           "value": "tzdata"
         },
@@ -418,7 +442,7 @@
   ],
   "dependencies": [
     {
-      "ref": "74778cff-1be0-4f4e-862b-8d5817428117",
+      "ref": "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5",
       "dependsOn": [
         "pkg:deb/debian/base-files@12.4%2Bdeb12u12?arch=amd64&distro=debian-12.12",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
@@ -455,7 +479,7 @@
     {
       "ref": "pkg:oci/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9?arch=amd64&repository_url=gcr.io%2Fdistroless%2Fbase-debian12",
       "dependsOn": [
-        "74778cff-1be0-4f4e-862b-8d5817428117"
+        "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5"
       ]
     }
   ],
@@ -560,6 +584,15 @@
             "name": "debian"
           },
           "severity": "low"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -1106,6 +1139,15 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
             "name": "oracle-oval"
           },
           "severity": "medium"
@@ -1194,6 +1236,9 @@
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:2786"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-qg56-4cfq-w9w3"
         },
         {
           "url": "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/13.2.0/BRSA-kdg8bd1th2gb.toml"
@@ -1566,7 +1611,7 @@
         }
       ],
       "published": "2026-01-27T16:16:14+00:00",
-      "updated": "2026-11-10T13:17:30+00:00",
+      "updated": "2026-12-08T13:18:02+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
@@ -2943,6 +2988,15 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 8.4,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
             "name": "oracle-oval"
           },
           "severity": "medium"
@@ -3030,6 +3084,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:2786"
         },
         {
+          "url": "https://github.com/advisories/GHSA-5pf6-63v3-88hw"
+        },
+        {
           "url": "https://linux.oracle.com/cve/CVE-2026-0861.html"
         },
         {
@@ -3089,6 +3146,15 @@
             "name": "cbl-mariner"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
         },
         {
           "source": {
@@ -3179,6 +3245,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:2786"
         },
         {
+          "url": "https://github.com/advisories/GHSA-xp56-6525-9chf"
+        },
+        {
           "url": "https://linux.oracle.com/cve/CVE-2026-0915.html"
         },
         {
@@ -3220,7 +3289,23 @@
         "name": "debian",
         "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "ratings": [],
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
       "cwes": [
         415
       ],
@@ -3230,6 +3315,12 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-100290"
         },
         {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-100290"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100290"
+        },
+        {
           "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=31935"
         },
         {
@@ -3237,10 +3328,16 @@
         },
         {
           "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-100290"
         }
       ],
       "published": "2026-11-11T16:17:24+00:00",
-      "updated": "2026-11-12T22:09:39+00:00",
+      "updated": "2026-11-17T15:17:27+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
@@ -3254,12 +3351,322 @@
       ]
     },
     {
+      "id": "CVE-2026-107493",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.7,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        416
+      ],
+      "description": "Issue summary: When an application passes a stack to\nPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,\nOpenSSL frees every entry in the stack, both the old ones and any new\nones, but leaves them in the stack.\n\nImpact summary: An application that passes an existing stack to\nPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may\nuse memory that was already freed. This can cause a crash or, in\nprinciple, memory corruption. Malformed PEM data can make the read fail,\nbut only applications that pass an existing stack are affected, and\nOpenSSL itself does not do this.\n\nCWE: CWE-416: Use After Free\n\nDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and\nprivate keys from PEM data and adds them to a stack of X509_INFO\nstructures. If the application passes a stack that is not NULL, the\nfunction adds the new entries to it and must leave the entries that are\nalready there unchanged.\n\nIf reading fails, the function frees every entry in the stack. This\nincludes the entries that were there before the call, and the entries\nadded by the call. It does not remove these entries from the stack, so\nthe stack keeps pointers to freed memory. The failure can happen at any\npoint, even before any entry was added. A PEM item with invalid content\nis enough.  This also happens if the stack was empty: entries added\nbefore the failure are freed but stay in the stack.\n\nAn application that then reads or frees the stack will use memory that\nwas already freed. This can crash the application or, in principle,\ncorrupt memory.\n\nOnly applications that pass a stack that is not NULL are affected.\nOpenSSL itself never does this. Its own callers, including the code that\nTLS uses to load CA certificates, always pass NULL. When the stack is\nNULL, the function frees only the entries that it created itself, which\nis safe. We expect that very few applications pass an existing stack. An\nattacker can make the read fail with malformed PEM data, but cannot make\nan application pass an existing stack.\n\nThe same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()\nand PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and\n1.0.2 have only the first two of these functions.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107493"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:111466"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-107493"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2583159"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2583159"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-111466.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:111466"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-jvvm-vvmf-jf3r"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/0486dfadfec558e1808f59d35a8d79e541c4e7d7"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/c57a5ccf0c060755b5494a6870922b7c6cdd7dd8"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/c8f6d04f8e6d40b1bf83334e4a2ec9daf5943a3d"
+        },
+        {
+          "url": "https://issues.redhat.com/browse/RHEL-289840"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-107493.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-111468.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107493"
+        },
+        {
+          "url": "https://openssl-library.org/news/secadv/20261117.txt"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9466-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-107493"
+        }
+      ],
+      "published": "2026-11-17T09:17:25+00:00",
+      "updated": "2026-11-17T22:17:20+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "3.0.17-1~deb12u3",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-107496",
       "source": {
         "name": "debian",
         "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
         {
           "source": {
             "name": "ubuntu"
@@ -3276,6 +3683,141 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-107496"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:111466"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-107496"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2583159"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2583159"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-111466.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:111466"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-vv67-6crp-mvmp"
+        },
+        {
           "url": "https://github.com/openssl/openssl/commit/36e15b618decdff1b116eead6747718e6e729ad2"
         },
         {
@@ -3285,14 +3827,29 @@
           "url": "https://github.com/openssl/openssl/commit/a8531368ddb1f86d2a2782a8b693926bb67b59e7"
         },
         {
+          "url": "https://issues.redhat.com/browse/RHEL-289840"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-107496.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-111468.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107496"
+        },
+        {
           "url": "https://openssl-library.org/news/secadv/20261110.txt"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9466-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-107496"
         }
       ],
       "published": "2026-11-10T19:18:02+00:00",
-      "updated": "2026-11-10T22:10:04+00:00",
+      "updated": "2026-11-16T19:17:24+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
@@ -3311,24 +3868,758 @@
         "name": "debian",
         "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "ratings": [],
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 4.8,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
       "cwes": [
         193
       ],
       "description": "Calling the wide scanf family of functions (swscanf, fwscanf, wscanf, vswscanf, vfwscanf and vwscanf) with a %s or %[ conversion without the 'l' length modifier in the GNU C Library version 2.2 to version 2.44 writes an extra null byte one past the end of the destination array when the converted multibyte string and its terminating null byte exactly fill that array.\n\nThese conversions store each wide input character into the caller's char array as a multibyte sequence.  The conversion ends with the sequence that returns to the initial shift state, which also stores the terminating null byte, and the functions then append a second null byte.  A destination sized for the converted string and one terminator, as the C standard requires the caller to provide, is therefore written one byte past its end.  The out-of-bounds byte is always a null byte, which may corrupt adjacent data or crash the process.  An attacker who supplies the input can trigger the overflow with a string whose converted length exactly fills the destination.\n\nThe narrow scanf functions, the %ls and %l[ conversions into a wchar_t array, and the 'a' and 'm' allocation modifiers are not affected, and storing a wide scanf conversion into a narrow char array is uncommon.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+      "recommendation": "Upgrade libc6 to version 2.36-9+deb12u15",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-115819"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-115819"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115819"
         },
         {
           "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34989"
         },
         {
           "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-115819"
         }
       ],
       "published": "2026-11-11T16:17:24+00:00",
-      "updated": "2026-11-12T22:09:39+00:00",
+      "updated": "2026-11-17T15:17:31+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120666",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        345
+      ],
+      "description": "Issue summary: An application that passes additional authenticated data to\nEVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authenticate within a message\nis silently left unauthenticated. An attacker can forge the AAD in messages\nsent or received by such an application.\n\nCWE: CWE-345: Insufficient Verification of Data Authenticity\n\nDescription: AES-SIV in the default provider is an AEAD mode, and\nEVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece\nof additional authenticated data (AAD) into the S2V state before the tag is\ncomputed. When an application supplies AAD after the plaintext,\naes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already\nbeen computed and that state is never read again. The call returns success and\nleaves nothing on the error queue.\n\nOnly applications that use AES-SIV through the default provider and pass AAD\nin that order are exposed. The usual sequence, setting the tag and supplying\nAAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS\nimplementations do not use AES-SIV this way. Other AEAD ciphers either reject\nlate AAD or authenticate it.\n\nA signer that supplies AAD after the plaintext produces a tag covering only\nthe AAD sent before it, so an attacker can drop the later AAD and the message\nstill verifies. The severity is Low because the flaw depends on an unusual\ncall order chosen by the application.\n\nFIPS impact: no\nThe AES-SIV algorithms are not FIPS validated.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-120666"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-120666"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-jmxr-64pp-4vfg"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/429ed93eed02e337ac260d45a583353edab40070"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/a35cd3a5625b83643e4896115683cc12f39a8df6"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/d48c5f13ade12430eb6ada25224ba04261310c41"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120666"
+        },
+        {
+          "url": "https://openssl-library.org/news/secadv/20261201.txt"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120666"
+        }
+      ],
+      "published": "2026-12-01T17:17:20+00:00",
+      "updated": "2026-12-07T19:17:30+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "3.0.17-1~deb12u3",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-121481",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        190
+      ],
+      "description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-121481"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2026/11/24/18"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2026/11/25/3"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-121481"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33652"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50569226"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121481"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121481"
+        }
+      ],
+      "published": "2026-11-18T12:17:04+00:00",
+      "updated": "2026-11-25T20:18:31+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "3.0.17-1~deb12u3",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-121757",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        126
+      ],
+      "description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-121757"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-121757"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121757"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35016"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0029"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121757"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+        }
+      ],
+      "published": "2026-11-17T23:17:45+00:00",
+      "updated": "2026-12-03T22:17:28+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-121758",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        126
+      ],
+      "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+      "recommendation": "Upgrade libc6 to version 2.36-9+deb12u15",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-121758"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-121758"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34774"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-121758"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+        }
+      ],
+      "published": "2026-11-17T23:17:45+00:00",
+      "updated": "2026-11-24T15:17:15+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-124024",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        126
+      ],
+      "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-124024"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-124024"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34914"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-124024"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/11/17/32"
+        }
+      ],
+      "published": "2026-11-17T23:17:46+00:00",
+      "updated": "2026-12-03T22:17:28+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-126765",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        415
+      ],
+      "description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
+      "recommendation": "Upgrade libc6 to version 2.36-9+deb12u15",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-126765"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2026/11/19/9"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-126765"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126765"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34993"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032"
+        },
+        {
+          "url": "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-126765"
+        },
+        {
+          "url": "https://www.openwall.com/lists/oss-security/2026/11/19/9"
+        }
+      ],
+      "published": "2026-11-19T19:17:19+00:00",
+      "updated": "2026-11-23T16:22:17+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-136270",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.8,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "high"
+        }
+      ],
+      "cwes": [
+        184,
+        270
+      ],
+      "description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+      "recommendation": "Upgrade libc6 to version 2.36-9+deb12u15",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-136270"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:110819"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-136270"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2564231"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2584374"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2564231"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2584374"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-110819.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:110819"
+        },
+        {
+          "url": "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-136270.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-110775.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136270"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9730-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+        }
+      ],
+      "published": "2026-12-08T18:22:36+00:00",
+      "updated": "2026-12-11T18:23:09+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145112",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        415
+      ],
+      "description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-145112"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35136"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-145112"
+        }
+      ],
+      "published": "2026-12-08T22:19:36+00:00",
+      "updated": "2026-12-11T18:23:59+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146837",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [],
+      "cwes": [
+        23
+      ],
+      "description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-146837"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35137"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
+        }
+      ],
+      "published": "2026-12-08T22:19:36+00:00",
+      "updated": "2026-12-11T18:24:10+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146838",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [],
+      "cwes": [
+        122
+      ],
+      "description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-146838"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35092"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
+        }
+      ],
+      "published": "2026-12-08T23:18:29+00:00",
+      "updated": "2026-12-11T18:24:11+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "2.36-9+deb12u13",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-148716",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [],
+      "cwes": [
+        126
+      ],
+      "description": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-148716"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2026/12/12/4"
+        },
+        {
+          "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=CVE-2026-148716"
+        },
+        {
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0037;hb=HEAD"
+        }
+      ],
+      "published": "2026-12-11T22:18:18+00:00",
+      "updated": "2026-12-12T07:17:42+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
@@ -3516,6 +4807,12 @@
             "name": "oracle-oval"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -4730,7 +6027,7 @@
           "source": {
             "name": "oracle-oval"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -4794,6 +6091,9 @@
           "url": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-2673"
+        },
+        {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-28390"
         },
         {
@@ -4821,7 +6121,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-28390.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-50345.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-58563.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28390"
@@ -5731,13 +7031,34 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
-          "severity": "low"
+          "severity": "high"
         },
         {
           "source": {
             "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
           },
           "severity": "medium"
         },
@@ -5749,6 +7070,12 @@
           "severity": "low",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -5767,10 +7094,133 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-35189"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98484"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-35189"
         },
         {
+          "url": "https://bugzilla.redhat.com/2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543261"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543261"
+        },
+        {
           "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35189"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35191"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42772"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54872"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54873"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54875"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72897"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75804"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75805"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75806"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77696"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84784"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98484.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98484"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-3r46-fh9h-qv77"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/2b93c73b2c70ddc4c61c5e4bfaaa6bd71379eb84"
@@ -5783,6 +7233,12 @@
         },
         {
           "url": "https://github.com/openssl/openssl/commit/c72ae182cac17a82e4246c6ecd4e9c4ec3586ec9"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-35189.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98588.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35189"
@@ -5838,6 +7294,15 @@
             "name": "azure"
           },
           "severity": "high"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -5928,6 +7393,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:20597"
         },
         {
+          "url": "https://github.com/advisories/GHSA-g7c4-wv7q-gcc6"
+        },
+        {
           "url": "https://inbox.sourceware.org/libc-announce/76814edf-cf7f-47ec-979d-2dce0a2c76bf@gotplt.org/T/#u"
         },
         {
@@ -5953,6 +7421,9 @@
         },
         {
           "url": "https://ubuntu.com/security/notices/USN-8611-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8611-2"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-4046"
@@ -6875,6 +8346,15 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
             "name": "oracle-oval"
           },
           "severity": "medium"
@@ -7018,6 +8498,15 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 5.4,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        },
+        {
+          "source": {
             "name": "oracle-oval"
           },
           "severity": "medium"
@@ -7104,6 +8593,9 @@
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:20597"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-935r-rfch-9mr7"
         },
         {
           "url": "https://linux.oracle.com/cve/CVE-2026-4438.html"
@@ -7765,7 +9257,7 @@
           "source": {
             "name": "oracle-oval"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -8004,7 +9496,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-45447.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-50379.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-58563.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45447"
@@ -8054,9 +9546,24 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 7.3,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "source": {
             "name": "oracle-oval"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -8134,6 +9641,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:42952"
         },
         {
+          "url": "https://github.com/advisories/GHSA-32rw-r8mp-pw42"
+        },
+        {
           "url": "https://inbox.sourceware.org/libc-alpha/cover.1777546194.git.fweimer@redhat.com/"
         },
         {
@@ -8187,6 +9697,15 @@
             "name": "alma"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
         },
         {
           "source": {
@@ -8259,6 +9778,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:33226"
         },
         {
+          "url": "https://github.com/advisories/GHSA-v898-xg3c-w4rj"
+        },
+        {
           "url": "https://inbox.sourceware.org/libc-announce/b11f0003-6ec1-4bd6-b9de-9e38a4efeca3@redhat.com/T/#u"
         },
         {
@@ -8309,6 +9831,12 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
           "severity": "high"
@@ -8321,12 +9849,33 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 5.9,
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -8345,10 +9894,133 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-54872"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98484"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-54872"
         },
         {
+          "url": "https://bugzilla.redhat.com/2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543261"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543261"
+        },
+        {
           "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35189"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35191"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42772"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54872"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54873"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54875"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72897"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75804"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75805"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75806"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77696"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84784"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98484.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98484"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-rv5h-5m9v-ccwc"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/1a5bee8dc57430a2be69cd1ffe7fec6a62f4f179"
@@ -8361,6 +10033,12 @@
         },
         {
           "url": "https://github.com/openssl/openssl/commit/8166827a78aad164a07aa86dea2b425403ced471"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-54872.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98588.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54872"
@@ -8416,6 +10094,15 @@
             "name": "azure"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -8551,10 +10238,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63076"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75803"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2026-67165.html"
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:67165"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-97g4-hhwh-c697"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/4808b5d64176451f3d93d87d0ac9c81a9b13fb23"
@@ -8622,6 +10315,15 @@
             "name": "alma"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -8711,6 +10413,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:42952"
         },
         {
+          "url": "https://github.com/advisories/GHSA-829p-mc9m-7xhr"
+        },
+        {
           "url": "https://linux.oracle.com/cve/CVE-2026-5928.html"
         },
         {
@@ -8758,6 +10463,15 @@
             "name": "alma"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L"
         },
         {
           "source": {
@@ -8841,6 +10555,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:42952"
         },
         {
+          "url": "https://github.com/advisories/GHSA-h8wx-jcwq-g3cp"
+        },
+        {
           "url": "https://inbox.sourceware.org/libc-alpha/cover.1777546194.git.fweimer@redhat.com/"
         },
         {
@@ -8906,6 +10623,15 @@
             "name": "azure"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -9023,10 +10749,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63076"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75803"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2026-80514.html"
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:67165"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wp5f-6q39-q2f4"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/2a3dac874c8057c1f0186849bf1ede1ae7b6b756"
@@ -9106,6 +10838,15 @@
             "name": "azure"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -9235,10 +10976,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63076"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75803"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2026-67165.html"
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:67165"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-2q27-mpm9-44m4"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/01e567978a55fba18142a230380c31296049fae7"
@@ -9315,6 +11062,15 @@
             "name": "azure"
           },
           "severity": "high"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         },
         {
           "source": {
@@ -9450,10 +11206,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63076"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75803"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2026-67165.html"
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:67165"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-r3hf-pf7x-wgqg"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/37882aa2e0256e1072442a8f62f7db45b995c45b"
@@ -9684,6 +11446,12 @@
             "name": "oracle-oval"
           },
           "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -10143,6 +11911,15 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 9.1,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        },
+        {
+          "source": {
             "name": "photon"
           },
           "severity": "critical"
@@ -10155,6 +11932,12 @@
           "severity": "low",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -10206,7 +11989,73 @@
           "url": "https://bugzilla.redhat.com/2517570"
         },
         {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2515348"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517559"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517560"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517561"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517562"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517564"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517565"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517566"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2517570"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14456"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14457"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-18798"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54874"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63072"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63073"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63074"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63075"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-63076"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75803"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2026-67165.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:67165"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-vr27-9w4v-hjw2"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/119ab9555dc62275bbd71f6f49529b1a44feba42"
@@ -10265,6 +12114,12 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
           "severity": "high"
@@ -10277,12 +12132,33 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 5.9,
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -10301,10 +12177,133 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-75805"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98484"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-75805"
         },
         {
+          "url": "https://bugzilla.redhat.com/2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543261"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543261"
+        },
+        {
           "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35189"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35191"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42772"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54872"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54873"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54875"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72897"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75804"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75805"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75806"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77696"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84784"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98484.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98484"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-gpg3-m652-f2vc"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/7588db7fef14209c3caa3a101d11a02006b19166"
@@ -10317,6 +12316,12 @@
         },
         {
           "url": "https://github.com/openssl/openssl/commit/abf02872a4b71767ecc72293424420f5b009190f"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-75805.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98588.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75805"
@@ -10354,6 +12359,12 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
           "severity": "high"
@@ -10366,12 +12377,33 @@
         },
         {
           "source": {
+            "name": "julia"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 5.3,
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -10390,10 +12422,133 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-75806"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98484"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-75806"
         },
         {
+          "url": "https://bugzilla.redhat.com/2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543261"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543261"
+        },
+        {
           "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35189"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35191"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42772"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54872"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54873"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54875"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72897"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75804"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75805"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75806"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77696"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84784"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98484.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98484"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-4h8f-fwpc-hwwf"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/04728a289a823e68137f88da016cb9ede307217d"
@@ -10406,6 +12561,12 @@
         },
         {
           "url": "https://github.com/openssl/openssl/commit/5af82fefbaf2b5fec2fc0e1d87f112844902f01d"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-75806.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98588.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75806"
@@ -10597,9 +12758,30 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
             "name": "azure"
           },
           "severity": "low"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 3.7,
+          "severity": "low",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -10609,6 +12791,12 @@
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
         },
         {
           "source": {
@@ -10627,10 +12815,133 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-77696"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98484"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-77696"
         },
         {
+          "url": "https://bugzilla.redhat.com/2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2543261"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543242"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543249"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543250"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543254"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543256"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543257"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543258"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543259"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543260"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2543261"
+        },
+        {
           "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35189"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35191"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42772"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54872"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54873"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54875"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-72897"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75804"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75805"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-75806"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77696"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84784"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98484.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98484"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9qr7-mmm2-9f2r"
         },
         {
           "url": "https://github.com/openssl/openssl/commit/1c4aed808a7aea32d2d013049c2e0d9fef164fc9"
@@ -10643,6 +12954,12 @@
         },
         {
           "url": "https://github.com/openssl/openssl/commit/6b90445a56b99a328ac1feba058abf976504f440"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-77696.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98588.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77696"
@@ -10837,12 +13154,42 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7,
           "severity": "medium",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -10860,10 +13207,46 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-84243"
         },
         {
+          "url": "https://access.redhat.com/errata/RHSA-2026:110819"
+        },
+        {
           "url": "https://access.redhat.com/security/cve/CVE-2026-84243"
         },
         {
+          "url": "https://bugzilla.redhat.com/2564231"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2584374"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2564231"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2584374"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-110819.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:110819"
+        },
+        {
           "url": "https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-84243.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-110775.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84243"
@@ -10919,6 +13302,15 @@
             "name": "azure"
           },
           "severity": "high"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 8.2,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
         },
         {
           "source": {
@@ -10991,6 +13383,9 @@
           "url": "https://errata.rockylinux.org/RLSA-2026:77396"
         },
         {
+          "url": "https://github.com/advisories/GHSA-6w84-hw79-7wgf"
+        },
+        {
           "url": "https://github.com/openssl/openssl/commit/906cf0ef1c85ca40ce69163e9086d6d3fe292943"
         },
         {
@@ -11006,7 +13401,7 @@
           "url": "https://linux.oracle.com/cve/CVE-2026-84782.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-85968.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-96220.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84782"
@@ -11029,6 +13424,253 @@
       ],
       "published": "2026-09-29T16:17:12+00:00",
       "updated": "2026-11-10T13:19:41+00:00",
+      "affects": [
+        {
+          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
+          "versions": [
+            {
+              "version": "3.0.17-1~deb12u3",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-84786",
+      "source": {
+        "name": "debian",
+        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.9,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        476
+      ],
+      "description": "Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL\npointer when processing an unusual combination of certificate and TLSA\nrecords.\n\nImpact summary: The impact is limited to a client crash (potential Denial\nof Service).\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: A DANE-enabled TLS client that supports TLSA records with at\nleast one of the PKIX-TA(0) or PKIX-EE(1) usages alongside the DANE-TA(2)\nusage may crash by dereferencing a NULL pointer if the server claims a trusted\nCA's certificate to be its end-entity certificate and has an unusual mix of\nassociated TLSA records.\n\nDANE SMTP clients should not be affected since only the\nDANE-TA(2) and DANE-EE(3) TLSA record usages are specified applicable\nin SMTP.  For example, the Postfix MTA is not affected, while the Exim\nMTA does not at present use OpenSSL's DANE implementation.\n\nUse of DANE in validation of RFC7250 raw public keys (RPKs) is also\nunaffected, as these only use DANE-EE(3) TLSA records.\n\nOnly applications that support combining the DANE PKI with a traditional PKI\nare potentially affected.  A DANE-enabled browser or similar, that uses\nOpenSSL's DANE API could be affected.\n\nFIPS impact: no\nThe DANE API is outside the FIPS module boundary.",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-84786"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:111466"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-84786"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2583159"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2583159"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-111466.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:111466"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-fwhc-6r4g-7gqw"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/1ad851363d5b8588b0d40edcc045fd633e93f0c2"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/a7e57082ccb27330a42f5f116a4e125b13bdcfef"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/commit/fecc9ee387f3be48afdaced3aeef243dc1566aab"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33634"
+        },
+        {
+          "url": "https://issues.redhat.com/browse/RHEL-289840"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-84786.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-111468.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84786"
+        },
+        {
+          "url": "https://openssl-library.org/news/secadv/20261124.txt"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9466-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-84786"
+        }
+      ],
+      "published": "2026-11-18T12:17:23+00:00",
+      "updated": "2026-11-24T12:17:26+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
@@ -11248,16 +13890,13 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-86805"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:95618"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98512"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-86805"
         },
         {
           "url": "https://bugzilla.redhat.com/2531725"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/2536382"
         },
         {
           "url": "https://bugzilla.redhat.com/2538209"
@@ -11269,9 +13908,6 @@
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2531725"
         },
         {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2536382"
-        },
-        {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2538209"
         },
         {
@@ -11279,9 +13915,6 @@
         },
         {
           "url": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674"
         },
         {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805"
@@ -11293,16 +13926,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-95618.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98512.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:95618"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98512"
         },
         {
           "url": "https://linux.oracle.com/cve/CVE-2026-86805.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-96087.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98599.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86805"
@@ -11331,110 +13964,6 @@
           "versions": [
             {
               "version": "2.36-9+deb12u13",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-88822",
-      "source": {
-        "name": "debian",
-        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        457
-      ],
-      "description": "Issue summary: QUIC, when performing automated peer detection, may allow\nuninitialized stack data to leak into the received address which is then used\nas the destination for outgoing packets.\n\nImpact summary: Applications using QUIC's automated peer detection mechanism\nmay receive an invalid address, leading to connection loss and disclosure of\nuninitialized stack data to an attacker observing the outgoing network traffic.\n\nCWE: CWE-457 (Use of Uninitialized Variable)\n\nDescription: The OpenSSL QUIC stack contains a feature in which, when using an\nalready connected socket, it will auto-detect the peer address during the SSL\nhandshake.  This feature uses the getpeername() function, passing a buffer of\nsufficient length to hold any supported address family, but passes a buffer\nlength that is only sized such that larger addresses, such as IPv6, cannot be\nretrieved. The getpeername() function however, still returns the full address\nlength, which is accepted as the valid input buffer length, leading to the\naddress buffer containing uninitialized stack data instead of the actual peer\naddress. The invalid peer address is then used as destination for the outgoing\npackets which leads to a connectivity breakage and a leakage of the\nuninitialized stack data to passive network observers.\n\nFIPS impact: no\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as\nthe affected protocol is not implemented in the FIPS module.",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-88822"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/1a73dc590cbad62d6f0329ea4779eadaa8d8fd75"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/7b4f5344aa0401e7b777640050b5257ed2a70e88"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/911eee8eb7550b95a206f1ad8cbdb986098982f3"
-        },
-        {
-          "url": "https://openssl-library.org/news/secadv/20261110.txt"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-88822"
-        }
-      ],
-      "published": "2026-11-10T19:21:34+00:00",
-      "updated": "2026-11-10T22:10:04+00:00",
-      "affects": [
-        {
-          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
-          "versions": [
-            {
-              "version": "3.0.17-1~deb12u3",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-88823",
-      "source": {
-        "name": "debian",
-        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        325
-      ],
-      "description": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional\nAuthenticated Data (AAD) update as a reset of all the AAD supplied so far,\ninstead of leaving the AAD unchanged. An application that supplies its AAD in\nseveral fragments, one of which is empty, therefore produces or verifies\nmessages whose authentication tag does not cover the AAD supplied before\nthe empty fragment.\n\nImpact summary: Data an application intended to authenticate alongside a\nmessage is silently left unauthenticated. An attacker can forge the AAD of such\na message.\n\nCWE: CWE-325: Missing Cryptographic Step\n\nDescription: An application passing AAD in multiple chunks of which some have\nzero length will have the previous AAD chunks effectively unauthenticated. Also,\non context re-initialisation, the AAD was not reset, which meant that any AAD\naccumulated from the previous context usage were also included in the AAD of the\nnew message.\n\nThe fix makes a zero-length AAD update a no-op and clears any accumulated AAD\nwhenever the context is re-initialised with a key or a nonce.\nA re-initialisation that only changes parameters keeps the AAD.\n\nFIPS impact: no\nThe FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved\nalgorithm and is implemented only in the default provider, outside the\nOpenSSL FIPS module boundary.",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-88823"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/159e1de0c448d7b9f09ad768c8e141def4aa1eb4"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/2f5fc833ff9b5bfe00b32f8b5c74f73c5773c682"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/6747b1a278816dd7db46438040a70b0b5e5e0a90"
-        },
-        {
-          "url": "https://openssl-library.org/news/secadv/20261110.txt"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-88823"
-        }
-      ],
-      "published": "2026-11-10T19:21:34+00:00",
-      "updated": "2026-11-10T22:10:04+00:00",
-      "affects": [
-        {
-          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
-          "versions": [
-            {
-              "version": "3.0.17-1~deb12u3",
               "status": "affected"
             }
           ]
@@ -11494,16 +14023,13 @@
           "url": "http://www.openwall.com/lists/oss-security/2026/09/11/2"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:95618"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98512"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-89092"
         },
         {
           "url": "https://bugzilla.redhat.com/2531725"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/2536382"
         },
         {
           "url": "https://bugzilla.redhat.com/2538209"
@@ -11515,9 +14041,6 @@
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2531725"
         },
         {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2536382"
-        },
-        {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2538209"
         },
         {
@@ -11525,9 +14048,6 @@
         },
         {
           "url": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674"
         },
         {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805"
@@ -11539,16 +14059,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-95618.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98512.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:95618"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98512"
         },
         {
           "url": "https://linux.oracle.com/cve/CVE-2026-89092.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-96087.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98512.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89092"
@@ -11880,12 +14400,48 @@
       ]
     },
     {
-      "id": "CVE-2026-95691",
+      "id": "CVE-2026-95690",
       "source": {
         "name": "debian",
         "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "julia"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.3,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
         {
           "source": {
             "name": "ubuntu"
@@ -11894,83 +14450,179 @@
         }
       ],
       "cwes": [
-        416
+        770,
+        400
       ],
-      "description": "Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage\nwhile the TLS record layer retains a direct pointer into that storage causing\nuse after free.\n\nImpact summary: A malicious QUIC server can cause a heap-use-after-free read\nin the OpenSSL QUIC client. The server can also identify one allocator-adjacent\nbyte through the client's protected Handshake response.\n\nCWE: CWE-416: Use After Free\n\nDescription: During CRYPTO stream processing, a pointer into the first frame's\nmemory on the stream is lent to the TLS handshake processing. The memory\nmust remain stable until it is processed and released. However the processing\nof retransmitted CRYPTO frames could release the memory if the retransmitted\nframe fully overlapped the existing frame. This then causes use-after-free read\nwhen the TLS handshake processing continues.\n\nThe use-after-free read can lead to a Denial-of-Service of the client\napplication or a minor leak of information about the heap memory contents\nthat might be overwritten with other data, subsequently allocated by\nthe application, to the peer.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.",
+      "description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
       "advisories": [
         {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-95691"
+          "url": "https://avd.aquasec.com/nvd/cve-2026-95690"
         },
         {
-          "url": "https://github.com/openssl/openssl/commit/dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1"
+          "url": "https://access.redhat.com/errata/RHSA-2026:111466"
         },
         {
-          "url": "https://github.com/openssl/openssl/commit/ec9d4de9d03989b29db5a3d7efdb4c285deaf386"
+          "url": "https://access.redhat.com/security/cve/CVE-2026-95690"
         },
         {
-          "url": "https://github.com/openssl/openssl/commit/f6244675833e097c2429a40d1b206d95385bd42f"
+          "url": "https://bugzilla.redhat.com/2570341"
         },
         {
-          "url": "https://openssl-library.org/news/secadv/20261110.txt"
+          "url": "https://bugzilla.redhat.com/2570545"
         },
         {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-95691"
+          "url": "https://bugzilla.redhat.com/2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2583159"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570341"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570545"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570663"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2570988"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2571133"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574243"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574244"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2574245"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2575874"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576155"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576156"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577810"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2583159"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-111466.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:111466"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-g3cx-p9rc-jf32"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33620"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33729"
+        },
+        {
+          "url": "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29"
+        },
+        {
+          "url": "https://issues.redhat.com/browse/RHEL-289840"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-95690.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-111468.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95690"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-95690"
         }
       ],
-      "published": "2026-11-10T19:21:39+00:00",
-      "updated": "2026-11-10T22:10:04+00:00",
-      "affects": [
-        {
-          "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
-          "versions": [
-            {
-              "version": "3.0.17-1~deb12u3",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-95692",
-      "source": {
-        "name": "debian",
-        "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        125
-      ],
-      "description": "Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce\nlength via EVP_CipherInit_ex() may trigger a heap out-of-bounds read.\nSupplying a longer IV is silently truncated instead of rejected.\n\nImpact summary: An application passing a caller-supplied IV of the wrong\nlength may crash or read beyond its buffer. Because trailing IV bytes are\nignored, an attacker who knows one message and tag may forge messages under a\ndifferent IV.\n\nCWE: CWE-125: Out-of-bounds Read\n\nDescription: AES-GCM-SIV copies the caller-supplied IV or nonce into its\ninternal state using a copy whose length is taken from the expected nonce size\nrather than from the length the caller actually provided. When the caller\npasses a shorter IV, the copy reads past the end of the caller's buffer;\nAddressSanitizer confirms a heap out-of-bounds read reached through\nEVP_CipherInit_ex() into ossl_aes_gcm_siv_init(). When the caller passes a\nlonger IV, the implementation silently discards the trailing bytes instead of\nrejecting the length.\n\nThe truncation breaks the binding between the IV and the computed\nauthentication tag. An attacker who has observed a message and its tag under\none IV can produce a message and tag that verify under a different IV whose\nfirst bytes match, since the surplus bytes never influence the computation.\nThe message itself is unchanged, so this is a failure of IV commitment rather\nthan a classic existential forgery.\n\nOnly applications that call EVP_CipherInit_ex() (or the equivalent provider\ncipher initialization) with an IV length other than the standard 12 bytes for\nAES-GCM-SIV are affected. The severity is limited because the out-of-bounds\nread is small and attacker-controlled only in length, and the forgery requires\nan unusual IV length choice by the application.\n\nFIPS impact: no\nThe FIPS modules are not affected by this issue, as AES-GCM-SIV is not an\napproved algorithm.",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-95692"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/257a3427aa0ef8d9dd2ef5b3e2d1c021a221b116"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/510872388f5d145cf870868b3d288a23822cb776"
-        },
-        {
-          "url": "https://github.com/openssl/openssl/commit/70a47ac78b6f3be1b22fb1551bd0bfcff4f29613"
-        },
-        {
-          "url": "https://openssl-library.org/news/secadv/20261110.txt"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-95692"
-        }
-      ],
-      "published": "2026-11-10T19:21:39+00:00",
-      "updated": "2026-11-10T22:10:04+00:00",
+      "published": "2026-11-18T12:17:24+00:00",
+      "updated": "2026-11-20T12:18:25+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libssl3@3.0.17-1~deb12u3?arch=amd64&distro=debian-12.12",
@@ -12033,16 +14685,13 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-95818"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2026:95618"
+          "url": "https://access.redhat.com/errata/RHSA-2026:98512"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-95818"
         },
         {
           "url": "https://bugzilla.redhat.com/2531725"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/2536382"
         },
         {
           "url": "https://bugzilla.redhat.com/2538209"
@@ -12054,9 +14703,6 @@
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2531725"
         },
         {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2536382"
-        },
-        {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2538209"
         },
         {
@@ -12064,9 +14710,6 @@
         },
         {
           "url": "https://creativecommons.org/licenses/by/4.0/"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-8674"
         },
         {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86805"
@@ -12078,16 +14721,16 @@
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95818"
         },
         {
-          "url": "https://errata.almalinux.org/9/ALSA-2026-95618.html"
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98512.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2026:95618"
+          "url": "https://errata.rockylinux.org/RLSA-2026:98512"
         },
         {
           "url": "https://linux.oracle.com/cve/CVE-2026-95818.html"
         },
         {
-          "url": "https://linux.oracle.com/errata/ELSA-2026-96087.html"
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98599.html"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95818"

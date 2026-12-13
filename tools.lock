@@ -3,12 +3,14 @@
 # 2026-10 회차는 예외로 2026-10-15 기준 최신 정식판으로 공개 도구와 자체 보고 트랙을 다시 측정했다(BomLens 만
 # 최신판으로 다시 잰 불균형을 없애려는 결정). 상용 트랙은 다시 재지 않았다. 취약점 DB 스냅샷은 2026-10-14 그대로다.
 # ScanCode Toolkit 은 저장소 루트의 .tools-venv(pip)에 설치하며, 2026-10 기준 최신 안정판이 32.5.0 이라 그대로 둔다.
-syft=1.57.1
-grype=0.121.3
-trivy=0.76.2
+# 2026-12 회차: DB 동결일(2026-12-13) 기준 최신 정식판. ScanCode Toolkit 은 33.0.0.
+# 33.0.0 부터 라이선스 데이터가 별도 패키지(licensedcode-data)라 "scancode-toolkit[licenses]==33.0.0" 으로 설치한다. 빠지면 모든 스캔이 실패한다.
+syft=1.57.2
+grype=0.122.1
+trivy=0.77.0
 osv-scanner=2.7.1
-scalibr=0.5.3
-cdxgen=13.7.0
-ort=99.0.0
+scalibr=0.5.4
+cdxgen=13.9.0
+ort=101.0.0
 dependency-check=13.0.0
-bomlens=1.15.0
+bomlens=1.15.13

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:7421160b-c2c3-40c8-b679-cd084b3ede3a",
+  "serialNumber": "urn:uuid:50c62e8d-393b-4f35-b640-840b24bb1521",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:48:43+00:00",
+    "timestamp": "2026-12-13T01:19:58+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "77c20035-f6d7-448f-91c8-63375ca99e02",
+      "bom-ref": "f0ef9f09-d7d3-4287-adad-a3ce2dd9365b",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/go-mod",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "fd2402fa-8424-4bb0-b4da-a1a764b4f6fa",
+      "bom-ref": "ba673ffd-075b-46c4-8799-4bb78c0b65f4",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -52,6 +52,19 @@
       "type": "library",
       "name": "github.com/inconshreveable/mousetrap",
       "version": "v1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
       "purl": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
       "properties": [
         {
@@ -61,6 +74,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
         }
       ]
     },
@@ -69,6 +86,12 @@
       "type": "library",
       "name": "github.com/spf13/cobra",
       "version": "v1.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eda25a671d41f39aa5b4b31ce78eb39f9f01c717d9751fd6db67a3f4216811fd"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -85,6 +108,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:eda25a671d41f39aa5b4b31ce78eb39f9f01c717d9751fd6db67a3f4216811fd"
         }
       ]
     },
@@ -93,6 +120,12 @@
       "type": "library",
       "name": "github.com/spf13/pflag",
       "version": "v1.0.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b2f951543823f56bef3216da3f76b836089e6ed3246807b7d9c370cabff2570"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -109,6 +142,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:8b2f951543823f56bef3216da3f76b836089e6ed3246807b7d9c370cabff2570"
         }
       ]
     },
@@ -131,15 +168,15 @@
   ],
   "dependencies": [
     {
-      "ref": "77c20035-f6d7-448f-91c8-63375ca99e02",
+      "ref": "ba673ffd-075b-46c4-8799-4bb78c0b65f4",
       "dependsOn": [
-        "fd2402fa-8424-4bb0-b4da-a1a764b4f6fa"
+        "pkg:golang/scab-go-mod"
       ]
     },
     {
-      "ref": "fd2402fa-8424-4bb0-b4da-a1a764b4f6fa",
+      "ref": "f0ef9f09-d7d3-4287-adad-a3ce2dd9365b",
       "dependsOn": [
-        "pkg:golang/scab-go-mod"
+        "ba673ffd-075b-46c4-8799-4bb78c0b65f4"
       ]
     },
     {

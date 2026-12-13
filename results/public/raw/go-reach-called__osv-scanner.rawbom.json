@@ -217,7 +217,7 @@
               },
               "details": "A norm.Iter can enter an infinite loop when handling input containing invalid UTF-8 bytes.",
               "id": "GO-2026-5970",
-              "modified": "2026-11-13T19:12:56.005281104Z",
+              "modified": "2026-11-23T21:12:29.269820156Z",
               "published": "2026-07-14T17:29:56Z",
               "references": [
                 {
@@ -340,7 +340,7 @@
               },
               "details": "The Nickname profile can panic with an out-of-bounds slice error when transforming crafted input into a short destination buffer.",
               "id": "GO-2026-6629",
-              "modified": "2026-10-20T10:42:24.514593111Z",
+              "modified": "2026-11-23T21:12:29.495073874Z",
               "published": "2026-10-07T14:09:43Z",
               "references": [
                 {

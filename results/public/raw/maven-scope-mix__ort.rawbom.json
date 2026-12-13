@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:46143b0c-4123-487f-a3fe-265bac487c37",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:185e7e30-7957-4f99-a710-c22f0a3f460c",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-15T15:43:57Z",
+    "timestamp" : "2026-12-12T23:25:35Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7ed391d55eeb4a81ba0e1c46d828920f281fab19",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
       "group" : "com.example.scab",
       "name" : "scope-mix-web",
       "version" : "1.0.0",
@@ -1322,7 +1322,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7ed391d55eeb4a81ba0e1c46d828920f281fab19",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
       "dependsOn" : [
         "Maven:com.example.legacy:legacy-codec:1.0",
         "Maven:ch.qos.logback:logback-classic:1.5.12",

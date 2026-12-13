@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T09:33:52Z",
+    "timestamp": "2026-12-13T00:33:11Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "69e2aa28-768b-4161-8c05-392a6c5b4368",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "f320a548-b5c3-40da-8782-56060d683ad8",
+      "bom-ref": "15437ea3-f95b-4547-959e-b97c178b13e7",
       "type": "library",
       "name": "flask",
       "version": "2.0.1",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "81642360-1af2-499a-b5f8-29c633250a71",
+      "bom-ref": "0a957c9e-ee87-4ac3-b93b-83ca5c9c46b1",
       "type": "library",
       "name": "jinja2",
       "version": "3.0.1",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "f7d66d53-60b7-40b9-9839-c8fe93522e4e",
+      "bom-ref": "94623639-188e-4eb5-a142-ee07e9133b43",
       "type": "library",
       "name": "requests",
       "version": "2.25.1",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "7f2682a4-a3af-4a0a-ba4b-ea0c330dd696",
+      "bom-ref": "4e3f7e4a-6d24-4d87-b0c1-c06293848e40",
       "type": "library",
       "name": "urllib3",
       "version": "1.26.4",

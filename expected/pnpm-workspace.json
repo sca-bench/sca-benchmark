@@ -1,5 +1,9 @@
 {
   "fixture": "pnpm-workspace",
+  "lockfile": "present",
+  "purpose": "pnpm 워크스페이스에서 각 워크스페이스 패키지의 운영 의존성을 모두 모으면서 루트 개발 의존성과 워크스페이스 패키지 자신은 빼는지에서 도구 차이를 드러낸다.",
+  "derivation": {"method":"pnpm-lock.yaml 그대로 pnpm 으로 워크스페이스 전체의 운영 의존성만 설치하고(--frozen-lockfile --prod --ignore-scripts), node_modules/.pnpm 저장소에 실제로 설치된 패키지를 목록으로 뽑는다(워크스페이스 패키지 링크 제외).","environment":"node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 (node v22.24.0, npm 10.9.9), pnpm 9.15.9","script":"truth/pnpm-workspace/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

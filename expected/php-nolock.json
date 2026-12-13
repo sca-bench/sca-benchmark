@@ -1,5 +1,9 @@
 {
   "fixture": "php-nolock",
+  "lockfile": "absent",
+  "purpose": "composer.lock 없이 composer.json 만 있을 때 운영 의존성을 해석해 찾고 require-dev 를 빼는지 측정한다.",
+  "derivation": {"method":"composer update --no-install --no-scripts --no-plugins 로 composer.lock 을 해석하고 그중 운영 의존성(packages)만 뽑는다(packages-dev 제외).","environment":"composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c","script":"truth/php-nolock/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

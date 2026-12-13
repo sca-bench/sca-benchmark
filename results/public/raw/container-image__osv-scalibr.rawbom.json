@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:47:25Z",
+    "timestamp": "2026-12-12T23:01:11Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "32a15703-95b4-45bf-bc4f-16afc1d06732",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "71fc0dbf-139a-4f1d-9758-09d8393d75e6",
+      "bom-ref": "e099e1ab-7b5b-43be-a363-f19452605702",
       "type": "library",
       "name": "alpine-baselayout",
       "version": "3.4.3-r1",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "d719dcea-cb54-4750-b125-12cdac22e2fb",
+      "bom-ref": "81615eff-df10-4ceb-8d5f-9e90d174249d",
       "type": "library",
       "name": "alpine-baselayout-data",
       "version": "3.4.3-r1",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "50af67fe-6c06-4b1b-98c7-0a18a574df87",
+      "bom-ref": "e55f080b-2596-4029-b71f-ff715b34f588",
       "type": "library",
       "name": "alpine-keys",
       "version": "2.4-r1",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "f116d899-89bc-4695-8190-d3df36aef91d",
+      "bom-ref": "43034479-5d7f-4e69-a2ca-7313792e2af4",
       "type": "library",
       "name": "apk-tools",
       "version": "2.14.4-r0",
@@ -86,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "d9f0b146-851c-4846-8126-450c88a45881",
+      "bom-ref": "649e672c-277a-47e8-a276-4133d7a3bfb2",
       "type": "library",
       "name": "busybox",
       "version": "1.36.1-r7",
@@ -100,7 +92,7 @@
       }
     },
     {
-      "bom-ref": "e29cf3e5-2f29-43ed-8ade-73d078655b05",
+      "bom-ref": "ea59d3f8-04ac-4ad9-9984-27f95a6240f9",
       "type": "library",
       "name": "busybox-binsh",
       "version": "1.36.1-r7",
@@ -114,7 +106,7 @@
       }
     },
     {
-      "bom-ref": "b52fe91b-7b27-4ea7-827d-12a72c80f217",
+      "bom-ref": "eca63aab-36d1-4701-923c-48de24615610",
       "type": "library",
       "name": "ca-certificates-bundle",
       "version": "20241121-r1",
@@ -128,7 +120,7 @@
       }
     },
     {
-      "bom-ref": "3e27ee52-5c37-43af-8077-066dfc5bf96e",
+      "bom-ref": "26222c81-d7ba-4bb6-85d3-9b15253241d2",
       "type": "library",
       "name": "libc-utils",
       "version": "0.7.2-r5",
@@ -142,7 +134,7 @@
       }
     },
     {
-      "bom-ref": "07be0803-23bb-4185-845f-9906be15d941",
+      "bom-ref": "e43f088d-9a98-4fa0-84b2-13faa051455f",
       "type": "library",
       "name": "libcrypto3",
       "version": "3.1.8-r0",
@@ -156,7 +148,7 @@
       }
     },
     {
-      "bom-ref": "65fafff9-eb03-4eea-ab7e-99644c27c0f1",
+      "bom-ref": "66ccf407-dd4d-4519-b73e-84f08c95ab0b",
       "type": "library",
       "name": "libssl3",
       "version": "3.1.8-r0",
@@ -170,7 +162,7 @@
       }
     },
     {
-      "bom-ref": "37aa63ef-d630-4d20-958e-8c99a12158a5",
+      "bom-ref": "d44c5a05-b00c-4078-9c12-04be17e36fe1",
       "type": "library",
       "name": "musl",
       "version": "1.2.4-r3",
@@ -184,7 +176,7 @@
       }
     },
     {
-      "bom-ref": "86616abd-285b-4d7c-948d-4e15ddcc8327",
+      "bom-ref": "163cdb94-5ad0-4870-8233-37bb168ee966",
       "type": "library",
       "name": "musl-utils",
       "version": "1.2.4-r3",
@@ -198,7 +190,7 @@
       }
     },
     {
-      "bom-ref": "1c09282f-2975-4e64-807b-da5d92608cdd",
+      "bom-ref": "c895320e-1ba1-47b7-a236-75bc9afdb22b",
       "type": "library",
       "name": "scanelf",
       "version": "1.3.7-r1",
@@ -212,7 +204,7 @@
       }
     },
     {
-      "bom-ref": "1b7e571b-01ed-4d6b-a650-0e2c381cafc1",
+      "bom-ref": "bc37d3fb-ffd8-47b7-bcd7-95cd77ec9a8e",
       "type": "library",
       "name": "ssl_client",
       "version": "1.36.1-r7",
@@ -226,7 +218,7 @@
       }
     },
     {
-      "bom-ref": "7543223a-4a74-4b8e-ad26-1103dd4634d4",
+      "bom-ref": "13845214-50fb-4e6e-9aa5-d7f8a4242a43",
       "type": "library",
       "name": "zlib",
       "version": "1.2.13-r1",

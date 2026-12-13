@@ -1422,7 +1422,7 @@
               },
               "details": "An oversight in how the Jinja sandboxed environment interacts with the `|attr` filter allows an attacker that controls the content of a template to execute arbitrary Python code.\n\nTo exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates.\n\nJinja's sandbox does catch calls to `str.format` and ensures they don't escape the sandbox. However, it's possible to use the `|attr` filter to get a reference to a string's plain format method, bypassing the sandbox. After the fix, the `|attr` filter no longer bypasses the environment's attribute lookup.",
               "id": "GHSA-cpwx-vrp4-4pq7",
-              "modified": "2026-09-10T03:49:48.526758681Z",
+              "modified": "2026-11-18T00:45:13.756181700Z",
               "published": "2025-03-05T20:40:14Z",
               "references": [
                 {
@@ -1443,14 +1443,26 @@
                 },
                 {
                   "type": "WEB",
+                  "url": "https://github.com/pallets/jinja/releases/tag/3.1.6"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/pypa/advisory-database/tree/main/vulns/jinja2/PYSEC-2026-1471.yaml"
+                },
+                {
+                  "type": "WEB",
                   "url": "https://lists.debian.org/debian-lts-announce/2025/04/msg00022.html"
                 },
                 {
                   "type": "WEB",
                   "url": "https://lists.debian.org/debian-lts-announce/2025/04/msg00045.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://pypi.org/project/jinja2"
                 }
               ],
-              "schema_version": "1.9.0",
+              "schema_version": "1.9.2",
               "severity": [
                 {
                   "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
@@ -7380,6 +7392,7 @@
                 "GHSA-6q48-6c7w-9gw2"
               ],
               "aliases": [
+                "CVE-2026-144304",
                 "GHSA-6q48-6c7w-9gw2",
                 "PYSEC-2026-4320"
               ],
@@ -7458,11 +7471,12 @@
                 }
               ],
               "aliases": [
+                "CVE-2026-144304",
                 "GHSA-6q48-6c7w-9gw2"
               ],
               "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
               "id": "PYSEC-2026-4320",
-              "modified": "2026-10-30T14:00:02.590922333Z",
+              "modified": "2026-12-03T18:11:06.678427820Z",
               "published": "2026-10-20T21:41:50.722083Z",
               "references": [
                 {
@@ -7570,6 +7584,7 @@
                 }
               ],
               "aliases": [
+                "CVE-2026-144304",
                 "PYSEC-2026-4320"
               ],
               "database_specific": {
@@ -7583,7 +7598,7 @@
               },
               "details": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
               "id": "GHSA-6q48-6c7w-9gw2",
-              "modified": "2026-10-26T16:15:35.371128995Z",
+              "modified": "2026-12-03T18:11:06.678427820Z",
               "published": "2026-10-20T19:35:05Z",
               "references": [
                 {
@@ -7603,7 +7618,7 @@
                   "url": "https://github.com/certifi/python-certifi"
                 }
               ],
-              "schema_version": "1.9.0",
+              "schema_version": "1.9.2",
               "severity": [
                 {
                   "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",

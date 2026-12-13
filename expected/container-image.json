@@ -1,5 +1,9 @@
 {
   "fixture": "container-image",
+  "lockfile": "n/a",
+  "purpose": "플랫폼 전용 sha256 해시로 고정한 Alpine 이미지에서 도구가 apk 로 설치된 OS 패키지 15개를 이름과 버전까지 빠짐없이 찾는지 측정한다.",
+  "derivation": {"method":"linux/amd64 고정 이미지의 파일시스템을 꺼내 apk 설치 데이터베이스(/lib/apk/db/installed)의 패키지 이름과 버전을 직접 읽는다.","environment":"alpine:3.18@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7 (linux/amd64), awk","script":"truth/container-image/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "image",
   "input": {
     "kind": "image",

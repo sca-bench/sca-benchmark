@@ -5,11 +5,11 @@
         "dataSource": [
 {
                 "name": "NVD API Last Checked",
-                "timestamp": "2026-11-14T19:29:00+09"
+                "timestamp": "2026-12-13T09:56:43+09"
             }
 ,{
                 "name": "NVD API Last Modified",
-                "timestamp": "2026-11-14T09:16:48Z"
+                "timestamp": "2026-12-12T19:19:49Z"
             }
         ]
 
@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "gradle-nolock",
-        "reportDate": "2026-11-14T10:29:49.455926Z",
+        "reportDate": "2026-12-13T01:20:28.991154Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",

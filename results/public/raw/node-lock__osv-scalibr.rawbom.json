@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:45:05Z",
+    "timestamp": "2026-12-12T23:26:45Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "f0bbec3f-ae76-4ba9-93ca-daccda30f406",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "4d237138-240d-4ef2-905f-610adc2b9cbb",
+      "bom-ref": "381e89b8-1323-4e15-95cb-483208f61799",
       "type": "library",
       "name": "debug",
       "version": "4.3.1",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "b512f01b-2b06-4cfd-bffc-cda0adbdc29a",
+      "bom-ref": "5024a145-4eeb-41a4-b19d-e7bdfdcc2878",
       "type": "library",
       "name": "minimist",
       "version": "1.2.5",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "4fa54e78-5aaa-4f25-b7f6-f314ef4ca8bc",
+      "bom-ref": "299d026e-37e2-4650-9915-de4938cdf0c1",
       "type": "library",
       "name": "ms",
       "version": "2.1.2",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "b166950c-53a0-4e17-878e-282f1a57f519",
+      "bom-ref": "21cb9d9a-c705-4c37-978a-83330f313d0d",
       "type": "library",
       "name": "node-lock",
       "version": "1.0.0",

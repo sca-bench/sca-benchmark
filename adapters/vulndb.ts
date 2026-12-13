@@ -3,13 +3,13 @@
 //
 // 환경변수:
 //   SCAB_VULN_DB_DIR  동결한 DB 캐시들의 루트. 미설정이면 동결하지 않고 현행대로(온라인 최신) 동작한다.
-//                     도구별 하위: $DIR/grype, $DIR/trivy, $DIR/osv, $DIR/dc.
+//                     도구별 하위: $DIR/grype, $DIR/trivy, $DIR/osv, $DIR/dc, $DIR/cve-bin-tool.
 //   SCAB_VULN_DB_DATE 동결 날짜(YYYY-MM-DD). 결과 표시·dbSnapshot 대조용(동결 동작 자체엔 영향 없음).
 //
 // 후방호환: SCAB_VULN_DB_DIR 미설정 시 모든 헬퍼는 입력 env/args 를 그대로 돌려준다(분기).
 import path from "node:path";
 
-export type VulnTool = "grype" | "trivy" | "osv" | "dc";
+export type VulnTool = "grype" | "trivy" | "osv" | "dc" | "cve-bin-tool";
 
 /** 동결 루트(절대경로). 미설정이면 undefined — 호출부는 현행 동작을 유지한다. */
 export function vulnDbRoot(): string | undefined {

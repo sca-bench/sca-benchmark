@@ -100,3 +100,16 @@ test("validateExpected: 여러 오류를 한 번에 모아 보고한다", () => 
     return true;
   });
 });
+
+test("validateExpected: 수용 기준 기록(purpose, lockfile, derivation, review)의 형식을 강제한다", () => {
+  const ok = mkExpected({
+    purpose: "lockfile 없이 해석형 도구와 파서가 갈린다",
+    lockfile: "absent",
+    derivation: { method: "컨테이너에서 실제 빌드", script: "truth/test-fixture/derive.sh", date: "2026-12-13" },
+    review: { method: "independent-agent", by: "독립 에이전트 재도출", date: "2026-12-13" },
+  });
+  validateExpected(ok, "test-fixture.json");
+  assert.throws(() => validateExpected(mkExpected({ lockfile: "maybe" as never }), "test-fixture.json"), /lockfile/);
+  assert.throws(() => validateExpected(mkExpected({ derivation: { method: "x", date: "13/12/2026" } }), "test-fixture.json"), /derivation\.date/);
+  assert.throws(() => validateExpected(mkExpected({ review: { method: "robot" as never, by: "x", date: "2026-12-13" } }), "test-fixture.json"), /review\.method/);
+});

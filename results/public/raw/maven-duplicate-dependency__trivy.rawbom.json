@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:fa7e9b33-3ab5-452b-b56c-1139c6444e8c",
+  "serialNumber": "urn:uuid:bfa18bc7-6bf7-4251-97cb-d586183e683d",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:41:12+00:00",
+    "timestamp": "2026-12-13T01:23:28+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "05dc53cd-c59c-4ac8-8134-3d17088e3085",
+      "bom-ref": "ddf815f1-ea38-48be-8f50-77d1ae99cf5f",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/maven-duplicate-dependency",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "e5df4e55-ffa5-4115-95c1-0eb62625b710",
+      "bom-ref": "75208cf9-599d-46da-a4bf-f1f97943f2fd",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -218,15 +218,15 @@
   ],
   "dependencies": [
     {
-      "ref": "05dc53cd-c59c-4ac8-8134-3d17088e3085",
+      "ref": "75208cf9-599d-46da-a4bf-f1f97943f2fd",
       "dependsOn": [
-        "e5df4e55-ffa5-4115-95c1-0eb62625b710"
+        "pkg:maven/demo/dup-demo@1.0"
       ]
     },
     {
-      "ref": "e5df4e55-ffa5-4115-95c1-0eb62625b710",
+      "ref": "ddf815f1-ea38-48be-8f50-77d1ae99cf5f",
       "dependsOn": [
-        "pkg:maven/demo/dup-demo@1.0"
+        "75208cf9-599d-46da-a4bf-f1f97943f2fd"
       ]
     },
     {
@@ -276,9 +276,15 @@
       "ratings": [
         {
           "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "amazon"
           },
-          "severity": "medium"
+          "severity": "high"
         },
         {
           "source": {
@@ -306,12 +312,24 @@
         },
         {
           "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
             "name": "redhat"
           },
           "score": 7.5,
           "severity": "high",
           "method": "CVSSv31",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
         },
         {
           "source": {
@@ -325,10 +343,13 @@
         770
       ],
       "description": "Allocation of resources without limits or throttling (CWE-770) during Java object deserialization in Google Guava versions 4.0 through 33.7.1 allows an attacker to cause a Denial of Service via OutOfMemoryError. When deserializing CompactHashMap, CompactHashSet, or MapMakerInternalMap instances, Guava eagerly allocates an array based on a caller-specified size parameter without throttling, permitting memory exhaustion from crafted serialization streams.",
-      "recommendation": "Upgrade com.google.guava:guava to version 33.7.2",
+      "recommendation": "Upgrade com.google.guava:guava to version 33.7.2-android",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-102554"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98498"
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-102554"
@@ -338,6 +359,24 @@
         },
         {
           "url": "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150495"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548685"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548685"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102554"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98498.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98498"
         },
         {
           "url": "https://github.com/advisories/GHSA-xxph-c9ww-hj94"
@@ -355,7 +394,16 @@
           "url": "https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94"
         },
         {
+          "url": "https://linux.oracle.com/cve/CVE-2026-102554.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98602.html"
+        },
+        {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102554"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9206-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-102554"

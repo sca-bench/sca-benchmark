@@ -1,0 +1,13 @@
+[project]
+name = "scab-license-metadata-hard"
+version = "1.0.0"
+requires-python = ">=3.9"
+dependencies = [
+    "requests==2.31.0",
+    "python-dateutil==2.9.0.post0",
+    "chardet==5.2.0",
+    "packaging==24.0",
+    "simplejson==3.19.2",
+    "clang==17.0.6",
+    "pyasn1==0.4.8",
+]

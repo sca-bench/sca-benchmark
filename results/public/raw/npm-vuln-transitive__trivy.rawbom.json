@@ -1,0 +1,1017 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:8597fc2d-eb81-4e58-9170-5a066ff28650",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-13T01:24:22+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "285ef31e-1d90-4d31-8e9d-04ef4d3b5bf7",
+      "type": "application",
+      "name": "~/projects/sca-benchmark-internal/fixtures/npm-vuln-transitive",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d52462d1-fdbc-48fd-9251-e19164b1b1c5",
+      "type": "application",
+      "name": "package-lock.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/big.js@5.2.2",
+      "type": "library",
+      "name": "big.js",
+      "version": "5.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/big.js@5.2.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "big.js@5.2.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/emojis-list@3.0.0",
+      "type": "library",
+      "name": "emojis-list",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/emojis-list@3.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "emojis-list@3.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/json5@1.0.1",
+      "type": "library",
+      "name": "json5",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/json5@1.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "json5@1.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/loader-utils@1.4.2",
+      "type": "library",
+      "name": "loader-utils",
+      "version": "1.4.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/loader-utils@1.4.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "loader-utils@1.4.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/make-dir@3.1.0",
+      "type": "library",
+      "name": "make-dir",
+      "version": "3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/make-dir@3.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "make-dir@3.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/minimist@0.0.8",
+      "type": "library",
+      "name": "minimist",
+      "version": "0.0.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimist@0.0.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "minimist@0.0.8"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/minimist@1.2.5",
+      "type": "library",
+      "name": "minimist",
+      "version": "1.2.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimist@1.2.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "minimist@1.2.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/mkdirp@0.5.1",
+      "type": "library",
+      "name": "mkdirp",
+      "version": "0.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mkdirp@0.5.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "mkdirp@0.5.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/semver@6.3.0",
+      "type": "library",
+      "name": "semver",
+      "version": "6.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/semver@6.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "semver@6.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "285ef31e-1d90-4d31-8e9d-04ef4d3b5bf7",
+      "dependsOn": [
+        "d52462d1-fdbc-48fd-9251-e19164b1b1c5"
+      ]
+    },
+    {
+      "ref": "d52462d1-fdbc-48fd-9251-e19164b1b1c5",
+      "dependsOn": [
+        "pkg:npm/loader-utils@1.4.2",
+        "pkg:npm/make-dir@3.1.0",
+        "pkg:npm/mkdirp@0.5.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/big.js@5.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/emojis-list@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/json5@1.0.1",
+      "dependsOn": [
+        "pkg:npm/minimist@1.2.5"
+      ]
+    },
+    {
+      "ref": "pkg:npm/loader-utils@1.4.2",
+      "dependsOn": [
+        "pkg:npm/big.js@5.2.2",
+        "pkg:npm/emojis-list@3.0.0",
+        "pkg:npm/json5@1.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/make-dir@3.1.0",
+      "dependsOn": [
+        "pkg:npm/semver@6.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/minimist@0.0.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/minimist@1.2.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/mkdirp@0.5.1",
+      "dependsOn": [
+        "pkg:npm/minimist@0.0.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/semver@6.3.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2020-7598",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 5.6,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 6.8,
+          "severity": "medium",
+          "method": "CVSSv2",
+          "vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 5.6,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 5.6,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        }
+      ],
+      "cwes": [
+        1321
+      ],
+      "description": "minimist before 1.2.2 could be tricked into adding or modifying properties of Object.prototype using a \"constructor\" or \"__proto__\" payload.",
+      "recommendation": "Upgrade minimist to version 0.2.1, 1.2.3",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2020-7598"
+        },
+        {
+          "url": "http://lists.opensuse.org/opensuse-security-announce/2020-06/msg00024.html"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2020-7598"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1813344"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1844929"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1845247"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1845256"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-11080"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-7598"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-8172"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-8174"
+        },
+        {
+          "url": "https://errata.almalinux.org/8/ALSA-2020-2852.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2020:2852"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/10bd4cdf49d9686d48214be9d579a9cdfda37c68"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/38a4d1caead72ef99e824bb420a2528eec03d9ab"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/4cf1354839cb972e38496d35e12f806eea92c11f#diff-a1e0ee62c91705696ddb71aa30ad4f95"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/63e7ed05aa4b1889ec2f3b196426db4500cbda94"
+        },
+        {
+          "url": "https://github.com/substack/minimist"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2020-7598.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2020-2852.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7598"
+        },
+        {
+          "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2020-7598"
+        },
+        {
+          "url": "https://www.npmjs.com/advisories/1179"
+        }
+      ],
+      "published": "2020-03-11T23:15:11+00:00",
+      "updated": "2026-10-08T21:17:30+00:00",
+      "affects": [
+        {
+          "ref": "pkg:npm/minimist@0.0.8",
+          "versions": [
+            {
+              "version": "0.0.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-44906",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv2",
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 3.1,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        1321
+      ],
+      "description": "Minimist <=1.2.5 is vulnerable to Prototype Pollution via file index.js, function setKey() (lines 69-95).",
+      "recommendation": "Upgrade minimist to version 1.2.6, 0.2.4",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2021-44906"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2023:0321"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2021-44906"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2066009"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2130518"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2134609"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2140911"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2066009"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2130518"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2134609"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2140911"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2142808"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-44906"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-3517"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-35256"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-43548"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2023-0321.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2023:0321"
+        },
+        {
+          "url": "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-xvch-5gv4-984h"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/commits/v0.2.4"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/issues/11"
+        },
+        {
+          "url": "https://github.com/minimistjs/minimist/pull/24"
+        },
+        {
+          "url": "https://github.com/substack/minimist"
+        },
+        {
+          "url": "https://github.com/substack/minimist/blob/master/index.js#L69"
+        },
+        {
+          "url": "https://github.com/substack/minimist/issues/164"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2021-44906.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2023-0321.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20240621-0006"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20240621-0006/"
+        },
+        {
+          "url": "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764"
+        },
+        {
+          "url": "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2021-44906"
+        }
+      ],
+      "published": "2022-03-17T16:15:07+00:00",
+      "updated": "2026-10-08T21:17:42+00:00",
+      "affects": [
+        {
+          "ref": "pkg:npm/minimist@0.0.8",
+          "versions": [
+            {
+              "version": "0.0.8",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:npm/minimist@1.2.5",
+          "versions": [
+            {
+              "version": "1.2.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-25883",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "cbl-mariner"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        }
+      ],
+      "cwes": [
+        1333
+      ],
+      "description": "Versions of the package semver before 7.5.2 are vulnerable to Regular Expression Denial of Service (ReDoS) via the function new Range, when untrusted user data is provided as a range.\r\r\r",
+      "recommendation": "Upgrade semver to version 7.5.2, 6.3.1, 5.7.2",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2022-25883"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2023:5363"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2022-25883"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2216475"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2230948"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2230955"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2230956"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2216475"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2230948"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2230955"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2230956"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-25883"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32002"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32006"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32559"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2023-5363.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2023:5363"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-c2qf-rxjj-qqgw"
+        },
+        {
+          "url": "https://github.com/npm/node-semver"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/classes/range.js#L97-L104"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/classes/range.js%23L97-L104"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/internal/re.js#L138"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/internal/re.js#L160"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/internal/re.js%23L138"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/blob/main/internal/re.js%23L160"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/commit/2f8fd41487acf380194579ecb6f8b1bbfe116be0"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/commit/717534ee353682f3bcf33e60a8af4292626d4441"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/commit/928e56d21150da0413a3333a3148b20e741a920c"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/564"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/585"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/593"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2022-25883.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2023-5363.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-25883"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20241025-0004"
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20241025-0004/"
+        },
+        {
+          "url": "https://security.snyk.io/vuln/SNYK-JS-SEMVER-3247795"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2022-25883"
+        }
+      ],
+      "published": "2023-06-21T05:15:09+00:00",
+      "updated": "2026-06-17T04:34:26+00:00",
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.0",
+          "versions": [
+            {
+              "version": "6.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-46175",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 7.1,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:H"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "photon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 8.8,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        1321
+      ],
+      "description": "JSON5 is an extension to the popular JSON file format that aims to be easier to write and maintain by hand (e.g. for config files). The `parse` method of the JSON5 library before and including versions 1.0.1 and 2.2.1 does not restrict parsing of keys named `__proto__`, allowing specially crafted strings to pollute the prototype of the resulting object. This vulnerability pollutes the prototype of the object returned by `JSON5.parse` and not the global Object prototype, which is the commonly understood definition of Prototype Pollution. However, polluting the prototype of a single object can have significant security impact for an application if the object is later used in trusted operations. This vulnerability could allow an attacker to set arbitrary and unexpected keys on the object returned from `JSON5.parse`. The actual impact will depend on how applications utilize the returned object and how they filter unwanted keys, but could include denial of service, cross-site scripting, elevation of privilege, and in extreme cases, remote code execution. `JSON5.parse` should restrict parsing of `__proto__` keys when parsing JSON strings to objects. As a point of reference, the `JSON.parse` method included in JavaScript ignores `__proto__` keys. Simply changing `JSON5.parse` to `JSON.parse` in the examples above mitigates this vulnerability. This vulnerability is patched in json5 versions 1.0.2, 2.2.2, and later.",
+      "recommendation": "Upgrade json5 to version 2.2.2, 1.0.2",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2022-46175"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2022-46175"
+        },
+        {
+          "url": "https://github.com/json5/json5"
+        },
+        {
+          "url": "https://github.com/json5/json5/commit/62a65408408d40aeea14c7869ed327acead12972"
+        },
+        {
+          "url": "https://github.com/json5/json5/commit/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"
+        },
+        {
+          "url": "https://github.com/json5/json5/issues/199"
+        },
+        {
+          "url": "https://github.com/json5/json5/issues/295"
+        },
+        {
+          "url": "https://github.com/json5/json5/pull/298"
+        },
+        {
+          "url": "https://github.com/json5/json5/security/advisories/GHSA-9c47-m6qq-7p4h"
+        },
+        {
+          "url": "https://lists.debian.org/debian-lts-announce/2023/11/msg00021.html"
+        },
+        {
+          "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"
+        },
+        {
+          "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE/"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-46175"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-6758-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2022-46175"
+        }
+      ],
+      "published": "2022-12-24T04:15:08+00:00",
+      "updated": "2026-06-17T05:11:21+00:00",
+      "affects": [
+        {
+          "ref": "pkg:npm/json5@1.0.1",
+          "versions": [
+            {
+              "version": "1.0.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

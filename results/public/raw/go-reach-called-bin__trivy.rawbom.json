@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:1b2bbbbf-cbad-4d02-8add-b733a36871d9",
+  "serialNumber": "urn:uuid:e1dfeece-9bf1-47b4-b997-44cd9150ce49",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:55:20+00:00",
+    "timestamp": "2026-12-13T01:20:03+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "c08e134e-22db-4fdf-96ad-cb9af8f19dfe",
+      "bom-ref": "cb176154-eb4f-4ffe-81e9-0cc38037af50",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/go-reach-called-bin/app",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "c08e134e-22db-4fdf-96ad-cb9af8f19dfe",
+      "ref": "cb176154-eb4f-4ffe-81e9-0cc38037af50",
       "dependsOn": []
     }
   ],

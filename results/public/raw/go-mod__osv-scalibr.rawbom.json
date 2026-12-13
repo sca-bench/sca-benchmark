@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:49:26Z",
+    "timestamp": "2026-12-12T23:02:21Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "bed63fdd-ad22-42ba-a499-67fd8963ad0a",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "39db2d7c-0389-4271-aff6-027049ece323",
+      "bom-ref": "f13fc194-5b2b-4450-9c35-5fbc6a62bdbd",
       "type": "library",
       "name": "github.com/inconshreveable/mousetrap",
       "version": "1.1.0",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "f12260bd-6380-4a3a-8c41-452efe70bc9f",
+      "bom-ref": "5b44cfa2-4244-41a2-81e4-7290d192fe5c",
       "type": "library",
       "name": "github.com/spf13/cobra",
       "version": "1.8.0",
@@ -58,25 +50,11 @@
       }
     },
     {
-      "bom-ref": "67d65e66-e145-492e-b4d0-9fefafaaa89c",
+      "bom-ref": "752eaf46-6c96-431e-9224-78af475376f9",
       "type": "library",
       "name": "github.com/spf13/pflag",
       "version": "1.0.5",
       "purl": "pkg:golang/github.com/spf13/pflag@1.0.5",
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "go.mod"
-          }
-        ]
-      }
-    },
-    {
-      "bom-ref": "cfe84380-f659-410c-8a3a-5011ee1c04d8",
-      "type": "library",
-      "name": "stdlib",
-      "version": "1.21",
-      "purl": "pkg:golang/stdlib@1.21",
       "evidence": {
         "occurrences": [
           {

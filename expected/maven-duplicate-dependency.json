@@ -1,5 +1,9 @@
 {
   "fixture": "maven-duplicate-dependency",
+  "lockfile": "absent",
+  "purpose": "Maven 3.10 이 거부하는 중복 선언 POM 에서 전이를 해석하는 도구와 직접 의존성만 내는 도구가 갈리는지 측정한다.",
+  "derivation": {"method":"중복 선언 POM 을 실제로 빌드하는 Maven 3.9 로 임시 사본에서 mvn dependency:list -DincludeScope=runtime 을 실행한다.","environment":"maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320, Temurin 21.0.12.1, Maven 3.9.16, maven-dependency-plugin 3.8.1","script":"truth/maven-duplicate-dependency/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

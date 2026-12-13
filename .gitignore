@@ -78,3 +78,6 @@ fixtures/**/target/
 .ol.log
 .ol2.sh
 .ol2.log
+
+# 비공개 검증 fixture 의 정답 재도출 스크립트(입력 내용을 드러낸다)
+truth/holdout/

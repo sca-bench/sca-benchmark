@@ -12,7 +12,7 @@ const CATEGORIES = new Set(["source", "dependency", "image", "firmware", "reacha
 // 정답의 대표 식별자는 CVE, 예외적으로 GHSA(사람이 큐레이션). 별칭(aliases)도 같은 형식.
 // 별칭에는 Go 취약점 데이터베이스 식별자(GO-YYYY-NNNN)도 허용한다(Go 전용 권고는 CVE 가 늦게 붙거나 없다).
 const VULN_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4})$/i;
-const ALIAS_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|GO-\d{4}-\d+)$/i;
+const ALIAS_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|GO-\d{4}-\d+|PYSEC-\d{4}-\d+|NSWG-ECO-\d+)$/i;
 
 class Ctx {
   errors: string[] = [];
@@ -115,7 +115,7 @@ export function validateExpected(data: unknown, source: string): Expected {
       if (v?.fixedVersion !== undefined && !isStr(v.fixedVersion)) ctx.fail(`${at}.fixedVersion`, "비어 있지 않은 문자열이어야 합니다");
       if (v?.aliases !== undefined) {
         if (!isStrArr(v.aliases)) ctx.fail(`${at}.aliases`, "문자열 배열이어야 합니다");
-        else (v.aliases as string[]).forEach((a, j) => { if (!ALIAS_ID.test(a)) ctx.fail(`${at}.aliases[${j}]`, `CVE, GHSA, GO 형식이어야 합니다("${a}")`); });
+        else (v.aliases as string[]).forEach((a, j) => { if (!ALIAS_ID.test(a)) ctx.fail(`${at}.aliases[${j}]`, `CVE, GHSA, GO, PYSEC, NSWG-ECO 형식이어야 합니다("${a}")`); });
       }
       if (v?.reachability !== undefined && v.reachability !== "affected" && v.reachability !== "not_affected") {
         ctx.fail(`${at}.reachability`, `affected 또는 not_affected 여야 합니다(현재 ${JSON.stringify(v.reachability)})`);
@@ -135,6 +135,34 @@ export function validateExpected(data: unknown, source: string): Expected {
       if (!isStr(m?.format)) ctx.fail(`${at}.format`, "비어 있지 않은 문자열이어야 합니다");
       if (typeof m?.dangerous !== "boolean") ctx.fail(`${at}.dangerous`, "true 또는 false 여야 합니다");
     });
+  }
+
+  // fixture 수용 기준 기록(있을 때만 형식 검사, 존재 여부는 tests/fixture-quality.test.ts 가 본다).
+  const DATE = /^\d{4}-\d{2}-\d{2}$/;
+  if (e.purpose !== undefined && !isStr(e.purpose)) ctx.fail("purpose", "비어 있지 않은 문자열이어야 합니다");
+  if (e.lockfile !== undefined && !["present", "absent", "n/a"].includes(e.lockfile as string)) {
+    ctx.fail("lockfile", `present|absent|n/a 중 하나여야 합니다(현재 ${JSON.stringify(e.lockfile)})`);
+  }
+  if (e.derivation !== undefined) {
+    const d = e.derivation as Record<string, unknown>;
+    if (typeof d !== "object" || d === null) ctx.fail("derivation", "객체여야 합니다");
+    else {
+      if (!isStr(d.method)) ctx.fail("derivation.method", "비어 있지 않은 문자열이어야 합니다");
+      if (!isStr(d.date) || !DATE.test(d.date)) ctx.fail("derivation.date", "YYYY-MM-DD 형식이어야 합니다");
+      for (const k of ["environment", "script"] as const) {
+        if (d[k] !== undefined && !isStr(d[k])) ctx.fail(`derivation.${k}`, "비어 있지 않은 문자열이어야 합니다");
+      }
+    }
+  }
+  if (e.review !== undefined) {
+    const r = e.review as Record<string, unknown>;
+    if (typeof r !== "object" || r === null) ctx.fail("review", "객체여야 합니다");
+    else {
+      if (r.method !== "human" && r.method !== "independent-agent") ctx.fail("review.method", "human 또는 independent-agent 여야 합니다");
+      if (!isStr(r.by)) ctx.fail("review.by", "비어 있지 않은 문자열이어야 합니다");
+      if (!isStr(r.date) || !DATE.test(r.date)) ctx.fail("review.date", "YYYY-MM-DD 형식이어야 합니다");
+      if (r.notes !== undefined && typeof r.notes !== "string") ctx.fail("review.notes", "문자열이어야 합니다");
+    }
   }
 
   ctx.throwIfAny();

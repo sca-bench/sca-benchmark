@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:ca2fc288-a376-43a3-9b6e-41325bb1eee8",
+  "serialNumber": "urn:uuid:0cddaa09-5364-4971-a31b-f6d74daa7299",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:39:50+00:00",
+    "timestamp": "2026-12-13T01:19:18+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "fce858d7-7070-4a91-8a0f-49a0a4c262c9",
+      "bom-ref": "167fc7b7-6d77-40a8-84fb-3cfe500f573b",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/bun-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "6120593e-7623-4021-a2a2-47d52b21363f",
+      "bom-ref": "52a93dc2-6e7e-44e7-9161-9e9692ef6d01",
       "type": "application",
       "name": "bun.lock",
       "properties": [
@@ -84,15 +84,15 @@
   ],
   "dependencies": [
     {
-      "ref": "6120593e-7623-4021-a2a2-47d52b21363f",
+      "ref": "167fc7b7-6d77-40a8-84fb-3cfe500f573b",
       "dependsOn": [
-        "pkg:npm/debug@4.3.4"
+        "52a93dc2-6e7e-44e7-9161-9e9692ef6d01"
       ]
     },
     {
-      "ref": "fce858d7-7070-4a91-8a0f-49a0a4c262c9",
+      "ref": "52a93dc2-6e7e-44e7-9161-9e9692ef6d01",
       "dependsOn": [
-        "6120593e-7623-4021-a2a2-47d52b21363f"
+        "pkg:npm/debug@4.3.4"
       ]
     },
     {

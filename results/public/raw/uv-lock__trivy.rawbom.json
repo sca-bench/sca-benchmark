@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:200ac7ed-ac76-488b-855b-cb087341a601",
+  "serialNumber": "urn:uuid:da19c9a7-54b5-4c8d-b191-22e30159558a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T09:35:42+00:00",
+    "timestamp": "2026-12-13T01:25:29+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "2601e0e2-087e-4bf8-8dc4-4025ae6651ce",
+      "bom-ref": "81be922f-a0e4-4cd5-a595-01ffde68bf72",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/uv-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "5b2d5fc1-304a-4671-ac39-8f58ab607bd5",
+      "bom-ref": "7541f23d-0d25-498e-bb72-d7fec668ee17",
       "type": "application",
       "name": "uv.lock",
       "properties": [
@@ -101,15 +101,15 @@
   ],
   "dependencies": [
     {
-      "ref": "2601e0e2-087e-4bf8-8dc4-4025ae6651ce",
+      "ref": "7541f23d-0d25-498e-bb72-d7fec668ee17",
       "dependsOn": [
-        "5b2d5fc1-304a-4671-ac39-8f58ab607bd5"
+        "pkg:pypi/scab-uv-lock@1.0.0"
       ]
     },
     {
-      "ref": "5b2d5fc1-304a-4671-ac39-8f58ab607bd5",
+      "ref": "81be922f-a0e4-4cd5-a595-01ffde68bf72",
       "dependsOn": [
-        "pkg:pypi/scab-uv-lock@1.0.0"
+        "7541f23d-0d25-498e-bb72-d7fec668ee17"
       ]
     },
     {

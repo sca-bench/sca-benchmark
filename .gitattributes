@@ -8,3 +8,5 @@ gradlew      text eol=lf
 # Windows 전용 런처는 CRLF 유지.
 gradlew.bat  text eol=crlf
 *.bat        text eol=crlf
+# 펌웨어 이미지는 공식 배포 파일을 바이트 그대로 둔다(sha256 해시로 검증). 줄바꿈 변환과 diff 대상에서 뺀다.
+fixtures/**/*.img.gz binary

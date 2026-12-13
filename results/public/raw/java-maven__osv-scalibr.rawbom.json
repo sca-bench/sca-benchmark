@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:34:48Z",
+    "timestamp": "2026-12-12T23:18:47Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "fff9addd-86e1-42fe-bf3c-d464bc675623",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "30db66b7-3194-41ae-966f-75204e5c3a50",
+      "bom-ref": "c9429031-126b-4531-9657-41d6096e4466",
       "type": "library",
       "name": "com.fasterxml.jackson.core:jackson-databind",
       "version": "2.18.2",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "287aa347-b43e-491e-aa3e-39f5c4681028",
+      "bom-ref": "d2ca971b-d3b3-4482-912a-c9ad55a5b619",
       "type": "library",
       "name": "com.google.guava:guava",
       "version": "33.3.1-jre",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "df7973c9-34b2-4c90-97c6-b5cfb99bd038",
+      "bom-ref": "f77d6a70-ad36-4df5-aa09-b6d9768e8500",
       "type": "library",
       "name": "org.apache.commons:commons-lang3",
       "version": "3.17.0",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "90eb71bb-1812-4b64-89ce-be7f1204cca2",
+      "bom-ref": "f2a7efd2-f8de-41b6-a4f1-08a88a46c12c",
       "type": "library",
       "name": "org.apache.logging.log4j:log4j-core",
       "version": "2.14.1",
@@ -86,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "1ecf8071-8ab4-4853-8cf3-84a4122110ec",
+      "bom-ref": "29adb0ea-141f-4a6e-8073-353840426352",
       "type": "library",
       "name": "org.junit.jupiter:junit-jupiter",
       "version": "5.11.3",
@@ -100,7 +92,7 @@
       }
     },
     {
-      "bom-ref": "0d8d9fb2-3d23-4a00-9a1e-c086e5842518",
+      "bom-ref": "5fce8266-2ec6-4f71-893c-a479079c993f",
       "type": "library",
       "name": "org.projectlombok:lombok",
       "version": "1.18.34",

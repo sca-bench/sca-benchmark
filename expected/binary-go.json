@@ -1,5 +1,9 @@
 {
   "fixture": "binary-go",
+  "lockfile": "n/a",
+  "purpose": "소스 없는 정적 Go 바이너리에서 임베드된 buildinfo 로 전이 모듈까지 검출하는지 측정한다.",
+  "derivation": {"method":"커밋된 바이너리 fixtures/binary-go/app 에 임베드된 buildinfo(go version -m)의 dep 항목을 purl 로 뽑는다.","environment":"golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280, go1.27.4(바이너리는 go1.25.5 darwin/arm64 빌드)","script":"truth/binary-go/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "firmware",
   "input": {
     "kind": "binary",
@@ -10,7 +14,7 @@
     "component"
   ],
   "tools": ["syft", "bomlens"],
-  "notes": "static Go 바이너리(CGO_ENABLED=0, cobra 소수 모듈). 정답 = 빌드에 실제 포함된 의존 모듈 cobra·pflag(mousetrap 은 windows 전용이라 arm64/darwin 빌드에 미포함). syft 는 임베드된 buildinfo 로 전 모듈+버전을 정확히 낸다(pkg:golang/...). Go 모듈 커버리지가 도구마다 갈리는 것이 변별점이다. componentsComplete=false(recall 만): 도구가 자기 모듈(scab-binary-go)과 Go stdlib 도 컴포넌트로 내는데 이는 SBOM 관례상 포함·제외가 갈리는 논쟁 대상이라, precision 을 채점하지 않고 실제 의존 모듈의 recall 만 본다. 빌드 재현: fixtures/binary-go/(main.go·go.mod·go.sum·산출물 app). purl type 은 golang 으로 수렴(componentKey 정합 위험 낮음).",
+  "notes": "static Go 바이너리(CGO_ENABLED=0, cobra 소수 모듈). 정답 = 빌드에 실제 포함된 의존 모듈 cobra·pflag(mousetrap 은 windows 전용이라 darwin/arm64 빌드에 미포함). syft 는 임베드된 buildinfo 로 전 모듈+버전을 정확히 낸다(pkg:golang/...). Go 모듈 커버리지가 도구마다 갈리는 것이 변별점이다. componentsComplete=false(recall 만): 도구가 자기 모듈(scab-binary-go)과 Go stdlib 도 컴포넌트로 내는데 이는 SBOM 관례상 포함·제외가 갈리는 논쟁 대상이라, precision 을 채점하지 않고 실제 의존 모듈의 recall 만 본다. 빌드 재현: fixtures/binary-go/(main.go·go.mod·go.sum·산출물 app). purl type 은 golang 으로 수렴(componentKey 정합 위험 낮음). 형식 정정(2026-12-13 재도출): 산출물 app 은 ELF 가 아니라 Mach-O(darwin/arm64, go1.25.5, CGO_ENABLED=0)다. 정답은 buildinfo 로 정해지므로 형식과 무관하게 같다. sha256 926071c23216776504ac7f2505242bc53e444ca045dcea2cc667e0aec5dc0c75 로 고정한다.",
   "components": [
     {
       "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0",

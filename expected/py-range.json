@@ -1,5 +1,9 @@
 {
   "fixture": "py-range",
+  "lockfile": "absent",
+  "purpose": "범위 지정(>=)만 있는 requirements.txt 에서 도구가 직접 의존성을 빠짐없이 찾는지 측정한다(시점 표류 때문에 직접 의존성 이름으로 한정).",
+  "derivation": {"method":"깨끗한 venv 에 pip 로 requirements.txt 를 설치하고, requirements.txt 에 적힌 직접 의존성의 설치 버전만 낸다(전체 설치 목록은 참고로 기록).","environment":"python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 (linux/amd64)","script":"truth/py-range/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {
     "kind": "source",

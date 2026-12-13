@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:33:06Z",
+    "timestamp": "2026-12-12T23:18:16Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "2cabfa15-4725-4d4b-8f1d-bbf0de8adcd7",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "55927e47-8d75-45ae-969a-7694b80596cf",
+      "bom-ref": "9e63cdc0-8f07-4e97-81ba-3536081b9c1e",
       "type": "library",
       "name": "org.apache.logging.log4j:log4j-core",
       "version": "2.14.1",

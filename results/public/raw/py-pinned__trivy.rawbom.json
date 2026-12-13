@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2fed1b70-d942-4c18-ac9e-6d57f967ffbb",
+  "serialNumber": "urn:uuid:8089c595-19ce-4a9a-8e9c-c188a6859f00",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T09:33:46+00:00",
+    "timestamp": "2026-12-13T01:25:02+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "6c26cd17-feca-429a-bf80-8288519f9a32",
+      "bom-ref": "b62a9788-f9d5-42f5-a2cf-7e06ead07105",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/py-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "8a10393d-e695-46f9-9d29-8d1c67266723",
+      "bom-ref": "afb24f13-dc54-4b78-a84a-e927dd66e233",
       "type": "application",
       "name": "requirements.txt",
       "properties": [
@@ -102,18 +102,18 @@
   ],
   "dependencies": [
     {
-      "ref": "6c26cd17-feca-429a-bf80-8288519f9a32",
-      "dependsOn": [
-        "8a10393d-e695-46f9-9d29-8d1c67266723"
-      ]
-    },
-    {
-      "ref": "8a10393d-e695-46f9-9d29-8d1c67266723",
+      "ref": "afb24f13-dc54-4b78-a84a-e927dd66e233",
       "dependsOn": [
         "pkg:pypi/flask@2.0.1",
         "pkg:pypi/jinja2@3.0.1",
         "pkg:pypi/requests@2.25.1",
         "pkg:pypi/urllib3@1.26.4"
+      ]
+    },
+    {
+      "ref": "b62a9788-f9d5-42f5-a2cf-7e06ead07105",
+      "dependsOn": [
+        "afb24f13-dc54-4b78-a84a-e927dd66e233"
       ]
     },
     {
@@ -800,52 +800,25 @@
           "url": "https://access.redhat.com/errata/RHSA-2024:2159"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2024:2987"
-        },
-        {
           "url": "https://access.redhat.com/security/cve/CVE-2023-43804"
         },
         {
           "url": "https://bugzilla.redhat.com/2242493"
         },
         {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2158559"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2240059"
-        },
-        {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2242493"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2249755"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2257854"
         },
         {
           "url": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-40897"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-48560"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-48565"
-        },
-        {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-43804"
-        },
-        {
-          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-22195"
         },
         {
           "url": "https://errata.almalinux.org/9/ALSA-2024-2159.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2024:2987"
+          "url": "https://errata.rockylinux.org/RLSA-2024:2159"
         },
         {
           "url": "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-192.yaml"
@@ -1030,9 +1003,6 @@
           "url": "https://avd.aquasec.com/nvd/cve-2023-45803"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2024:11238"
-        },
-        {
           "url": "https://access.redhat.com/errata/RHSA-2024:2132"
         },
         {
@@ -1051,16 +1021,28 @@
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2246840"
         },
         {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2257028"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2257854"
+        },
+        {
           "url": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
           "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-45803"
         },
         {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-52323"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-22195"
+        },
+        {
           "url": "https://errata.almalinux.org/9/ALSA-2024-2132.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2024:11238"
+          "url": "https://errata.rockylinux.org/RLSA-2024:2132"
         },
         {
           "url": "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-212.yaml"
@@ -1242,9 +1224,6 @@
           "url": "https://access.redhat.com/errata/RHSA-2024:2348"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2024:3102"
-        },
-        {
           "url": "https://access.redhat.com/security/cve/CVE-2024-22195"
         },
         {
@@ -1263,7 +1242,7 @@
           "url": "https://errata.almalinux.org/9/ALSA-2024-2348.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2024:3102"
+          "url": "https://errata.rockylinux.org/RLSA-2024:2348"
         },
         {
           "url": "https://github.com/pallets/jinja"
@@ -1758,9 +1737,6 @@
           "url": "https://avd.aquasec.com/nvd/cve-2024-37891"
         },
         {
-          "url": "https://access.redhat.com/errata/RHSA-2024:9457"
-        },
-        {
           "url": "https://access.redhat.com/errata/RHSA-2024:9458"
         },
         {
@@ -1782,7 +1758,7 @@
           "url": "https://errata.almalinux.org/9/ALSA-2024-9458.html"
         },
         {
-          "url": "https://errata.rockylinux.org/RLSA-2024:9457"
+          "url": "https://errata.rockylinux.org/RLSA-2024:9458"
         },
         {
           "url": "https://github.com/urllib3/urllib3"
@@ -2487,7 +2463,13 @@
           "url": "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403"
         },
         {
+          "url": "https://github.com/pallets/jinja/releases/tag/3.1.6"
+        },
+        {
           "url": "https://github.com/pallets/jinja/security/advisories/GHSA-cpwx-vrp4-4pq7"
+        },
+        {
+          "url": "https://github.com/pypa/advisory-database/tree/main/vulns/jinja2/PYSEC-2026-1471.yaml"
         },
         {
           "url": "https://linux.oracle.com/cve/CVE-2025-27516.html"
@@ -2503,6 +2485,9 @@
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27516"
+        },
+        {
+          "url": "https://pypi.org/project/jinja2"
         },
         {
           "url": "https://ubuntu.com/security/notices/USN-7343-1"
@@ -2601,6 +2586,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2025-50181"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-50181"
         },
         {
           "url": "https://github.com/urllib3/urllib3"
@@ -2741,6 +2729,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2025-66418"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-66418"
         },
         {
           "url": "https://bugzilla.redhat.com/2419455"
@@ -2926,6 +2917,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2025-66471"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-66471"
         },
         {
           "url": "https://bugzilla.redhat.com/2419455"
@@ -3473,6 +3467,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-21441"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-21441"
+        },
+        {
           "url": "https://bugzilla.redhat.com/2419455"
         },
         {
@@ -3540,6 +3537,9 @@
         },
         {
           "url": "https://ubuntu.com/security/notices/USN-8010-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9294-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-21441"
@@ -3914,6 +3914,9 @@
           "url": "https://ubuntu.com/security/notices/USN-8811-1"
         },
         {
+          "url": "https://ubuntu.com/security/notices/USN-9294-1"
+        },
+        {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-44431"
         }
       ],
@@ -4011,6 +4014,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-97687"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97687"
         },
         {
           "url": "https://bugzilla.redhat.com/2543245"
@@ -4180,6 +4186,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-97689"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-97689"
+        },
+        {
           "url": "https://bugzilla.redhat.com/2543245"
         },
         {
@@ -4229,6 +4238,9 @@
         },
         {
           "url": "https://ubuntu.com/security/notices/USN-8926-1"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9294-1"
         },
         {
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-97689"

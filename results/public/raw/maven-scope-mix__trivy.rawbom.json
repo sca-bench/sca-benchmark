@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:ee99d064-cba1-454f-b24d-9c15f6bf43ef",
+  "serialNumber": "urn:uuid:61d28bb7-82a5-4562-a0a7-69926d8ddd02",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:42:55+00:00",
+    "timestamp": "2026-12-13T01:23:35+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "bb01d72e-3861-4b37-b4b2-55ab6440d54e",
+      "bom-ref": "c778afcf-e750-48ae-b818-23fbdf0172d7",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/maven-scope-mix",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "0c09045b-b556-4e05-a8cf-58e63ed0b0f1",
+      "bom-ref": "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -203,15 +203,15 @@
   ],
   "dependencies": [
     {
-      "ref": "0c09045b-b556-4e05-a8cf-58e63ed0b0f1",
+      "ref": "c778afcf-e750-48ae-b818-23fbdf0172d7",
       "dependsOn": [
-        "pkg:maven/com.example.scab/scope-mix-web@1.0.0"
+        "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2"
       ]
     },
     {
-      "ref": "bb01d72e-3861-4b37-b4b2-55ab6440d54e",
+      "ref": "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2",
       "dependsOn": [
-        "0c09045b-b556-4e05-a8cf-58e63ed0b0f1"
+        "pkg:maven/com.example.scab/scope-mix-web@1.0.0"
       ]
     },
     {

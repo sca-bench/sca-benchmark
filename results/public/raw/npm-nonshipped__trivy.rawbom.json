@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:69c662d8-7757-4928-87ff-52f9d75f8354",
+  "serialNumber": "urn:uuid:25ec5781-0265-48e1-917a-7da450a88e89",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:51:37+00:00",
+    "timestamp": "2026-12-13T01:24:06+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "b407f32c-b46b-495b-b9c4-0b198c7796d3",
+      "bom-ref": "c598fbe8-0f3d-48f2-ac3f-d0e07076bb18",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/npm-nonshipped",
       "properties": [
@@ -33,7 +33,22 @@
   },
   "components": [
     {
-      "bom-ref": "256e5afb-5cf7-40d2-b02b-15fa8fccca34",
+      "bom-ref": "27c3ae47-5852-4605-a249-e7debf323b9b",
+      "type": "application",
+      "name": "test/fixtures/app/package-lock.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a686d163-3ad7-4e53-87d5-449e45bbc90b",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -48,24 +63,9 @@
       ]
     },
     {
-      "bom-ref": "a3d2c8a2-4781-4b54-855e-2400076b5375",
+      "bom-ref": "d2f734a0-69fd-4eaa-9bb8-43fd2d6b7ac2",
       "type": "application",
       "name": "examples/demo/package-lock.json",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "bom-ref": "bdb7c538-9755-49b8-906c-e58167029595",
-      "type": "application",
-      "name": "test/fixtures/app/package-lock.json",
       "properties": [
         {
           "name": "aquasecurity:trivy:Class",
@@ -176,29 +176,29 @@
   ],
   "dependencies": [
     {
-      "ref": "256e5afb-5cf7-40d2-b02b-15fa8fccca34",
+      "ref": "27c3ae47-5852-4605-a249-e7debf323b9b",
+      "dependsOn": [
+        "pkg:npm/kind-of@6.0.3"
+      ]
+    },
+    {
+      "ref": "a686d163-3ad7-4e53-87d5-449e45bbc90b",
       "dependsOn": [
         "pkg:npm/debug@4.3.4"
       ]
     },
     {
-      "ref": "a3d2c8a2-4781-4b54-855e-2400076b5375",
+      "ref": "c598fbe8-0f3d-48f2-ac3f-d0e07076bb18",
+      "dependsOn": [
+        "27c3ae47-5852-4605-a249-e7debf323b9b",
+        "a686d163-3ad7-4e53-87d5-449e45bbc90b",
+        "d2f734a0-69fd-4eaa-9bb8-43fd2d6b7ac2"
+      ]
+    },
+    {
+      "ref": "d2f734a0-69fd-4eaa-9bb8-43fd2d6b7ac2",
       "dependsOn": [
         "pkg:npm/left-pad@1.3.0"
-      ]
-    },
-    {
-      "ref": "b407f32c-b46b-495b-b9c4-0b198c7796d3",
-      "dependsOn": [
-        "256e5afb-5cf7-40d2-b02b-15fa8fccca34",
-        "a3d2c8a2-4781-4b54-855e-2400076b5375",
-        "bdb7c538-9755-49b8-906c-e58167029595"
-      ]
-    },
-    {
-      "ref": "bdb7c538-9755-49b8-906c-e58167029595",
-      "dependsOn": [
-        "pkg:npm/kind-of@6.0.3"
       ]
     },
     {

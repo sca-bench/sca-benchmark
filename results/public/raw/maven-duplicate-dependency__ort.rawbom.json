@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:ce326c96-94d8-4b77-a893-9b957e9e58e2",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:3f0d24c2-aaa1-4fc6-ab70-37be6f30eadd",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T08:41:35Z",
+    "timestamp" : "2026-12-12T23:23:44Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
       "group" : "demo",
       "name" : "dup-demo",
       "version" : "1.0",
@@ -606,7 +606,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
       "dependsOn" : [
         "Maven:com.google.guava:guava:33.4.8-jre",
         "Maven:junit:junit:4.13.2"

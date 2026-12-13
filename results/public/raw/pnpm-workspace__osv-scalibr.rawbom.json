@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T09:02:14Z",
+    "timestamp": "2026-12-13T00:30:45Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "f6da9d9c-ffb7-40e0-aeec-06eae4520e04",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "c74489ce-9a9d-41e1-8023-1e496a90df36",
+      "bom-ref": "3b316761-e912-46d7-a566-8774b39333f4",
       "type": "library",
       "name": "@scab/app",
       "version": "1.0.0",
@@ -44,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "cb58ac46-fdc6-44de-824b-830f0f6b1a18",
+      "bom-ref": "a8c7d0e1-31d3-4a6a-9731-c1839ab264fd",
       "type": "library",
       "name": "@scab/util",
       "version": "1.0.0",
@@ -58,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "b8ae3b56-196e-4c01-80ee-6f872f1ac83d",
+      "bom-ref": "240d65d4-9cac-473b-bfba-7153014c5903",
       "type": "library",
       "name": "debug",
       "version": "4.3.4",
@@ -72,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "32b97b7c-90ff-464a-9f92-74e5089367f9",
+      "bom-ref": "4975abd0-a0d3-4672-acc4-4a2df9c8a794",
       "type": "library",
       "name": "is-number",
       "version": "7.0.0",
@@ -86,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "ebc4cdee-e090-4c70-a7d2-d8af8d69a4fa",
+      "bom-ref": "9612b236-6760-4b6e-bce5-1d9c02ec412f",
       "type": "library",
       "name": "kind-of",
       "version": "6.0.3",
@@ -100,7 +92,7 @@
       }
     },
     {
-      "bom-ref": "fe7b96ad-1f6e-4288-ad81-7c2e732e6ea9",
+      "bom-ref": "879e5312-982e-465a-9b3b-2892f30fdb26",
       "type": "library",
       "name": "ms",
       "version": "2.1.2",
@@ -114,7 +106,7 @@
       }
     },
     {
-      "bom-ref": "a4a89778-f465-4b3a-b6ce-d28c4be9b43f",
+      "bom-ref": "a01d1dc5-da25-4974-8cfe-4d1c598ca5dc",
       "type": "library",
       "name": "scab-pnpm-workspace",
       "version": "1.0.0",

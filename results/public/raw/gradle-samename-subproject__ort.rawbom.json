@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:8af9a8e6-6558-4bb5-beb2-db5075988382",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:d440582b-c46a-46b5-9900-2396d04e99c7",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-15T15:45:26Z",
+    "timestamp" : "2026-12-12T23:11:57Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@7ed391d55eeb4a81ba0e1c46d828920f281fab19",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@a4fe8464df4fcea69821b49efbb307525bf761b4",
       "group" : "com.example",
       "name" : "demo",
       "version" : "1.0.0",

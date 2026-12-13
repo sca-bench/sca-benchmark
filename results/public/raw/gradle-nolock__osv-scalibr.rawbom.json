@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:17:21Z",
+    "timestamp": "2026-12-12T23:10:08Z",
     "tools": {
       "components": [
         {
@@ -18,19 +18,11 @@
           ]
         }
       ]
-    },
-    "authors": [
-      {}
-    ],
-    "component": {
-      "bom-ref": "51e24cc5-407c-434e-8ae2-ffaf9c4a8ba8",
-      "type": "",
-      "name": ""
     }
   },
   "components": [
     {
-      "bom-ref": "269a0956-8de6-4238-a416-e59bc79f0a1c",
+      "bom-ref": "0a135cea-cce0-4258-8896-f72fc0b6ef7d",
       "type": "library",
       "name": "unknown",
       "version": "unknown",

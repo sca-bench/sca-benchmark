@@ -1,22 +1,22 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:badcb4bb-3cc8-40b2-9f3f-e6b8ed308628",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:298330e3-e2c5-4991-a2c8-2d42549bed12",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T08:48:27Z",
+    "timestamp" : "2026-12-12T23:42:21Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@1f97416be96814b3da1773a9d7bfa241d524cabe",
       "group" : "",
       "name" : "npm-nolock",
       "version" : "1.0.0",
@@ -269,7 +269,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@1f97416be96814b3da1773a9d7bfa241d524cabe",
       "dependsOn" : [
         "NPM::debug:4.3.1",
         "NPM::minimist:1.2.5"

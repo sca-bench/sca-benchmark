@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:fa82e6aa-ee33-4185-b38f-f743d66477d3",
+  "serialNumber": "urn:uuid:173478fe-86b5-4534-9156-8e5572462652",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T08:00:51+00:00",
+    "timestamp": "2026-12-13T01:20:12+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "b51c2452-2833-4891-890e-b57e5abd2d5d",
+      "bom-ref": "14f6fbaa-7bfb-482a-a44f-392e79a360e0",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/go-vuln-subpackage",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "9276a858-491b-4531-aaf7-aeaa32990a13",
+      "bom-ref": "9ded782a-3c1f-4224-9b8c-9d3a50439ec1",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -68,6 +68,12 @@
       "type": "library",
       "name": "github.com/jackc/pgpassfile",
       "version": "v1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -84,6 +90,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083"
         }
       ]
     },
@@ -92,6 +102,12 @@
       "type": "library",
       "name": "github.com/jackc/pgservicefile",
       "version": "v0.0.0-20221227161230-091c0ba34f0a",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6db3de283d31996fd8db9592e9ca2412cce2e60f92d10c48fdde393e4462ecd9"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -108,6 +124,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:6db3de283d31996fd8db9592e9ca2412cce2e60f92d10c48fdde393e4462ecd9"
         }
       ]
     },
@@ -116,6 +136,12 @@
       "type": "library",
       "name": "github.com/jackc/pgx/v5",
       "version": "v5.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e48f5eb6b1a42eb37ed973c2b22e972e55790c84db48bff105976603115c5cf2"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -132,6 +158,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:e48f5eb6b1a42eb37ed973c2b22e972e55790c84db48bff105976603115c5cf2"
         }
       ]
     },
@@ -140,6 +170,12 @@
       "type": "library",
       "name": "golang.org/x/crypto",
       "version": "v0.59.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c52da386a61bccdae9be458fd984c37f84c9c01cb7ca4474de2f2f143c4473b7"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -156,6 +192,10 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:c52da386a61bccdae9be458fd984c37f84c9c01cb7ca4474de2f2f143c4473b7"
         }
       ]
     },
@@ -164,6 +204,12 @@
       "type": "library",
       "name": "golang.org/x/text",
       "version": "v0.44.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -180,21 +226,25 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "9276a858-491b-4531-aaf7-aeaa32990a13",
+      "ref": "14f6fbaa-7bfb-482a-a44f-392e79a360e0",
       "dependsOn": [
-        "pkg:golang/example.com/scab-go-vuln-subpackage"
+        "9ded782a-3c1f-4224-9b8c-9d3a50439ec1"
       ]
     },
     {
-      "ref": "b51c2452-2833-4891-890e-b57e5abd2d5d",
+      "ref": "9ded782a-3c1f-4224-9b8c-9d3a50439ec1",
       "dependsOn": [
-        "9276a858-491b-4531-aaf7-aeaa32990a13"
+        "pkg:golang/example.com/scab-go-vuln-subpackage"
       ]
     },
     {
@@ -425,6 +475,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-33815"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-33815"
+        },
+        {
           "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2455975"
         },
         {
@@ -586,6 +639,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-33816"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-33816"
+        },
+        {
           "url": "https://bugzilla.redhat.com/2455972"
         },
         {
@@ -611,6 +667,9 @@
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:19137"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9jj7-4m8r-rfcm"
         },
         {
           "url": "https://github.com/jackc/pgx"
@@ -700,6 +759,12 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-41889"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-41889"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-j88v-2chj-qfwx"
         },
         {
           "url": "https://github.com/jackc/pgx"

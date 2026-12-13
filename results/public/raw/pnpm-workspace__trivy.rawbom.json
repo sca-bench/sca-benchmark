@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:cde684ea-9e0b-49e8-9699-7c384c2c4b5d",
+  "serialNumber": "urn:uuid:d76a572b-03b9-4a64-83ad-816389a51b55",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T09:02:11+00:00",
+    "timestamp": "2026-12-13T01:24:54+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "c106d159-b1be-41e0-85b0-d37510bfd44b",
+      "bom-ref": "1684d5ad-66e8-4cc8-89a3-d7be5b91f59f",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/pnpm-workspace",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "2049c9e4-de7a-4c5e-ad36-5f46ac0b0ef6",
+      "bom-ref": "771f975c-ebd2-4160-9d29-cf2c68ba5c7d",
       "type": "application",
       "name": "pnpm-lock.yaml",
       "properties": [
@@ -101,16 +101,16 @@
   ],
   "dependencies": [
     {
-      "ref": "2049c9e4-de7a-4c5e-ad36-5f46ac0b0ef6",
+      "ref": "1684d5ad-66e8-4cc8-89a3-d7be5b91f59f",
       "dependsOn": [
-        "pkg:npm/debug@4.3.4",
-        "pkg:npm/kind-of@6.0.3"
+        "771f975c-ebd2-4160-9d29-cf2c68ba5c7d"
       ]
     },
     {
-      "ref": "c106d159-b1be-41e0-85b0-d37510bfd44b",
+      "ref": "771f975c-ebd2-4160-9d29-cf2c68ba5c7d",
       "dependsOn": [
-        "2049c9e4-de7a-4c5e-ad36-5f46ac0b0ef6"
+        "pkg:npm/debug@4.3.4",
+        "pkg:npm/kind-of@6.0.3"
       ]
     },
     {

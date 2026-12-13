@@ -1,25 +1,25 @@
 {
   "bomFormat" : "CycloneDX",
-  "specVersion" : "1.6",
-  "serialNumber" : "urn:uuid:0273b253-3dc1-4d10-9f5d-c143e0abe72c",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:b30647c3-daae-499c-811f-23a06db0991d",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-11-14T09:34:06Z",
+    "timestamp" : "2026-12-13T00:33:19Z",
     "tools" : {
       "components" : [
         {
           "type" : "application",
           "name" : "OSS Review Toolkit",
-          "version" : "99.0.0"
+          "version" : "101.0.0"
         }
       ]
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "PIP::requirements.txt:4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "bom-ref" : "PIP::requirements.txt:deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:pip/requirements.txt@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "purl" : "pkg:pip/requirements.txt@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -56,7 +56,7 @@
     },
     {
       "type" : "library",
-      "bom-ref" : "PyPI::certifi:2026.10.23",
+      "bom-ref" : "PyPI::certifi:2026.11.20",
       "supplier" : {
         "contact" : [
           {
@@ -71,13 +71,13 @@
       ],
       "group" : "",
       "name" : "certifi",
-      "version" : "2026.10.23",
+      "version" : "2026.11.20",
       "description" : "Python package for providing Mozilla's CA Bundle.",
       "scope" : "required",
       "hashes" : [
         {
           "alg" : "SHA-256",
-          "content" : "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+          "content" : "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
         }
       ],
       "licenses" : [
@@ -97,7 +97,7 @@
           }
         }
       ],
-      "purl" : "pkg:pypi/certifi@2026.10.23",
+      "purl" : "pkg:pypi/certifi@2026.11.20",
       "externalReferences" : [
         {
           "type" : "website",
@@ -661,7 +661,7 @@
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@4166e1e7c97719881040e0da220ca0c15a2365b1",
+      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
       "dependsOn" : [
         "PyPI::flask:2.0.1",
         "PyPI::requests:2.25.1"
@@ -691,7 +691,7 @@
     {
       "ref" : "PyPI::requests:2.25.1",
       "dependsOn" : [
-        "PyPI::certifi:2026.10.23",
+        "PyPI::certifi:2026.11.20",
         "PyPI::chardet:4.0.0",
         "PyPI::idna:2.10",
         "PyPI::urllib3:1.26.4"

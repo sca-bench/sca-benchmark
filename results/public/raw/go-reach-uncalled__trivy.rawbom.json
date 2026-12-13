@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:bf9a131c-c5aa-4b27-9272-d807faf1ccb7",
+  "serialNumber": "urn:uuid:96c95f90-83a3-457e-be99-cda05f6c441c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-14T07:56:23+00:00",
+    "timestamp": "2026-12-13T01:20:09+00:00",
     "tools": {
       "components": [
         {
@@ -15,12 +15,12 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.2"
+          "version": "0.77.0"
         }
       ]
     },
     "component": {
-      "bom-ref": "51e28fb2-0d88-44e8-9111-b7ff52ecba8f",
+      "bom-ref": "e44e12b5-adb7-4bb3-aa04-aa468a9b033a",
       "type": "application",
       "name": "~/projects/sca-benchmark-internal/fixtures/go-reach-uncalled",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "2a09b41f-a3a8-4f9c-8b83-328fc8010435",
+      "bom-ref": "37f4bbbe-0593-4373-8b27-0c890c51794b",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -68,6 +68,12 @@
       "type": "library",
       "name": "golang.org/x/text",
       "version": "v0.3.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a25a70bcfd8a69c5b5656bec47bb90868c9362f280ba97d0ad118114cdf9d869"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -84,21 +90,25 @@
         {
           "name": "aquasecurity:trivy:PkgType",
           "value": "gomod"
+        },
+        {
+          "name": "aquasecurity:trivy:SourcedDigest",
+          "value": "go-module-h1:sha256:a25a70bcfd8a69c5b5656bec47bb90868c9362f280ba97d0ad118114cdf9d869"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "2a09b41f-a3a8-4f9c-8b83-328fc8010435",
+      "ref": "37f4bbbe-0593-4373-8b27-0c890c51794b",
       "dependsOn": [
         "pkg:golang/example.com/scab-go-reach-uncalled"
       ]
     },
     {
-      "ref": "51e28fb2-0d88-44e8-9111-b7ff52ecba8f",
+      "ref": "e44e12b5-adb7-4bb3-aa04-aa468a9b033a",
       "dependsOn": [
-        "2a09b41f-a3a8-4f9c-8b83-328fc8010435"
+        "37f4bbbe-0593-4373-8b27-0c890c51794b"
       ]
     },
     {
@@ -256,6 +266,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-56851"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-56851"
+        },
+        {
           "url": "https://github.com/golang/go/issues/80112"
         },
         {
@@ -333,6 +346,12 @@
             "name": "rocky"
           },
           "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
         }
       ],
       "cwes": [
@@ -349,6 +368,9 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2026-56852"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-56852"
         },
         {
           "url": "https://bugzilla.redhat.com/2456335"
@@ -454,6 +476,9 @@
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:70201"
+        },
+        {
+          "url": "https://github.com/golang/go/issues/80142"
         },
         {
           "url": "https://go.dev/cl/794100"

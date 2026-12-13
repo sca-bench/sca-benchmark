@@ -78,7 +78,8 @@ install_scalibr() {
     # 호스트 go 가 scalibr 가 선언한 판보다 새로우면 의존성 빌드가 깨질 수 있다(go 1.27 에서 grpc 와 x/net 불일치).
     # 그 판의 go.mod 에 적힌 go 판을 툴체인으로 쓴다. 이미 GOTOOLCHAIN 을 줬으면 그대로 둔다.
     gover=$(curl -fsSL "https://raw.githubusercontent.com/google/osv-scalibr/v$v/go.mod" | sed -n 's/^go //p' || true)
-    GOTOOLCHAIN=${GOTOOLCHAIN:-${gover:+go$gover}} GOBIN="$TOOLS_HOME/$dir" go install "github.com/google/osv-scalibr/binary/scalibr@v$v"
+    # macOS 에서 cgo 로 빌드한 0.5.4 가 시작하자마자 SIGSEGV 로 죽었다(go1.27.1, go1.27.3 모두). CGO 없이 빌드한다.
+    CGO_ENABLED=0 GOTOOLCHAIN=${GOTOOLCHAIN:-${gover:+go$gover}} GOBIN="$TOOLS_HOME/$dir" go install "github.com/google/osv-scalibr/binary/scalibr@v$v"
   }
   [ -x "$TOOLS_HOME/$dir/scalibr" ] || { echo "[ERROR] scalibr 실행 파일이 없습니다: $TOOLS_HOME/$dir" >&2; exit 1; }
   link "$TOOLS_HOME/$dir/scalibr" scalibr

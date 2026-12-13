@@ -110,6 +110,28 @@ export function licenseFamily(lic: string): string {
   return t;
 }
 
+/** SPDX 식("MIT OR Apache-2.0", "(A AND B)")을 개별 라이선스 항으로 나눈다. AND/OR 가 없으면(PyPI 분류 표기
+ * "BSD License" 처럼 공백이 있는 이름 포함) 그대로 한 항이다. "X WITH 예외" 의 예외 항은 라이선스가 아니라 뺀다.
+ * 식 전체를 한 패밀리로 바꾸면 한쪽 항만 남아 다른 항을 정답으로 낸 도구가 틀린 것으로 채점된다. */
+export function splitLicenseExpression(lic: string): string[] {
+  // SPDX 연산자는 대문자다. 소문자 or, and 는 분류자 문구("v2 or later")의 일부라 쪼개지 않는다.
+  if (!/\s(AND|OR)\s/.test(lic)) return [lic];
+  const toks = lic.split(/\s+|[()]/).map((x) => x.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (let i = 0; i < toks.length; i++) {
+    if (/^WITH$/.test(toks[i]!)) { i++; continue; }
+    if (/^(AND|OR)$/.test(toks[i]!)) continue;
+    out.push(toks[i]!);
+  }
+  return out;
+}
+
+/** 정답 라이선스 항목 하나를 실제 패밀리 집합이 만족하는지. OR 식은 한 항, 그 외는 모든 항이 있어야 한다. */
+export function licenseSatisfied(expected: string, actualFamilies: Set<string>): boolean {
+  const terms = splitLicenseExpression(expected).map(licenseFamily);
+  return /\sOR\s/.test(expected) ? terms.some((t) => actualFamilies.has(t)) : terms.every((t) => actualFamilies.has(t));
+}
+
 export interface MatchResult {
   truePositives: string[];
   falsePositives: string[];

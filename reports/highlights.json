@@ -1,17 +1,17 @@
 {
-  "round": "2026-11",
+  "round": "2026-12",
   "items": [
-    "의존성 컴포넌트는 BomLens 가 0.96 으로 가장 높고, cdxgen 0.76, ORT 0.70 이 뒤를 잇는다. 이번 회차에 보탠 Maven, Gradle fixture 6종에서 BomLens 는 5종이 1.00, 옛 Gradle Wrapper 가 0.95 다.",
-    "옛 Gradle Wrapper(Gradle 6.9.4)는 Gradle 이 요구하는 JDK 로 다시 실행하는 BomLens 만 해석했고, 다른 도구는 모두 0 이다.",
-    "cdxgen 13.7.0 은 Android 와 Gradle 해석이 좋아졌고, 호스트에 composer 와 최신 Ruby 를 갖춰 PHP, Ruby 도 찾았다(지난 회차 fixture 평균 0.70 에서 0.85).",
-    "도구는 2026-11-14 기준 최신 정식판(BomLens 1.15.0), 취약점 DB 는 2026-11-14 스냅샷으로 측정했다. dependency-check 도 이번 회차부터 같은 날 받은 NVD 데이터를 쓴다.",
-    "도달성, AI 모델 파일, 이미지와 바이너리 결과는 지난 회차와 같다."
+    "공개 fixture 가 45종이 됐다. 이번 회차에 C/C++(Conan), 중간 규모 Go 앱, OpenWrt 펌웨어, 라이선스 메타데이터가 까다로운 Python 패키지, 취약 버전을 고정한 Maven, Python, npm 입력 7종을 더했다. 새 정답은 모두 작성자와 분리된 재도출로 검증했다.",
+    "의존성 컴포넌트 F1 평균은 BomLens 가 0.95 로 가장 높고, cdxgen 0.77, ORT 0.68 이 뒤를 잇는다. fixture 구성이 바뀌어 지난 회차 평균과 바로 비교하지 않는다.",
+    "취약점 recall 은 BomLens 1.00, Trivy 와 OSV-Scanner 0.85, Grype 0.81 이다. 라이선스 일치율은 cdxgen 1.00, BomLens 0.97 이다.",
+    "OpenWrt 펌웨어(gzip 으로 압축한 squashfs)에서는 공개 도구가 모두 컴포넌트를 찾지 못했다. 이번 회차부터 스캔 대상 이미지 자신을 컴포넌트로 낸 것은 채점에서 뺀다.",
+    "도구는 2026-12-13 기준 최신 정식판(BomLens 1.15.13), 취약점 DB 는 2026-12-13 스냅샷으로 측정했다."
   ],
   "itemsEn": [
-    "For dependency components BomLens scores highest at 0.96, followed by cdxgen at 0.76 and ORT at 0.70. On the 6 Maven and Gradle fixtures added this round, BomLens scores 1.00 on 5 and 0.95 on the old Gradle Wrapper.",
-    "Only BomLens, which re-runs the build with the JDK that Gradle requires, resolved the old Gradle Wrapper (Gradle 6.9.4); every other tool scored 0.",
-    "cdxgen 13.7.0 improved its Android and Gradle resolution, and with composer and a recent Ruby on the host it also found PHP and Ruby dependencies (fixture average up from 0.70 last round to 0.85).",
-    "Tools are the latest stable releases as of 2026-11-14 (BomLens 1.15.0), and the vulnerability database is the 2026-11-14 snapshot. From this round dependency-check also uses NVD data downloaded on the same day.",
-    "Reachability, AI model file, image and binary results are the same as last round."
+    "The public suite now has 45 fixtures. This round adds 7: C/C++ (Conan), a mid-size Go application, OpenWrt firmware, Python packages with hard license metadata, and pinned vulnerable versions for Maven, Python and npm. Every new ground truth was checked by an independent re-derivation.",
+    "For dependency components BomLens has the highest average F1 at 0.95, followed by cdxgen at 0.77 and ORT at 0.68. The fixture set changed, so these averages are not directly comparable with last round.",
+    "Vulnerability recall is 1.00 for BomLens, 0.85 for Trivy and OSV-Scanner, and 0.81 for Grype. License match rate is 1.00 for cdxgen and 0.97 for BomLens.",
+    "No public tool found any component in the OpenWrt firmware (gzip-compressed squashfs). From this round, a scanner reporting the scanned image itself as a component is no longer scored.",
+    "Tools are the latest stable releases as of 2026-12-13 (BomLens 1.15.13), and the vulnerability database is the 2026-12-13 snapshot."
   ]
 }

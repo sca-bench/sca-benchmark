@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: firmware 스캔의 trivy security 단계가 `metadata.component.type=firmware` 를 파싱 못 해 실패
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 관련: bomlens-windows-ui-mount-revalidation-results.md, bomlens-windows-reproducibility.md
 

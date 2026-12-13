@@ -2,7 +2,7 @@
 
 export type Scope = "direct" | "transitive" | "unknown";
 
-/** 재현성 등급: 1=KWG CI 재현, 2=KWG 인증 실행, 3=벤더 제출. */
+/** 재현성 등급: 1=재현 가능(오픈소스, CI 재현), 2=라이선스 보유자 실행(비공개), 3=벤더 제출. */
 export type Grade = 1 | 2 | 3;
 
 export interface NormalizedComponent {

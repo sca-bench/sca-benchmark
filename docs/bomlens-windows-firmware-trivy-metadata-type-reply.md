@@ -1,7 +1,7 @@
 # BomLens 회신: firmware 스캔의 Trivy가 `metadata.component.type=firmware` 를 못 읽던 문제 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련 보고: bomlens-windows-firmware-trivy-metadata-type-issue.md
 
 > 상태: 수정 완료, main 반영(PR #350). 보고의 원인 분석이 정확했고 직접 재현했다. firmware fixture 로 어댑터 재검증을 부탁한다.

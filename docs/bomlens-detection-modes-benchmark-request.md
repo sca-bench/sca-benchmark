@@ -1,7 +1,7 @@
 # 검출 모드 결정용 벤치마크 요청
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련: [BomLens 전이 의존성 검출 모드 제안](bomlens-detection-modes.md)
 
 ## 요약

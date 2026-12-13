@@ -1,7 +1,7 @@
 # BomLens 회신: Windows Git bash docker 마운트 이슈 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련 보고: bomlens-windows-gitbash-mount-issue.md
 
 > 상태: 수정 완료, main 반영(PR #345). 보고의 원인 분석과 제안 수정이 정확했다.

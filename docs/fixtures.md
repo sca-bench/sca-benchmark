@@ -1,113 +1,115 @@
-# fixture 현황과 구축 계획
+# Fixture Status and Build Plan
 
-## 목적
+English | [한국어](fixtures.ko.md)
 
-벤치마크의 목적은 SCA 도구가 "배포물의 실제 구성"을 얼마나 정확히 내는지 재는 것이다. SBOM 의 쓰임(취약점 대응)이 "배포한 소프트웨어에 실제로 무엇이 들어있는가"를 요구하기 때문이다. 그 구성을 가장 정확히 아는 수단은 소스코드+빌드 스캔이고(완성된 이미지, 바이너리의 역분석은 시그니처 추측이라 부정확 — GuessBOM), 그래서 정답은 "빌드 타깃의 실제 빌드 결과"(실제로 링크, 설치되는 것, 플랫폼 조건부 미링크 등은 제외)로 큐레이션한다. 매니페스트만 읽어 선언 초집합을 내는 도구는 과포함으로 precision 이 낮아진다 — 이것이 목적(배포물 정확도) 기준의 정당한 평가다. 이미지, 바이너리 스캔 fixture 는 소스가 없을 때의 차선(역분석 능력)으로 보조 축이다.
+## Purpose
 
-fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile 이 있으면 대부분 도구가 수렴해 비교가 덜 유의미하고, lockfile 이 없거나 빌드로만 전이가 풀리는 생태계(Gradle·Go 등)에서 빌드 이해 도구와 매니페스트 파서의 차이가 드러난다.
+The purpose of the benchmark is to measure how accurately SCA tools report "the actual contents of the shipped artifact". This is because the use of an SBOM (vulnerability response) requires knowing "what is actually in the software that was shipped". The most accurate way to know those contents is a source code + build scan (reverse analysis of finished images and binaries relies on signature guessing and is inaccurate; see GuessBOM). For that reason, the ground truth is curated as "the actual build result for the build target" (what is actually linked and installed, excluding things such as platform-conditional dependencies that are not linked). Tools that read only the manifest and report a superset of the declarations have lower precision because of over-inclusion. This is a legitimate evaluation against the purpose (accuracy of the shipped artifact). Image and binary scan fixtures are the next best option when no source is available (reverse analysis capability) and form a secondary axis.
 
-## 현재 fixture (45종)
+Fixtures are deliberately designed as inputs where tools diverge. When a lockfile is present, most tools converge and the comparison is less meaningful. In ecosystems with no lockfile or where transitive dependencies are resolved only by the build (Gradle, Go, and others), the difference between tools that understand the build and manifest parsers becomes visible.
 
-| fixture | 생태계·입력 | lockfile | 겨냥 축 | 의의·발견 |
+## Current fixtures (45)
+
+| fixture | Ecosystem, input | lockfile | Target axis | Significance, findings |
 |---|---|---|---|---|
-| node-lock | npm | 있음 | 컴포넌트 precision, 라이선스, 취약점 recall | 결정적 수렴의 대조 기준. lockfile 이 있으면 모든 생성기가 같은 결과로 모인다 |
-| npm-nolock | npm | 없음 | 컴포넌트 검출 차이 | node-lock 의 통제 대조. lockfile 없이는 매니페스트 파서(syft, trivy, grype, dependency-check) 전부 0, osv-scanner 미지원, 설치·해석형(bomlens, cdxgen)만 전이까지 검출. 유의: 도구가 생성한 lockfile 잔여물이 남으면 파서 점수가 부풀려진다 — 비공개 검증 대조로 오염을 발견해 재스캔으로 정정(2026-07-02) |
-| py-pinned | Python(requirements) | 직접만 핀 | 전이 해석 | 전이 검출 3갈래 변별: 매니페스트만(4/11), 실제 설치·정적 해석(11/11) |
-| py-range | Python(requirements) | 범위(>=) | 범위·전이 해석 | py-pinned 대조. 범위 하한 vs 설치 버전 — bomlens 이중 컴포넌트 이슈를 드러내 수정 유도 |
-| java-maven | Maven | 없음(pom) | 전이 해석, 취약점 | 매니페스트 파서 대 빌드 분석. Log4Shell 취약점 포함 |
-| gradle-nolock | Gradle | 없음 | 전이 검출 차이(최대 변별) | 빌드 의존이 강한 생태계. 빌드형(전이까지)·매니페스트(0)·미지원(osv)으로 갈린다. gradle wrapper 포함(일부 도구의 gradle 분석 요건) |
-| gradle-lock | Gradle | 있음(lock) | 컴포넌트 수렴 | gradle-nolock 의 lock 대조. lock 이 있으면 빌드 의존 생태계도 도구가 수렴한다 |
-| gradle-samename-subproject | Gradle(하위 프로젝트) | 없음 | 하위 프로젝트 의존성 해석 | 루트와 하위 프로젝트의 이름, group, version 이 같은 빌드. 정답은 :demo 의 runtimeClasspath(guava 와 전이 5개). 하위 프로젝트를 루트로 착각해 의존성을 요청하지 않는 도구는 0 이 된다 |
-| gradle-distinct-subproject | Gradle(하위 프로젝트) | 없음 | 하위 프로젝트 의존성 해석(대조) | gradle-samename-subproject 의 대조. 루트 이름만 demo-root 로 다르고 나머지는 같아 정답도 같다. 두 fixture 의 차이는 이름이 같다는 조건 하나에서 나온다 |
-| gradle-toolchain25 | Gradle(Java 25 툴체인) | 없음 | 툴체인 선언 빌드의 해석 | 실행 환경에 JDK 25 가 없으면 Gradle 의존성 해석 자체가 실패한다. 정답은 JDK 25 컨테이너의 runtimeClasspath(commons-lang3, guava 와 전이 5개) |
-| gradle-wrapper-legacy | Gradle(6.9.4 wrapper, 툴체인 선언 없음) | 없음 | wrapper 버전에 맞는 JDK 선택 | Gradle 6.9.4 는 JDK 17 이상에서 settings.gradle 컴파일부터 실패한다(Unsupported class file major version 61). 정답은 JDK 11 컨테이너의 runtimeClasspath(okhttp, commons-csv 와 전이 8개). JDK 11 이 없으면 ./gradlew 해석이 실패한다 |
-| maven-duplicate-dependency | Maven(중복 선언 POM) | 없음(pom) | 전이 해석 | 같은 의존성(junit, test)을 두 번 선언한 POM. Maven 3.10 은 거부하고 3.9 는 경고만 낸다. 정답은 Maven 3.9.16 의 runtime 의존성(guava 와 전이 5개). 해석에 실패하면 POM 의 직접 의존성(junit 포함)만 남는다 |
-| maven-scope-mix | Maven war(compile, optional, provided, system, test 혼합) | 없음(pom) | scope, optional 의 배포물 반영 | 정답은 Maven 3.9.16 mvn package 로 만든 war 의 WEB-INF/lib 5개(logback-classic, gson 과 전이 3개). 직접 선언한 optional(xz)은 runtime 해석에는 나오지만 maven-war-plugin 이 패키징하지 않아 제외하고, system scope jar 도 war 에 없어 제외한다 |
-| android-flavor | Android(Gradle+AGP, product flavor) | 없음 | 배포 변형 scope 변별 | AGP 8.5.2 + 플레이버 2종(free, paid). 플레이버가 있으면 배포 런타임 구성 이름이 freeReleaseRuntimeClasspath 로 바뀐다. 정답=알파벳순 첫 변형 free release APK 의 R8 후 4종(okhttp·gson 직접 + okio-jvm·kotlin-stdlib 전이). paid 전용 retrofit 은 free 정답에 없어 스코프 함정. 결과: bomlens·cdxgen 0.048(전체 그래프 — bomlens 는 PR #331 필터가 플레이버에서 grep\|\|cat idiom 버그로 폴백, docs/bomlens-android-flavor-issue.md). 배포 variant 로 스코핑하는 도구는 retrofit·도구체인 없이 free 정답에 근접(precision 0.5). android-app 대조로 "플레이버 유무"가 유일 변수 |
-| android-app | Android(Gradle+AGP) | 없음 | R8 축소 후 배포물 구성 precision | AGP 8.5.2 + AndroidX(AAR). 정답=R8 축소 켠 release APK 에 실제 클래스를 남기는 31종(직접 3 + 전이 28). release APK 를 빌드해 R8 mapping.txt 와 각 아티팩트 클래스를 교집합해 도출(componentsComplete=true). 해석되나 R8 로 전부 잘린 14종(core-ktx·viewpager·drawerlayout·listenablefuture·kotlin-stdlib-jdk7/8 등)은 제외 → 과탐 함정. 결과: cdxgen recall1 precision0.254(전 구성 그래프 과보고), syft·trivy·grype·dependency-check·osv 는 lockfile 없어 recall0. 배포 런타임 classpath 로만 스코핑하는 도구는 R8 로 잘린 14종만 과탐해 precision 이 높다(상한 약 0.689). 라이선스 Apache-2.0 31종(cdxgen 1.0). gradle wrapper 포함(일부 도구의 gradle 분석 요건) |
-| npm-vuln-transitive | npm(lock, 전이 취약 버전 고정) | 있음 | 전이 취약점 recall, precision | 직접 의존성 3개(loader-utils, make-dir, mkdirp)는 취약하지 않고, 전이 의존성 json5 1.0.1, minimist 1.2.5 와 0.0.8(중첩 설치), semver 6.3.0 에 적용 CVE 4건이 있다(vulnComplete). 개발 의존성 lodash 4.17.20 의 CVE 를 내면 배포물 밖 과탐 |
-| npm-vuln-pinned | npm(lodash 고정) | 있음 | 취약점 precision, 컴포넌트 | 취약 버전 고정 + 적용 CVE 전수(vulnComplete), CVE 별 GHSA 별칭 큐레이션(OSV 교차). 과탐을 측정 — osv, grype, dependency-check(GHSA 별칭 인정) 1.0, trivy 와 bomlens 가 내는 NSWG-ECO-516 은 CVE-2020-8203 의 별칭으로 인정한다 |
-| py-vuln-pinned | Python(requirements, requests 2.31.0 과 jinja2 3.1.2 고정) | 전이까지 == 고정(lockfile 역할) | 취약점 precision, 컴포넌트 | PyPI 생태계의 취약점 precision. 적용 CVE 8건 전수(vulnComplete, requests 3건, jinja2 5건), 전이 5개는 최신판이라 0건. 수정 버전 경계(urllib3 2.8.0 에서 고쳐진 세 건, requests 2.31.0 에서 고쳐진 CVE-2023-32681)와 다른 생태계의 같은 이름 패키지(idna)를 과탐 함정으로 둔다 |
-| maven-vuln-pinned | Maven(commons-fileupload 1.4, httpclient 4.5.12 고정) | 없음(pom) | 취약점 precision, recall, 전이 해석 | 적용 CVE 5건 전수(vulnComplete). 두 건은 전이 commons-io 2.2 에 걸려 전이를 해석해야 찾는다. test scope junit 4.12 의 CVE-2020-15250 은 배포물에 없어 과탐 함정이다. 런타임 컴포넌트 6개 |
-| src-licenses | 소스 파일 | 해당 없음 | 파일 단위 라이선스 | 패키지 메타 라이선스가 아닌 실제 소스 파일 라이선스. scancode 전용 |
-| license-mix | 소스 파일 | 해당 없음 | 파일 단위 라이선스(복합) | 복합·복사 라이선스가 섞인 소스. scancode·bomlens(deep-license)가 검출 |
-| license-metadata-hard | Python(uv.lock, 12개 고정) | 있음 | 라이선스(메타데이터 판정) | 컴포넌트는 lockfile 로 고정하고 라이선스만 비교한다. License 필드가 비었거나(idna, urllib3, packaging) 비표준(requests "Apache 2.0", pyasn1 "BSD", chardet 버전 없는 "LGPL", python-dateutil "Dual License")이거나, LICENSE 파일과 다르거나(simplejson 메타데이터 MIT, LICENSE 는 MIT 또는 AFL-2.1), 예외 표현(clang Apache-2.0 WITH LLVM-exception)인 패키지와 이중 라이선스(packaging OR, python-dateutil AND)를 둔다. 정답은 wheel 의 LICENSE 본문 우선 |
-| container-image | 컨테이너 이미지(apk) | sha256 해시 고정 | image 컴포넌트 | alpine:3.18 을 linux/amd64 플랫폼 전용 sha256 해시로 고정(멀티 아키텍처 목록 해시는 호스트마다 다른 arch 를 받아 재현성이 깨진다). syft·trivy·bomlens 15/15, grype·osv 부분, 소스 전용 도구 N/A. 패치된 이미지라 컴포넌트 축만 |
-| image-log4shell | 컨테이너 이미지(maven jar) | sha256 해시 고정 | image 취약점 precision | FROM scratch + log4j-core 2.14.1 로 OS CVE 0. 적용 CVE 7건(vulnComplete). 공개 도구(trivy·grype·osv·bomlens) 컴포넌트·취약점 1.0. |
-| binary-busybox | 바이너리 ELF(busybox) | 해당 없음 | 바이너리 OSS 검출 | busybox.net 공식 static 릴리스(체크섬 고정). syft classifier·bomlens(내부 syft)가 검출(1.0). 시그니처/해시 기반 도구는 로컬 OSS 매칭 DB 유무로 갈린다 |
-| binary-go | 바이너리 Mach-O(Go, darwin/arm64) | 해당 없음 | 바이너리 OSS 검출(buildinfo) | static Go 바이너리. syft·bomlens 가 buildinfo 로 모듈 정확 검출(cobra·pflag recall 1). 시그니처 매칭 방식은 직접 모듈만 잡고 전이(pflag)는 미검출하는 격차가 있다 |
-| firmware-busybox | 펌웨어(squashfs) | 해당 없음 | 펌웨어 unpacking | busybox 담은 squashfs. bomlens(FIRMWARE 모드 unblob, amd64 에뮬)는 unpack 해 1.0, syft 는 squashfs 파일시스템을 못 풀어 0. 펌웨어 unpacking 능력이 변별 축 |
-| firmware-openwrt | 펌웨어(OpenWrt 25.12.6 x86/64 공식 rootfs, gzip 압축 squashfs) | 해당 없음 | 실제 배포 펌웨어 unpacking, 패키지 구성 | 공식 릴리스 이미지를 sha256sums 와 GPG 서명으로 검증해 그대로 두었다. 정답은 apk 설치 기록의 182개(kmod 71개 포함, rootfs 안에 .ko 가 실제로 있다). purl 은 pkg:openwrt/<이름>@<apk 버전>, firmware 매칭(name@version)이라 시그니처 도구의 상위 이름과 버전은 맞지 않아 recall 만 본다 |
-| go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외. cdxgen 과 BomLens 1.14.4 이하는 `// indirect` 인 pflag 에 scope: optional 을 붙여 scopeMislabeled 가 1 이다(방법론의 scope 표시 절) |
-| go-midsize | Go(실제 프로그램 glow v3.1.0, go.mod+go.sum) | linux/amd64 실제 빌드 | 중간 규모 재현율, 과포함 | 정답은 go list -deps 와 빌드 정보로 대조한 링크 모듈 68개(직접 29, 전이 39). go.sum 에 모듈 해시가 있는 미링크 모듈 19개(windows 전용 mousetrap, 테스트 의존성 testify, go-cmp, quicktest 등)와 go.mod 해시만 있는 항목을 내면 과탐이다. 라이선스는 모듈별 LICENSE 본문으로 판정(MIT 50, BSD-3-Clause 15, Apache-2.0 2, MIT AND Apache-2.0 1) |
-| go-reach-called | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 영향 함수(ParseAcceptLanguage)를 호출한다. 정답: CVE-2022-32149 affected, 빌드에 들어가지 않는 패키지(unicode/norm, secure/precis)의 두 CVE 는 not_affected. 근거는 go list -deps 와 바이너리 심볼 표 |
-| go-reach-uncalled | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 같은 모듈을 쓰되 영향 함수를 호출하지 않는다. 세 CVE 모두 not_affected. called 와 짝으로 "호출 여부"가 유일한 변수 |
-| go-reach-called-bin, go-reach-uncalled-bin | Go 바이너리(위 두 소스를 linux/amd64 로 빌드) | 해당 없음 | 도달성(VEX 판정) | 소스가 없을 때 바이너리의 심볼과 링크된 패키지로 판정하는지 |
-| go-vuln-subpackage | Go 소스(pgx/v5 v5.5.1 의 pgconn 만 import) | linux/amd64 실제 빌드 | 취약점 precision, 도달성 | 적용 권고 5건 전수(vulnComplete). CVE 별칭이 없는 GHSA-fqpg-rq76-99pq(GO-2024-2567, pgconn)를 GHSA, GO 식별자로 잇는지와, 같은 모듈의 하위 패키지별 권고를 구분하는지 본다. 링크되는 pgconn 의 두 건은 affected, 영향 함수가 없는 pgproto3 두 건과 빌드에 없는 internal/sanitize 한 건은 not_affected |
-| aibom-model-files | AI 모델 파일 6종(GGUF, safetensors, ONNX, pickle 2, PyTorch) | 해당 없음 | AIBOM(모델 검출, 형식, 위험 직렬화) | 표준 라이브러리로 만든 작은 파일. 위험 직렬화 2개(builtins.eval)와 안전한 pickle 1개로 형식 단위 판정과 내용 단위 판정을 가른다 |
-| npm-nonshipped | npm(lock) + examples/, test/ 하위 패키지 | 있음 | 배포물 구성 precision | 운영 의존성 debug, ms 만 정답. 개발 의존성과 예제, 테스트 매니페스트의 의존성(is-number, left-pad, kind-of)을 담으면 과탐 |
-| bun-lock | Bun(bun.lock) | 있음 | 새 lockfile 형식 | 텍스트 lockfile 을 읽는지. 개발 의존성 제외 |
-| pnpm-workspace | pnpm 워크스페이스(pnpm-lock.yaml v9) | 있음 | 워크스페이스, 개발 의존성 구분 | 워크스페이스 패키지 둘의 운영 의존성. 루트 개발 의존성 제외 |
-| uv-lock | Python(uv.lock) | 있음 | 새 lockfile 형식, 의존성 그룹 | dev 그룹 제외 |
-| php-nolock | PHP(composer.json) | 없음 | lockfile 없는 해석 | 정답은 컨테이너에서 composer 로 해석. require-dev 제외 |
-| ruby-nolock | Ruby(Gemfile) | 없음 | lockfile 없는 해석 | 정답은 컨테이너에서 bundle lock 으로 해석. development, test 그룹 제외 |
-| image-debian-backport | 컨테이너 이미지(dpkg) | sha256 해시 고정 | image 취약점 백포트 변별 | distroless base-debian12 의 2025-12-23 자 이미지(linux/amd64 전용). 정답 42건 = 이후 리비전에서 고쳐진 29건(대응은 Debian 백포트 리비전) + 수정판 없는 13건. trivy, grype, bomlens 는 취약점과 대응 모두 1.0(distro 보안 DB — bomlens 는 벤치마크 이슈 보고로 두 결함이 수정된 뒤 도달), osv-scanner 도 2회차 동결(Debian 적재)과 배포판 식별자 환원 후 1.0. 컴포넌트는 syft, trivy, bomlens 1.0 |
-| rust-cargo | Rust(Cargo.toml only) | 없음(lockfile-less) | lockfile-less 변별 | Cargo.lock 없이. cdxgen(Cargo.toml 파싱)·bomlens(cargo build 해석) 만 crate 검출 1.0, syft·trivy·osv·grype·dependency-check 는 Cargo.lock 이 있어야 검출해 0. lockfile-less 에서 검출 방식 차이가 극명 |
-| cpp-conan | C/C++(Conan 2 conanfile.txt, 정적 링크) | 없음 | 전이 해석, 빌드 도구 제외 | requires 3개(fmt, libpng, bzip2)를 고정하고 conan.lock 은 두지 않았다. 정답은 linux/amd64 로 실제 빌드한 실행 파일에 링크된 4개(직접 3개와 libpng 의 전이 zlib). zlib 은 recipe 의 버전 범위로 해석돼 이름만 비교한다. tool_requires 의 ninja 는 빌드에만 쓰여 정답에서 빠지므로 conanfile.txt 를 그대로 읽어 내면 과탐이다 |
+| node-lock | npm | Yes | Component precision, license, vulnerability recall | Reference for deterministic convergence. With a lockfile, all generators converge to the same result |
+| npm-nolock | npm | No | Differences in component detection | Controlled comparison for node-lock. Without a lockfile, all manifest parsers (syft, trivy, grype, dependency-check) score 0, osv-scanner is not supported, and only install and resolution tools (bomlens, cdxgen) detect transitive dependencies. Note: if lockfile residue generated by a tool remains, parser scores are inflated. Contamination was found through the private validation comparison and corrected by rescanning (2026-07-02) |
+| py-pinned | Python (requirements) | Only direct pinned | Transitive resolution | Separates three approaches to transitive detection: manifest only (4/11), actual install or static resolution (11/11) |
+| py-range | Python (requirements) | Range (>=) | Range and transitive resolution | Comparison for py-pinned. Range lower bound vs installed version. Revealed the bomlens duplicate component issue and led to a fix |
+| java-maven | Maven | No (pom) | Transitive resolution, vulnerabilities | Manifest parsers vs build analysis. Includes the Log4Shell vulnerability |
+| gradle-nolock | Gradle | No | Differences in transitive detection (largest separation) | An ecosystem that depends heavily on the build. Tools split into build-based (including transitive), manifest (0), and unsupported (osv). Includes the gradle wrapper (a requirement for Gradle analysis in some tools) |
+| gradle-lock | Gradle | Yes (lock) | Component convergence | Lock counterpart of gradle-nolock. With a lock, tools converge even in a build-dependent ecosystem |
+| gradle-samename-subproject | Gradle (subproject) | No | Subproject dependency resolution | A build in which the root and the subproject have the same name, group, and version. The ground truth is the runtimeClasspath of :demo (guava and 5 transitive). Tools that mistake the subproject for the root and do not request its dependencies score 0 |
+| gradle-distinct-subproject | Gradle (subproject) | No | Subproject dependency resolution (comparison) | Comparison for gradle-samename-subproject. Only the root name differs (demo-root) and everything else is the same, so the ground truth is also the same. The difference between the two fixtures comes from the single condition of the names being the same |
+| gradle-toolchain25 | Gradle (Java 25 toolchain) | No | Resolution of builds that declare a toolchain | If JDK 25 is not in the run environment, Gradle dependency resolution itself fails. The ground truth is the runtimeClasspath in a JDK 25 container (commons-lang3, guava, and 5 transitive) |
+| gradle-wrapper-legacy | Gradle (6.9.4 wrapper, no toolchain declaration) | No | Choosing the JDK that matches the wrapper version | Gradle 6.9.4 fails at settings.gradle compilation on JDK 17 or later (Unsupported class file major version 61). The ground truth is the runtimeClasspath in a JDK 11 container (okhttp, commons-csv, and 8 transitive). Without JDK 11, ./gradlew resolution fails |
+| maven-duplicate-dependency | Maven (POM with duplicate declaration) | No (pom) | Transitive resolution | A POM that declares the same dependency (junit, test) twice. Maven 3.10 rejects it and 3.9 only warns. The ground truth is the runtime dependencies from Maven 3.9.16 (guava and 5 transitive). If resolution fails, only the POM's direct dependencies (including junit) remain |
+| maven-scope-mix | Maven war (mix of compile, optional, provided, system, test) | No (pom) | Reflecting scope and optional in the shipped artifact | The ground truth is the 5 entries in WEB-INF/lib of the war built with Maven 3.9.16 mvn package (logback-classic, gson, and 3 transitive). The directly declared optional (xz) appears in runtime resolution but is excluded because maven-war-plugin does not package it, and the system scope jar is also excluded because it is not in the war |
+| android-flavor | Android (Gradle+AGP, product flavor) | No | Distinguishing scope of shipped variants | AGP 8.5.2 + 2 flavors (free, paid). With flavors, the name of the shipped runtime configuration changes to freeReleaseRuntimeClasspath. Ground truth = the 4 entries after R8 in the free release APK, the alphabetically first variant (okhttp and gson direct + okio-jvm and kotlin-stdlib transitive). The paid-only retrofit is not in the free ground truth, making it a scope trap. Results: bomlens and cdxgen 0.048 (entire graph; bomlens falls back because the PR #331 filter has a grep\|\|cat idiom bug with flavors, see docs/bomlens-android-flavor-issue.md). Tools that scope to the shipped variant approach the free ground truth without retrofit and the toolchain (precision 0.5). Compared with android-app, "flavors or not" is the only variable |
+| android-app | Android (Gradle+AGP) | No | Precision of shipped contents after R8 shrinking | AGP 8.5.2 + AndroidX (AAR). Ground truth = the 31 entries that leave actual classes in the release APK with R8 shrinking enabled (3 direct + 28 transitive). Derived by building the release APK and intersecting the R8 mapping.txt with each artifact's classes (componentsComplete=true). The 14 entries that are resolved but entirely removed by R8 (core-ktx, viewpager, drawerlayout, listenablefuture, kotlin-stdlib-jdk7/8, and others) are excluded, which makes them a false positive trap. Results: cdxgen recall 1 precision 0.254 (over-reports the full configuration graph); syft, trivy, grype, dependency-check, and osv have recall 0 because there is no lockfile. Tools that scope only to the shipped runtime classpath report only the 14 entries removed by R8 as false positives and have high precision (upper bound about 0.689). License Apache-2.0 for all 31 (cdxgen 1.0). Includes the gradle wrapper (a requirement for Gradle analysis in some tools) |
+| npm-vuln-transitive | npm (lock, vulnerable transitive versions pinned) | Yes | Transitive vulnerability recall, precision | The 3 direct dependencies (loader-utils, make-dir, mkdirp) are not vulnerable, and the transitive dependencies json5 1.0.1, minimist 1.2.5 and 0.0.8 (nested install), and semver 6.3.0 have 4 applicable CVEs (vulnComplete). Reporting the CVE of the dev dependency lodash 4.17.20 is a false positive outside the shipped artifact |
+| npm-vuln-pinned | npm (lodash pinned) | Yes | Vulnerability precision, components | Vulnerable version pinned + all applicable CVEs (vulnComplete), with GHSA aliases curated per CVE (cross-checked with OSV). Measures false positives. osv, grype, and dependency-check (GHSA aliases accepted) score 1.0, and NSWG-ECO-516 reported by trivy and bomlens is accepted as an alias of CVE-2020-8203 |
+| py-vuln-pinned | Python (requirements, requests 2.31.0 and jinja2 3.1.2 pinned) | == pinned including transitive (acts as a lockfile) | Vulnerability precision, components | Vulnerability precision for the PyPI ecosystem. All 8 applicable CVEs (vulnComplete, 3 for requests, 5 for jinja2); the 5 transitive dependencies are the latest versions and have 0. Fixed version boundaries (three fixed in urllib3 2.8.0, CVE-2023-32681 fixed in requests 2.31.0) and a same-name package from another ecosystem (idna) are placed as false positive traps |
+| maven-vuln-pinned | Maven (commons-fileupload 1.4, httpclient 4.5.12 pinned) | No (pom) | Vulnerability precision, recall, transitive resolution | All 5 applicable CVEs (vulnComplete). Two of them apply to the transitive commons-io 2.2, so transitive resolution is required to find them. CVE-2020-15250 of the test scope junit 4.12 is not in the shipped artifact and is a false positive trap. 6 runtime components |
+| src-licenses | Source files | N/A | File-level licenses | Actual source file licenses, not package metadata licenses. scancode only |
+| license-mix | Source files | N/A | File-level licenses (compound) | Source with a mix of compound and copied licenses. Detected by scancode and bomlens (deep-license) |
+| license-metadata-hard | Python (uv.lock, 12 pinned) | Yes | License (metadata judgment) | Components are fixed by the lockfile and only licenses are compared. Includes packages whose License field is empty (idna, urllib3, packaging), non-standard (requests "Apache 2.0", pyasn1 "BSD", chardet "LGPL" without a version, python-dateutil "Dual License"), different from the LICENSE file (simplejson metadata MIT, LICENSE is MIT or AFL-2.1), or an exception expression (clang Apache-2.0 WITH LLVM-exception), plus dual licenses (packaging OR, python-dateutil AND). The ground truth gives priority to the LICENSE text in the wheel |
+| container-image | Container image (apk) | Pinned by sha256 hash | Image components | alpine:3.18 pinned by the sha256 hash for the linux/amd64 platform only (the multi-architecture list hash makes each host pull a different arch and breaks reproducibility). syft, trivy, and bomlens 15/15, grype and osv partial, source-only tools N/A. A patched image, so components axis only |
+| image-log4shell | Container image (maven jar) | Pinned by sha256 hash | Image vulnerability precision | FROM scratch + log4j-core 2.14.1, so 0 OS CVEs. 7 applicable CVEs (vulnComplete). Public tools (trivy, grype, osv, bomlens) score 1.0 for components and vulnerabilities. |
+| binary-busybox | Binary ELF (busybox) | N/A | Binary OSS detection | Official static release from busybox.net (checksum pinned). Detected by the syft classifier and bomlens (internal syft) (1.0). Signature and hash based tools split depending on whether they have a local OSS matching DB |
+| binary-go | Binary Mach-O (Go, darwin/arm64) | N/A | Binary OSS detection (buildinfo) | Static Go binary. syft and bomlens detect modules exactly from buildinfo (cobra and pflag recall 1). Signature matching approaches find only direct modules and miss the transitive one (pflag) |
+| firmware-busybox | Firmware (squashfs) | N/A | Firmware unpacking | squashfs containing busybox. bomlens (FIRMWARE mode unblob, amd64 emulation) unpacks it for 1.0, while syft cannot unpack the squashfs file system and scores 0. Firmware unpacking capability is the distinguishing axis |
+| firmware-openwrt | Firmware (OpenWrt 25.12.6 x86/64 official rootfs, gzip-compressed squashfs) | N/A | Unpacking real shipped firmware, package contents | The official release image was verified with sha256sums and the GPG signature and kept as is. The ground truth is the 182 entries in the apk install records (including 71 kmods; the .ko files are actually in the rootfs). purl is pkg:openwrt/<name>@<apk version>, and because of firmware matching (name@version), the upstream names and versions of signature tools do not match, so only recall is scored |
+| go-mod | Go (go.mod+go.sum) | Actual linux/amd64 build | Accuracy of shipped contents | Ground truth = actually linked (cobra, pflag). mousetrap is a Windows-only transitive dependency that is not linked in the linux build, so it is excluded (verified with go list -deps). Build-aware cdxgen and bomlens 1.0 (p1 r1); manifest parsers syft, osv, and trivy over-include mousetrap at p0.667; dependency-check over-includes build and test transitive dependencies too (low p); grype 0 (matcher). Separation based on the purpose (shipped artifact). The golang v prefix and purl type aliases (go_package, github) are absorbed by normalize, and the root module (scab-go-mod) is excluded from matching through rootPurls. cdxgen and BomLens 1.14.4 and earlier set scope: optional on pflag, which is `// indirect`, so scopeMislabeled is 1 (scope labeling section of the methodology) |
+| go-midsize | Go (real program glow v3.1.0, go.mod+go.sum) | Actual linux/amd64 build | Recall at medium scale, over-inclusion | The ground truth is the 68 linked modules cross-checked with go list -deps and build info (29 direct, 39 transitive). Reporting the 19 unlinked modules whose module hashes are in go.sum (Windows-only mousetrap, test dependencies testify, go-cmp, quicktest, and others) or entries that have only a go.mod hash is a false positive. Licenses are judged from each module's LICENSE text (MIT 50, BSD-3-Clause 15, Apache-2.0 2, MIT AND Apache-2.0 1) |
+| go-reach-called | Go source (x/text v0.3.7) | Actual linux/amd64 build | Reachability (VEX judgment) | Calls the affected function (ParseAcceptLanguage). Ground truth: CVE-2022-32149 affected; the two CVEs in packages not included in the build (unicode/norm, secure/precis) are not_affected. Evidence is go list -deps and the binary symbol table |
+| go-reach-uncalled | Go source (x/text v0.3.7) | Actual linux/amd64 build | Reachability (VEX judgment) | Uses the same module but does not call the affected function. All three CVEs are not_affected. Paired with called, "whether the function is called" is the only variable |
+| go-reach-called-bin, go-reach-uncalled-bin | Go binaries (the two sources above built for linux/amd64) | N/A | Reachability (VEX judgment) | Whether the tool judges from the binary's symbols and linked packages when no source is available |
+| go-vuln-subpackage | Go source (imports only pgconn from pgx/v5 v5.5.1) | Actual linux/amd64 build | Vulnerability precision, reachability | All 5 applicable advisories (vulnComplete). Checks whether the tool connects GHSA-fqpg-rq76-99pq (GO-2024-2567, pgconn), which has no CVE alias, through the GHSA and GO identifiers, and whether it distinguishes advisories per subpackage of the same module. The two advisories for the linked pgconn are affected; the two for pgproto3, which has no affected function, and the one for internal/sanitize, which is not in the build, are not_affected |
+| aibom-model-files | 6 AI model files (GGUF, safetensors, ONNX, pickle 2, PyTorch) | N/A | AIBOM (model detection, format, risky serialization) | Small files created with the standard library. Two risky serializations (builtins.eval) and one safe pickle separate format-level judgment from content-level judgment |
+| npm-nonshipped | npm (lock) + packages under examples/, test/ | Yes | Precision of shipped contents | Only the production dependencies debug and ms are ground truth. Including dev dependencies or dependencies from example and test manifests (is-number, left-pad, kind-of) is a false positive |
+| bun-lock | Bun (bun.lock) | Yes | New lockfile format | Whether the tool reads the text lockfile. Dev dependencies excluded |
+| pnpm-workspace | pnpm workspace (pnpm-lock.yaml v9) | Yes | Workspaces, distinguishing dev dependencies | Production dependencies of the two workspace packages. Root dev dependencies excluded |
+| uv-lock | Python (uv.lock) | Yes | New lockfile format, dependency groups | dev group excluded |
+| php-nolock | PHP (composer.json) | No | Resolution without a lockfile | The ground truth is resolved with composer in a container. require-dev excluded |
+| ruby-nolock | Ruby (Gemfile) | No | Resolution without a lockfile | The ground truth is resolved with bundle lock in a container. development and test groups excluded |
+| image-debian-backport | Container image (dpkg) | Pinned by sha256 hash | Distinguishing image vulnerability backports | The 2025-12-23 image of distroless base-debian12 (linux/amd64 only). 42 ground truth entries = 29 fixed in later revisions (remediation is the Debian backport revision) + 13 with no fixed version. trivy, grype, and bomlens score 1.0 for both vulnerabilities and remediation (distro security database; bomlens reached this after two defects were fixed following benchmark issue reports), and osv-scanner also reached 1.0 after the round 2 freeze (Debian loaded) and distribution identifier mapping. For components, syft, trivy, and bomlens score 1.0 |
+| rust-cargo | Rust (Cargo.toml only) | No (lockfile-less) | Separation without a lockfile | Without Cargo.lock. Only cdxgen (Cargo.toml parsing) and bomlens (cargo build resolution) detect crates (1.0); syft, trivy, osv, grype, and dependency-check need Cargo.lock to detect them and score 0. The difference between detection approaches is very large without a lockfile |
+| cpp-conan | C/C++ (Conan 2 conanfile.txt, static linking) | No | Transitive resolution, excluding build tools | The 3 requires (fmt, libpng, bzip2) are pinned and no conan.lock is provided. The ground truth is the 4 entries linked into the executable actually built for linux/amd64 (3 direct and zlib, a transitive dependency of libpng). zlib is resolved through the recipe's version range, so only its name is compared. ninja in tool_requires is used only for the build and is not in the ground truth, so reporting conanfile.txt as read is a false positive |
 
-## 측정 축 커버리지
+## Measurement axis coverage
 
-| 측정 축 | 상태 | 비고 |
+| Measurement axis | Status | Notes |
 |---|---|---|
-| 컴포넌트 recall(직접) | 충분 | 여러 fixture |
-| 컴포넌트 precision(과탐) | 부분 | componentsComplete fixture(node-lock, npm-nolock, gradle-nolock, npm-vuln-pinned, android-app — R8 축소로 잘린 전이를 과탐 함정으로) |
-| 전이 검출 방식 차이 | 충분 | py-pinned, gradle-nolock, npm-nolock |
-| 라이선스(패키지 메타) | 부분 | 직접 의존성만, 전이는 제외 |
-| 라이선스(파일 단위) | 부분 | src-licenses·license-mix |
-| 취약점 recall | 충분 | 모든 취약점 fixture |
-| 취약점 precision(과탐) | 확보 | npm-vuln-pinned(매니페스트 입력)·image-log4shell(image 입력), go-vuln-subpackage(Go 소스, CVE 없는 권고와 하위 패키지 권고). 도구 DB 동결이 선결(아래) |
-| image 입력 취약점 | 확보 | image-log4shell(Log4Shell). 공개 도구 1.0 |
-| lockfile 유/무 대조 | npm, Gradle | node-lock 과 npm-nolock, gradle-lock 과 gradle-nolock |
-| 빌드 의존 생태계 | 확보 | Maven, Gradle, Android |
-| 라이선스 정확성 전용 | 부분 | 파일 단위는 src-licenses, license-mix. 패키지 메타데이터 라이선스 난제 fixture 는 2026-12 회차에 보강 |
-| 복사해 포함한 의존성 코드 | 없음 | 소스에 직접 복사된 외부 코드 검출 축 부재 |
-| 바이너리·펌웨어 | 확보 | binary-busybox(classifier), binary-go(buildinfo), firmware-busybox(squashfs 풀기). syft, bomlens 검출 |
+| Component recall (direct) | Sufficient | Multiple fixtures |
+| Component precision (false positives) | Partial | componentsComplete fixtures (node-lock, npm-nolock, gradle-nolock, npm-vuln-pinned, android-app, with transitive dependencies removed by R8 shrinking as the false positive trap) |
+| Differences in transitive detection approach | Sufficient | py-pinned, gradle-nolock, npm-nolock |
+| License (package metadata) | Partial | Direct dependencies only, transitive excluded |
+| License (file level) | Partial | src-licenses, license-mix |
+| Vulnerability recall | Sufficient | All vulnerability fixtures |
+| Vulnerability precision (false positives) | Covered | npm-vuln-pinned (manifest input), image-log4shell (image input), go-vuln-subpackage (Go source, advisories without CVEs and subpackage advisories). Freezing tool DBs is a prerequisite (below) |
+| Image input vulnerabilities | Covered | image-log4shell (Log4Shell). Public tools 1.0 |
+| Lockfile present/absent comparison | npm, Gradle | node-lock and npm-nolock, gradle-lock and gradle-nolock |
+| Build-dependent ecosystems | Covered | Maven, Gradle, Android |
+| License accuracy only | Partial | File level: src-licenses, license-mix. A fixture for difficult package metadata licenses was added in the 2026-12 round |
+| Dependency code copied into the source | None | No axis for detecting external code copied directly into the source |
+| Binaries, firmware | Covered | binary-busybox (classifier), binary-go (buildinfo), firmware-busybox (squashfs unpacking). Detected by syft and bomlens |
 
-## 완료된 로드맵 (이전 계획 → 반영)
+## Completed roadmap (earlier plans and what was added)
 
-- Gradle lockfile 대조쌍 → **gradle-lock** (gradle-nolock 의 lock 짝).
-- 라이선스 전용 fixture → **license-mix** (복합·복사 라이선스).
-- Python 범위 의존성 → **py-range** (범위 하한 vs 설치 버전, bomlens 이슈 유도).
-- 컨테이너 이미지 → **container-image**(컴포넌트)·**image-log4shell**(취약점 precision).
-- 바이너리 → **binary-busybox**(classifier 검출)·**binary-go**(Go buildinfo 검출). bomlens 어댑터에 binary 모드, score 에 바이너리 name-key 매칭(도구별 purl type 차이 흡수)을 추가.
+- Gradle lockfile comparison pair: **gradle-lock** (the lock counterpart of gradle-nolock).
+- License-specific fixture: **license-mix** (compound and copied licenses).
+- Python range dependencies: **py-range** (range lower bound vs installed version, led to a bomlens issue).
+- Container images: **container-image** (components), **image-log4shell** (vulnerability precision).
+- Binaries: **binary-busybox** (classifier detection), **binary-go** (Go buildinfo detection). Added a binary mode to the bomlens adapter and binary name-key matching to score (absorbing purl type differences between tools).
 
-## 앞으로 구축할 fixture (우선순위)
+## Fixtures to build next (priority order)
 
-1. **Go, Rust** — 생태계 다양화. Go 는 go.sum 이 결정적이라 우선순위가 낮고, Rust 는 라이브러리 관례상 lockfile 이 없는 경우가 흔하다.
-2. **바이너리, 펌웨어** — 소스와 매니페스트가 없는 입력. 바이너리 분석을 지원하는 도구의 binary 축. ELF, APK.
-3. **복사해 포함한 의존성 코드** — 소스에 직접 복사돼 들어온 외부 코드를 검출하는 축. 매니페스트·lockfile·파일 라이선스 도구가 못 다룬다. scanoss(무료 key 제약 있음) 같은 스니펫 매칭 도구와 한 세트로 도입한다. 공개 OSS 생태계가 얇아 후순위.
-4. **취약 이미지 확장** — image-log4shell 은 앱 계층(jar) 취약점이다. OS 패키지 취약(백포트 vs upstream 을 정답으로) 이미지로 확장하면 distro 보안 DB 차이(trivy vs grype)를 채점할 수 있다.
+1. **Go, Rust**: diversify ecosystems. Go has lower priority because go.sum is deterministic, and Rust libraries commonly have no lockfile by convention.
+2. **Binaries, firmware**: inputs without source and manifests. The binary axis for tools that support binary analysis. ELF, APK.
+3. **Dependency code copied into the source**: an axis for detecting external code copied directly into the source. Manifest, lockfile, and file license tools cannot handle it. To be introduced together with snippet matching tools such as scanoss (with free key limitations). Lower priority because the public OSS ecosystem for this is small.
+4. **Extending vulnerable images**: image-log4shell covers application layer (jar) vulnerabilities. Extending to images with vulnerable OS packages (with backport vs upstream as the ground truth) would allow scoring differences between distro security databases (trivy vs grype).
 
-## 플랫폼·입력 타입 다양화 (별도 단계)
+## Diversifying platforms and input types (separate phase)
 
-현재 fixture 는 모두 소스 + 매니페스트(npm, pypi, maven, gradle)다. 실무 대상은 더 넓고, 입력 타입에 따라 도구 지원 편차가 크다. 매니페스트 기반 핵심 축을 안정시킨 뒤 비용 낮은 것부터 단계적으로 연다.
+The current fixtures are all source + manifest (npm, pypi, maven, gradle). Real-world targets are broader, and tool support varies widely by input type. After the core manifest-based axes are stable, they are opened in stages, starting with the lowest cost.
 
-| 추가 | 새 생태계 | 새 입력 타입 | 비용 |
+| Addition | New ecosystems | New input types | Cost |
 |---|---|---|---|
-| 컨테이너 이미지 | deb·rpm·apk | image | 낮음(syft·trivy·grype 지원 넓음) |
-| 바이너리 | — | ELF·APK·IPA | 중간(매니페스트 없는 입력) |
-| Android | (Gradle 재사용) + AAR | APK 바이너리·native .so | 중간 — 소스 fixture(android-app) 승격 완료. release APK 빌드로 R8 축소 후 잔존 31종을 정답화(componentsComplete). 다음은 native .so(ABI별)와 APK 바이너리 |
-| Linux C/C++ | conan·vcpkg 또는 복사해 포함한 의존성 코드 | ELF | 중간(매니페스트 약함, 복사 코드 축과 연결) |
-| iOS | CocoaPods·SPM·Carthage | IPA | 높음(macOS·Xcode 빌드 환경, 도구 지원 얇음) |
+| Container images | deb, rpm, apk | image | Low (broad support in syft, trivy, grype) |
+| Binaries | (none) | ELF, APK, IPA | Medium (input without a manifest) |
+| Android | (reuse Gradle) + AAR | APK binary, native .so | Medium. Promotion of the source fixture (android-app) is complete. The release APK was built and the 31 entries remaining after R8 shrinking became the ground truth (componentsComplete). Next are native .so (per ABI) and APK binaries |
+| Linux C/C++ | conan, vcpkg, or dependency code copied into the source | ELF | Medium (weak manifests, linked to the copied code axis) |
+| iOS | CocoaPods, SPM, Carthage | IPA | High (macOS and Xcode build environment, thin tool support) |
 
-진입 순서: 컨테이너 이미지 → 바이너리(ELF·APK) → Android 소스 → Linux C/C++ → iOS. iOS 는 빌드 환경 제약이 커 마지막이다. 입력 타입이 늘면 도구 지원 편차가 커져 변별력은 높아지나, 빌드 환경과 정답 큐레이션 비용도 함께 커진다.
+Order of introduction: container images, then binaries (ELF, APK), then Android source, then Linux C/C++, then iOS. iOS comes last because of the heavy build environment constraints. As input types increase, differences in tool support grow and the benchmark separates tools better, but the cost of build environments and ground truth curation also grows.
 
-## 선결 과제
+## Prerequisites
 
-- **취약점 DB 스냅샷 동결**: npm-vuln-pinned 같은 vulnComplete fixture 의 precision 은 도구 취약점 DB 를 같은 시점으로 동결하지 않으면 흔들린다(동결 이후 추가된 CVE 가 정답과 어긋남). `vuln-db refresh` 로 네 도구 DB 를 함께 동결한 뒤에야 precision 이 안정된다. 새 취약점 fixture 를 늘리기 전에 이 토대를 먼저 확보한다.
+- **Freezing vulnerability DB snapshots**: the precision of vulnComplete fixtures such as npm-vuln-pinned is unstable unless the tools' vulnerability DBs are frozen at the same point in time (CVEs added after the freeze do not match the ground truth). Precision becomes stable only after the four tools' DBs are frozen together with `vuln-db refresh`. This must be in place before adding new vulnerability fixtures.
 
-## 설계 원칙
+## Design principles
 
-- 축마다 변수를 하나씩 고정한다. lockfile 유무, 생태계, 취약 버전을 한 번에 하나만 바꿔 도구 차이를 분리한다.
-- 정답은 도구가 아니라 사람이 큐레이션한다. 취약점 precision 은 그 버전의 적용 CVE 를 전수로 담을 때만(vulnComplete) 채점한다.
-- 도구 출처 의존을 함께 본다. 같은 엔진을 쓰는 도구(bomlens→Trivy, grype→syft 내장)의 일치는 독립 검증이 아니다(방법론 문서 참조).
+- Each axis fixes one variable at a time. Lockfile presence, ecosystem, and vulnerable version are changed one at a time to isolate differences between tools.
+- Ground truth is curated by people, not by tools. Vulnerability precision is scored only when the ground truth includes all applicable CVEs for that version (vulnComplete).
+- Dependence on tool sources is also considered. Agreement between tools that use the same engine (bomlens uses Trivy, grype has syft built in) is not independent verification (see the methodology document).

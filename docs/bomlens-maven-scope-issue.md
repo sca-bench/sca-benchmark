@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: Maven 프로젝트에서 test/provided scope 의존성이 앱 컴포넌트로 과탐됨
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 > 상태: 해결, 리더보드 반영 완료. BomLens 팀이 커밋 6581e98(fix(scanner): scope Maven projects to the deployable runtime classpath)로 수정했다. Android(release runtime classpath), npm(production set)과 같은 배포 scope 후처리를 Maven 에도 추가한 방식이다. 벤치마크 팀이 릴리스 소스(BomLens v1.6.0-25-g6581e98)로 재현 검증해 java-maven 에서 precision 0.591 → 1.0(검출 22 → 13, 과탐 9개 전부 제거, recall 1.0 유지)을 얻었고, `mvn dependency:list -DincludeScope=runtime` 배포 폐포 13개와 완전히 일치함을 확인해 공개 리더보드에 반영했다.

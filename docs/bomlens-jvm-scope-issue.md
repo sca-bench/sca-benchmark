@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: JVM(Maven·Gradle) 직접 의존성이 전이로 분류됨
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 > 상태: 이미 전달돼 sbom-tools 에서 수정됨. 아래는 기록 보존용이다. 리더보드의 bomlens 직접/전이 수치는 이전 측정이므로, 현 버전으로 재측정하면 반영된다.
@@ -27,7 +27,7 @@ BomLens 가 Maven·Gradle 프로젝트에서 **모든 의존성을 transitive �
 
 ## 재현용 fixture
 
-sca-benchmark 저장소(github.com/haksungjang/sca-benchmark)의 fixture 로 재현할 수 있다. 위치만 안내한다(접근 권한이 필요하면 별도 요청).
+sca-benchmark 저장소(github.com/sca-bench/sca-benchmark)의 fixture 로 재현할 수 있다. 위치만 안내한다(접근 권한이 필요하면 별도 요청).
 
 - `fixtures/java-maven/` — Maven(pom.xml). 직접 log4j-core + 전이 log4j-api.
 - `fixtures/gradle-nolock/` — Gradle, lockfile 없음. 직접 jackson-databind + 전이 jackson-core, jackson-annotations.

@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: 범위 의존성에서 하한 버전과 설치 버전을 이중으로 냄
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 ## 요약
@@ -46,4 +46,4 @@ build-prep 으로 실제 설치 버전을 확정했으면, 매니페스트의 �
 
 ## 재현용 fixture
 
-github.com/haksungjang/sca-benchmark 의 `fixtures/py-range`(requirements.txt 에 범위로 직접 의존성 4개)로 재현할 수 있다. 정답은 `expected/py-range.json`. 위치만 안내하며 접근 권한이 필요하면 별도 요청.
+github.com/sca-bench/sca-benchmark 의 `fixtures/py-range`(requirements.txt 에 범위로 직접 의존성 4개)로 재현할 수 있다. 정답은 `expected/py-range.json`. 위치만 안내하며 접근 권한이 필요하면 별도 요청.

@@ -1,6 +1,6 @@
 # BomLens 관찰 보고: 실행 시간이 다른 도구보다 크게 김
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 ## 요약

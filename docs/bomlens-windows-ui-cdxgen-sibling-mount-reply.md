@@ -1,7 +1,7 @@
 # BomLens 회신: Windows UI cdxgen 형제 컨테이너 마운트 이슈 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련 보고: bomlens-windows-ui-cdxgen-sibling-mount-issue.md, bomlens-windows-gradle-android-issue.md
 
 > 상태: cdxgen 소스 스캔 경로 수정 완료, PR #348. 보고의 원인 분석이 정확했다.

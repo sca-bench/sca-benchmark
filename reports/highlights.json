@@ -6,5 +6,12 @@
     "cdxgen 13.7.0 은 Android 와 Gradle 해석이 좋아졌고, 호스트에 composer 와 최신 Ruby 를 갖춰 PHP, Ruby 도 찾았다(지난 회차 fixture 평균 0.70 에서 0.85).",
     "도구는 2026-11-14 기준 최신 정식판(BomLens 1.15.0), 취약점 DB 는 2026-11-14 스냅샷으로 측정했다. dependency-check 도 이번 회차부터 같은 날 받은 NVD 데이터를 쓴다.",
     "도달성, AI 모델 파일, 이미지와 바이너리 결과는 지난 회차와 같다."
+  ],
+  "itemsEn": [
+    "For dependency components BomLens scores highest at 0.96, followed by cdxgen at 0.76 and ORT at 0.70. On the 6 Maven and Gradle fixtures added this round, BomLens scores 1.00 on 5 and 0.95 on the old Gradle Wrapper.",
+    "Only BomLens, which re-runs the build with the JDK that Gradle requires, resolved the old Gradle Wrapper (Gradle 6.9.4); every other tool scored 0.",
+    "cdxgen 13.7.0 improved its Android and Gradle resolution, and with composer and a recent Ruby on the host it also found PHP and Ruby dependencies (fixture average up from 0.70 last round to 0.85).",
+    "Tools are the latest stable releases as of 2026-11-14 (BomLens 1.15.0), and the vulnerability database is the 2026-11-14 snapshot. From this round dependency-check also uses NVD data downloaded on the same day.",
+    "Reachability, AI model file, image and binary results are the same as last round."
   ]
 }

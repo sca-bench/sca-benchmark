@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: scan-sbom.bat 이 Git bash 대신 WSL bash 를 잡아 CLI 진입점이 깨짐
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 관련: bomlens-windows-gitbash-mount-issue.md, bomlens-windows-gitbash-mount-reply.md, bomlens-windows-revalidation-handoff.md
 

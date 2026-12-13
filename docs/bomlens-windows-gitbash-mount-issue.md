@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: Windows Git bash 에서 scan-sbom.sh 의 docker 마운트가 깨짐
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 > 상태: 신규 보고. 벤치마크 측 어댑터는 호출자 쪽 절반(MSYS_NO_PATHCONV)을 적용했으나, 나머지 절반(호스트 마운트 소스의 Windows 경로화)은 scan-sbom.sh 내부라 수정이 필요하다.

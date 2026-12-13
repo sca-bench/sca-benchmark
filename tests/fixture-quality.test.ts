@@ -4,7 +4,7 @@
 // - 컨테이너에서 실행되는 스크립트가 LF 인지(CRLF gradlew 로 빈 SBOM 이 조용히 채점된 사고)
 // - 수용 기준 기록(purpose, lockfile, derivation, review)이 있는지
 // - 취약점 정답의 dbSnapshot 이 현재 회차 스냅샷과 같은지
-// - docs/fixtures.md 표가 실제 fixture 목록과 같은지
+// - docs/fixtures.md(영어), docs/fixtures.ko.md(한국어) 표가 실제 fixture 목록과 같은지
 // 기존 fixture 중 아직 기준을 채우지 못한 것은 tests/fixture-quality-exceptions.json 에 두고,
 // 그 목록은 줄어들기만 하게 한다(기준을 채운 fixture 가 목록에 남아 있으면 실패).
 import { test } from "node:test";
@@ -129,18 +129,21 @@ test("취약점 정답의 dbSnapshot 은 현재 회차 스냅샷과 같다(예�
   }
 });
 
-test("docs/fixtures.md 표의 fixture 목록이 실제 목록과 같다", () => {
-  const md = readFileSync(path.join(ROOT, "docs", "fixtures.md"), "utf8");
-  const start = md.indexOf("## 현재 fixture");
-  const end = md.indexOf("\n## ", start + 1);
-  const section = md.slice(start, end < 0 ? undefined : end);
-  const listed = new Set<string>();
-  for (const line of section.split("\n")) {
-    const m = /^\| ([a-z0-9][a-z0-9, -]*?) \|/.exec(line);
-    if (!m || m[1] === "fixture") continue;
-    for (const n of m[1]!.split(",")) listed.add(n.trim());
+test("docs/fixtures.md(영어)와 docs/fixtures.ko.md(한국어) 표의 fixture 목록이 실제 목록과 같다", () => {
+  for (const [file, heading] of [["fixtures.md", "## Current fixtures"], ["fixtures.ko.md", "## 현재 fixture"]] as const) {
+    const md = readFileSync(path.join(ROOT, "docs", file), "utf8");
+    const start = md.indexOf(heading);
+    assert.ok(start >= 0, `${file}: "${heading}" 절이 없다`);
+    const end = md.indexOf("\n## ", start + 1);
+    const section = md.slice(start, end < 0 ? undefined : end);
+    const listed = new Set<string>();
+    for (const line of section.split("\n")) {
+      const m = /^\| ([a-z0-9][a-z0-9, -]*?) \|/.exec(line);
+      if (!m || m[1] === "fixture") continue;
+      for (const n of m[1]!.split(",")) listed.add(n.trim());
+    }
+    const actual = new Set(ALL.map((e) => e.fixture));
+    assert.deepEqual([...listed].filter((n) => !actual.has(n)).sort(), [], `${file}: 문서에만 있는 fixture`);
+    assert.deepEqual([...actual].filter((n) => !listed.has(n)).sort(), [], `${file}: 문서에 빠진 fixture`);
   }
-  const actual = new Set(ALL.map((e) => e.fixture));
-  assert.deepEqual([...listed].filter((n) => !actual.has(n)).sort(), [], "문서에만 있는 fixture");
-  assert.deepEqual([...actual].filter((n) => !listed.has(n)).sort(), [], "문서에 빠진 fixture");
 });

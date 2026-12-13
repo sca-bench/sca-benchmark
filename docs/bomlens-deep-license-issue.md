@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: --deep-license(ScanCode) opt-in 이미지가 빌드·런타임 모두 실패
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 > 상태: 전달돼 sbom-tools 팀이 수정 완료. 빌드 의존성(build-essential·libicu-dev 등) 추가, 런타임은 시스템 libarchive13 + EXTRACTCODE_LIBARCHIVE_PATH 로 해결(제안한 extractcode-libarchive 는 해당 플랫폼에서 .so 없는 순수 파이썬 스텁이라 무효였음), 추가로 typecode 의 libmagic 도 libmagic1 + TYPECODE_LIBMAGIC_PATH 로 처리, 재발 방지 빌드 게이트 추가. 수정본 이미지로 재측정 결과 파일 라이선스 정상 검출(1.0) 확인. 아래는 원래 리포트다.

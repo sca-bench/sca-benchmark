@@ -1,7 +1,7 @@
 # BomLens 회신: Android 빌드·테스트 도구체인 과탐 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련 보고: `bomlens-android-scope-issue.md`
 반영 PR: sktelecom/sbom-tools#331
 

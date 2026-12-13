@@ -1,6 +1,6 @@
 # SCA Benchmark 결과 요약 (공개, 2026-11 회차)
 
-OpenChain Korea Work Group SCA Benchmark 공개 트랙(오픈소스 도구, 누구나 재현 가능)의 결과 요약이다. 점수는 `results/public` 의 JSON 에서 나오고, 리더보드는 `site/index.html` 이다. 표의 값은 카테고리 안 fixture 평균이다.
+sca-bench SCA Benchmark 공개 트랙(오픈소스 도구, 누구나 재현 가능)의 결과 요약이다. 점수는 `results/public` 의 JSON 에서 나오고, 리더보드는 `site/index.html`(영어, 한국어판은 `site/ko/index.html`)이고 https://sca-bench.github.io/leaderboard/ 에 게시한다. 표의 값은 카테고리 안 fixture 평균이다.
 
 ## 회차 정보
 

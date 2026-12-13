@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: Windows 어댑터 경유에서 gradle 빌드가 컴포넌트를 0개 낸다
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 관련: bomlens-windows-revalidation-handoff.md, bomlens-windows-reproducibility.md, bomlens-windows-ui-cdxgen-sibling-mount-issue.md
 

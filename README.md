@@ -1,72 +1,75 @@
-# SCA Benchmark (OpenChain Korea Work Group)
+# SCA Benchmark
 
-다양한 개발 환경에서 SCA(Software Composition Analysis) 도구가 얼마나 정확한지 정답 데이터(ground truth)로 측정하고 공개 리더보드로 게시하는 중립 벤치마크다. OpenChain Korea Work Group 주관.
+English | [한국어](README.ko.md)
 
-## 왜
+A neutral benchmark that measures how accurate SCA (Software Composition Analysis) tools are across various development environments, using ground truth data, and publishes the results on a public leaderboard. It is run by the independent organization [sca-bench](https://github.com/sca-bench). The leaderboard is at https://sca-bench.github.io/leaderboard/.
 
-중립 단체가 운영하는, 정답 데이터 기반의 넓은 범위(컴포넌트, 라이선스, 취약점, 대응, 펌웨어, AIBOM) 공개 SCA 리더보드는 아직 없다. 이 프로젝트가 그 자리를 채운다.
+## Why
 
-## 방법론 핵심
+There is no public SCA leaderboard yet that is run by a neutral body, based on ground truth data, and broad in scope (components, licenses, vulnerabilities, remediation, firmware, AIBOM). This project fills that gap.
 
-축마다 변수를 하나씩 고정한다. lockfile이 있으면 대부분 도구가 같은 컴포넌트 목록을 내 비교가 무의미하므로, 측정하려는 축에 따라 fixture를 다르게 만든다.
-- 컴포넌트 완전성과 과탐: lockfile 없는 소스, 벤더링, 바이너리, 펌웨어에서 측정(도구가 갈리는 입력).
-- 라이선스 정확성: 컴포넌트를 고정하고 라이선스로 비교.
-- 취약점 정확성과 대응: 취약 버전을 고정하고 DB 스냅샷을 고정해 비교.
+## Methodology essentials
 
-정답 데이터는 도구가 아니라 사람이 큐레이션한다. 취약점 정답이 완전하지 않은 fixture 는 recall 만 채점한다(precision 은 정답이 완전할 때만).
+Each axis fixes one variable at a time. When a lockfile is present, most tools produce the same component list and the comparison is meaningless, so fixtures are built differently depending on the axis being measured.
+- Component completeness and false positives: measured on sources without a lockfile, vendored code, binaries, and firmware (inputs where tools diverge).
+- License accuracy: fix the components and compare licenses.
+- Vulnerability accuracy and remediation: fix the vulnerable versions and the DB snapshot, then compare.
 
-## 구조
+Ground truth data is curated by people, not by tools. Fixtures whose vulnerability ground truth is not complete are scored on recall only (precision is scored only when the ground truth is complete).
+
+## Structure
 
 ```
-fixtures/   검증 대상 프로젝트(축별 전략으로 구성)
-expected/   정답 데이터 JSON(fixture별, 사람 큐레이션)
-adapters/   도구별 어댑터(공통 출력으로 정규화)
-core/       공통 스키마, 식별자 정규화·매칭, 채점 엔진
-runner/     실행 오케스트레이션 + 리더보드 생성(CLI)
-results/    실행 산출물(원시 출력 + 점수 JSON)
-site/       리더보드 정적 사이트(GitHub Pages)
-docs/       방법론, 거버넌스, 재현 절차
+fixtures/   Projects under test (built per axis strategy)
+expected/   Ground truth JSON (per fixture, human-curated)
+adapters/   Per-tool adapters (normalize to a common output)
+core/       Common schema, identifier normalization and matching, scoring engine
+runner/     Run orchestration + leaderboard generation (CLI)
+results/    Run outputs (raw output + score JSON)
+site/       Leaderboard static site (English by default, Korean under ko/)
+docs/       Methodology, governance, reproduction procedure
 ```
 
-## 실행
+## Running
 
 ```bash
 npm install
-sh scripts/install-tools.sh           # 측정 도구를 tools.lock 의 고정 버전으로 설치(전역 설치와 분리)
-npx tsx runner/cli.ts run [fixture]   # 도구 실행 + 채점 + 리더보드 생성
-npx tsx runner/cli.ts site            # results 에서 사이트만 재생성
+sh scripts/install-tools.sh           # Install measurement tools at the pinned versions in tools.lock (separate from global installs)
+npx tsx runner/cli.ts run [fixture]   # Run tools + score + generate leaderboard
+npx tsx runner/cli.ts site            # Regenerate only the site from results
+npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <name>  # Bundle for an external static site (English <dir>/, Korean <dir>/ko/)
 ```
 
-도구 버전은 `tools.lock` 이 단일 원천이다. 설치 경로(`~/.local/share/sca-benchmark/tools`, `SCAB_TOOLS_HOME` 으로 변경)가 있으면 러너가 그 `bin` 을 PATH 앞에 두므로, 전역에 다른 버전이 설치돼 있어도 고정 버전으로 측정한다. BomLens 는 `SCAB_BOMLENS_TAG`(예: `1.13.2`)로 이미지 태그를, `SCAB_BOMLENS_SCAN_SH` 로 같은 릴리스의 `scan-sbom.sh` 를 지정한다.
+`tools.lock` is the single source of tool versions. If the install path (`~/.local/share/sca-benchmark/tools`, changed with `SCAB_TOOLS_HOME`) exists, the runner puts its `bin` at the front of PATH, so measurements use the pinned versions even if other versions are installed globally. For BomLens, `SCAB_BOMLENS_TAG` (for example `1.13.2`) sets the image tag, and `SCAB_BOMLENS_SCAN_SH` sets the `scan-sbom.sh` from the same release.
 
-## 재현성
+## Reproducibility
 
-- 재현 가능(Reproducible): 누구나 같은 버전으로 다시 실행해 같은 결과를 얻는다(OSS 도구). 공개 리더보드는 이 등급만 싣는다.
-- 벤더 자체 보고(Self-reported): 벤더가 실행해 제출하고, 독립 재현이 안 되면 명시한다.
+- Reproducible: anyone can rerun the same version and get the same result (OSS tools). The public leaderboard includes only this grade.
+- Self-reported: the vendor runs the tool and submits the results, and it is stated when independent reproduction is not possible.
 
-## 공개 범위
+## Public scope
 
-오픈소스로 공개하며 리더보드도 누구나 접근할 수 있게 게시한다. 공개물에는 누구나 재현할 수 있는 오픈소스 도구의 결과만 싣는다. 라이선스나 계정이 필요한 도구는 벤더 자체 보고 경로로만 게시하고, 그런 도구의 어댑터와 설정은 비공개 오버레이(gitignore)로 분리한다.
+The project is published as open source, and the leaderboard is publicly accessible. Public materials include only results from open-source tools that anyone can reproduce. Tools that require a license or an account are published only through the self-reported path, and the adapters and settings for such tools are kept in a private overlay (gitignore).
 
-투명성: 점수를 만든 원시 출력(raw)을 `results/public/raw/` 로 공개하고 리더보드의 점수 상세에서 바로 연결한다. 실행 기록(`results/public/run-info.json` — 실행 일자, 취약점 DB 스냅샷, 고정 도구 버전 목록)도 함께 게시한다.
+Transparency: the raw outputs that produced the scores are published under `results/public/raw/` and linked directly from the score details on the leaderboard. The run record (`results/public/run-info.json`: run date, vulnerability DB snapshot, list of pinned tool versions) is published as well.
 
-## 운영자의 이해관계
+## Operator's interests
 
-현재 운영자는 측정 대상 도구 중 하나인 BomLens(SK텔레콤 공개 프로젝트)의 메인테이너다. 측정 결과가 운영자의 도구에 유리하게 기울지 않도록 다음을 지킨다.
+The current operator is the maintainer of BomLens (an open project of SK Telecom), one of the tools being measured. To keep results from favoring the operator's tool, the following rules apply.
 
-- 채점 축은 특정 도구의 기능 목록이 아니라 공개 표준(CISA, G7 AI SBOM 최소 요소 등)과 이 저장소의 로드맵에서 고른다. 운영자의 도구가 지는 축도 같은 회차에 넣는다.
-- 회차 측정은 각 도구의 공개 릴리스를 그대로 쓴다. 측정 결과를 보고 고친 개선분은 다음 회차에 반영하며, 회차 안에서 한 도구만 다시 재지 않는다.
-- 정답은 도구 출력이 아니라 실제 빌드, 설치 결과로 정하고 각 정답 파일에 도출 절차를 남긴다. 점수를 만든 원시 출력을 모두 공개한다.
-- 정답이나 채점에 대한 이의는 이슈 템플릿으로 누구나 제기할 수 있고, 근거가 재현되면 받아들인다(CONTRIBUTING.md).
+- Scoring axes are chosen from public standards (CISA, G7 AI SBOM minimum elements, and others) and this repository's roadmap, not from any tool's feature list. Axes on which the operator's tool loses are included in the same round.
+- Each round uses the public release of each tool as is. Improvements made after seeing the results are reflected in the next round, and no single tool is remeasured within a round.
+- Ground truth is determined from actual build and install results, not from tool output, and each ground truth file records how it was derived. All raw outputs that produced the scores are published.
+- Anyone can dispute ground truth or scoring through the issue templates, and disputes are accepted when the evidence is reproduced (CONTRIBUTING.md).
 
-## 기여 (도구 등재, fixture, 정답 이의)
+## Contributing (tool listing, fixtures, ground truth disputes)
 
-자기 도구를 리더보드에 올리려면 [CONTRIBUTING.md](CONTRIBUTING.md)를 보라 — CycloneDX 를 내는 도구는 코드 없이 `adapters/community-tools.json` 한 항목의 PR 로 등재되고, PR 을 열면 CI 가 도구를 실행해 점수를 미리 보여준다. 상용 도구는 자체 보고(grade 3) 경로(`docs/vendor-submission.md`)가 있다. fixture 제안과 정답 이의 제기는 이슈 템플릿(도구 등재 요청, fixture 제안, 정답 이의 제기)을 쓴다.
+To add your tool to the leaderboard, see [CONTRIBUTING.md](CONTRIBUTING.md). A tool that outputs CycloneDX is listed without code through a PR that adds one entry to `adapters/community-tools.json`, and when the PR is opened, CI runs the tool and shows a preview of the scores. Commercial tools have a self-reported (grade 3) path (`docs/vendor-submission.md`). Fixture proposals and ground truth disputes use the issue templates (tool listing request, fixture proposal, ground truth dispute).
 
-## 라이선스
+## License
 
-[Apache License 2.0](LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.
+[Apache License 2.0](LICENSE). Third-party software in `fixtures/` (the BusyBox executable, modules included in the Go executable, the Gradle Wrapper) is used only as benchmark input and remains under its original license. The list, license texts, and the corresponding BusyBox source are in [NOTICE](NOTICE) and `third_party/`.
 
-## 상태
+## Status
 
-v1 진행 중. 자동 재현 트랙(syft, grype 가동) + cdxgen 등 확장 중. 리더보드 사이트 확장과 공개 이전(`OpenChain-KWG/sca-benchmark`) 예정.
+v1 in operation. Ten open-source tools are measured per round, and the results are published at https://sca-bench.github.io/leaderboard/. The repository is https://github.com/sca-bench/sca-benchmark.

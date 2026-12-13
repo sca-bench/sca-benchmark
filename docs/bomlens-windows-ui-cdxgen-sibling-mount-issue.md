@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: Windows UI 경로에서 cdxgen 형제 컨테이너 마운트가 깨져 소스 스캔이 syft 로 폴백
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 관련: bomlens-windows-entrypoint-parity-handoff.md, bomlens-windows-entrypoint-parity-results.md, bomlens-windows-gradle-android-issue.md
 

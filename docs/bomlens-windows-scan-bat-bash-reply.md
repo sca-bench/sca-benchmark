@@ -1,7 +1,7 @@
 # BomLens 회신: scan-sbom.bat이 Git bash 대신 WSL bash를 잡던 문제 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련: bomlens-windows-scan-bat-bash-issue.md, bomlens-windows-revalidation-handoff.md
 
 > 상태: 수정 완료, main 반영(PR #346). 마운트 수정(PR #345)과 별개 결함이라는 진단이
@@ -60,7 +60,7 @@ WSL 런처 또는 WindowsApps 앱 별칭)를 잡았고, WSL bash가 `C:\...` 스
 
 ## 벤치마크 팀 재검증 노트 (2026-07-08)
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 
 수정본(sbom-tools main `e69e39a`, `v1.6.0-41`)으로 Windows PC 에서 재검증했다.
 

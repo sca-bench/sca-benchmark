@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "OpenChain Korea Work Group SCA benchmark — 다중 환경에서 SCA 도구의 정확도를 정답 데이터로 측정하고 공개 리더보드로 게시한다.",
+  "description": "Neutral SCA benchmark by sca-bench: measures the accuracy of SCA tools across development environments against human-curated ground truth and publishes a public leaderboard.",
   "engines": { "node": ">=20" },
   "bin": { "scab": "./runner/cli.ts" },
   "scripts": {

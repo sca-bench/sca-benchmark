@@ -74,4 +74,4 @@ The same `-v <winpath>:<container>` pattern also exists for the firmware/aibom s
 
 ## Reference
 
-Full analysis, the entrypoint-parity comparison (web UI ≡ Windows UI; CLI cdxgen vs UI syft), and raw data are in the OpenChain Korea Work Group SCA benchmark repository: `docs/bomlens-windows-ui-cdxgen-sibling-mount-issue.md` and `docs/bomlens-windows-entrypoint-parity-results.md`.
+Full analysis, the entrypoint-parity comparison (web UI ≡ Windows UI; CLI cdxgen vs UI syft), and raw data are in the sca-bench SCA benchmark repository: `docs/bomlens-windows-ui-cdxgen-sibling-mount-issue.md` and `docs/bomlens-windows-entrypoint-parity-results.md`.

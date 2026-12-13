@@ -1,7 +1,7 @@
 # BomLens 회신: product flavor 프로젝트에서 release scope 필터가 꺼지던 문제 수정
 
 작성: BomLens(sbom-tools) 개발팀
-대상: OpenChain Korea Work Group SCA 벤치마크 팀
+대상: sca-bench SCA 벤치마크 팀
 관련 보고: `bomlens-android-flavor-issue.md`
 반영 PR: sktelecom/sbom-tools#337
 

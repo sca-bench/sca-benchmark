@@ -508,11 +508,20 @@ if (cmd === "run") {
   await refreshQuality();
   await buildSite(usePrivate);
 } else if (cmd === "site" && rest.includes("--deploy")) {
-  // 공개 리더보드를 외부 정적 사이트용 묶음으로 만든다. 인자: --deploy <출력 디렉터리> [--home <url>] [--home-label <이름>]
+  // 공개 리더보드를 외부 정적 사이트용 묶음으로 만든다. 영어판은 <dir>/, 한국어판은 <dir>/ko/ 에 둔다.
+  // 인자: --deploy <출력 디렉터리> [--home <url>] [--home-label <이름>] [--home-ko <url>] [--home-label-ko <이름>]
+  // 한국어판 홈 링크는 --home-ko 가 없으면 --home 을, 이름은 --home-label-ko 가 없으면 --home-label(둘 다 없으면 "홈")을 쓴다.
   const arg = (flag: string): string | undefined => { const i = rest.indexOf(flag); return i >= 0 ? rest[i + 1] : undefined; };
   const out = arg("--deploy");
-  if (!out) { logger.error("usage: scab site --deploy <dir> [--home <url>] [--home-label <이름>]"); process.exit(1); }
-  await deploySite(path.resolve(out), { home: arg("--home") ?? "/", homeLabel: arg("--home-label") ?? "홈" });
+  if (!out) { logger.error("usage: scab site --deploy <dir> [--home <url>] [--home-label <name>] [--home-ko <url>] [--home-label-ko <name>]"); process.exit(1); }
+  const home = arg("--home") ?? "/";
+  const homeLabel = arg("--home-label");
+  await deploySite(path.resolve(out), {
+    home,
+    homeLabel: homeLabel ?? "Home",
+    homeKo: arg("--home-ko") ?? home,
+    homeLabelKo: arg("--home-label-ko") ?? homeLabel ?? "홈",
+  });
 } else if (cmd === "site") {
   await buildSite(usePrivate);
 } else if (cmd === "truth-check") {

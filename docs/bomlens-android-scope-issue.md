@@ -1,6 +1,6 @@
 # BomLens 이슈 보고: Android 프로젝트에서 빌드·테스트 도구체인이 앱 컴포넌트로 과탐됨
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 > 상태: 해결, 리더보드 반영 완료. BomLens 팀이 PR sktelecom/sbom-tools#331 로 수정했고(`bomlens-android-scope-reply.md` 회신), 벤치마크 팀이 재현 검증했다. 배포 런타임 classpath 로 후처리 필터링하는 방식이며, android-app fixture 에서 precision 0.254 → 0.646(recall 1.0 유지, 빌드·테스트 도구체인 77개 전부 제거)을 실측으로 확인했다. PR 이 main 에 머지된 뒤(커밋 10d31d4) 릴리스된 소스로 재검증해 같은 값을 얻고 공개 리더보드에 반영했다(BomLens 버전 v1.6.0-2-g10d31d4). 남은 과탐 17개는 R8 축소 잔여분 14개(소스 기반 도구 공통 한계)와 cdxgen 버전 차이 3개(coroutines-bom, KMP 부모 모듈명)로, 도구체인은 남지 않는다.
@@ -67,7 +67,7 @@ BomLens 의 build-prep 단계가 Android/Gradle 에서 다음을 실행한다.
 
 ## 재현용 fixture
 
-sca-benchmark 저장소(github.com/haksungjang/sca-benchmark)의 fixture 로 재현할 수 있다.
+sca-benchmark 저장소(github.com/sca-bench/sca-benchmark)의 fixture 로 재현할 수 있다.
 
 - `fixtures/android-app/` — Android 앱 소스, AGP 8.5.2, lockfile 없음. 직접 의존 appcompat(AAR), okhttp, gson. 정답은 R8 축소한 release APK 에 실제 남는 31개(`expected/android-app.json`, componentsComplete=true).
 - `fixtures/gradle-nolock/`, `fixtures/gradle-lock/` — 순수 Gradle 대조군(과탐 없음).

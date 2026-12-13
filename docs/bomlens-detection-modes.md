@@ -1,6 +1,6 @@
 # BomLens 전이 의존성 검출 모드 제안
 
-작성: OpenChain Korea Work Group SCA 벤치마크 팀
+작성: sca-bench SCA 벤치마크 팀
 대상: BomLens(sbom-tools) 개발팀
 
 ## 요약

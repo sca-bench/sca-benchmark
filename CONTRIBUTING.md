@@ -1,14 +1,16 @@
-# 도구 추가 기여 가이드
+# Contributing a Tool
 
-sca-benchmark 리더보드에 SCA 도구를 추가하는 방법이다.
+English | [한국어](CONTRIBUTING.ko.md)
 
-## 모델: 기여로 통합, 비공개 검증 fixture 로 확인
+This guide explains how to add an SCA tool to the sca-benchmark leaderboard.
 
-AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderboard)과 비공개 문제 검증형(SWE-bench)을 결합한다. SCA 도구는 결정적이고 실행 코드라, 모델 파일 제출이 아니라 어댑터 기여로 통합한다.
+## Model: integrate through contributions, verify with private validation fixtures
 
-## OSS 도구 (grade 1, 공개 리더보드)
+This combines the central automated evaluation used by AI model leaderboards (Hugging Face Open LLM Leaderboard) with validation on private problems (SWE-bench). Because SCA tools are deterministic executable code, they are integrated through adapter contributions rather than by submitting model files.
 
-도구가 CycloneDX(JSON)를 낸다면 코드 없이 등재된다. `adapters/community-tools.json` 에 한 항목을 추가해 PR 을 보내면 된다(직접 PR 이 어려우면 이슈 템플릿 "도구 등재 요청"에 같은 내용을 적어도 된다).
+## OSS tools (grade 1, public leaderboard)
+
+If the tool outputs CycloneDX (JSON), it can be listed without code. Add one entry to `adapters/community-tools.json` and send a PR (if a direct PR is difficult, you can also write the same content in the "Tool listing request" issue template).
 
 ```json
 {
@@ -21,50 +23,50 @@ AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderbo
 }
 ```
 
-| 필드 | 뜻 |
+| Field | Meaning |
 |---|---|
-| `tool` | 도구 이름(소문자, `[a-z0-9._-]`) — 리더보드 표기와 raw 파일명에 쓴다 |
-| `kinds` | 지원 입력 종류: `source`, `image`, `binary`, `firmware`, `sbom` |
-| `produces` | 채점 축(생략 시 `component`, `license`). 생성 도구는 취약점 축에서 채점되지 않는다 |
-| `install` | 도구 설치 명령 — PR 미리보기 CI 가 ubuntu 러너에 설치할 때만 쓴다 |
-| `cmd` | 실행 명령. 첫 토큰이 실행 파일, `{src}` 는 스캔 대상 경로, `{out}` 은 출력 파일 경로 |
-| `cmdByKind` | (선택) 입력 종류별 명령. 없으면 `cmd` 를 쓴다 |
-| `output` | `stdout`(기본) 또는 `file`(`{out}` 경로에 CycloneDX 를 쓰는 도구) |
+| `tool` | Tool name (lowercase, `[a-z0-9._-]`). Used for the leaderboard label and raw file names |
+| `kinds` | Supported input kinds: `source`, `image`, `binary`, `firmware`, `sbom` |
+| `produces` | Scoring axes (default `component`, `license` if omitted). Generator tools are not scored on the vulnerability axis |
+| `install` | Tool install command. Used only when the PR preview CI installs the tool on the ubuntu runner |
+| `cmd` | Run command. The first token is the executable, `{src}` is the scan target path, and `{out}` is the output file path |
+| `cmdByKind` | (Optional) Commands per input kind. If absent, `cmd` is used |
+| `output` | `stdout` (default) or `file` (for tools that write CycloneDX to the `{out}` path) |
 
-흐름: ① manifest 항목 PR → ② CI 가 도구를 설치해 전체 fixture 에 실행하고 점수를 PR 체크의 잡 요약에 표로 보여준다(참고치 — 취약점 축은 동결 DB 미적용) → ③ 머지 후 운영자가 공식 전체 실행으로 리더보드에 반영한다. CLI 로 누구나 같은 버전으로 재현되면 grade 1(재현 가능)이다.
+Flow: 1. PR with the manifest entry. 2. CI installs the tool, runs it on all fixtures, and shows the scores as a table in the job summary of the PR check (for reference only: the frozen DB is not applied to the vulnerability axis). 3. After merge, the operator reflects it in the leaderboard through an official full run. If anyone can reproduce the result with the same version through the CLI, the tool is grade 1 (reproducible).
 
-CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 전용 어댑터를 쓴다: `adapters/<tool>.ts` 에 `Adapter` 를 구현하고(`run` 이 `ToolOutput` 반환, `.claude/skills/add-adapter` 스킬 참조) `runner/registry.ts` 에 등록해 PR 을 보낸다.
+Only tools that do not output CycloneDX or that need special build preparation use a dedicated adapter: implement an `Adapter` in `adapters/<tool>.ts` (`run` returns a `ToolOutput`; see the `.claude/skills/add-adapter` skill), register it in `runner/registry.ts`, and send a PR.
 
-### 비공개 검증 fixture (과적합 방지)
+### Private validation fixtures (preventing overfitting)
 
-공개 fixture 와 같은 유형의 비공개 fixture(`fixtures/holdout/`, 정답은 `expected/holdout/` — 둘 다 gitignore)를 운영자가 별도로 유지한다. `npx tsx runner/cli.ts run --holdout` 으로 같은 도구들을 실행해 같은 축을 채점하고, 결과는 `results/private/holdout-scores.json` 에만 남는다(공개 리더보드에 올리지 않음). 비공개 리더보드가 도구별로 공개 fixture 평균과 비공개 검증 평균을 나란히 보여, 공개 평균이 비공개 검증보다 뚜렷이 높으면(0.2 이상) 과적합 신호로 표시한다. 비공개 검증 fixture 의 입력과 정답, 개별 점수는 공개하지 않는다 — 공개하면 과적합 방지 효과가 사라진다.
+The operator separately maintains private fixtures of the same types as the public fixtures (`fixtures/holdout/`, with ground truth in `expected/holdout/`, both gitignored). `npx tsx runner/cli.ts run --holdout` runs the same tools and scores the same axes, and the results are kept only in `results/private/holdout-scores.json` (not published on the public leaderboard). The private leaderboard shows, per tool, the public fixture average next to the private validation average, and marks a possible overfitting signal when the public average is clearly higher than the private validation average (by 0.2 or more). The inputs, ground truth, and individual scores of the private validation fixtures are not published, because publishing them would remove their effect against overfitting.
 
-## 상용 도구
+## Commercial tools
 
-라이선스상 결과를 공개·재현하기 어렵다. 두 경로가 있다.
+Their licenses make it difficult to publish and reproduce results. There are two paths.
 
-1. **벤더 자체 보고(grade 3, self-reported)**: 표준 fixture 의 원시 출력을 정해진 형식으로 제출하면, 운영진이 벤치마크 채점 코드로 재채점해 "독립 재현 안 됨" 표기와 함께 게시한다. 제출물과 검증, 게시 규칙은 `docs/vendor-submission.md` 에 있다. 이슈 템플릿 "도구 등재 요청"으로 시작한다.
-2. **라이선스 보유자 비공개 실행**: `adapters/private` 오버레이로 자기 환경에서 실행할 수 있다. 그 결과는 공개 리더보드에 올리지 않는다.
+1. **Vendor self-reported (grade 3, self-reported)**: when the vendor submits the raw output for the standard fixtures in the defined format, the operators rescore it with the benchmark scoring code and publish it labeled "not independently reproduced". The submission, verification, and publication rules are in `docs/vendor-submission.md`. Start with the "Tool listing request" issue template.
+2. **Private runs by license holders**: license holders can run the tool in their own environment using the `adapters/private` overlay. Those results are not published on the public leaderboard.
 
-## 정답 이의 제기
+## Disputing ground truth
 
-정답 데이터(expected)가 틀렸다고 판단되면 이슈 템플릿 "정답 이의 제기"로 근거와 함께 제기한다.
+If you believe the ground truth data (expected) is wrong, raise it with evidence using the "Ground truth dispute" issue template.
 
-- 판정 기준: 정답 기준은 실제 빌드 결과(배포물 구성)이고 취약점은 dbSnapshot 날짜 시점 기준이다. 판정은 재현 가능한 근거(빌드 재현 로그, 배포판 보안 트래커, NVD/OSV, 파일 헤더 원문)로만 한다. 각 expected 의 notes 에 기록된 정답 도출 절차가 검증의 출발점이다.
-- 판정 주체: 벤치마크 운영진(OpenChain Korea Work Group 이전 후에는 KWG 벤치마크 담당, 이전 전에는 저장소 메인테이너). 벤더도 같은 경로와 기준으로 제기한다.
-- 인정 시: expected 수정과 재채점(`score`), 변경 근거를 notes 와 PR 에 기록. 기각 시: 근거와 함께 이슈에 답한다.
+- Criteria: the ground truth is the actual build result (the contents of the shipped artifact), and vulnerabilities are as of the dbSnapshot date. Decisions are based only on reproducible evidence (build reproduction logs, distribution security trackers, NVD/OSV, original file header text). The ground truth derivation procedure recorded in the notes of each expected file is the starting point for verification.
+- Decision makers: the benchmark operators (repository maintainers of the sca-bench organization). Vendors raise disputes through the same path and under the same criteria.
+- If accepted: the expected file is corrected and rescored (`score`), and the reason for the change is recorded in the notes and the PR. If rejected: the issue is answered with the reasons.
 
-## 중립성 원칙
+## Neutrality principles
 
-- 유료 순위 없음.
-- 정답은 사람이 큐레이션한다(도구가 아니라).
-- 벤더 제출은 self-reported 로 명시한다.
-- 원시 출력을 공개한다(투명성): 리더보드의 점수 상세마다 그 점수를 만든 raw(`results/public/raw/`)로 연결되고, 실행 기록(`results/public/run-info.json` — 실행 일자, 취약점 DB 스냅샷)을 함께 게시한다. PR 미리보기 CI 의 실행 로그도 공개다.
+- No paid rankings.
+- Ground truth is curated by people (not by tools).
+- Vendor submissions are labeled self-reported.
+- Raw outputs are published (transparency): each score detail on the leaderboard links to the raw output (`results/public/raw/`) that produced the score, and the run record (`results/public/run-info.json`: run date, vulnerability DB snapshot) is published with it. The run logs of the PR preview CI are also public.
 
-## 새 fixture 기여
+## Contributing new fixtures
 
-도구 어댑터와 별개로 fixture 기여도 환영한다. `fixtures/<name>/` 에 프로젝트를 두고 `expected/<name>.json` 에 정답을 작성한다(어떤 축을 겨냥하는지에 따라 lockfile 노출 여부를 정한다). `.claude/skills/add-fixture` 스킬 참조.
+Apart from tool adapters, fixture contributions are welcome. Put the project in `fixtures/<name>/` and write the ground truth in `expected/<name>.json` (decide whether to expose a lockfile based on the axis the fixture targets). See the `.claude/skills/add-fixture` skill.
 
-## 채점 코드·정답 변경 시 점수 재생성
+## Regenerating scores when scoring code or ground truth changes
 
-채점 로직(`core/`)이나 정답(`expected/`)을 바꾸는 PR 은 같은 PR 에서 `npm run score` 로 `results/public/{scores,outputs}.json` 을 재생성해 함께 커밋한다. CI 의 골든 재채점 테스트가 "보존된 raw 재채점 == 커밋된 점수"를 검사하므로, 재생성을 빠뜨리면 테스트가 실패한다.
+A PR that changes scoring logic (`core/`) or ground truth (`expected/`) must regenerate `results/public/{scores,outputs}.json` with `npm run score` in the same PR and commit them together. The golden rescoring test in CI checks that "rescoring of preserved raw output == committed scores", so the test fails if the regeneration is missed.

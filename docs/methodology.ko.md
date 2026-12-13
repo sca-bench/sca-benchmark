@@ -1,0 +1,216 @@
+# 채점 방법론 보충: 취약점·대응의 출처와 도구 의존 관계
+
+[English](methodology.md) | 한국어
+
+리더보드의 취약점, 대응 점수를 해석할 때 알아야 할 출처와 도구 간 의존 관계를 기록한다. 전체 방법론(측정 축, 재현성 등급, 정답 큐레이션)은 저장소 안내(README.ko.md)를 따른다.
+
+## 컴포넌트 정답 기준: 실제 빌드 결과(배포물 구성)
+
+정답은 빌드 타깃의 실제 빌드 결과다 — 실제 링크·설치되는 컴포넌트. SBOM 의 목적(배포물에 실제 무엇이 있나 → 취약점 대응)에서 도출한다. 소스코드+빌드 스캔이 이를 가장 정확히 아는 수단이고, 이미지·바이너리 역분석은 보조다. 그래서:
+
+- 빌드를 해석하는 도구(bomlens, cdxgen build, dependency-check)는 실제 링크만 내 정확하다.
+- 매니페스트만 읽어 선언 초집합을 내는 도구(syft·trivy·osv)는 실제 빌드에 없는 것(예: go-mod 의 windows 전용 mousetrap)까지 담아 과포함 → precision 이 낮아진다. 목적 기준의 정당한 평가이지 도구가 틀린 게 아니다(소스를 정확히 반영한 것).
+- 플랫폼 조건부 미링크는 컴포넌트 인벤토리에서 뺀다(빌드 결과 정답이라 자연히 빠짐). "링크됐으나 호출 안 됨"(도달성)은 컴포넌트가 아니라 취약점 축에서 다룬다.
+
+근거는 fixtures.ko.md(목적)와 README.ko.md(방법론 핵심). 이미지/바이너리 fixture 는 소스가 없을 때의 차선(역분석 능력) 측정이다.
+
+스캔 대상 자신은 채점하지 않는다(맞힌 것도 과탐도 아니다). 소스 fixture 의 메인 모듈은 정답의 `rootPurls` 로, 이미지 fixture 의 이미지 자신은 입력(`input.ref`)에 고정한 sha256 해시와 같은 해시를 가진 `pkg:oci` 컴포넌트로 가려 뺀다. 스캔 대상을 SBOM 의 `metadata.component` 에 두든 컴포넌트 목록에 넣든 표기 방식의 차이일 뿐, 그 안에 든 구성요소가 아니기 때문이다(2026-12 회차에 도입).
+
+## 라이선스 일치율과 scope 표시
+
+라이선스 일치율은 도구가 찾은 컴포넌트에 한해 센다. 정답 컴포넌트를 찾지 못한 것은 컴포넌트 축에서 이미 감점되므로, 라이선스 축에서 다시 오답으로 세면 같은 미탐을 두 번 벌하게 된다(축마다 변수 하나만 잰다는 원칙). 찾은 컴포넌트가 하나도 없는 칸은 판정할 대상이 없어 평균에서 빠진다. 파일 단위 라이선스 fixture 는 예외다. 컴포넌트 축이 없고 라이선스를 찾는 것 자체가 측정 대상이므로, 찾지 못한 라이선스도 오답으로 센다. 적게 찾고 높은 일치율을 받는 경우가 가려지지 않도록 fixture 표에는 대조한 개수와 정답 개수를 함께 적는다.
+
+대조한 컴포넌트의 오답은 두 가지로 나뉜다. 도구가 라이선스를 냈지만 정답과 다른 경우(오답)와 라이선스를 아예 내지 않은 경우(누락)다. 점수에서는 둘 다 오답으로 센다. SBOM 을 받아 라이선스 의무를 판단하는 사람에게는 비어 있는 칸도 틀린 칸과 같이 다시 확인해야 할 대상이기 때문이다. 다만 원인과 대응이 다르므로(누락은 도구가 라이선스 수집을 하지 않는 경우가 많고, 오답은 판정 규칙 문제다) fixture 상세 표의 라이선스 칸에 누락 수를 따로 보인다(채점 지표 `licenseMissing`, 2026-12 회차부터).
+
+CycloneDX 의 `scope: excluded` 는 도구가 그 컴포넌트를 배포물에 들어가지 않는다(테스트, 빌드 전용)고 명시한 것이다. 정답 기준이 배포물 구성이므로 모든 도구에서 이 항목을 채점에서 뺀다. `scope: optional` 은 도구마다 쓰는 뜻이 달라(cdxgen 은 Android 런타임 의존성에도 붙인다) 그대로 센다. BomLens 는 내부 cdxgen 의 scope 표시(required, optional, excluded)를 써서 결과를 후처리하므로, 같은 엔진을 쓰는 cdxgen 과의 차이 중 일부는 이 후처리에서 나온다.
+
+다만 CycloneDX 명세에서 `optional` 은 런타임에 필요 없는 구성요소라는 뜻이라, 실제로 배포물에 들어가는 구성요소에 이 표시가 붙으면 `optional` 을 거르는 소비자(라이선스 고지, 취약점 게이트)가 실제 의존성을 놓친다. 그래서 검출은 인정하되, 정답에서 찾은 구성요소(TP) 중 도구가 `optional` 로 표시한 수를 컴포넌트 축의 `scopeMislabeled` 로 따로 센다(해당 건이 있을 때만 점수에 붙고, 없으면 0 으로 읽는다). 정답 밖 구성요소의 `optional` 은 세지 않는다. 실제 구성요소를 `excluded` 로 표시한 경우는 채점에서 빠져 이미 미탐으로 드러나므로 이 지표에 넣지 않는다. 2026-11 회차에는 cdxgen 만 해당 건이 있다(go-mod, go-vuln-subpackage 의 Go `// indirect` 모듈, android-app). 2026-10 회차에는 BomLens 도 android-app, android-flavor 에서 해당 건이 있었다.
+
+## 정답의 검증 절차
+
+정답은 도구 출력이 아니라 빌드와 설치 결과로 만든다. 2026-12 회차부터 모든 공개 fixture 의 정답이 다음 기록을 갖춘다(`tests/fixture-quality.test.ts` 가 검사한다).
+
+- `purpose`: 이 fixture 가 어떤 도구 차이를 드러내려는지.
+- `lockfile`: lockfile 이 있는지(present), 일부러 뺐는지(absent), 해당 없는지(n/a). absent 인 fixture 에 lockfile 이나 설치 산출물이 섞이면 테스트가 실패한다.
+- `derivation`: 정답을 도출한 방법, 고정 환경(컨테이너 이미지의 sha256 해시와 도구 버전), 다시 실행할 스크립트(`truth/<fixture>/derive.sh`), 날짜.
+- `review`: 누가 어떤 방법으로 검토했는지.
+
+재도출 스크립트는 fixture 를 임시 사본으로 복사해 고정 이미지 안에서 실제로 빌드하거나 설치하고, 배포물에 들어간 컴포넌트 목록을 낸다. `truth-check` 명령이 그 결과를 정답과 대조한다(정답 버전이 비어 있는 전이 컴포넌트는 이름만 비교한다). 회차마다 다시 돌려 정답이 낡지 않았는지 확인할 수 있다.
+
+2026-12 회차에는 사람 대신 정답 작성과 분리된 에이전트가 검토를 맡았다(`review.method` 가 `independent-agent`). 기존 38종은 정답 파일을 보지 않은 에이전트가 fixture 만 보고 재도출 스크립트를 작성했고, 38종 모두 정답과 일치했다. 새 fixture 는 작성 에이전트가 정답을 만들고, 그 정답을 보지 않는 다른 에이전트가 컴포넌트와 취약점을 처음부터 도출해 대조한다. 둘이 다르면 반박 전용 검토 에이전트가 근거를 따져 판정하고, 판정 근거를 정답의 notes 에 남긴다. 사람이 다시 확인하면 `review` 를 고쳐 적는다.
+
+사내망처럼 TLS 를 가로채는 프록시가 있는 환경에서는 `truth/lib/ca.sh` 가 호스트가 신뢰하는 CA 묶음을 컨테이너에 넘긴다. 연결 신뢰만 바꾸고 해석 결과에는 영향이 없다.
+
+## 왜 출처를 따로 적는가
+
+취약점 매칭과 대응(고칠 버전)은 도구가 자체 엔진으로 하기도 하고, 다른 도구를 백엔드로 불러 쓰기도 한다. 출처가 같은 두 도구의 점수가 같다면 그것은 "독립적으로 같은 결론에 도달"한 것이 아니라 "같은 엔진을 두 번 센 것"에 가깝다. 리더보드를 볼 때 이 차이를 알아야 한다.
+
+## 도구별 출처
+
+| 도구 | 컴포넌트·라이선스 | 취약점 | 대응(고칠 버전) |
+|---|---|---|---|
+| syft | 자체(파싱) | (안 함) | (안 함) |
+| cdxgen | 자체(maven 등 빌드) | (안 함) | (안 함) |
+| trivy | 자체 | 자체(Trivy DB) | 어댑터가 CycloneDX 출력을 써서 현재 미수집(아래 참조) |
+| bomlens | 자체(cdxgen + build-prep) | **Trivy** | **Trivy(FixedVersion)** |
+| osv-scanner | 자체(OSV-SCALIBR) | OSV.dev | OSV.dev |
+| osv-scalibr | 자체(추출 엔진) | (안 함) | (안 함) |
+| grype | **내장 syft**(취약 패키지만) | 자체 취약점 DB | 자체 |
+| dependency-check | 자체(제한적) | NVD/CPE | NVD/CPE |
+
+
+osv-scanner 와 osv-scalibr 는 컴포넌트 추출 엔진이 같다(osv-scanner v2 가 OSV-SCALIBR 를 백엔드로 쓴다). osv-scalibr 를 직접 쓰면 바이너리(Go buildinfo 등), 설치본, 컨테이너 이미지까지 추출 범위가 넓지만, 겹치는 소스 매니페스트 fixture 에서 둘의 컴포넌트 점수가 비슷하면 독립 검증이 아니라 같은 엔진을 두 번 센 것에 가깝다. osv-scalibr 는 취약점 매칭을 하지 않아 컴포넌트 축만 채점한다.
+
+## bomlens 와 trivy 는 취약점 출처가 같다
+
+bomlens 는 `scan-sbom.sh --security` 로 보안 리포트를 만드는데, 이는 생성한 SBOM 에 Trivy 를 돌린 결과다. 어댑터의 `parseSecurity` 가 그 Trivy native json(`Results[].Vulnerabilities[]`)에서 취약점(`VulnerabilityID`)과 고칠 버전(`FixedVersion`)을 뽑는다.
+
+따라서 bomlens 의 취약점, 대응은 Trivy 와 같은 엔진, 같은 DB 에서 온다. 취약점 축에서 bomlens 와 trivy 가 수렴하는 것은 독립 동의가 아니다. 두 도구를 취약점에서 별개로 취급하지 않는다(컴포넌트, 라이선스는 별개다).
+
+## trivy 의 대응율이 0 으로 나오는 이유
+
+trivy 어댑터는 trivy 를 `--format cyclonedx` 로 출력받고 `parseCycloneDX` 로 정규화한다. 그런데 `parseCycloneDX` 는 취약점의 `affects`(영향 purl)만 읽고 고칠 버전을 파싱하지 않는다. 그래서 trivy 는 취약점 자체는 잡지만(recall 정상) 대응율이 0 으로 나온다.
+
+같은 Trivy 엔진을 쓰는 bomlens 가 대응율 100% 인 것과 갈리는 이유가 이것이다. bomlens 는 Trivy native json 의 `FixedVersion` 을 받지만, trivy 어댑터는 CycloneDX 출력이라 그 정보가 우리 파서에서 누락된다. 엔진 차이가 아니라 출력 형식과 파서의 문제다.
+
+개선 여지: trivy 어댑터를 native json(`--format json`)으로 바꾸거나, `parseCycloneDX` 가 CycloneDX 취약점의 `affects[].versions`(status: fixed)에서 고칠 버전을 읽게 하면 trivy 대응율을 살릴 수 있다.
+
+## grype 의 컴포넌트는 내장 syft 가 추출한다
+
+grype 는 취약점 매처지만 매칭하려면 패키지를 알아야 하므로, 내장된 syft 엔진으로 디렉토리를 카탈로깅한다. raw 의 `matches[].artifact` 가 그 패키지다. 따라서 grype 의 컴포넌트 출처는 syft 와 같다 — 독립적이지 않다.
+
+단 grype 출력(matches)은 취약점이 있는 패키지만 담는다. 그래서 grype 의 컴포넌트는 전체 인벤토리가 아니라 취약 패키지에 한정되고, 컴포넌트 재현율이 낮게 나온다(예: 컴포넌트 3개 중 취약한 1개). grype 가 컴포넌트 생성 도구가 아니라 매처라서다. 컴포넌트 완전성은 syft 등 생성기로 평가하고, grype 의 컴포넌트 점수는 "취약 패키지 한정"으로 해석한다.
+
+## vulnComplete fixture(취약점 precision)의 큐레이션과 한계
+
+vuln-pinned 는 취약 버전을 고정하고 그 버전의 적용 CVE 를 전수로 담아 취약점 precision(과탐)을 잰다. 운영하며 드러난 점이 셋이다.
+
+- **도구 교차로 누락을 보강한다**: 초기 큐레이션이 3개 CVE 였으나, 도구들(trivy·osv·grype)이 일관 보고한 lodash unset/omit/template 계열을 OSV 로 확인해 정답을 6개로 보강했다(CVE-2025-13465, CVE-2026-2950, CVE-2026-4800). 사람이 "그 버전의 모든 CVE" 를 처음부터 빠짐없이 담기는 어렵다. 도구 출력을 정답으로 삼지는 않되, 누락 후보를 찾는 단서로 교차 활용한다.
+- **DB 스냅샷을 고정해야 precision 이 안정된다**: 도구의 취약점 DB 는 현재 시점이라, 정답 큐레이션 이후 추가된 CVE 를 보고하면 precision 이 가짜로 떨어진다. 이를 막으려면 네 도구의 DB 를 같은 시점에 함께 동결해야 한다. 아래 "취약점 DB 스냅샷" 절의 `vuln-db refresh` 로 동결하면 vulnComplete precision 이 안정된다.
+- **비 CVE 식별자는 별칭으로 인정한다**: 도구에 따라 CVE 가 아닌 식별자(GHSA, NSWG-ECO-516 같은 자체 식별자 등)로 취약점을 보고한다. 같은 취약점을 찾았는데 식별자 체계가 다르다는 이유로 미탐과 과탐의 이중 벌점을 주는 것은 목적(취약점 대응) 기준과 어긋나므로, 정답의 각 CVE 에 사람이 큐레이션한 별칭(aliases)을 두고 별칭 일치를 TP 로 인정한다(예: npm-vuln-pinned 의 CVE 6건에 GHSA 별칭을 OSV 교차로 큐레이션 — GHSA 로만 보고하는 도구도 정당하게 recall 을 얻는다). 별칭이 확인되지 않는 식별자는 여전히 FP 다. 도구가 자체적으로 CVE 별칭을 주는 경우(grype 의 relatedVulnerabilities, osv-scanner 의 aliases)는 어댑터가 그것을 우선 사용한다.
+
+## 취약점 DB 스냅샷
+
+취약점 도구는 각자 취약점 DB 를 들고 있고, 그 DB 는 기본적으로 실행 시점의 최신이다. 같은 fixture 라도 어제와 오늘의 결과가 다를 수 있고, 정답을 큐레이션한 뒤 새 CVE 가 DB 에 추가되면 vulnComplete fixture(예: npm-vuln-pinned)의 precision 이 가짜로 떨어진다.
+
+이를 막으려면 도구들이 같은 시점의 DB 를 써야 한다. 다만 취약점 DB 는 시점별 아카이브를 일반적으로 제공하지 않아 "과거 임의 날짜로 재구성"은 불가능하다. 그래서 설계는 "같은 날 네 도구의 DB 를 함께 동결"이다. `dbSnapshot` 의 의미도 이에 맞춰 "정답 큐레이션 시점"이 아니라 "네 도구 DB 를 함께 동결한 날짜"로 읽는다.
+
+### 동결 방식
+
+환경변수 두 개로 제어한다.
+
+- `SCAB_VULN_DB_DIR`: 동결한 DB 캐시들의 루트. 도구별 하위 디렉토리(`$DIR/grype`, `$DIR/trivy`, `$DIR/osv`, `$DIR/dc`)를 쓴다. 미설정이면 모든 도구가 현행대로 온라인 최신 DB 로 동작한다(후방호환).
+- `SCAB_VULN_DB_DATE`: 동결 날짜(YYYY-MM-DD). 결과 표시와 `dbSnapshot` 대조용이다.
+
+`SCAB_VULN_DB_DIR` 이 설정되면 각 어댑터가 자동 업데이트를 끄고 동결 캐시를 쓴다. grype 는 `GRYPE_DB_AUTO_UPDATE=false` 와 `GRYPE_DB_CACHE_DIR`, trivy 는 `--skip-db-update`/`--skip-java-db-update` 와 `TRIVY_CACHE_DIR`, osv-scanner 는 `--offline-vulnerabilities` 와 `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY`(전이 의존성 해석의 네트워크는 그대로 허용), dependency-check 는 기존 `--noupdate` 에 더해 데이터 경로를 `$DIR/dc` 로 통일한다.
+
+### 사용법
+
+먼저 네 도구의 DB 를 한 번에 받아 동결한다. 대용량 다운로드라 동결할 때만 실행한다.
+
+```bash
+export SCAB_VULN_DB_DIR=/path/to/vuln-db
+export SCAB_VULN_DB_DATE=2026-06-29
+npx tsx runner/cli.ts vuln-db refresh           # 또는 vuln-db refresh /path/to/vuln-db
+```
+
+`refresh` 는 네 도구 캐시를 도구별 디렉토리에 적재하고, `$SCAB_VULN_DB_DIR/snapshot.json` 에 동결 날짜와 각 도구의 적재 결과(가능하면 DB 빌드 시각 메타: grype `db status`, trivy `metadata.json` 등)를 남긴다. 한 도구 적재가 실패해도 나머지는 계속 적재하고, 실패는 개별로 기록한다.
+
+이후 같은 `SCAB_VULN_DB_DIR` 을 설정한 채 스캔하면 네 도구가 그 스냅샷을 쓴다.
+
+```bash
+npx tsx runner/cli.ts run npm-vuln-pinned
+```
+
+### 회차 운영 (스냅샷 갱신 절차)
+
+취약점 DB 는 계속 자라므로 스냅샷을 주기적으로 갱신한다(분기 1회 기본, 필요 시 수시). 갱신은 다음 순서를 지킨다 — 순서를 지키지 않으면 vulnComplete fixture 의 precision 이 가짜로 떨어진다.
+
+1. 새 디렉토리에 동결한다(기존 회차 캐시는 남겨 재채점 재현에 쓴다): `SCAB_VULN_DB_DIR=/path/vuln-db-<날짜>` 로 `vuln-db refresh`.
+2. vulnComplete fixture 들의 정답을 재검증한다: 새 스냅샷으로 취약점 도구를 돌려 이전 정답에 없는 CVE 가 나오면, 그것이 실제 적용인지(NVD, OSV, 배포판 트래커) 확인해 정답에 보태고 expected 의 `dbSnapshot` 을 새 날짜로 올린다.
+3. 취약점 축을 재측정한다(취약점 도구들로 해당 fixture 재실행).
+4. 회차를 기록한다: 아래 회차 표에 날짜와 특이사항(정답 변경, 생태계 추가 등)을 남긴다. snapshot.json 이 상세 메타를 담는다.
+
+| 회차 | 동결일 | 특이사항 |
+|---|---|---|
+| 1 | 2026-06-30 | 최초 동결. OSV 는 npm, PyPI, Maven 만 적재(당시 fixture 생태계) |
+| 2 | 2026-07-03 | OSV 에 이미지 fixture 생태계(Debian, Alpine) 포함(refresh 개선). dependency-check 는 NVD API 갱신 실패(무키 접근 제한)로 마지막 성공 갱신본(2026-06-28)을 사용 — 이 과정에서 1회차 dc 동결분이 애초에 불완전했음이 드러나 교정(회차 검증의 가치). vulnComplete 3종 재검증 결과 정답 변화 없음. 배포판 식별자 환원(DEBIAN-CVE-*, DSA upstream) 도입. 개선 과제: NVD API 키 확보, refresh 에 동결 직후 표본 검증 추가 |
+| 3 | 2026-10-14 | 측정 도구를 tools.lock 고정 버전으로 교체(도구 버전 고정 절 참고). grype DB 빌드 2026-10-13, trivy DB 2026-10-13. dependency-check 는 NVD API 키가 없어 2회차 데이터(마지막 성공 갱신 2026-06-28)를 `SCAB_VULN_DB_REUSE_DC` 로 재사용 — 이 도구만 DB 시점이 약 3.5개월 이르다. vulnComplete 3종 재검증: image-debian-backport 에 Debian 보안 추적기로 확인한 CVE 23건 추가(42건에서 65건), npm-vuln-pinned 와 image-log4shell 은 정답 변화 없음 |
+| 4 | 2026-11-14 | 도구 버전 규칙을 동결일 기준 최신 정식판으로 바꿨다. grype DB 빌드 2026-11-13, trivy DB 2026-11-14. dependency-check 는 NVD API 키로 같은 날 데이터를 받았다(재사용 없음). 사내 프록시가 osv-scanner 의 DB 다운로드를 끊어 OSV 생태계 파일을 직접 받아 넣었고, dependency-check 의 NPM Audit API 응답도 끊겨 npm-vuln-pinned 의 그 칸은 오류로 남겼다. vulnComplete 재검증: npm-vuln-pinned 에서 CVE-2026-2950 을 뺐고(권고 수정으로 lodash 영향 범위가 4.17.23 이상으로 좁아짐), image-debian-backport 에 4건을 보탰다(65건에서 69건). OpenSSL 3.5 이상 전용 4건은 미적용으로 과탐 사유에 적었다. image-log4shell 은 변화 없음. 새 fixture go-vuln-subpackage 는 이 스냅샷으로 정답을 만들었다 |
+| 5 | 2026-12-13 | grype DB 빌드 2026-12-12, trivy DB 2026-12-12. dependency-check 는 NVD API 로 같은 날 전체를 받았다(사내 TLS 가로채기는 사내 CA 를 넣은 Java truststore 로 처리). cve-bin-tool 은 어댑터를 만들었으나 NVD 1.1 JSON 피드 폐기와 NVD 통계 엔드포인트 접근 거부로 DB 를 만들지 못해 측정을 다음 회차로 미뤘다. vulnComplete 재검증: npm-vuln-pinned, image-log4shell, go-vuln-subpackage 는 변화 없음, image-debian-backport 에 glibc 9건과 OpenSSL 4건을 보탰다(69건에서 82건). OpenSSL CVE-2026-121481 은 CVE 레코드의 영향 범위가 4.x 뿐이라 미적용으로 두었으나 Debian 추적기가 bookworm 을 미해결로 두고 있어 다음 회차에 다시 본다. 새 vulnComplete fixture maven-vuln-pinned, py-vuln-pinned, npm-vuln-transitive 는 이 스냅샷으로 정답을 만들었다 |
+
+### 회차마다 fixture 를 어떻게 점검하나
+
+정답 점검은 한 번의 감사로 끝내지 않고 회차 절차에 넣는다.
+
+- 회차 시작 전: `npx tsx runner/cli.ts truth-check` 로 모든 fixture 의 정답을 다시 도출하고(비공개 검증 fixture 는 `--holdout`), 결과가 정답과 다른 fixture 는 원인을 밝혀 측정 전에 고친다. lockfile 없는 fixture 는 해석 시점에 따라 결과가 바뀔 수 있으므로 이 단계가 변동을 잡는다.
+- DB 스냅샷 갱신 시: 위 절차의 2번대로 취약점 정답을 재검증하고 `dbSnapshot` 을 올린다. 테스트가 현재 회차 스냅샷과 다른 `dbSnapshot` 을 실패로 처리한다.
+- 새 fixture 를 넣을 때: 정답 검증 절차(정답의 검증 절차 절)대로 작성자와 분리된 검토를 거치고 `review` 를 남긴다. 새 유형이면 같은 유형의 비공개 검증 fixture 를 함께 만든다.
+- 회차 종료 후: `npx tsx scripts/audit-fixtures.ts` 로 감사표(`docs/fixture-audit.md`)를 다시 만든다. 이 표는 fixture 마다 수용 기준 충족 여부와 도구 간 점수 분포를 보여 준다. 모든 도구의 점수가 같은 fixture 는 "기준선 확인용"으로 표시하고, 다음 회차에 유지할지 정한다.
+
+### 한계
+
+- 과거 임의 날짜로의 재구성은 불가하다. 동결은 "지금부터 그 캐시를 공유"하는 것이지 "그날의 DB 로 되돌리는 것"이 아니다.
+- osv-scanner 의 오프라인 DB 다운로드는 스캔 대상에 등장한 생태계로 한정된다. `refresh` 는 `fixtures/` 전체와 image fixture 참조들을 대상으로 삼아 벤치마크 생태계를 덮지만, 대상에 없는 생태계의 DB 는 받지 않는다.
+- 동결 캐시 자체는 도구별 형식이라 저장소에 커밋하지 않는다(`SCAB_VULN_DB_DIR` 은 외부 경로). 재현은 같은 날짜로 다시 `refresh` 하는 방식이 가장 가깝다.
+
+## 도구 버전 고정
+
+측정 회차마다 도구 버전을 `tools.lock` 에 고정하고 `scripts/install-tools.sh` 로 전역 설치와 분리된 경로에 설치한다. 실행 기록(`run-info.json` 의 `toolsLock`)에 그 목록을, 각 결과(`outputs.json` 의 `toolVersion`)에 실제로 실행된 버전을 남긴다. 둘이 다르면 고정 경로가 적용되지 않은 것이다.
+
+버전 선정 규칙은 "DB 동결일 기준 최신 정식 릴리스"다(2026-11 회차부터). 2026-10 회차까지는 공급망 사고 직후 버전을 피하려고 "출시 14일이 지난 정식 릴리스 중 최신판"을 썼으나(2026년 3월 trivy 악성 릴리스 사례), 리더보드가 도구의 최신판보다 2~4주 늦어지는 문제가 있어 그만뒀다. 대신 설치할 때 각 판의 보안 권고를 확인하고, 배포처가 체크섬을 함께 내면 검증한다. 2026-10 회차는 14일 규칙의 예외로 2026-10-15 기준 최신 정식판을 썼다.
+
+BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭하며 그 DB 는 벤치마크의 동결 스냅샷을 쓰지 않는다(이미지 실행 시점의 DB). 측정일을 동결일과 가깝게 두어 차이를 줄인다.
+
+## SBOM 품질 (CISA 2026 최소 요소 충족률)
+
+정확도 지표와 별개로, 도구가 낸 CycloneDX 가 CISA "2026 Minimum Elements for a Software Bill of Materials"(문서 버전 2.1, 2026-07-29)의 데이터 필드를 얼마나 채우는지 잰다. 정답과 대조하지 않는 결정적 검사이므로 종합 점수에 넣지 않고 별도 표로 둔다. 보존된 원시 출력에서 계산하므로 도구를 다시 실행하지 않는다(`scab quality`).
+
+| CISA 필드 | CycloneDX 1.6 위치 | 판정 |
+|---|---|---|
+| Author | `metadata.authors` | 이름이나 이메일이 있는 항목 |
+| Author Signature | `signature` | 있음 |
+| Data Format Name, Version | `bomFormat`, `specVersion` | 둘 다 있음(한 항목) |
+| Generation Context | `metadata.lifecycles` | 하나 이상 |
+| Timestamp | `metadata.timestamp` | 있음 |
+| Tool Name, Tool Version | `metadata.tools`(1.5 형식과 1.4 배열 형식 모두) | 이름, 이름과 버전 |
+| SBOM Version | `version`(정수), `serialNumber` | 둘 다 있음 |
+| Producer | `components[].supplier` 또는 `.manufacturer` | 구성요소 중 비율 |
+| Hash Value, Algorithm | `components[].hashes[].content`, `.alg` | 구성요소 중 비율(한 항목) |
+| Identifiers | `purl`, `cpe`, `swid`, `omniborId`, `swhid` | 구성요소 중 비율 |
+| (식별자 문법) | `purl` | purl-spec 기본 문법을 지키는 비율. purl 이 없으면 다른 식별자로 대신 |
+| License | `components[].licenses` | 구성요소 중 비율 |
+| Name, Version | `components[].name`, `.version` | 구성요소 중 비율 |
+| Dependency Relationship | `dependencies[]` | ref 나 dependsOn 으로 등장하는 구성요소 비율 |
+
+CISA 문서에는 형식별 대응표가 없어 위 대응은 우리가 정했다. 루트 구성요소(`metadata.component`)와 파일 항목(`type: file`)은 구성요소에서 뺀다. 종합은 16개 항목의 평균이다. 채웠는지만 보고 값이 맞는지는 보지 않는다(값의 정확도는 컴포넌트, 라이선스 지표가 잰다). CISA 문서의 Coverage 와 미상 정보 표시는 데이터 필드가 아닌 관행 항목이라 이 표에 넣지 않았다.
+
+## 도달성 (VEX 판정)
+
+취약한 버전의 구성요소가 들어 있어도 영향 함수가 호출되지 않거나 그 패키지가 빌드에 링크되지 않으면 실제 위험은 없다. VEX 는 이를 `not_affected`(justification `vulnerable_code_not_in_execute_path` 등)로 표시한다. 이 축은 도구가 그 판정을 맞게 내는지 잰다.
+
+- 정답: 취약점마다 `reachability` 를 `affected` 나 `not_affected` 로 둔다. 근거는 도구 출력이 아니라 빌드 결과다(`go list -deps` 로 링크 패키지, `go tool nm` 으로 바이너리 심볼 표). 영향 함수 목록은 OSV 레코드의 `ecosystem_specific.imports` 를 쓴다.
+- 도구 판정 읽기: 보고했고 `reachable` 이 false 가 아니면 affected, 보고했지만 호출되지 않는다고 표시했거나 보고하지 않았으면 not_affected. 판정 기능이 없는 도구는 보고한 것을 모두 affected 로 본다. 단 not_affected 는 도구가 그 패키지를 찾았을 때만 인정한다(구성요소로 냈거나 그 패키지의 취약점을 보고). 패키지를 못 본 도구가 "보고하지 않음"으로 거름 점수를 받지 않게 하기 위해서다. grype 는 기본 출력에 취약 패키지만 담으므로 이 축의 fixture 에서는 CycloneDX 출력의 전체 패키지 목록을 함께 받는다.
+- 지표: 호출 취약점 유지(affected 정답 중 affected 로 남긴 비율, 100% 미만이면 실제 위험을 숨긴 것)와 미호출 취약점 거름(not_affected 정답 중 거른 비율). 앞의 것을 먼저 읽는다.
+- 대상 도구: 취약점을 내는 모든 도구. osv-scanner 는 이 축의 fixture 에서만 `--call-analysis=go --all-vulns` 로 실행하고 `experimental_analysis.called` 를 판정으로 읽는다. grype 는 바이너리에 링크되지 않은 패키지와 심볼의 취약점을 출력에서 뺀다. BomLens 는 1.13.3 부터 이 축의 fixture 에서 `--reachability` 로 실행하고, 보안 리포트 finding 의 `bomlens:reachability.state` 를 판정으로 읽는다(not_affected 는 거름, exploitable 은 영향 있음). 옵션을 모르는 이전 판에는 넘기지 않는다.
+- 한계: 1차는 Go 하나다(세 도구가 모두 다루는 생태계). cdxgen 의 도달성 근거(occurrences, callstack)는 취약점 판정이 아니라 구성요소 단위 증거라 이 축에서 재지 않는다. 정답이 그 fixture 의 모든 취약점을 담지 않으므로(Go 표준 라이브러리 등) 이 축의 fixture 는 취약점 축을 채점하지 않는다.
+
+## AI 모델 파일 (AIBOM)
+
+G7 "Software Bill of Materials for AI – Minimum Elements"(2026-05)의 모델 클러스터(이름, 형식)와 보안 속성 클러스터에 대응한다. 로컬 모델 파일을 구성요소로 찾고, 형식을 맞히고, 로드할 때 코드가 실행되는 위험 직렬화를 표시하는지 잰다.
+
+- fixture: `aibom-model-files`. `scripts/make-aibom-fixture.py` 가 표준 라이브러리만으로 만든 6개 파일(GGUF, safetensors, ONNX, pickle 2개, PyTorch zip). 정답은 만든 방법에서 나온다. 위험 직렬화 둘은 `builtins.eval` 을 호출하고(출력만 하는 문자열), 안전한 pickle 은 전역 참조가 없다.
+- 도구 출력 읽기: CycloneDX `machine-learning-model` 구성요소의 이름, 형식 속성(`cdx:ai:artifactFormat`, `bomlens:modelfile:format`), 위험 표시(`cdx:ai:unsafeDeserialization=true`, `bomlens:localscan:status=unsafe`). 형식 이름은 `pytorch-zip` 을 `pytorch` 로 모으는 식으로 정규화한다.
+- 지표: 모델 검출(찾은 비율), 형식 식별(형식까지 맞힌 비율), 위험 직렬화 탐지(위험 정답 중 표시한 비율), 위험 표시 정밀(표시한 것 중 실제 위험한 비율). 형식 자체를 위험으로 보는 도구(pickle 이면 모두 표시)는 안전한 pickle 에서 정밀이 떨어진다. 이 축은 "로드하면 코드가 실행되는가"를 정답으로 삼기 때문이다.
+- 실행: cdxgen 은 AI 유형(`-t ai`), BomLens 는 파일마다 `--model-file`. OWASP AIBOM Generator 는 Hugging Face 모델 ID 만 받아 로컬 파일 fixture 에 적용할 수 없다.
+- 한계: Hugging Face 모델 카드와 데이터셋 계보는 네트워크와 시점에 따라 달라져 이번 회차에서 다루지 않는다. Keras Lambda 레이어처럼 형식 안에 코드를 담는 다른 경우도 다음 확장 대상이다.
+
+## 종합 점수의 집계 방식
+
+리더보드의 카테고리 종합은 "축 평균들의 평균"이다. 축(컴포넌트, 라이선스, 취약점, 대응)마다 그 축을 재는 fixture 들의 평균을 내고, 그 축 평균들을 다시 동일 가중으로 평균한다. 셀 전체를 한 번에 평균(미시 평균)하지 않는 이유: 축마다 fixture 수가 다른 것은 벤치마크가 지금까지 얼마나 커버했느냐의 속성이지 도구 품질이 아니어서, fixture 가 많은 축이 종합을 지배하면 안 되기 때문이다(2026-07 두 방식의 순위를 비교한 결과 차이는 중위권 인접 교환뿐이었고, 근거가 더 명확한 축 동일 가중을 유지했다). 측정 대상이 아닌 셀(그 fixture 가 그 축의 정답을 담지 않음)은 분모에서 빠지고, 측정 대상인데 결과가 없는 셀은 0 으로 분모에 포함된다(못 하는 것을 평균에서 숨기지 않는다).
+
+## 해석 지침
+
+- 취약점, 대응 점수는 출처를 함께 본다. 출처가 같은 도구(bomlens, trivy)의 일치는 독립 검증이 아니다.
+- 대응율이 0 이라고 그 도구가 고칠 버전을 모르는 것은 아니다. 출력 형식, 파서 한계로 수집이 안 됐을 수 있다(trivy 사례).
+- 퍼센트는 분모와 함께 읽는다. fixture 별 지표 표는 분자/분모를 병기한다 — 3개 중 2개(67%)와 30개 중 20개(67%)는 무게가 다르다. 검출이 0 건인 도구의 정밀도는 정보가 없으므로 N/A(—)로 표시한다.

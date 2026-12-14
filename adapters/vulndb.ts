@@ -3,13 +3,17 @@
 //
 // 환경변수:
 //   SCAB_VULN_DB_DIR  동결한 DB 캐시들의 루트. 미설정이면 동결하지 않고 현행대로(온라인 최신) 동작한다.
-//                     도구별 하위: $DIR/grype, $DIR/trivy, $DIR/osv, $DIR/dc, $DIR/cve-bin-tool.
+//                     도구별 하위: $DIR/grype, $DIR/trivy, $DIR/osv, $DIR/dc, $DIR/cve-bin-tool,
+//                     $DIR/go-vulndb(vuln.go.dev 의 vulndb.zip, BomLens 의 Go 매칭용).
+//                     BomLens 는 이미지 안의 Trivy 로 매칭하므로 $DIR/trivy 의 사본을 받는다(bomlensFreezeEnv).
 //   SCAB_VULN_DB_DATE 동결 날짜(YYYY-MM-DD). 결과 표시·dbSnapshot 대조용(동결 동작 자체엔 영향 없음).
 //
 // 후방호환: SCAB_VULN_DB_DIR 미설정 시 모든 헬퍼는 입력 env/args 를 그대로 돌려준다(분기).
 import path from "node:path";
+import { existsSync } from "node:fs";
+import { cp } from "node:fs/promises";
 
-export type VulnTool = "grype" | "trivy" | "osv" | "dc" | "cve-bin-tool";
+export type VulnTool = "grype" | "trivy" | "osv" | "dc" | "cve-bin-tool" | "go-vulndb";
 
 /** 동결 루트(절대경로). 미설정이면 undefined — 호출부는 현행 동작을 유지한다. */
 export function vulnDbRoot(): string | undefined {
@@ -69,4 +73,25 @@ export function osvFreezeArgs(): string[] {
 /** dependency-check: 동결 설정 시 NVD 데이터 경로를 $DIR/dc 로 통일한다. 미설정이면 fallback 을 쓴다. */
 export function dcDataDir(fallback: string): string {
   return toolDbDir("dc") ?? fallback;
+}
+
+/**
+ * BomLens: 이미지 안의 Trivy 가 동결한 trivy DB 를 갱신 없이 읽게 한다. 미설정이면 빈 객체.
+ * Trivy 는 캐시 폴더에 스캔 캐시도 쓰므로 동결 원본이 아니라 작업 폴더의 사본을 넘긴다(회차 날짜별로 한 번 복사).
+ * $DIR/go-vulndb/vulndb.zip 이 있으면 BomLens 의 Go 취약점 매칭도 같은 날의 DB 를 쓴다. 없으면 BomLens 는
+ * 이미지에 든 Go DB 스냅샷을 쓴다(TRIVY_SKIP_DB_UPDATE 가 켜져 있어 내려받지 않는다).
+ */
+export async function bomlensFreezeEnv(workDir: string): Promise<Record<string, string>> {
+  const src = toolDbDir("trivy");
+  if (!src || !existsSync(path.join(src, "db"))) return {};
+  const copy = path.join(workDir, `.trivy-frozen-${vulnDbDate() ?? "snapshot"}`);
+  if (!existsSync(path.join(copy, "db"))) await cp(src, copy, { recursive: true });
+  const env: Record<string, string> = {
+    SBOM_TRIVY_CACHE: copy,
+    TRIVY_SKIP_DB_UPDATE: "true",
+    TRIVY_SKIP_JAVA_DB_UPDATE: "true",
+  };
+  const goZip = path.join(toolDbDir("go-vulndb")!, "vulndb.zip");
+  if (existsSync(goZip)) env.SBOM_GO_VULNDB = goZip;
+  return env;
 }

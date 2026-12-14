@@ -99,7 +99,7 @@ vuln-pinned 는 취약 버전을 고정하고 그 버전의 적용 CVE 를 전�
 
 환경변수 두 개로 제어한다.
 
-- `SCAB_VULN_DB_DIR`: 동결한 DB 캐시들의 루트. 도구별 하위 디렉토리(`$DIR/grype`, `$DIR/trivy`, `$DIR/osv`, `$DIR/dc`)를 쓴다. 미설정이면 모든 도구가 현행대로 온라인 최신 DB 로 동작한다(후방호환).
+- `SCAB_VULN_DB_DIR`: 동결한 DB 캐시들의 루트. 도구별 하위 디렉토리(`$DIR/grype`, `$DIR/trivy`, `$DIR/osv`, `$DIR/dc`, BomLens 용 `$DIR/go-vulndb`)를 쓴다. 미설정이면 모든 도구가 현행대로 온라인 최신 DB 로 동작한다(후방호환).
 - `SCAB_VULN_DB_DATE`: 동결 날짜(YYYY-MM-DD). 결과 표시와 `dbSnapshot` 대조용이다.
 
 `SCAB_VULN_DB_DIR` 이 설정되면 각 어댑터가 자동 업데이트를 끄고 동결 캐시를 쓴다. grype 는 `GRYPE_DB_AUTO_UPDATE=false` 와 `GRYPE_DB_CACHE_DIR`, trivy 는 `--skip-db-update`/`--skip-java-db-update` 와 `TRIVY_CACHE_DIR`, osv-scanner 는 `--offline-vulnerabilities` 와 `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY`(전이 의존성 해석의 네트워크는 그대로 허용), dependency-check 는 기존 `--noupdate` 에 더해 데이터 경로를 `$DIR/dc` 로 통일한다.
@@ -160,7 +160,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 
 버전 선정 규칙은 "DB 동결일 기준 최신 정식 릴리스"다(2026-11 회차부터). 2026-10 회차까지는 공급망 사고 직후 버전을 피하려고 "출시 14일이 지난 정식 릴리스 중 최신판"을 썼으나(2026년 3월 trivy 악성 릴리스 사례), 리더보드가 도구의 최신판보다 2~4주 늦어지는 문제가 있어 그만뒀다. 대신 설치할 때 각 판의 보안 권고를 확인하고, 배포처가 체크섬을 함께 내면 검증한다. 2026-10 회차는 14일 규칙의 예외로 2026-10-15 기준 최신 정식판을 썼다.
 
-BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭하며 그 DB 는 벤치마크의 동결 스냅샷을 쓰지 않는다(이미지 실행 시점의 DB). 측정일을 동결일과 가깝게 두어 차이를 줄인다.
+BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭한다. `SCAB_VULN_DB_DIR` 를 주면 어댑터가 동결한 Trivy DB(`$DIR/trivy`, trivy 어댑터가 읽는 것과 같은 스냅샷)의 사본을 `TRIVY_SKIP_DB_UPDATE`, `TRIVY_SKIP_JAVA_DB_UPDATE` 와 함께 넘겨, BomLens 와 trivy 가 같은 DB 로 매칭한다. BomLens 는 Go 모듈을 Go 취약점 DB 로도 매칭하는데, 스냅샷에 `$DIR/go-vulndb/vulndb.zip` 이 있으면 그것을 읽고(2027년 회차부터 `vuln-db refresh` 가 함께 동결한다) 없으면 이미지에 든 스냅샷을 쓴다. 2026-12 회차의 BomLens 는 trivy 와 같은 Trivy DB(2026-12-12 19:19 UTC 갱신본)와 1.15.13 이미지(2026-12-12 출시)에 든 Go DB를 썼다.
 
 ## SBOM 품질 (CISA 2026 최소 요소 충족률)
 

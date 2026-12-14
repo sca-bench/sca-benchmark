@@ -10,6 +10,7 @@ import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { normalizeLicense } from "../core/normalize.js";
 import { run, which, saveRaw } from "./util.js";
+import { bomlensFreezeEnv } from "./vulndb.js";
 
 // BomLens 보안 리포트(--security)는 Trivy sbom 결과(json)다. 취약점과 고칠 버전을 뽑는다.
 // --reachability(1.13.3 부터)를 켜면 finding 마다 bomlens:reachability 객체가 붙는다
@@ -244,6 +245,8 @@ export const bomlensAdapter: Adapter = {
         BOMLENS_MAVEN_USER_REPOSITORY: "false",
         BOMLENS_GRADLE_USER_CACHE: "false",
         SBOM_TRIVY_CACHE: process.env.SCAB_BOMLENS_TRIVY_CACHE ?? path.join(WORK, ".trivy-cache"),
+        // 동결(SCAB_VULN_DB_DIR) 중이면 다른 취약점 도구와 같은 날의 Trivy DB 사본을 갱신 없이 쓴다(위 캐시 설정을 덮어쓴다).
+        ...(await bomlensFreezeEnv(WORK)),
         ...bomlensImageEnv(),
       };
       // 도달성 fixture 에서는 판정을 켠다. 이 옵션을 모르는 판(1.13.2 이하)에 넘기면 스캔이 실패하므로,

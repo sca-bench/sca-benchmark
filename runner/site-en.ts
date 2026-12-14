@@ -60,6 +60,11 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Ground truth", "The 155 modules whose code remains in the ./cmd/caddy executable for the build target linux/amd64"],
     ["Differentiator", "Whether the tool finds everything at application scale, excludes test, development tool, windows-only, and linker-removed modules, and reports every license of compound-licensed modules"],
   ],
+  "app-saleor": [
+    ["Input", "Source of the real application Saleor 3.23.54 (remote source pinned by commit and archive sha256). pyproject.toml and uv.lock as in the original repository"],
+    ["Ground truth", "The 151 distributions installed by a production install (--no-dev) from uv.lock for the build target linux/amd64 with Python 3.12"],
+    ["Differentiator", "Whether the tool excludes, at application scale, the 83 development-group packages in uv.lock, windows-only entries, and the release-tool npm lockfile, and reports non-standard license metadata as SPDX"],
+  ],
   "java-maven": [
     ["Input", "Java Maven project"],
     ["Ground truth", "The compile and runtime scopes that go into the shipped artifact"],

@@ -1,0 +1,1663 @@
+{
+  "fixture": "app-saleor",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/app-saleor",
+    "git": {
+      "url": "https://github.com/saleor/saleor",
+      "commit": "1353a8ef2334c2e62d10fe0396e9147f1e34a8bb",
+      "archiveSha256": "893979729c8489efea68b3990ecc6f5bb9ede2e1a4c7189a592eefb802659d78"
+    }
+  },
+  "category": "dependency",
+  "buildTarget": "linux/amd64",
+  "lockfile": "present",
+  "purpose": "실제 애플리케이션 규모(운영 설치 배포판 151개, uv.lock 236개)의 Python 프로젝트에서, uv.lock 의 개발 그룹(83개)과 Windows 전용 항목, 릴리스 도구용 npm lockfile(228개)을 배포물과 가르는지, 비표준 라이선스 메타데이터를 SPDX 로 바르게 내는지 측정한다.",
+  "componentsComplete": true,
+  "vulnComplete": false,
+  "dbSnapshot": "2026-12-13",
+  "rootPurls": [
+    "pkg:pypi/saleor"
+  ],
+  "derivation": {
+    "method": "고정 커밋의 GitHub 압축 파일(sha256 대조) 사본에서, 원 저장소 Dockerfile 과 같은 uv 0.13.5 로 uv sync --frozen --no-dev --no-install-project --no-editable 을 linux/amd64, CPython 3.12 의 빈 가상 환경에 실행해 설치된 배포판(importlib.metadata)을 뽑고, uv export --frozen --no-dev 목록의 환경 표지를 같은 인터프리터에서 평가한 결과와 같은지 대조한다. 라이선스는 설치된 배포판의 License-Expression, License, 라이선스 분류자를 읽고, 모호하거나 비었거나 서로 다르면 dist-info 의 라이선스 파일 본문으로 정했다. 취약점은 2026-12-13 동결 OSV 데이터베이스의 PyPI 권고를 설치 버전과 대조했다.",
+    "environment": "ghcr.io/astral-sh/uv:0.13.5-python3.12-trixie-slim@sha256:9b8477a5f2e2f96fa99eaecb7680c1c4c9f527926430f3b630bfb2c3641f8f20 (linux/amd64, uv 0.13.5, CPython 3.12.15)",
+    "script": "truth/app-saleor/derive.sh",
+    "date": "2026-12-14"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 uv export 나 uv.lock 을 읽지 않고, 원 저장소 Dockerfile 의 build-python 단계를 따라 python:3.12 이미지(linux/amd64 sha256:631acd64e92a5dab57dd4e3bfcb2357b5483647f4eb54bd6a1472a49254214c4)에 Dockerfile 이 고정한 uv(ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff)로 시스템 Python 에 --no-dev 설치한 이미지를 빌드하고, site-packages 의 dist-info 디렉토리 목록에서 기반 이미지의 것(pip)을 빼는 다른 방법으로 배포판, 라이선스, 취약점을 도출해 대조했다. 151개는 이름과 버전이 모두 일치했고 라이선스는 150개가 일치했다. 어긋난 Django 와 취약점 3건은 근거로 판정했다",
+    "date": "2026-12-14",
+    "notes": "Django 5.2.20: 독립 도출은 licenses/LICENSE.python(표준 라이브러리에서 옮긴 코드의 PSF 고지)을 근거로 BSD-3-Clause AND PSF-2.0 으로 적었다. 배포판이 License-Expression 으로 BSD-3-Clause 를 선언했고, Python 배포판은 선언된 식을 먼저 따른다는 이 fixture 의 규칙(기존 Python fixture 와 같다)에 따라 BSD-3-Clause 를 유지했다. 같은 규칙으로 grpcio 의 BSD-3-Clause, MPL-2.0 절, sympy 와 python-magic 이 옮겨 온 일부 파일의 고지도 더하지 않았고, 두 도출 모두 이 부분은 같았다. 취약점: 독립 도출은 버전 범위로 9건을 냈고, 이 가운데 advisory 본문이 Windows 에서만 발현한다고 밝힌 3건(werkzeug CVE-2026-27199, CVE-2026-102598, setuptools GHSA-xmj3-9gf7-h52w)을 빌드 타깃 linux/amd64 기준으로 빼서 6건으로 했다(fpReasons). 나머지 6건과 철회 레코드 제외(authlib, redis, click)는 일치했다. 독립 도출의 Python 은 3.12.16, 재도출 스크립트는 3.12.15 였고 결과는 같았다."
+  },
+  "notes": "실제 오픈소스 애플리케이션 Saleor 3.23.54(Django 기반 전자상거래 GraphQL 서버, BSD-3-Clause)를 원격 소스 fixture 로 쓴다. 코드는 저장소에 두지 않고 러너가 커밋 1353a8ef2334c2e62d10fe0396e9147f1e34a8bb 의 GitHub 압축 파일을 받아 sha256 을 대조한 뒤 원 저장소 상태 그대로(pyproject.toml, uv.lock, 릴리스 도구용 package.json 과 package-lock.json 포함) 도구에 넘긴다. 정답은 빌드 타깃 linux/amd64, 프로젝트가 고정한 Python 3.12(requires-python ==3.12.*)에서 uv.lock 으로 운영 설치(uv sync --frozen --no-dev --no-install-project)했을 때 설치되는 배포판 151개(직접 77, 전이 74)다. 설치 결과는 uv export --frozen --no-dev 목록의 환경 표지를 같은 인터프리터로 평가한 결과와 같다. 원 저장소 Dockerfile 은 uv sync --locked --no-install-project --no-editable 로 개발 그룹을 빼지 않아, 공식 컨테이너 이미지에는 개발 그룹 83개(pytest, ruff, mypy, coverage, docker 등)가 함께 들어간다(독립 도출에서 234개로 확인). 정답 기준은 운영 실행에 필요한 --no-dev 집합으로 정했다(2026-12-14 운영자 확정). 개발 도구가 공식 이미지에 함께 들어가는 것은 실행에 쓰이지 않는 패키징 관행이고, 취약점 대응이라는 SBOM 목적에는 실행되는 구성이 기준이기 때문이다. 실제 빌드 결과를 정답으로 삼는 원칙의 예외로 둔다. 이 fixture 는 이미지가 아니라 소스 fixture 이고, 원 저장소 CI 가 개발 의존성 없이(uv sync --locked --no-dev) uvicorn 과 Celery 가 기동되는지 확인하므로 운영 실행에 필요한 집합인 --no-dev 설치를 정답으로 한다. 개발 그룹은 PEP 735 dependency-groups 로 명시돼 있어 lockfile 만으로 가를 수 있다. 과포함 판정 근거: uv.lock 의 package 항목 237개 가운데 루트 프로젝트 saleor(rootPurls 로 매칭 제외)를 빼면 236개이고, 개발 그룹에만 속한 83개(pywin32 포함)와 운영 의존성이지만 환경 표지 sys_platform == 'win32' 라 linux 에 설치되지 않는 python-magic-bin 과 colorama 2개를 빼면 151개다. 저장소 루트의 package.json 은 릴리스 도구(release-it, @release-it/bumper)만 devDependencies 로 두며 package-lock.json 의 npm 패키지 228개는 모두 dev 표시다. 이를 내는 도구는 배포물에 없는 npm 패키지를 과포함한다. 기반 이미지의 pip 은 uv.lock 이 설치한 것이 아니라 정답에 넣지 않았다. setuptools 78.1.1 은 razorpay 가 pkg_resources 를 쓰기 때문에 pyproject.toml 의 운영 의존성이라 정답에 있다. scope 는 pyproject.toml 의 [project].dependencies 에 이름이 있으면 direct, 나머지를 transitive 로 했다(django[bcrypt] 의 bcrypt 같은 extra 로 들어온 것은 transitive). purl 은 pkg:pypi/<PEP 503 정규화 이름>@<버전>이다. 라이선스 규칙: 배포판 단위 선언을 기준으로 License-Expression 이 있으면 그대로 쓰고, 없으면 License 필드와 분류자를 dist-info 의 라이선스 파일 본문과 대조해 SPDX 로 정했다. 메타데이터가 모호하거나(\"BSD\", \"Dual License\", \"UNKNOWN\", 버전 없는 LGPL), 비었거나, 본문과 다르면 본문을 따른다(license-metadata-hard 와 같은 기준). 배포판 자기 코드가 여러 라이선스로 나뉘어 함께 적용되면 AND, 선택이면 OR 로 적는다. 다른 프로젝트에서 옮겨 온 일부 파일의 고지(Django 의 LICENSE.python, grpcio LICENSE 의 BSD-3-Clause 와 MPL-2.0 절, sympy 의 latex2sympy 와 PyDy 부분, python-magic 의 compat.py)는 배포판이 선언한 라이선스에 더하지 않았다. Go 모듈은 라이선스 메타데이터가 없어 app-caddy 가 파일 본문을 모두 적었지만, Python 배포판은 선언된 라이선스가 있어 그것을 기준으로 한다. 판정 근거: BSD 2조항과 3조항은 본문으로 갈랐다(amqp, aniso8601, billiard, click-plugins, dj-database-url, django-appconf, django-celery-beat, django-filter, isodate, markupsafe, mpmath, prices, prompt-toolkit, sqlparse, sympy, vine 은 BSD-3-Clause, pyasn1-modules, semantic-version, wrapt 는 BSD-2-Clause). python-dateutil 은 \"Dual License\" 이지만 LICENSE 가 시기별로 다른 코드에 Apache-2.0 과 BSD-3-Clause 를 적용해 Apache-2.0 AND BSD-3-Clause. uvloop 은 License 필드가 MIT 지만 라이선스 파일과 분류자가 둘이라 Apache-2.0 OR MIT. sentry-sdk 는 분류자 BSD 가 License 필드와 LICENSE(MIT)와 달라 MIT. setuptools 는 메타데이터에 라이선스가 없고 LICENSE 가 MIT. rx 는 버전 없는 \"Apache License\" 이고 본문이 Apache 2.0. text-unidecode 는 LICENSE 가 \"GPL or GPLv2+\" 또는 Artistic License 중 선택이라 Artistic-1.0-Perl OR GPL-1.0-or-later. psycopg 와 psycopg-binary 는 LGPLv3 에 or later 허락이 없어 LGPL-3.0-only, pybars3 는 소스 머리말이 version 3 only 라 LGPL-3.0-only, python-crontab 은 머리말이 or any later version 이라 LGPL-3.0-or-later. authorizenet 은 SPDX 에 없는 Authorize.Net SDK 라이선스 계약이라 LicenseRef-AuthorizeNet-SDK-License-Agreement. dj-email-url 은 선언된 식 BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0 을 그대로 썼다. meteorjson(MPL-2.0 AND (Apache-2.0 OR MIT)), cryptography(Apache-2.0 OR BSD-3-Clause), packaging(Apache-2.0 OR BSD-2-Clause)도 선언된 식이다. psycopg-binary 와 pillow 의 wheel 이 함께 싣는 네이티브 라이브러리(libpq, OpenSSL, 이미지 코덱)는 Python 배포판이 아니라 컴포넌트로 세지 않았다. 분포: MIT 52, Apache-2.0 40, BSD-3-Clause 38, BSD-2-Clause 6, LGPL-3.0-only 3, LicenseRef-AuthorizeNet-SDK-License-Agreement 1, MPL-2.0 1, Apache-2.0 OR BSD-3-Clause 1, BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0 1, MPL-2.0 AND (Apache-2.0 OR MIT) 1, Apache-2.0 OR BSD-2-Clause 1, MIT-CMU 1, LGPL-3.0-or-later 1, Apache-2.0 AND BSD-3-Clause 1, Artistic-1.0-Perl OR GPL-1.0-or-later 1, PSF-2.0 1, Apache-2.0 OR MIT 1. 취약점 정답은 2026-12-13 동결 OSV 데이터베이스(PyPI)에서 설치 버전이 영향 범위에 드는 권고 가운데 철회된 것을 뺀 6건이다(vulnComplete=false, recall 만 채점). ecdsa 0.19.2 의 CVE-2024-23342(Minerva 타이밍 공격)는 프로젝트가 부채널 공격을 범위 밖으로 보아 수정판이 없어 fixedVersion 을 비웠다. Windows 에서만 발현하는 3건은 fpReasons 에 적고 뺐다.",
+  "components": [
+    {
+      "purl": "pkg:pypi/amqp@5.3.1",
+      "version": "5.3.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/aniso8601@7.0.0",
+      "version": "7.0.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/annotated-types@0.7.0",
+      "version": "0.7.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/anyio@4.14.2",
+      "version": "4.14.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/asgiref@3.9.1",
+      "version": "3.9.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/authlib@1.9.10",
+      "version": "1.9.10",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/authorizenet@1.1.6",
+      "version": "1.1.6",
+      "licenses": [
+        "LicenseRef-AuthorizeNet-SDK-License-Agreement"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/azure-common@1.1.28",
+      "version": "1.1.28",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/azure-core@1.38.0",
+      "version": "1.38.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/azure-storage-blob@12.26.0",
+      "version": "12.26.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/azure-storage-common@2.1.0",
+      "version": "2.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/babel@2.17.0",
+      "version": "2.17.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/bcrypt@4.3.0",
+      "version": "4.3.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/billiard@4.2.1",
+      "version": "4.2.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/boto3@1.40.30",
+      "version": "1.40.30",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/botocore@1.40.35",
+      "version": "1.40.35",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/braintree@4.31.0",
+      "version": "4.31.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/cachetools@5.5.2",
+      "version": "5.5.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/celery@5.5.3",
+      "version": "5.5.3",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "version": "2026.10.19",
+      "licenses": [
+        "MPL-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/cffi@2.0.0",
+      "version": "2.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/charset-normalizer@3.4.3",
+      "version": "3.4.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/click@8.2.1",
+      "version": "8.2.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/click-didyoumean@0.3.1",
+      "version": "0.3.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/click-plugins@1.1.1.2",
+      "version": "1.1.1.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/click-repl@0.3.0",
+      "version": "0.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/cron-descriptor@2.0.5",
+      "version": "2.0.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/cryptography@51.0.0",
+      "version": "51.0.0",
+      "licenses": [
+        "Apache-2.0 OR BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/dj-database-url@2.3.0",
+      "version": "2.3.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/dj-email-url@1.0.6",
+      "version": "1.0.6",
+      "licenses": [
+        "BSD-2-Clause AND CC-BY-4.0 AND CC0-1.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django@5.2.20",
+      "version": "5.2.20",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-appconf@1.1.0",
+      "version": "1.1.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/django-cache-url@3.4.5",
+      "version": "3.4.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-celery-beat@2.8.1",
+      "version": "2.8.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-countries@7.6.1",
+      "version": "7.6.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-filter@25.1",
+      "version": "25.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-js-asset@3.1.2",
+      "version": "3.1.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/django-measurement@3.2.4",
+      "version": "3.2.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-mptt@0.18.0",
+      "version": "0.18.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-phonenumber-field@8.1.0",
+      "version": "8.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-storages@1.14.6",
+      "version": "1.14.6",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-stubs-ext@5.2.5",
+      "version": "5.2.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/django-timezone-field@7.1",
+      "version": "7.1",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/ecdsa@0.19.2",
+      "version": "0.19.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/faker@26.3.0",
+      "version": "26.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/google-api-core@2.25.1",
+      "version": "2.25.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/google-auth@2.40.3",
+      "version": "2.40.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/google-cloud-core@2.4.3",
+      "version": "2.4.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/google-cloud-pubsub@2.31.1",
+      "version": "2.31.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/google-cloud-storage@2.19.0",
+      "version": "2.19.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/google-crc32c@1.7.1",
+      "version": "1.7.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/google-i18n-address@3.1.1",
+      "version": "3.1.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/google-resumable-media@2.7.2",
+      "version": "2.7.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/googleapis-common-protos@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/graphene@2.1.9",
+      "version": "2.1.9",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/graphql-core@2.3.2",
+      "version": "2.3.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/graphql-relay@2.0.1",
+      "version": "2.0.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/grpc-google-iam-v1@0.14.2",
+      "version": "0.14.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/grpcio@1.74.0",
+      "version": "1.74.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/grpcio-status@1.71.2",
+      "version": "1.71.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/h11@0.16.0",
+      "version": "0.16.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/httptools@0.6.4",
+      "version": "0.6.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/idna@3.15",
+      "version": "3.15",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/importlib-metadata@8.6.1",
+      "version": "8.6.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/isodate@0.7.2",
+      "version": "0.7.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/jmespath@1.0.1",
+      "version": "1.0.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/joserfc@1.8.0",
+      "version": "1.8.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/kombu@5.5.4",
+      "version": "5.5.4",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/lxml@4.9.4",
+      "version": "4.9.4",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/markdown@3.9",
+      "version": "3.9",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/markupsafe@3.0.2",
+      "version": "3.0.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/measurement@3.2.2",
+      "version": "3.2.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "version": "3.13.0",
+      "licenses": [
+        "MPL-2.0 AND (Apache-2.0 OR MIT)"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/micawber@0.5.6",
+      "version": "0.5.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "version": "1.3.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/nh3@0.3.2",
+      "version": "0.3.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/oauthlib@4.0.1",
+      "version": "4.0.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-api@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-distro@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-botocore@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-celery@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-dbapi@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-psycopg@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-redis@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-instrumentation-threading@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-propagator-aws-xray@1.0.2",
+      "version": "1.0.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-proto@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-sdk@1.37.0",
+      "version": "1.37.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.58b0",
+      "version": "0.58b0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/packaging@26.3",
+      "version": "26.3",
+      "licenses": [
+        "Apache-2.0 OR BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/petl@1.7.17",
+      "version": "1.7.17",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/phonenumberslite@9.0.14",
+      "version": "9.0.14",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "version": "13.0.0",
+      "licenses": [
+        "MIT-CMU"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/prices@1.1.1",
+      "version": "1.1.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/promise@2.3",
+      "version": "2.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/prompt-toolkit@3.0.52",
+      "version": "3.0.52",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/proto-plus@1.26.1",
+      "version": "1.26.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/protobuf@5.29.6",
+      "version": "5.29.6",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/psycopg@3.2.9",
+      "version": "3.2.9",
+      "licenses": [
+        "LGPL-3.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/psycopg-binary@3.2.9",
+      "version": "3.2.9",
+      "licenses": [
+        "LGPL-3.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/pyasn1@0.6.5",
+      "version": "0.6.5",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/pyasn1-modules@0.4.2",
+      "version": "0.4.2",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/pybars3@0.9.7",
+      "version": "0.9.7",
+      "licenses": [
+        "LGPL-3.0-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pycparser@2.22",
+      "version": "2.22",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/pydantic@2.12.5",
+      "version": "2.12.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pydantic-core@2.41.5",
+      "version": "2.41.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "version": "2.15.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pymeta3@0.5.1",
+      "version": "0.5.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/python-crontab@3.3.0",
+      "version": "3.3.0",
+      "licenses": [
+        "LGPL-3.0-or-later"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "version": "2.9.0.post0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/python-dotenv@1.1.1",
+      "version": "1.1.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/python-http-client@3.3.7",
+      "version": "3.3.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/python-json-logger@3.2.1",
+      "version": "3.2.1",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/python-magic@0.4.27",
+      "version": "0.4.27",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pytimeparse@1.1.8",
+      "version": "1.1.8",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/pyxb-x@1.2.6.3",
+      "version": "1.2.6.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/pyyaml@6.0.2",
+      "version": "6.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/razorpay@1.4.2",
+      "version": "1.4.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/redis@5.2.1",
+      "version": "5.2.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/requests@2.34.2",
+      "version": "2.34.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/requests-hardened@1.2.1",
+      "version": "1.2.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/rsa@4.9.1",
+      "version": "4.9.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/rx@1.6.3",
+      "version": "1.6.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/s3transfer@0.14.0",
+      "version": "0.14.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/semantic-version@2.10.0",
+      "version": "2.10.0",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/sendgrid@6.12.4",
+      "version": "6.12.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/sentry-sdk@2.38.0",
+      "version": "2.38.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/setuptools@78.1.1",
+      "version": "78.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/six@1.17.0",
+      "version": "1.17.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "version": "0.6.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/stripe@3.5.0",
+      "version": "3.5.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "version": "1.14.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/text-unidecode@1.3",
+      "version": "1.3",
+      "licenses": [
+        "Artistic-1.0-Perl OR GPL-1.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/typing-extensions@4.15.0",
+      "version": "4.15.0",
+      "licenses": [
+        "PSF-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/typing-inspection@0.4.2",
+      "version": "0.4.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/tzdata@2025.2",
+      "version": "2025.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "version": "2.8.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/uvicorn@0.32.1",
+      "version": "0.32.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:pypi/uvloop@0.21.0",
+      "version": "0.21.0",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/vine@5.1.0",
+      "version": "5.1.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/watchfiles@1.1.0",
+      "version": "1.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/wcwidth@0.2.13",
+      "version": "0.2.13",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/websockets@15.0.1",
+      "version": "15.0.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/werkzeug@3.1.5",
+      "version": "3.1.5",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/wrapt@1.17.3",
+      "version": "1.17.3",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:pypi/zipp@3.23.0",
+      "version": "3.23.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2024-23342",
+      "affectedPurl": "pkg:pypi/ecdsa@0.19.2",
+      "aliases": [
+        "GHSA-wj6h-64fc-37mp",
+        "PYSEC-2026-1325"
+      ]
+    },
+    {
+      "cve": "CVE-2026-41066",
+      "affectedPurl": "pkg:pypi/lxml@4.9.4",
+      "fixedVersion": "6.1.0",
+      "aliases": [
+        "GHSA-vfmq-68hx-4jfw",
+        "PYSEC-2026-87"
+      ]
+    },
+    {
+      "cve": "CVE-2026-114603",
+      "affectedPurl": "pkg:pypi/opentelemetry-api@1.37.0",
+      "fixedVersion": "1.45.1",
+      "aliases": [
+        "GHSA-xcq7-p3pf-p88h"
+      ]
+    },
+    {
+      "cve": "CVE-2026-126360",
+      "affectedPurl": "pkg:pypi/opentelemetry-api@1.37.0",
+      "fixedVersion": "1.45.2",
+      "aliases": [
+        "GHSA-mf5v-w3w3-f6cg"
+      ]
+    },
+    {
+      "cve": "CVE-2026-28684",
+      "affectedPurl": "pkg:pypi/python-dotenv@1.1.1",
+      "fixedVersion": "1.2.2",
+      "aliases": [
+        "GHSA-mf9w-mj56-hr94",
+        "PYSEC-2026-2270"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59890",
+      "affectedPurl": "pkg:pypi/setuptools@78.1.1",
+      "fixedVersion": "83.0.0",
+      "aliases": [
+        "GHSA-h35f-9h28-mq5c",
+        "PYSEC-2026-3447"
+      ]
+    }
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:pypi/asttokens",
+      "reason": "uv.lock 에 3.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/beautifultable",
+      "reason": "uv.lock 에 0.7.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/cfgv",
+      "reason": "uv.lock 에 3.4.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/colorama",
+      "reason": "운영 의존성 쪽에서는 click 등이 sys_platform == 'win32' 일 때만 요구하고, 조건 없이 요구하는 것은 개발 그룹의 pytest-django-queries 뿐이라 linux/amd64 운영 설치에 들어가지 않는다. uv sync --no-dev 설치 결과로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:pypi/coverage",
+      "reason": "uv.lock 에 7.10.7 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/debugpy",
+      "reason": "uv.lock 에 1.8.16 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/decorator",
+      "reason": "uv.lock 에 5.2.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/deptry",
+      "reason": "uv.lock 에 0.23.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/distlib",
+      "reason": "uv.lock 에 0.4.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/django-extensions",
+      "reason": "uv.lock 에 4.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/django-stubs",
+      "reason": "uv.lock 에 5.2.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/docker",
+      "reason": "uv.lock 에 7.1.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/et-xmlfile",
+      "reason": "uv.lock 에 2.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/execnet",
+      "reason": "uv.lock 에 2.1.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/executing",
+      "reason": "uv.lock 에 2.2.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/fakeredis",
+      "reason": "uv.lock 에 2.31.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/filelock",
+      "reason": "uv.lock 에 4.0.9 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/freezegun",
+      "reason": "uv.lock 에 1.5.5 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/identify",
+      "reason": "uv.lock 에 2.6.13 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/iniconfig",
+      "reason": "uv.lock 에 2.1.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/ipdb",
+      "reason": "uv.lock 에 0.13.13 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/ipython-pygments-lexers",
+      "reason": "uv.lock 에 1.1.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/ipython",
+      "reason": "uv.lock 에 9.5.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/jedi",
+      "reason": "uv.lock 에 0.19.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/jinja2",
+      "reason": "uv.lock 에 3.1.6 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/linkify-it-py",
+      "reason": "uv.lock 에 2.0.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/markdown-it-py",
+      "reason": "uv.lock 에 4.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/matplotlib-inline",
+      "reason": "uv.lock 에 0.1.7 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/mdit-py-plugins",
+      "reason": "uv.lock 에 0.5.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/mdurl",
+      "reason": "uv.lock 에 0.1.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/memray",
+      "reason": "uv.lock 에 1.18.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/mypy-extensions",
+      "reason": "uv.lock 에 1.1.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/mypy",
+      "reason": "uv.lock 에 1.17.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/nodeenv",
+      "reason": "uv.lock 에 1.9.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/openpyxl",
+      "reason": "uv.lock 에 3.1.5 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/parso",
+      "reason": "uv.lock 에 0.8.5 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pastel",
+      "reason": "uv.lock 에 0.2.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pathspec",
+      "reason": "uv.lock 에 0.12.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pexpect",
+      "reason": "uv.lock 에 4.9.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/platformdirs",
+      "reason": "uv.lock 에 4.4.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pluggy",
+      "reason": "uv.lock 에 1.6.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/poethepoet",
+      "reason": "uv.lock 에 0.32.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pre-commit",
+      "reason": "uv.lock 에 4.3.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/psutil",
+      "reason": "uv.lock 에 7.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/ptyprocess",
+      "reason": "uv.lock 에 0.7.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pure-eval",
+      "reason": "uv.lock 에 0.2.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pygments",
+      "reason": "uv.lock 에 2.20.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-asyncio",
+      "reason": "uv.lock 에 1.1.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-celery",
+      "reason": "uv.lock 에 1.2.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-cov",
+      "reason": "uv.lock 에 6.3.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-django-queries",
+      "reason": "uv.lock 에 1.2.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-django",
+      "reason": "uv.lock 에 4.11.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-docker-tools",
+      "reason": "uv.lock 에 3.1.9 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-memray",
+      "reason": "uv.lock 에 1.8.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-mock",
+      "reason": "uv.lock 에 3.15.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-recording",
+      "reason": "uv.lock 에 0.13.4 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-socket",
+      "reason": "uv.lock 에 0.7.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest-xdist",
+      "reason": "uv.lock 에 3.8.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pytest",
+      "reason": "uv.lock 에 8.4.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/python-discovery",
+      "reason": "uv.lock 에 1.6.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/python-magic-bin",
+      "reason": "pyproject.toml 의 운영 의존성이지만 환경 표지가 sys_platform == 'win32' 라 linux/amd64 설치에 들어가지 않는다(linux 에서는 python-magic 0.4.27 이 대신 설치된다). uv sync --no-dev 설치 결과와 uv export 의 환경 표지 평가로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:pypi/pywatchman",
+      "reason": "uv.lock 에 2.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/pywin32",
+      "reason": "개발 그룹의 docker 가 sys_platform == 'win32' 일 때만 요구하는 패키지라 운영 설치에도, linux 설치에도 들어가지 않는다. uv.lock 에는 있으므로 lockfile 을 그대로 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/requirements-parser",
+      "reason": "uv.lock 에 0.13.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/rich",
+      "reason": "uv.lock 에 14.1.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/ruff",
+      "reason": "uv.lock 에 0.12.12 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/sortedcontainers",
+      "reason": "uv.lock 에 2.4.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/stack-data",
+      "reason": "uv.lock 에 0.6.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/tenacity",
+      "reason": "uv.lock 에 9.1.2 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/textual",
+      "reason": "uv.lock 에 6.0.0 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/traitlets",
+      "reason": "uv.lock 에 5.14.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-certifi",
+      "reason": "uv.lock 에 2021.10.8.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-cffi",
+      "reason": "uv.lock 에 1.17.0.20250822 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-freezegun",
+      "reason": "uv.lock 에 1.1.10 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-mock",
+      "reason": "uv.lock 에 5.2.0.20250809 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-pyopenssl",
+      "reason": "uv.lock 에 24.1.0.20240722 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-python-dateutil",
+      "reason": "uv.lock 에 2.9.0.20250822 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-pyyaml",
+      "reason": "uv.lock 에 6.0.12.20250822 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-redis",
+      "reason": "uv.lock 에 4.6.0.20241004 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-requests",
+      "reason": "uv.lock 에 2.32.4.20250913 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-setuptools",
+      "reason": "uv.lock 에 80.9.0.20250822 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/types-six",
+      "reason": "uv.lock 에 1.17.0.20250515 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/uc-micro-py",
+      "reason": "uv.lock 에 1.0.3 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/vcrpy",
+      "reason": "uv.lock 에 8.2.1 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:pypi/virtualenv",
+      "reason": "uv.lock 에 21.14.13 로 있지만 개발 그룹(dependency-groups 의 dev)에만 속해 운영 설치(uv sync --frozen --no-dev)에 들어가지 않는다. 원 저장소 CI 도 개발 의존성 없이 uvicorn 과 Celery 가 기동되는지 확인한다. 개발 그룹을 가르지 않고 uv.lock 전체를 내는 도구는 과포함한다"
+    },
+    {
+      "id": "pkg:npm/release-it",
+      "reason": "저장소 루트 package.json 의 devDependencies(릴리스 도구)다. package-lock.json 의 228개 npm 패키지는 모두 dev 표시이고 Python 애플리케이션 배포물에 들어가지 않는다. 개발 의존성을 가르지 않는 도구는 이 228개를 과포함한다"
+    },
+    {
+      "id": "pkg:npm/@release-it/bumper",
+      "reason": "저장소 루트 package.json 의 devDependencies(릴리스 도구)다. package-lock.json 의 npm 패키지는 모두 개발용이라 배포물에 들어가지 않는다"
+    },
+    {
+      "id": "CVE-2026-27199",
+      "axis": "vulnerability",
+      "reason": "werkzeug 3.1.5 의 safe_join 이 Windows 장치 이름(example/NUL)을 막지 못하는 취약점(GHSA-29vq-49wr-vm6x)이다. advisory 본문이 Windows 에서만 발현한다고 밝힌다. 패키지 버전은 영향 범위에 들지만 빌드 타깃 linux/amd64 배포물에는 적용되지 않아 정답에서 뺐다(recall 만 채점하므로 보고해도 감점은 없다)"
+    },
+    {
+      "id": "CVE-2026-102598",
+      "axis": "vulnerability",
+      "reason": "werkzeug 3.1.5 의 safe_join 이 NTFS 의 빈 ADS 표지(NUL:)가 붙은 Windows 장치 이름을 막지 못하는 취약점(GHSA-g6x2-hccm-hh4m)이다. advisory 본문이 Windows 에서만 발현한다고 밝힌다. 패키지 버전은 영향 범위에 들지만 빌드 타깃 linux/amd64 배포물에는 적용되지 않아 정답에서 뺐다(recall 만 채점하므로 보고해도 감점은 없다)"
+    },
+    {
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "axis": "vulnerability",
+      "reason": "setuptools 78.1.1 의 레거시 wheel 설치 경로에서 namespace_packages.txt 로 대상 밖에 __init__.py 를 만드는 취약점(CVE 없음)이다. advisory 본문이 Windows 에서만 발현한다고 밝힌다. 패키지 버전은 영향 범위에 들지만 빌드 타깃 linux/amd64 배포물에는 적용되지 않아 정답에서 뺐다(recall 만 채점하므로 보고해도 감점은 없다)"
+    }
+  ]
+}

@@ -26,9 +26,10 @@ ROOT=$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)
 
 log() { echo "[truth] $*" >&2; }
 
-# scab_go_work <fixture 디렉토리(ROOT 기준)>: 임시 작업 디렉토리를 만들고 fixture 를 WORK/src 로 복사한다.
+# scab_go_work <fixture 디렉토리(ROOT 기준) 또는 절대 경로>: 임시 작업 디렉토리를 만들고 fixture 를 WORK/src 로 복사한다.
+# 원격 소스 fixture 는 truth/lib/source.sh 의 scab_fixture_src 로 받은 절대 경로를 준다.
 scab_go_work() {
-  _src="$ROOT/$1"
+  case $1 in /*) _src=$1 ;; *) _src="$ROOT/$1" ;; esac
   [ -e "$_src" ] || { log "fixture 없음: $_src"; exit 2; }
   mkdir -p "$HOME/.cache/scab-truth"
   WORK=$(mktemp -d "$HOME/.cache/scab-truth/XXXXXX")

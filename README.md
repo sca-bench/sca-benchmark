@@ -67,6 +67,8 @@ The current operator is a maintainer of OWASP BomLens, one of the tools being me
 
 To add your tool to the leaderboard, see [CONTRIBUTING.md](CONTRIBUTING.md). A tool that outputs CycloneDX is listed without code through a PR that adds one entry to `adapters/community-tools.json`, and when the PR is opened, CI runs the tool and shows a preview of the scores. Commercial tools have a self-reported (grade 3) path (`docs/vendor-submission.md`). Fixture proposals and ground truth disputes use the issue templates (tool listing request, fixture proposal, ground truth dispute).
 
+How each tool is invoked, and the optional recommended profile (`SCAB_PROFILE=recommended`) that turns on settings the tools' own documentation recommends, are described in [docs/tool-settings.md](docs/tool-settings.md). Tool maintainers are welcome to propose better settings by PR.
+
 ## License
 
 [Apache License 2.0](LICENSE). Third-party software in `fixtures/` (the BusyBox executable, modules included in the Go executable, the Gradle Wrapper) is used only as benchmark input and remains under its original license. The list, license texts, and the corresponding BusyBox source are in [NOTICE](NOTICE) and `third_party/`.

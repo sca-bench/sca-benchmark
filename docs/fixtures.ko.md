@@ -8,7 +8,7 @@
 
 fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile 이 있으면 대부분 도구가 수렴해 비교가 덜 유의미하고, lockfile 이 없거나 빌드로만 전이가 풀리는 생태계(Gradle·Go 등)에서 빌드 이해 도구와 매니페스트 파서의 차이가 드러난다.
 
-## 현재 fixture (45종)
+## 현재 fixture (46종)
 
 | fixture | 생태계·입력 | lockfile | 겨냥 축 | 의의·발견 |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | firmware-openwrt | 펌웨어(OpenWrt 25.12.6 x86/64 공식 rootfs, gzip 압축 squashfs) | 해당 없음 | 실제 배포 펌웨어 unpacking, 패키지 구성 | 공식 릴리스 이미지를 sha256sums 와 GPG 서명으로 검증해 그대로 두었다. 정답은 apk 설치 기록의 182개(kmod 71개 포함, rootfs 안에 .ko 가 실제로 있다). purl 은 pkg:openwrt/<이름>@<apk 버전>, firmware 매칭(name@version)이라 시그니처 도구의 상위 이름과 버전은 맞지 않아 recall 만 본다 |
 | go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외. cdxgen 과 BomLens 1.14.4 이하는 `// indirect` 인 pflag 에 scope: optional 을 붙여 scopeMislabeled 가 1 이다(방법론의 scope 표시 절) |
 | go-midsize | Go(실제 프로그램 glow v3.1.0, go.mod+go.sum) | linux/amd64 실제 빌드 | 중간 규모 재현율, 과포함 | 정답은 go list -deps 와 빌드 정보로 대조한 링크 모듈 68개(직접 29, 전이 39). go.sum 에 모듈 해시가 있는 미링크 모듈 19개(windows 전용 mousetrap, 테스트 의존성 testify, go-cmp, quicktest 등)와 go.mod 해시만 있는 항목을 내면 과탐이다. 라이선스는 모듈별 LICENSE 본문으로 판정(MIT 50, BSD-3-Clause 15, Apache-2.0 2, MIT AND Apache-2.0 1) |
+| app-caddy | Go(실제 애플리케이션 Caddy v2.11.9, 커밋과 압축 파일 sha256 으로 고정한 원격 소스, go.mod+go.sum) | linux/amd64 실제 빌드 | 실제 규모(첫 실제 애플리케이션 fixture), 과포함, 복합 라이선스 | 정답은 ./cmd/caddy 실행 파일에 코드가 남은 모듈 155개(직접 53, 전이 102)다. go list -deps 와 빌드 정보는 159개이고, 이 가운데 링커가 코드를 모두 지운 4개(beorn7/perks, google/go-tspi, mattn/go-colorable, mattn/go-isatty, 심볼 없음)를 뺐다. 실행 파일 심볼 표로 따로 도출한 결과와 155개 모듈, 버전, 라이선스가 모두 일치했다. 링크되지 않는 go.mod 항목 8개(testify, x/tools, x/mod, protoc-gen-go-grpc, windows 전용 mousetrap 과 go-winio 등)나 모듈 그래프 595개를 내면 과탐이다. 27개 모듈이 Apache-2.0 AND BSD-3-Clause 다. 취약점은 2026-12-13 OSV 스냅샷의 모듈 단위 권고 12건(recall 만). 결과: 컴포넌트 F1 osv-scanner 0.963, bomlens 0.936, trivy 와 osv-scalibr 0.913, cdxgen 0.890, syft 0.764(recall 1, precision 0.618), dependency-check 0.401, grype 0.110(취약한 패키지만 낸다). ort 는 모든 모듈을 GOPROXY=direct 로 직접 받다가 20분 제한에 걸려 측정하지 못했다 |
 | go-reach-called | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 영향 함수(ParseAcceptLanguage)를 호출한다. 정답: CVE-2022-32149 affected, 빌드에 들어가지 않는 패키지(unicode/norm, secure/precis)의 두 CVE 는 not_affected. 근거는 go list -deps 와 바이너리 심볼 표 |
 | go-reach-uncalled | Go 소스(x/text v0.3.7) | linux/amd64 실제 빌드 | 도달성(VEX 판정) | 같은 모듈을 쓰되 영향 함수를 호출하지 않는다. 세 CVE 모두 not_affected. called 와 짝으로 "호출 여부"가 유일한 변수 |
 | go-reach-called-bin, go-reach-uncalled-bin | Go 바이너리(위 두 소스를 linux/amd64 로 빌드) | 해당 없음 | 도달성(VEX 판정) | 소스가 없을 때 바이너리의 심볼과 링크된 패키지로 판정하는지 |
@@ -56,6 +57,12 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | image-debian-backport | 컨테이너 이미지(dpkg) | sha256 해시 고정 | image 취약점 백포트 변별 | distroless base-debian12 의 2025-12-23 자 이미지(linux/amd64 전용). 정답 42건 = 이후 리비전에서 고쳐진 29건(대응은 Debian 백포트 리비전) + 수정판 없는 13건. trivy, grype, bomlens 는 취약점과 대응 모두 1.0(distro 보안 DB — bomlens 는 벤치마크 이슈 보고로 두 결함이 수정된 뒤 도달), osv-scanner 도 2회차 동결(Debian 적재)과 배포판 식별자 환원 후 1.0. 컴포넌트는 syft, trivy, bomlens 1.0 |
 | rust-cargo | Rust(Cargo.toml only) | 없음(lockfile-less) | lockfile-less 변별 | Cargo.lock 없이. cdxgen(Cargo.toml 파싱)·bomlens(cargo build 해석) 만 crate 검출 1.0, syft·trivy·osv·grype·dependency-check 는 Cargo.lock 이 있어야 검출해 0. lockfile-less 에서 검출 방식 차이가 극명 |
 | cpp-conan | C/C++(Conan 2 conanfile.txt, 정적 링크) | 없음 | 전이 해석, 빌드 도구 제외 | requires 3개(fmt, libpng, bzip2)를 고정하고 conan.lock 은 두지 않았다. 정답은 linux/amd64 로 실제 빌드한 실행 파일에 링크된 4개(직접 3개와 libpng 의 전이 zlib). zlib 은 recipe 의 버전 범위로 해석돼 이름만 비교한다. tool_requires 의 ninja 는 빌드에만 쓰여 정답에서 빠지므로 conanfile.txt 를 그대로 읽어 내면 과탐이다 |
+
+## 실제 애플리케이션 fixture (원격 소스)
+
+지금 fixture 는 대부분 목적에 맞춰 만든 작은 프로젝트이고, 절반 가까이는 정답 컴포넌트가 1~3개라 하나만 놓쳐도 평균이 크게 움직인다. 실제 애플리케이션 트랙은 런타임 컴포넌트가 수백 개인 실제 오픈소스 애플리케이션을 더한다. 앞으로 종합 순위는 이 트랙의 fixture 로 계산하고, 작은 fixture 는 점수의 원인을 설명하는 진단용으로 남길 계획이다.
+
+이 트랙의 fixture 코드는 저장소에 두지 않는다. `expected/<name>.json` 의 `input.git` 에 저장소 주소(`url`), 40자리 커밋(`commit`), 그 커밋의 GitHub 압축 파일 sha256(`archiveSha256`)과 선택 항목 `subdir` 를 적어 고정한다. 이미지 fixture 가 `ref` 를 sha256 해시로 고정하는 것과 같다. 러너는 스캔 전에 `https://codeload.github.com/<owner>/<repo>/tar.gz/<commit>` 을 저장소 밖 캐시(`$SCAB_FIXTURE_CACHE`, 기본 `~/.cache/scab-fixtures`)에 받아 sha256 을 대조하고, 새로 푼 사본의 경로를 저장소 안 fixture 와 똑같이 모든 어댑터에 넘긴다. 해시가 다르면 실행을 멈춘다. `fixtures/<name>/` 에는 출처, 커밋, 라이선스를 적은 README 만 두고, `npx tsx runner/cli.ts fixture-path <name>` 이 검증한 사본의 경로를 출력한다(재도출 스크립트가 이것을 쓴다). 현실성이 목적이므로 lockfile 은 원 저장소 상태 그대로 둔다. 후보 목록은 `docs/roadmap-fixtures.md` 에 있다.
 
 ## 측정 축 커버리지
 

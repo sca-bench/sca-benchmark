@@ -55,6 +55,11 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Ground truth", "The 68 modules actually linked for the build target linux/amd64"],
     ["Differentiator", "Whether the tool finds everything at scale, and excludes windows-only and test dependencies that appear only in go.sum"],
   ],
+  "app-caddy": [
+    ["Input", "Source of the real application Caddy v2.11.9 (remote source pinned by commit and archive sha256). go.mod and go.sum as in the original repository"],
+    ["Ground truth", "The 155 modules whose code remains in the ./cmd/caddy executable for the build target linux/amd64"],
+    ["Differentiator", "Whether the tool finds everything at application scale, excludes test, development tool, windows-only, and linker-removed modules, and reports every license of compound-licensed modules"],
+  ],
   "java-maven": [
     ["Input", "Java Maven project"],
     ["Ground truth", "The compile and runtime scopes that go into the shipped artifact"],
@@ -231,7 +236,7 @@ export const GUIDE_EN: { group: string; situation: string; note: string }[] = [
   { group: "Source code", situation: "Python (requirements.txt)", note: "Resolution of transitive dependencies and version ranges, vulnerability verdicts" },
   { group: "Source code", situation: "Python (uv.lock)", note: "Whether the uv lockfile is read, dev dependency groups are excluded, and licenses with poor metadata are determined" },
   { group: "Source code", situation: "PHP, Ruby (no lockfile)", note: "Whether dependencies are resolved without a lockfile and dev dependencies are excluded" },
-  { group: "Source code", situation: "Go (go.mod)", note: "Difference between actual linking and the full declaration, recall at the scale of a real program" },
+  { group: "Source code", situation: "Go (go.mod)", note: "Difference between actual linking and the full declaration, recall at the scale of a real program and application" },
   { group: "Source code", situation: "C/C++ (Conan)", note: "Whether the conanfile is read, transitive dependencies are found, and build tools are excluded" },
   { group: "Source code", situation: "Rust (Cargo.toml)", note: "Whether crates are found without Cargo.lock" },
   { group: "Source code", situation: "Source without package files", note: "Detection of licenses in file headers" },

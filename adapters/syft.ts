@@ -3,6 +3,7 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, which, saveRaw } from "./util.js";
+import { runProfile, type Profile } from "./profile.js";
 
 function syftTarget(input: FixtureInput): string {
   switch (input.kind) {
@@ -16,6 +17,19 @@ function syftTarget(input: FixtureInput): string {
     default:
       return input.path;
   }
+}
+
+/**
+ * syft 실행 인자. recommended 프로필은 --enrich all 로 레지스트리(Maven Central, npm, PyPI, Go 프록시)에서
+ * 라이선스 등 메타데이터를 보강한다(syft scan --help, syft config 의 enrich 설명: 기본은 전부 꺼짐).
+ * cdxgen 과 BomLens 에 켜 둔 레지스트리 라이선스 조회(FETCH_LICENSE=true)와 같은 성격이다.
+ * Java 전이 해석(SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES)은 문서가 아카이브 안 패키지용으로 설명하고
+ * test, optional 의존성까지 끌어와 배포물 기준에서 벗어나므로 켜지 않는다.
+ */
+export function syftArgs(input: FixtureInput, profile: Profile = runProfile()): string[] {
+  // 보고서와 문서 근거는 소스 입력에 한정한다. 이미지, 바이너리는 기본값이 이미 권장 방식이라 바꾸지 않는다.
+  const enrich = profile === "recommended" && input.kind === "source" ? ["--enrich", "all"] : [];
+  return [syftTarget(input), "-o", "cyclonedx-json", "-q", ...enrich];
 }
 
 // raw(CycloneDX json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
@@ -55,7 +69,9 @@ export const syftAdapter: Adapter = {
       durationMs: 0,
     };
     try {
-      const r = await run("syft", [syftTarget(input), "-o", "cyclonedx-json", "-q"]);
+      const args = syftArgs(input);
+      if (args.includes("--enrich")) base.settings = { enrich: "all" };
+      const r = await run("syft", args);
       base.durationMs = r.durationMs;
       base.rawPath = await saveRaw(ctx.rawDir, "syft", input.fixture, r.stdout);
       const parsed = parseRaw(r.stdout, input.fixture);

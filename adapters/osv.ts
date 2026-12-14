@@ -57,6 +57,12 @@ function fixedFor(v: OsvVuln, name?: string): string | undefined {
   return undefined;
 }
 
+/** PATH 의 go 버전(예: go1.25.5). 없으면 "absent". osv-scanner 의 Go 호출 분석이 이것에 달려 있다. */
+export async function hostGoVersion(): Promise<string> {
+  if (!(await which("go"))) return "absent";
+  return runTolerant("go", ["env", "GOVERSION"]).then((r) => r.stdout.trim() || "unknown").catch(() => "unknown");
+}
+
 // raw(osv-scanner json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
 function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const base: ToolOutput = {
@@ -134,8 +140,12 @@ export const osvAdapter: Adapter = {
     const freeze = osvFreezeArgs();
     // 비공개 검증 fixture 는 저장소 .gitignore(fixtures/holdout/)에 걸려 있는데, osv-scanner 는
     // gitignore 를 존중해 내용을 통째로 건너뛴다. 비공개 검증 경로에서만 --no-ignore 로 푼다.
-    // 도달성 fixture 에서는 Go 호출 분석을 켜고, 호출되지 않는 취약점도 숨기지 않고 판정과 함께 받는다
-    // (--all-vulns). 기본 동작을 바꾸면 다른 fixture 의 결과가 달라지므로 도달성 축에서만 켠다.
+    // Go 호출 분석은 osv-scanner 의 기본 동작이다(docs/scan-source.md "By default, call analysis in Go is enabled",
+    // 끄려면 --no-call-analysis=go). 그래서 --call-analysis=go 는 기본값을 명시할 뿐 결과를 바꾸지 않는다.
+    // 결과를 바꾸는 것은 --all-vulns 다. 이것이 없으면 호출되지 않는 취약점이 출력에서 빠진다(도달성 fixture 가
+    // 아닌 Go fixture 에서도 마찬가지다). 도달성 fixture 에서만 --all-vulns 로 판정과 함께 전부 받는다.
+    // 호출 분석은 PATH 의 go 컴파일러가 있어야 돈다(같은 문서). 없으면 분석 없이 다른 결과가 나오므로
+    // 실행 호스트의 go 유무와 버전을 settings.hostGo 에 남긴다.
     const reachArgs = input.axes?.includes("reachability") ? ["--call-analysis=go", "--all-vulns"] : [];
     const noIgnore = input.path.includes(`${path.sep}holdout${path.sep}`) ? ["--no-ignore"] : [];
     const args = input.kind === "sbom"
@@ -146,6 +156,7 @@ export const osvAdapter: Adapter = {
     try {
       // 취약점 발견 시 osv-scanner 는 exit 1 — runTolerant 로 stdout 을 받는다.
       // 동결 설정 시 OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY 를 동결 캐시로 돌린다(미설정이면 env 그대로).
+      if (input.kind === "source") base.settings = { hostGo: await hostGoVersion() };
       const r = await runTolerant("osv-scanner", args, { env: osvFreezeEnv(process.env) });
       base.durationMs = r.durationMs;
       if (!r.stdout.trim()) throw new Error(r.stderr.split("\n").slice(-2).join(" ").slice(0, 200) || "빈 출력");

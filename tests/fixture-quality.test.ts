@@ -15,6 +15,7 @@ import path from "node:path";
 import { validateExpected } from "../core/validate.js";
 import type { Expected } from "../core/schema.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
+import { sourceCacheRoot } from "../runner/fetch-source.js";
 
 const FIXTURES_DIR = path.join(ROOT, "fixtures");
 const EXCEPTIONS = JSON.parse(readFileSync(path.join(ROOT, "tests", "fixture-quality-exceptions.json"), "utf8")) as {
@@ -60,8 +61,12 @@ test("정답과 fixture 디렉토리가 1:1 로 짝을 이룬다", () => {
   for (const d of dirs) assert.ok(names.has(d.name), `fixtures/${d.name} 에 대응하는 expected/${d.name}.json 이 없다`);
 });
 
+// 원격 소스 fixture(input.git)는 코드가 저장소 밖에 있어 아래 두 점검 대신 별도 점검을 받는다.
+const LOCAL = ALL.filter((x) => !x.input.git);
+const REMOTE = ALL.filter((x) => x.input.git);
+
 test("lockfile 이 없어야 하는 fixture 에 lockfile 과 설치 산출물이 없다", () => {
-  for (const e of ALL.filter((x) => x.lockfile === "absent")) {
+  for (const e of LOCAL.filter((x) => x.lockfile === "absent")) {
     const dir = localDir(e);
     assert.ok(dir, `${e.fixture}: lockfile=absent 인데 저장소 안 입력 디렉토리가 아니다`);
     const rel = path.relative(ROOT, dir!);
@@ -76,11 +81,35 @@ test("lockfile 이 없어야 하는 fixture 에 lockfile 과 설치 산출물이
 });
 
 test("lockfile 이 있어야 하는 fixture 는 실제로 lockfile 을 커밋했다", () => {
-  for (const e of ALL.filter((x) => x.lockfile === "present")) {
+  for (const e of LOCAL.filter((x) => x.lockfile === "present")) {
     const dir = localDir(e);
     assert.ok(dir, `${e.fixture}: lockfile=present 인데 저장소 안 입력 디렉토리가 아니다`);
     const files = gitFiles(path.relative(ROOT, dir!));
     assert.ok(files.some((f) => LOCKFILE.test(f) || /(^|\/)go\.sum$/.test(f) || isPinnedRequirements(f)), `${e.fixture}: lockfile=present 인데 커밋된 lockfile 이 없다`);
+  }
+});
+
+test("원격 소스 fixture 는 출처 README 에 저장소와 커밋을 적고, 재도출 스크립트가 있다", () => {
+  for (const e of REMOTE) {
+    const g = e.input.git!;
+    const rel = `fixtures/${e.fixture}`;
+    // README 외 파일이 없는지는 tests/public-leak.test.ts 가 본다(공개본에 제3자 코드를 싣지 않는다).
+    const readme = readFileSync(path.join(ROOT, rel, "README.md"), "utf8");
+    assert.ok(readme.includes(g.url) && readme.includes(g.commit), `${e.fixture}: README 에 저장소 주소와 커밋(${g.commit})을 적는다`);
+    assert.ok(e.derivation?.script && existsSync(path.join(ROOT, e.derivation.script)), `${e.fixture}: 원격 소스 fixture 는 재도출 스크립트가 있어야 한다`);
+    assert.ok(e.lockfile === "present" || e.lockfile === "absent", `${e.fixture}: lockfile 은 원 저장소 상태(present 또는 absent)로 적는다`);
+  }
+});
+
+test("받아 둔 원격 소스가 있으면 lockfile 기록이 실제 소스와 맞는다", () => {
+  // CI 는 네트워크로 소스를 받지 않으므로 캐시에 있는 것만 본다(로컬에서 run 이나 fixture-path 를 한 뒤).
+  for (const e of REMOTE) {
+    const g = e.input.git!;
+    const src = path.join(sourceCacheRoot(), `${e.fixture}@${g.commit.slice(0, 12)}`, "src", g.subdir ?? "");
+    if (!existsSync(src)) continue;
+    const top = readdirSync(src);
+    const hasLock = top.some((f) => LOCKFILE.test(f) || f === "go.sum");
+    assert.equal(hasLock, e.lockfile === "present", `${e.fixture}: lockfile=${e.lockfile} 인데 받은 소스의 최상위 lockfile 유무가 다르다`);
   }
 });
 

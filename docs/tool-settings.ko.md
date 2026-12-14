@@ -1,0 +1,66 @@
+# 도구 설정과 실행 프로필
+
+[English](tool-settings.md) | 한국어
+
+벤치마크는 모든 도구를 `tools.lock` 에 고정한 버전으로 실행한다. 이 문서는 도구별 실행 방식과 두 실행 프로필 사이에서 달라지는 설정을 정리한다. 설정마다 근거 문서를 적었다. 권장 프로필에는 도구의 공식 문서(또는 고정 버전의 `--help` 출력)가 권장하는 설정만 넣는다. 우리 판단에 기댄 설정은 따로 적고 적용하지 않는다.
+
+## 두 프로필
+
+| 프로필 | 고르는 방법 | 내용 | 결과 위치 |
+|---|---|---|---|
+| `default` | `SCAB_PROFILE` 을 비우거나 `default` | 공개 회차에 쓴 실행 방식. 도구 기본값에 가깝다. | `results/public`, `results/private`, `site/` |
+| `recommended` | `SCAB_PROFILE=recommended` | 아래의 문서 근거 설정을 더한다. | `results/public-recommended`, `results/private-recommended`(사이트는 `results/public-recommended/site`) |
+
+프로필은 `run-info.json` 과 `outputs.json` 의 각 행(`profile`)에 남고, 각 행에는 결과에 영향을 준 설정(`settings`)도 함께 남는다. 두 프로필은 결과 디렉토리가 달라 점수가 섞이지 않는다. `run`, `score`, `quality`, `site` 가 모두 `SCAB_PROFILE` 을 따른다. 공개 리더보드를 만드는 `site --deploy` 는 default 프로필에서만 쓸 수 있다. 권장 프로필 결과는 아직 공개하지 않는다.
+
+예:
+
+```bash
+SCAB_PROFILE=recommended npx tsx runner/cli.ts run py-pinned --only syft,osv-scalibr
+```
+
+## 두 프로필에 모두 적용하는 실행 방식 수정
+
+도구를 잘못 실행하던 부분을 고친 것이다. 설정 조정이 아니므로 모든 프로필에 적용한다.
+
+| 도구 | 변경 | 출처 |
+|---|---|---|
+| trivy | 바이너리 입력을 `trivy fs` 대신 `trivy rootfs` 로 스캔한다. 펌웨어 이미지는 압축된 파일시스템을 풀어 주는 대상이 문서에 없어 `fs` 를 유지한다. | 언어별 지원표에서 "Binaries built by Go" 는 Image 와 Rootfs 에서만 지원된다: https://trivy.dev/latest/docs/coverage/language/ |
+| osv-scanner | 어댑터 주석을 바로잡았다. Go 호출 분석은 기본으로 켜져 있어 `--call-analysis=go` 는 기본값을 적을 뿐이고, 호출되지 않는 취약점을 출력에 남기는 것은 `--all-vulns` 다. 호출 분석에는 PATH 의 `go` 가 필요하므로 소스 스캔마다 호스트의 `go` 버전(없으면 `absent`)을 `settings.hostGo` 에 남긴다. | https://github.com/google/osv-scanner/blob/v2.7.1/docs/scan-source.md ("By default, call analysis in Go is enabled", "`go` compiler needs to be installed and available on `PATH`") |
+| fixture | `binary-go` 에 trivy, grype, OSV-SCALIBR 를, `binary-busybox` 에 grype 를 실행 도구로 더했다. 문서상 이 입력을 읽는 도구들이다(Go 바이너리용 trivy rootfs, syft 의 `go-module-binary-cataloger` 와 `binary-classifier-cataloger` 를 쓰는 grype, OSV-SCALIBR 의 `go/binary` 추출기). osv-scanner 는 바이너리를 실험 기능인 플러그인 프리셋으로만 읽어 넣지 않았다. | 위 trivy 지원표, `syft cataloger list`(1.57.2), https://github.com/google/osv-scalibr/blob/v0.5.4/docs/supported_inventory_types.md |
+
+## 권장 프로필 설정
+
+| 도구 | 설정 | 적용 대상 | 출처 |
+|---|---|---|---|
+| syft | `--enrich all` | 소스 입력 | `syft scan --help`(1.57.2): "enable package data enrichment from local and online sources (options: all, golang, java, javascript, python, vcpkg)". `syft config`: "By default all enrichment is disabled". https://github.com/anchore/syft/tree/v1.57.2 |
+| OSV-SCALIBR | `--plugins=default,transitivedependency/pomxml,transitivedependency/requirements --allow-unsafe-plugins` | 소스 입력 | README: 기본으로 recommended 플러그인만 돌고 `--plugins` 로 더 켤 수 있다(https://github.com/google/osv-scalibr/blob/v0.5.4/README.md). Enrichers 표에 두 전이 의존성 플러그인이 있고 `pomxml` 은 unsafe 로 표시돼 있다(https://github.com/google/osv-scalibr/blob/v0.5.4/docs/supported_inventory_types.md). `default` 는 `--plugins` 없이 돌 때와 같은 세트다. |
+| cdxgen | 빌드에 필요한 JDK 를 담은 공식 이미지에서 실행: `ghcr.io/cdxgen/cdxgen-java11:13.9.0@sha256:7b8593365f865b687f75c1c9792b1493cc9e14591506b3ef9f2168adf46ed861`, `ghcr.io/cdxgen/cdxgen-temurin-java25:13.9.0@sha256:10b995b049a601623b7c965350cdbe3af60a3ff302499d09b2e326b6d2a74854` | 특정 JDK 가 필요한 Gradle 소스(아래 규칙) | docs/ADVANCED.md 의 "Legacy dotnet and Java projects"("For Java projects that require a specific runtime, use the custom images")와 "Scenario B: legacy Java project": https://github.com/cdxgen/cdxgen/blob/v13.9.0/docs/ADVANCED.md |
+| ORT | 범위(scope) 제외를 담은 저장소 설정을 `--repository-configuration-file` 로 넘긴다(작업 디렉토리에 만들고 fixture 안에는 쓰지 않는다). 패턴은 ORT 예제를 합친 것이다: `test.*`, `.*Test.*`, `test`, `provided`, `devDependencies`, `dev-dependencies`, `build-dependencies`, `require-dev`, `vendor`. | 소스 입력 | 저장소 설정 문서 "Excluding Scopes": https://oss-review-toolkit.org/ort/docs/configuration/ort-yml. 예제 파일: https://github.com/oss-review-toolkit/ort/tree/101.0.0/examples. ORT 는 제외된 패키지를 CycloneDX 리포트에서 뺀다(`scope: excluded` 로 표시된 패키지도 채점에서 빠진다). |
+| ORT | `GradleInspector` 옵션 `javaVersion=<N>` | 특정 JDK 가 필요한 Gradle 소스(아래 규칙) | GradleInspector.kt 의 옵션 설명("The version of Java to use when analyzing projects", `javaHome` 보다 우선): https://github.com/oss-review-toolkit/ort/blob/101.0.0/plugins/package-managers/gradle-inspector/src/main/kotlin/GradleInspector.kt |
+| BomLens | `BOMLENS_ANDROID_R8=1` | Android 소스 | docs/reference/docker-image.md: R8 로 축소한 릴리스 변형을 빌드하고, R8 이 클래스를 하나도 남기지 않은 릴리스 클래스패스 라이브러리를 뺀다: https://github.com/sktelecom/bomlens/blob/main/docs/reference/docker-image.md. 이 변수를 모르는 버전은 무시한다. |
+
+Gradle 빌드에 필요한 JDK 는 fixture 자신의 파일에서 모든 입력에 같은 규칙으로 읽는다. 사람이 fixture 마다 이미지를 고르지 않는다.
+
+1. 빌드 스크립트에 툴체인 선언(`JavaLanguageVersion.of(N)`)이 있으면 JDK N.
+2. 없고 Gradle wrapper 가 7.3 보다 낮으면 JDK 11. JDK 17 에서 Gradle 을 실행하려면 7.3 이상이 필요하고, JDK 11 은 Gradle 5.0 부터 된다(https://docs.gradle.org/current/userguide/compatibility.html).
+3. 그 밖에는 도구의 기본 JDK 를 그대로 쓴다.
+
+TLS 가로채기 프록시 뒤에서 cdxgen 이미지를 돌릴 때는 `NODE_EXTRA_CA_CERTS` 가 가리키는 PEM 파일과 `SCAB_JAVA_TRUSTSTORE` 가 가리키는 Java 트러스트 저장소(비밀번호 `SCAB_JAVA_TRUSTSTORE_PASSWORD`, 기본 `changeit`)를 읽기 전용으로 붙인다.
+
+## 바꾸지 않은 설정과 이유
+
+| 도구 | 검토한 설정 | 이유 |
+|---|---|---|
+| syft | `SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true` | 문서는 아카이브 안에서 찾은 패키지용으로 설명한다. Maven 소스에 쓰면 의존성의 test, optional 의존성까지 끌어와 빌드 결과물에 없는 것이 들어온다. |
+| cdxgen | `--required-only` | 문서에 있지만 효과가 생태계마다 다르다. Go 에서는 `// indirect` 모듈을 optional 로 표시해 재현율이 크게 떨어진다. 생태계별로 켜는 것은 우리 판단이 된다. |
+| dependency-check | OSS Index 분석기 | 계정이 필요하고, 실시간 데이터라 동결한 취약점 DB 스냅샷과 맞지 않는다. |
+| dependency-check | 공식 Gradle, Maven 플러그인 | 빌드 스크립트에 플러그인을 주입하고 맞는 JDK 와 네트워크가 필요하다. 입력을 바꾸지 않는 벤치마크에는 과하다. |
+| grype | 없음 | 기본값이 문서 권장이다(언어 패키지는 기본으로 CPE 매칭을 하지 않는다). |
+| ScanCode Toolkit | 없음 | `--license` 이상으로 라이선스 검출을 개선하는 문서 권장 설정이 없다. |
+| trivy | 스캔 전 의존성 내려받기(`npm ci`, `go mod download`) | 라이선스 검출용으로 문서에 있지만 도구 설정이 아니라 입력을 바꾸는 일이다. |
+| ORT | scanner 단계(내려받은 소스에 ScanCode 실행) | 문서에 있지만 모든 소스 아카이브를 내려받아 매우 느리다. 지금은 넣지 않는다. |
+
+## 더 나은 설정 제안
+
+이 도구들의 메인테이너이거나, 벤치마크의 목적(빌드 결과물의 구성 요소)에 더 정확한 결과를 내는 문서 근거 설정을 알고 있다면, 어댑터와 이 문서를 고치고 근거 문서 링크를 붙인 PR 을 보내 주세요.

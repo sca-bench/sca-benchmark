@@ -5,7 +5,7 @@ import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, which, saveRaw } from "./util.js";
 import { trivyFreezeEnv, trivyFreezeArgs } from "./vulndb.js";
 
-function trivyArgs(input: FixtureInput): string[] {
+export function trivyArgs(input: FixtureInput): string[] {
   // 동결 설정 시 DB 다운로드를 막는 인자를 더한다(미설정이면 빈 배열이라 현행대로).
   const common = ["--format", "cyclonedx", "--scanners", "vuln,license", "--quiet", ...trivyFreezeArgs()];
   switch (input.kind) {
@@ -13,8 +13,14 @@ function trivyArgs(input: FixtureInput): string[] {
       return ["image", ...common, input.path];
     case "sbom":
       return ["sbom", ...common, input.path];
+    case "binary":
+      // 바이너리는 rootfs 로 스캔한다. trivy 언어별 지원표에서 "Binaries built by Go" 등 바이너리 분석은
+      // Image 와 Rootfs 대상에서만 되고 Filesystem(fs) 대상은 "-" 다(https://trivy.dev/latest/docs/coverage/language/).
+      // fs 로 돌리면 Go 바이너리에서 컴포넌트가 0개가 된다. 실행 방식의 오류라 프로필과 무관하게 고친다.
+      return ["rootfs", ...common, input.path];
     default:
-      // source, binary, firmware, rootfs 는 파일시스템 스캔.
+      // source 는 fs(trivy 가 로컬 프로젝트용으로 권장하는 대상). firmware(squashfs 등 압축된 파일시스템 이미지)는
+      // 문서상 어느 대상도 압축을 풀지 않으므로(rootfs 는 "unpacked filesystem" 대상) 권장 방식이 없어 fs 를 유지한다.
       return ["fs", ...common, input.path];
   }
 }

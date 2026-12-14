@@ -359,6 +359,22 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
     logger.info("  - trivy 미설치(건너뜀)");
   }
 
+  // go-vulndb: BomLens 의 Go 취약점 매칭이 같은 날의 DB 를 쓰도록 vuln.go.dev 의 vulndb.zip 을 받아 둔다.
+  {
+    const goDir = path.join(root, "go-vulndb");
+    try {
+      await mkdir(goDir, { recursive: true });
+      const res = await fetch(process.env.SCAB_GO_VULNDB_URL ?? "https://vuln.go.dev/vulndb.zip");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await writeFile(path.join(goDir, "vulndb.zip"), Buffer.from(await res.arrayBuffer()));
+      tools["go-vulndb"] = { loaded: true, meta: { dataDate: date } };
+      logger.info(`  ✓ Go 취약점 DB 적재 → ${goDir}`);
+    } catch (e) {
+      tools["go-vulndb"] = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
+      logger.warn(`  ✗ Go 취약점 DB 적재 실패: ${tools["go-vulndb"].error}`);
+    }
+  }
+
   // osv-scanner: 오프라인 DB 를 동결 캐시에 내려받는다. 스캔이 닿은 생태계만 받으므로,
   // 소스 fixture 전체(-r fixtures)에 더해 image fixture 들도 훑어 OS 패키지 생태계
   // (Debian, Alpine 등)까지 적재한다 — 1회차 동결에 Debian 이 빠져 image-debian-backport 에서

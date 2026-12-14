@@ -65,7 +65,8 @@ export interface OutputRow {
 type CatKey = "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom";
 // den: 이 열이 그 fixture 에서 몇 개의 정답을 대상으로 하는지. 카테고리 표는 fixture 를 합치느라
 // 퍼센트를 쓸 수밖에 없어, 그 퍼센트가 몇 개에서 나왔는지를 함께 보이려고 센다.
-export interface GlanceCol { axis: Axis; h: string; get: (m: Record<string, number>) => number | undefined; den: (e: Expected) => number }
+// micro: 마이크로 평균을 낼 수 있는 열이면 그 방식(f1: 합산 개수로 F1, recall: 합산 재현율, match: 합산 일치율).
+export interface GlanceCol { axis: Axis; h: string; get: (m: Record<string, number>) => number | undefined; den: (e: Expected) => number; micro?: "f1" | "recall" | "match" }
 interface Category { key: CatKey; label: string; cols: GlanceCol[]; showFound: boolean }
 
 const nComp = (e: Expected): number => e.components.length;
@@ -73,9 +74,9 @@ const nLic = (e: Expected): number => e.components.filter((c) => (c.licenses ?? 
 const nVuln = (e: Expected): number => e.vulnerabilities.length;
 const nFixable = (e: Expected): number => e.vulnerabilities.filter((v) => v.fixedVersion).length;
 
-export const COL_COMP: GlanceCol = { axis: "component", get h() { return L("Components", "컴포넌트"); }, get: (m) => m.f1 ?? m.recall, den: nComp };
-const COL_LIC: GlanceCol = { axis: "license", get h() { return L("Licenses", "라이선스"); }, get: (m) => m.licenseMatchRate, den: nLic };
-export const COL_VULN: GlanceCol = { axis: "vulnerability", get h() { return L("Vulnerabilities", "취약점"); }, get: (m) => m.recall, den: nVuln };
+export const COL_COMP: GlanceCol = { axis: "component", get h() { return L("Components", "컴포넌트"); }, get: (m) => m.f1 ?? m.recall, den: nComp, micro: "f1" };
+export const COL_LIC: GlanceCol = { axis: "license", get h() { return L("Licenses", "라이선스"); }, get: (m) => m.licenseMatchRate, den: nLic, micro: "match" };
+export const COL_VULN: GlanceCol = { axis: "vulnerability", get h() { return L("Vulnerabilities", "취약점"); }, get: (m) => m.recall, den: nVuln, micro: "recall" };
 const COL_REM: GlanceCol = { axis: "vulnerability", get h() { return L("Remediation", "대응"); }, get: (m) => m.remediationRate, den: nFixable };
 // score.ts 는 binary-firmware produces 도 axis "component" 로 Score 를 낸다(scoreComponents). 그래서 펌웨어 표도 "component" 축을 본다.
 // 도달성: 실제로 호출되는 취약점을 숨기지 않았는가(안전), 호출되지 않는 취약점을 걸렀는가(노이즈 감소).
@@ -89,7 +90,7 @@ const nDangerous = (e: Expected): number => (e.models ?? []).filter((m) => m.dan
 const COL_AI_FOUND: GlanceCol = { axis: "aibom", get h() { return L("Models found", "모델 검출"); }, get: (m) => m.modelRecall, den: nModels };
 const COL_AI_FORMAT: GlanceCol = { axis: "aibom", get h() { return L("Format identified", "형식 식별"); }, get: (m) => m.formatAccuracy, den: nModels };
 const COL_AI_DANGER: GlanceCol = { axis: "aibom", get h() { return L("Dangerous serialization flagged", "위험 직렬화 탐지"); }, get: (m) => m.dangerousRecall, den: nDangerous };
-const COL_COMP_BF: GlanceCol = { axis: "component", get h() { return L("Components", "컴포넌트"); }, get: (m) => m.f1 ?? m.recall, den: nComp };
+const COL_COMP_BF: GlanceCol = { axis: "component", get h() { return L("Components", "컴포넌트"); }, get: (m) => m.f1 ?? m.recall, den: nComp, micro: "f1" };
 
 const CATEGORIES: Category[] = [
   { key: "dependency", get label() { return L("Dependencies", "의존성"); }, cols: [COL_COMP, COL_LIC, COL_VULN, COL_REM], showFound: true },
@@ -523,6 +524,132 @@ export function overviewCell(
   return (ctx.errored ?? new Set(ctx.outputs.filter((o) => o.error).map((o) => `${o.tool}|${o.fixture}`))).has(`${tool}|${e.fixture}`) ? "error" : 0;
 }
 
+// ── 마이크로 평균과 부트스트랩 구간 ───────────────────────────────
+// 개요 표의 값은 fixture 별 값의 평균(매크로 평균)이다. 정답이 1~3개인 fixture 가 많아 컴포넌트 하나가
+// 그 fixture 값을 크게 흔들므로, 두 가지를 함께 보인다.
+// - 마이크로 평균: 같은 fixture 들(overviewCell 이 숫자를 낸 칸만)의 검출, 과탐, 미탐 개수를 합쳐 한 번에 계산한 값.
+// - 부트스트랩 95% 구간: fixture 를 복원 추출로 다시 뽑아 매크로 평균을 반복 계산한 분포의 2.5, 97.5 백분위.
+// 다른 스크립트(리더보드 홈 등)가 재사용할 수 있게 export 한다.
+type CellCtx = { scores: Score[]; outputs: OutputRow[]; errored?: Set<string> };
+
+export interface MicroResult {
+  /** 열의 지표에 해당하는 마이크로 값(f1: F1, 정밀도를 잴 fixture 가 없으면 재현율. recall: 재현율. match: 일치율). */
+  value: number;
+  /** 합친 fixture 수(매크로 평균과 같은 집합). */
+  n: number;
+  /** 검출(라이선스는 일치) 합계. */
+  tp: number;
+  /** 미탐 합계(라이선스는 불일치 합계). */
+  fn: number;
+  /** 과탐 합계. 정밀도를 채점하는 fixture(정답이 완전한 fixture)에서만 센다. */
+  fp: number;
+  recall: number;
+  /** 정밀도를 채점하는 fixture 가 하나라도 있을 때만. 그 fixture 들의 검출과 과탐으로 계산한다. */
+  precision?: number;
+}
+
+/** fixture 하나의 개수. 점수가 없는 0 칸(실행 안 됨, 입력 미지원)은 정답 전체를 미탐으로 센다(매크로의 0 과 같은 취급). */
+function cellCounts(tool: string, e: Expected, col: GlanceCol, ctx: CellCtx): { tp: number; fn: number; fp: number; tpP: number; precisionScored: boolean } {
+  const s = ctx.scores.find((x) => x.tool === tool && x.fixture === e.fixture && x.axis === col.axis);
+  if (!s) {
+    const total = col.axis === "vulnerability" ? new Set(e.vulnerabilities.map((v) => normalizeVulnId(v.cve))).size : col.den(e);
+    return { tp: 0, fn: total, fp: 0, tpP: 0, precisionScored: false };
+  }
+  const d = s.detail ?? { truePositives: [], falsePositives: [], falseNegatives: [] };
+  if (col.micro === "match") {
+    const matched = (d.truePositives ?? []).length;
+    const evaluated = s.metrics.evaluated ?? matched + (d.falseNegatives ?? []).length;
+    return { tp: matched, fn: evaluated - matched, fp: 0, tpP: 0, precisionScored: false };
+  }
+  const tp = (d.truePositives ?? []).length;
+  const precisionScored = s.metrics.precision !== undefined;
+  return { tp, fn: (d.falseNegatives ?? []).length, fp: precisionScored ? (d.falsePositives ?? []).length : 0, tpP: precisionScored ? tp : 0, precisionScored };
+}
+
+/**
+ * 마이크로 평균. 포함 규칙은 매크로 평균과 같다(overviewCell 이 숫자를 낸 fixture 만, 미지원, 오류, 측정 대상 아님은 뺀다).
+ * 열에 micro 방식이 없거나 포함할 fixture 가 없으면 null.
+ */
+export function microAverage(tool: string, fxs: Expected[], col: GlanceCol, ctx: CellCtx): MicroResult | null {
+  if (!col.micro) return null;
+  const used = fxs.filter((e) => typeof overviewCell(tool, e, col, ctx) === "number");
+  if (!used.length) return null;
+  let tp = 0, fn = 0, fp = 0, tpP = 0, anyP = false;
+  for (const e of used) {
+    const c = cellCounts(tool, e, col, ctx);
+    tp += c.tp; fn += c.fn; fp += c.fp; tpP += c.tpP; anyP ||= c.precisionScored;
+  }
+  const recall = tp + fn === 0 ? 1 : tp / (tp + fn);
+  const precision = anyP ? (tpP + fp === 0 ? 1 : tpP / (tpP + fp)) : undefined;
+  let value = recall;
+  if (col.micro === "f1" && precision !== undefined) value = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
+  return { value, n: used.length, tp, fn, fp, recall, ...(precision !== undefined ? { precision } : {}) };
+}
+
+/** 작은 시드 고정 난수 생성기(mulberry32). 같은 시드면 같은 수열을 내 페이지가 매번 같게 나온다. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const BOOTSTRAP_RESAMPLES = 2000;
+export const BOOTSTRAP_SEED = 20261214;
+
+/** 정렬된 배열의 분위수(선형 보간). */
+function quantile(sorted: number[], q: number): number {
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo);
+}
+
+/**
+ * 평균의 부트스트랩 백분위 구간. values 를 복원 추출로 resamples 번 다시 뽑아 평균을 내고,
+ * 그 분포의 (1-level)/2, (1+level)/2 분위를 낸다. 호출마다 같은 시드로 시작해 호출 순서와 무관하게 결정적이다.
+ */
+export function bootstrapInterval(values: number[], opts: { resamples?: number; seed?: number; level?: number } = {}): { lo: number; hi: number } | null {
+  if (!values.length) return null;
+  const B = opts.resamples ?? BOOTSTRAP_RESAMPLES;
+  const level = opts.level ?? 0.95;
+  const rnd = seededRandom(opts.seed ?? BOOTSTRAP_SEED);
+  const n = values.length;
+  const means: number[] = new Array(B);
+  for (let b = 0; b < B; b++) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += values[Math.floor(rnd() * n)]!;
+    means[b] = sum / n;
+  }
+  means.sort((x, y) => x - y);
+  return { lo: quantile(means, (1 - level) / 2), hi: quantile(means, (1 + level) / 2) };
+}
+
+export interface ColumnStats {
+  /** 매크로 평균(개요 표의 값과 같다). */
+  macro: number;
+  /** 평균에 들어간 fixture 수. */
+  n: number;
+  /** 매크로 평균의 부트스트랩 95% 구간. */
+  interval: { lo: number; hi: number };
+  /** 마이크로 평균(열에 방식이 있을 때만). */
+  micro: MicroResult | null;
+}
+
+/** 한 도구, 한 열의 매크로 평균, 마이크로 평균, 부트스트랩 구간. 측정된 fixture 가 없으면 null. */
+export function columnStats(tool: string, fxs: Expected[], col: GlanceCol, ctx: CellCtx): ColumnStats | null {
+  const vals = fxs.map((e) => overviewCell(tool, e, col, ctx)).filter((v): v is number => typeof v === "number");
+  if (!vals.length) return null;
+  return { macro: vals.reduce((a, b) => a + b, 0) / vals.length, n: vals.length, interval: bootstrapInterval(vals)!, micro: microAverage(tool, fxs, col, ctx) };
+}
+
+/** 두 구간이 겹치는가(겹치면 이 표본으로는 두 도구의 순위가 정해지지 않는다). */
+export const intervalsOverlap = (a: { lo: number; hi: number }, b: { lo: number; hi: number }): boolean => a.lo <= b.hi && b.lo <= a.hi;
+
 // ── 의존성 생태계 분류 ─────────────────────────────────────────────
 // 의존성 카테고리는 생태계별로 보여야 자기 환경에 맞는 도구를 고를 수 있다(묶음 평균은 fixture 가 많은
 // 생태계로 기운다). 생태계 안에서는 lockfile 유무로 다시 나눈다. 새 의존성 fixture 는 여기에 넣는다.
@@ -758,6 +885,36 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
       return `<tbody class="grp">${sum}</tbody>`;
     }).join("");
 
+    // 매크로 평균 옆에 마이크로 평균과 부트스트랩 95% 구간을 별도 표로 둔다. 개요 표(table.glance)의
+    // 칸, 속성, 순서는 외부 사이트가 대조하므로 건드리지 않는다. 행 순서는 개요 표와 같다.
+    const statsCtx = { scores, outputs, errored };
+    const pct = (v: number): string => `${Math.round(v * 100)}%`;
+    const r4 = (v: number): string => String(Math.round(v * 10000) / 10000);
+    const statsHead = `<tr><th rowspan="2">${L("Tool", "도구")}</th>${cat.cols.map((c) => `<th colspan="3" class="grp">${esc(c.h)}</th>`).join("")}</tr>`
+      + `<tr>${cat.cols.map(() => `<th>${L("Average", "평균")}</th><th>${L("Micro", "마이크로")}</th><th>${L("95% interval", "95% 구간")}</th>`).join("")}</tr>`;
+    const statsRows = ranked.map(({ t }) => {
+      const cells = cat.cols.map((c) => {
+        const st = columnStats(t, fxs, c, statsCtx);
+        // 측정되지 않은 칸은 개요 표와 같은 빈 칸 표시(pctCell 의 na)를 쓴다.
+        if (!st) return pctCell(undefined).repeat(3);
+        const m = st.micro;
+        const microSub = !m ? "" : c.micro === "match"
+          ? L(`${m.tp} of ${m.tp + m.fn} matched`, `${m.tp + m.fn}개 중 ${m.tp}개 일치`)
+          : L(`found ${m.tp} of ${m.tp + m.fn}`, `정답 ${m.tp + m.fn}개 중 ${m.tp}개 검출`) + (m.precision !== undefined ? L(`, ${m.fp} false positives`, `, 과탐 ${m.fp}개`) : "");
+        const microCell = m
+          ? `<td class="micro" data-micro="${r4(m.value)}">${pct(m.value)}<span class="den2">${esc(microSub)}</span></td>`
+          : pctCell(undefined); // 합산할 개수가 없는 지표(대응, 도달성, AI 모델 파일)
+        return `<td class="macro" data-macro="${r4(st.macro)}">${pct(st.macro)}</td>${microCell}`
+          + `<td class="ci" data-lo="${r4(st.interval.lo)}" data-hi="${r4(st.interval.hi)}" data-n="${st.n}">${Math.round(st.interval.lo * 100)}-${pct(st.interval.hi)}<span class="den2">${L(`${st.n} fixtures`, `검증 대상 ${st.n}개`)}</span></td>`;
+      }).join("");
+      return `<tr data-tool="${esc(t)}"><td class="tool">${esc(t)}</td>${cells}</tr>`;
+    }).join("");
+    const statsBlock = `<h3 class="subh">${L("Micro average and 95% interval", "마이크로 평균과 95% 구간")}</h3>`
+      + `<p class="meta">${L(
+        "Average is the value in the table above (mean of per-fixture scores). Micro pools the matches, false negatives and false positives of the same fixtures and computes the metric once. The 95% interval comes from resampling fixtures (bootstrap, 2,000 resamples, fixed seed). When two tools' intervals overlap, this set of fixtures does not settle their order.",
+        "평균은 위 표의 값(검증 대상별 점수의 평균)이다. 마이크로는 같은 검증 대상들의 검출, 미탐, 과탐 개수를 합쳐 한 번에 계산한 값이다. 95% 구간은 검증 대상을 복원 추출로 다시 뽑아 구한다(부트스트랩, 2,000회, 고정 시드). 두 도구의 구간이 겹치면 이 검증 대상 묶음으로는 두 도구의 순위가 정해지지 않는다.",
+      )}</p><div class="tscroll"><table class="stats"><thead>${statsHead}</thead><tbody>${statsRows}</tbody></table></div>`;
+
     // 이 카테고리에 속한 검증 대상(fixture) 소단락. 개요 표가 답하지 못하는 "이 대상에서는 어떤가"를 잇는다.
     // 의존성은 생태계별 행렬과 생태계 구간으로 나눠 보이고, 다른 카테고리는 fixture 블록을 그대로 잇는다.
     const isDep = cat.key === "dependency";
@@ -765,6 +922,7 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     sections.push(`<section id="cat-${cat.key}"><h2>${esc(cat.label)}</h2>${specList(catNote(cat.key), "spec cat-note")}`
       + (isDep && opts.depMatrix ? opts.depMatrix : "")
       + `<h3 class="subh">${isDep ? L("All metrics (ecosystems combined)", "전체 지표 (생태계 묶음)") : L("Overview", "개요")}</h3><div class="tscroll"><table class="glance"><thead><tr>${head}</tr></thead>${groups}</table></div>`
+      + statsBlock
       + (blocks ? `<h3 class="subh">${isDep ? L("Fixtures by ecosystem", "생태계별 검증 대상") : L("Metrics and evidence by fixture", "검증 대상별 지표와 근거")}</h3>`
         + (isDep ? `<dl class="condkey">${(["lock", "nolock", "repo"] as LockCond[]).map((c) => `<dt><span class="fxcond ${c}">${esc(COND_LABEL()[c])}</span></dt><dd>${esc(COND_NOTE()[c].replace(/^[^:]+:\s*/, ""))}</dd>`).join("")}</dl>` : "")
         + `<p class="fxhint">${L("Click a row to expand per-tool metrics with the matches, false negatives and false positives behind them.", "행을 누르면 도구별 지표와 검출, 미탐, 과탐 근거가 펼쳐진다.")}</p>${blocks}` : "")
@@ -1361,6 +1519,7 @@ html.side-off .app{grid-template-columns:minmax(0,1fr)} html.side-off aside.side
 .theme button.on{background:var(--bg);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 main{padding:24px 32px 48px;max-width:1280px;min-width:0}
 table.glance th,table.glance td{padding:8px 8px}
+table.stats th,table.stats td{padding:6px 8px} table.stats th.grp{text-align:center} table.stats td.ci{white-space:nowrap}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
 h1{font-size:24px;font-weight:600;margin:0;line-height:1.25}
 .chip{display:inline-block;font-size:12px;font-weight:500;line-height:18px;border:1px solid var(--line);border-radius:2em;padding:0 7px;margin-left:8px;vertical-align:3px;color:var(--muted)}
@@ -1746,6 +1905,8 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
         + `<dt>truth N</dt><dd>Number of ground-truth items behind that percentage. Smaller means more variance</dd>`
         + `<dt>3/4</dt><dd>Correct count over total count in the fixture tables</dd>`
         + `<dt>F1</dt><dd>Precision and recall combined. The basis for comparing tools</dd>`
+        + `<dt>Micro</dt><dd>Matches, false negatives and false positives pooled over the same fixtures, then computed once. Large fixtures weigh more than in the average</dd>`
+        + `<dt>95% interval</dt><dd>Range of the average when fixtures are resampled (bootstrap). Overlapping intervals mean this sample does not settle the order of those tools</dd>`
         + `</dl></div>`
         + `<div><h4>Interaction</h4><dl>`
         + `<dt>Fixture row</dt><dd>Click to expand per-tool metrics</dd>`
@@ -1769,6 +1930,8 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
         + `<dt>정답 N</dt><dd>그 퍼센트가 걸친 정답 개수. 작을수록 변동이 크다</dd>`
         + `<dt>3/4</dt><dd>검증 대상 표의 맞은 개수/전체 개수</dd>`
         + `<dt>F1</dt><dd>정밀도와 재현율을 합친 값. 도구 비교의 기준</dd>`
+        + `<dt>마이크로</dt><dd>같은 검증 대상들의 검출, 미탐, 과탐 개수를 합쳐 한 번에 계산한 값. 평균보다 정답이 많은 검증 대상의 비중이 크다</dd>`
+        + `<dt>95% 구간</dt><dd>검증 대상을 다시 뽑았을 때 평균이 놓이는 범위(부트스트랩). 구간이 겹치는 도구끼리는 이 표본으로 순위가 정해지지 않는다</dd>`
         + `</dl></div>`
         + `<div><h4>조작</h4><dl>`
         + `<dt>검증 대상 행</dt><dd>누르면 도구별 지표가 펼쳐진다</dd>`

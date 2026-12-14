@@ -8,7 +8,7 @@ import path from "node:path";
 import os from "node:os";
 import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
-import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, type OutputRow } from "../runner/site.js";
+import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
 import type { Score, Expected } from "../core/schema.js";
 import { validateExpected } from "../core/validate.js";
@@ -176,5 +176,108 @@ test("생태계 분류: 의존성 fixture 는 모두 생태계 표에 들어 있
   for (const f of readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"))) {
     const e = validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), f);
     if (e.category === "dependency") assert.notEqual(ecoOf(e.fixture), OTHER_ECO, `${e.fixture} 가 FIXTURE_ECO 에 없다`);
+  }
+});
+
+// ── 마이크로 평균과 부트스트랩 구간 ─────────────────────────────
+const statsTables = (html: string): string[] => [...html.matchAll(/<table class="stats">[\s\S]*?<\/table>/g)].map((m) => m[0]);
+const loadPublic = (): { scores: Score[]; outputs: OutputRow[]; deps: Expected[] } => {
+  const scores = JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "scores.json"), "utf8")) as Score[];
+  const outputs = JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "outputs.json"), "utf8")) as OutputRow[];
+  const exps = readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"))
+    .map((f) => validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), f) as Expected);
+  // 의존성 카테고리(categoryOf 의 기본값): category 가 없거나 dependency 이고, 이미지와 바이너리가 아니다.
+  const deps = exps.filter((e) => (e.category ?? "dependency") === "dependency" && e.input.kind !== "image" && e.input.kind !== "firmware" && e.input.kind !== "binary"
+    && !(e.axes?.length === 1 && e.axes[0] === "license" && (e.tools ?? []).includes("scancode")));
+  return { scores, outputs, deps };
+};
+
+test("마이크로와 구간 표: 개요 표마다 하나씩 있고, 값이 형식에 맞으며 구간이 평균을 담는다", () => {
+  for (const html of [index, indexKo]) {
+    const glances = html.match(/<table class="glance">/g)?.length ?? 0;
+    const tables = statsTables(html);
+    assert.ok(glances > 0 && tables.length === glances, `개요 표 ${glances}개에 구간 표가 ${tables.length}개다`);
+    let micro = 0;
+    for (const t of tables) {
+      const rows = [...t.matchAll(/<tr data-tool="[^"]+">([\s\S]*?)<\/tr>/g)].map((m) => m[1]!);
+      assert.ok(rows.length > 0, "구간 표에 도구 행이 없다");
+      for (const r of rows) {
+        const macros = [...r.matchAll(/<td class="macro" data-macro="([^"]+)">(\d+)%<\/td>/g)];
+        const cis = [...r.matchAll(/<td class="ci" data-lo="([^"]+)" data-hi="([^"]+)" data-n="(\d+)">(\d+)-(\d+)%/g)];
+        assert.equal(macros.length, cis.length, "평균 칸과 구간 칸 수가 다르다");
+        macros.forEach((m, i) => {
+          const v = Number(m[1]);
+          const [lo, hi] = [Number(cis[i]![1]), Number(cis[i]![2])];
+          assert.ok([v, lo, hi].every((x) => Number.isFinite(x) && x >= 0 && x <= 1), `범위를 벗어난 값: ${m[0]} ${cis[i]![0]}`);
+          assert.ok(lo <= v + 1e-4 && v <= hi + 1e-4, `구간 [${lo}, ${hi}] 이 평균 ${v} 를 담지 않는다`);
+          assert.equal(Number(m[2]), Math.round(v * 100), "평균 표시가 값과 다르다");
+          assert.ok(Number(cis[i]![4]) <= Number(cis[i]![5]), "구간 하한이 상한보다 크다");
+          assert.ok(Number(cis[i]![3]) >= 1, "구간의 fixture 수가 0 이다");
+        });
+        for (const mm of r.matchAll(/<td class="micro" data-micro="([^"]+)">(\d+)%/g)) {
+          const v = Number(mm[1]);
+          assert.ok(Number.isFinite(v) && v >= 0 && v <= 1, `마이크로 값이 범위를 벗어났다: ${mm[0]}`);
+          assert.equal(Number(mm[2]), Math.round(v * 100), "마이크로 표시가 값과 다르다");
+          micro++;
+        }
+      }
+    }
+    assert.ok(micro > 0, "마이크로 값이 하나도 없다");
+  }
+  assert.ok(index.includes("Micro average and 95% interval") && indexKo.includes("마이크로 평균과 95% 구간"), "구간 표 제목이 없다");
+  assert.ok(index.includes("<dt>95% interval</dt>") && indexKo.includes("<dt>95% 구간</dt>"), "표 읽는 법에 구간 설명이 없다");
+});
+
+test("마이크로와 구간 표: 두 번 생성해도 같다(고정 시드)", async () => {
+  const again = mkdtempSync(path.join(os.tmpdir(), "scab-site-test-"));
+  await buildSite(false, again);
+  for (const f of ["index.html", path.join("ko", "index.html")]) {
+    const a = statsTables(readFileSync(path.join(outDir, f), "utf8"));
+    const b = statsTables(readFileSync(path.join(again, f), "utf8"));
+    assert.deepEqual(a, b, `${f} 의 구간 표가 생성마다 다르다`);
+  }
+});
+
+test("부트스트랩 구간: 결정적이고, 값이 하나면 그 값, 평균을 담는다", () => {
+  const xs = [0, 0.5, 1, 1, 0.25, 0.75, 1, 0];
+  assert.deepEqual(bootstrapInterval(xs), bootstrapInterval(xs));
+  assert.deepEqual(bootstrapInterval([0.4]), { lo: 0.4, hi: 0.4 });
+  assert.equal(bootstrapInterval([]), null);
+  const ci = bootstrapInterval(xs)!;
+  const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+  assert.ok(ci.lo < mean && mean < ci.hi && ci.lo >= 0 && ci.hi <= 1);
+  assert.ok(intervalsOverlap({ lo: 0, hi: 0.5 }, { lo: 0.5, hi: 1 }) && !intervalsOverlap({ lo: 0, hi: 0.4 }, { lo: 0.5, hi: 1 }));
+});
+
+test("마이크로 평균: 매크로와 같은 fixture 를 쓰고, 합산 개수가 fixture 점수의 개수와 맞는다", () => {
+  const { scores, outputs, deps } = loadPublic();
+  const ctx = { scores, outputs };
+  // fixture 점수의 검출, 미탐 목록이 지표와 맞아야 합산이 의미가 있다.
+  for (const s of scores) {
+    const tp = s.detail.truePositives.length;
+    if (s.axis === "component" || s.axis === "vulnerability") {
+      if (s.metrics.recall !== undefined && tp + s.detail.falseNegatives.length > 0)
+        assert.ok(Math.abs(tp / (tp + s.detail.falseNegatives.length) - s.metrics.recall) < 1e-3, `${s.tool}/${s.fixture}/${s.axis}: 목록과 재현율이 다르다`);
+    } else if (s.axis === "license" && s.metrics.licenseMatchRate !== undefined && s.metrics.evaluated) {
+      assert.ok(Math.abs(tp / s.metrics.evaluated - s.metrics.licenseMatchRate) < 1e-3, `${s.tool}/${s.fixture}: 일치 목록과 일치율이 다르다`);
+    }
+  }
+  for (const col of [COL_COMP, COL_LIC, COL_VULN]) {
+    for (const tool of new Set(scores.map((s) => s.tool))) {
+      const st = columnStats(tool, deps, col, ctx);
+      const vals = deps.map((e) => overviewCell(tool, e, col, ctx)).filter((v): v is number => typeof v === "number");
+      if (!st) { assert.equal(vals.length, 0); continue; }
+      assert.equal(st.n, vals.length);
+      assert.ok(Math.abs(st.macro - vals.reduce((a, b) => a + b, 0) / vals.length) < 1e-12, `${tool} ${col.axis}: 평균이 개요 값과 다르다`);
+      const m = microAverage(tool, deps, col, ctx)!;
+      assert.equal(m.n, st.n, `${tool} ${col.axis}: 마이크로와 매크로의 fixture 수가 다르다`);
+      assert.ok(m.value >= 0 && m.value <= 1 && m.tp >= 0 && m.fn >= 0 && m.fp >= 0);
+      if (col === COL_COMP) {
+        // 컴포넌트는 미탐이 정답 전체에서 검출을 뺀 수다(점수가 없는 0 칸은 정답 전체가 미탐).
+        const used = deps.filter((e) => typeof overviewCell(tool, e, col, ctx) === "number");
+        assert.equal(m.tp + m.fn, used.reduce((a, e) => a + e.components.length, 0), `${tool}: 합산 정답 수가 다르다`);
+      }
+      if (st.interval.lo === st.interval.hi) assert.equal(st.interval.lo, st.macro);
+    }
   }
 });

@@ -209,6 +209,15 @@ This corresponds to the model cluster (name, format) and the security attribute 
 
 The category overall score on the leaderboard is "the average of axis averages". For each axis (components, licenses, vulnerabilities, remediation), the average over the fixtures that measure that axis is computed, and those axis averages are then averaged with equal weight. The reason for not averaging all cells at once (micro average) is that the different number of fixtures per axis reflects how much the benchmark has covered so far, not tool quality, so an axis with many fixtures should not dominate the overall score (a 2026-07 comparison of rankings under both methods found the only difference to be swaps between adjacent mid-ranked tools, and equal weighting per axis, which has the clearer rationale, was kept). Cells that are not measured (the fixture does not contain ground truth for that axis) are left out of the denominator, and cells that are measured but have no result are included in the denominator as 0 (what a tool cannot do is not hidden from the average).
 
+### Micro average and 95% interval
+
+The value in each axis column of the overview table is a macro average: the mean of per-fixture scores, so every fixture weighs the same. Many dependency fixtures have only one to three ground truth components, so a single component can move a fixture's score a lot. Two figures are shown next to the macro average, in a separate table under the overview table, so that readers can judge how settled a difference is.
+
+- Micro average: the matches, false negatives and false positives of the same fixtures that enter the macro average (same inclusion rule: unsupported, errored and not measured cells are left out, cells counted as 0 count all ground truth as missed) are summed per tool, and the metric is computed once from the sums. For components, recall uses all included fixtures and precision uses only fixtures whose component ground truth is complete (the others are scored on recall only, as in the macro average); the micro value is the F1 of the two, or recall alone when no included fixture scores precision. For vulnerabilities, the micro value is the pooled recall, matching the column. For licenses, it is pooled matches over pooled compared components. Fixtures with more ground truth weigh more in the micro average than in the macro average.
+- 95% interval: a bootstrap percentile interval of the macro average. The included fixtures are resampled with replacement 2,000 times, the macro average is recomputed each time, and the 2.5th and 97.5th percentiles are reported. A fixed seed keeps the page identical between builds.
+
+When the intervals of two tools overlap, this set of fixtures does not settle which of them ranks higher. The difference may come from which fixtures happen to be in the sample. The interval reflects only the sampling of fixtures, not errors in the ground truth or run-to-run variation of the tools.
+
 ## Interpretation guidelines
 
 - Read vulnerability and remediation scores together with their sources. Agreement between tools with the same source (bomlens, trivy) is not independent verification.

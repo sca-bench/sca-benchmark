@@ -6,7 +6,7 @@ A neutral benchmark that measures how accurate SCA (Software Composition Analysi
 
 ## Why
 
-There is no public SCA leaderboard yet that is run by a neutral body, based on ground truth data, and broad in scope (components, licenses, vulnerabilities, remediation, firmware, AIBOM). This project fills that gap.
+Published studies of SCA and SBOM tools are mostly one-time measurements, and we did not find a public SCA leaderboard that is updated in rounds, uses ground truth data, and covers components, licenses, vulnerabilities, remediation, firmware and AIBOM together; we may have missed some. This project aims to provide one. See [docs/related-work.md](docs/related-work.md).
 
 ## Methodology essentials
 
@@ -16,6 +16,8 @@ Each axis fixes one variable at a time. When a lockfile is present, most tools p
 - Vulnerability accuracy and remediation: fix the vulnerable versions and the DB snapshot, then compare.
 
 Ground truth is derived from actual build and install results, not from tool output. Each ground truth file records how it was derived and how it was reviewed (`derivation`, `review`). Every fixture has been checked by an independent re-derivation that did not see the ground truth; no reviewer outside the operator has checked it yet, and disputes with evidence are welcome. Fixtures whose vulnerability ground truth is not complete are scored on recall only (precision is scored only when the ground truth is complete).
+
+How these choices compare with published studies of SCA and SBOM tools and with other benchmarks is summarized in [docs/related-work.md](docs/related-work.md).
 
 ## Structure
 

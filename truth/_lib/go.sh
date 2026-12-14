@@ -102,3 +102,24 @@ scab_go_nm_pkgs() {
          n = split(s, a, "/"); last = a[n]; i = index(last, "."); if (i == 0) next
          p = substr(s, 1, length(s) - length(last) + i - 1); print p }' | sort -u
 }
+
+# scab_go_shipped: purl 목록(stdin)에서 실행 파일에 코드가 남은 모듈만 낸다. 사용 전에 $WORK/nm.txt(go tool nm 출력)를 만들어 둔다.
+# 심볼 표의 패키지 경로를 가장 긴 모듈 경로 접두로 모듈에 대응시키고, 심볼이 하나도 없는 모듈은 빌드 정보에는 남지만
+# 배포물에 코드가 없으므로 뺀다(android-app 의 R8 제거와 같은 기준). 표준 라이브러리가 복사해 둔 vendor/ 경로는 모듈 코드가
+# 아니므로 대응시키지 않는다. 뺀 모듈은 stderr 에 남긴다.
+scab_go_shipped() {
+  cat > "$WORK/shipped-in.txt"
+  scab_go_nm_pkgs < "$WORK/nm.txt" | sed 's/%2e/./g' | grep -v '^vendor/' > "$WORK/nm-pkgs.txt" || true
+  sed 's#^pkg:golang/##; s#@.*##' "$WORK/shipped-in.txt" > "$WORK/modpaths.txt"
+  awk 'NR == FNR { mods[$0] = 1; next }
+       { best = ""; for (m in mods) if (($0 == m || index($0, m "/") == 1) && length(m) > length(best)) best = m
+         if (best != "") hit[best] = 1 }
+       END { for (m in hit) print m }' "$WORK/modpaths.txt" "$WORK/nm-pkgs.txt" | LC_ALL=C sort > "$WORK/withsym.txt"
+  _nosym=""
+  while read -r _p; do
+    [ -n "$_p" ] || continue
+    _m=${_p#pkg:golang/}; _m=${_m%@*}
+    if grep -qxF "$_m" "$WORK/withsym.txt"; then printf '%s\n' "$_p"; else _nosym="$_nosym $_p"; fi
+  done < "$WORK/shipped-in.txt"
+  log "심볼 표 대조: 빌드 정보에는 있으나 심볼이 없어 제외하는 모듈:${_nosym:- 없음}"
+}

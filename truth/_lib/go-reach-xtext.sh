@@ -9,6 +9,7 @@
 #           링크된 패키지를 읽는다.
 # 도달성: 세 권고의 영향 패키지와 심볼(vuln.go.dev 레코드의 ecosystem_specific.imports, 2026-12-13 조회)로
 #   판정하고 정답의 reachability 와 다르면 종료 코드 1. purl 은 어느 경우든 stdout 에 낸다.
+# 컴포넌트는 심볼 표에 심볼이 하나도 없는 모듈(링커가 코드를 모두 지운 모듈)을 뺀다(truth/_lib/go.sh 의 scab_go_shipped).
 # 이미지와 모듈 내려받기 방식은 truth/_lib/go.sh 머리말을 본다.
 set -eu
 FIXTURE=$1
@@ -45,5 +46,5 @@ scab_reach_check "$(L CVE-2026-56852)" CVE-2026-56852 golang.org/x/text/unicode/
 scab_reach_check "$(L CVE-2026-56851)" CVE-2026-56851 golang.org/x/text/secure/precis \
   "$X/secure/precis\.(\(\*Profile\)\.[A-Za-z]+|Profile\.[A-Za-z]+|\(\*Transformer\)\.(Bytes|String|Transform)|Transformer\.(Bytes|String|Transform)|nickAdditionalMapping\.Transform|\(\*nickAdditionalMapping\)\.Transform)"
 
-cat "$WORK/purls.txt"
+scab_go_shipped < "$WORK/purls.txt"
 exit "$REACH_FAIL"

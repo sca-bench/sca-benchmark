@@ -9,7 +9,7 @@ const INPUT_KINDS = new Set(["source", "sbom", "binary", "firmware", "image"]);
 const AXES = new Set<Axis>(["component", "license", "vulnerability", "binary-firmware", "sbom-ingest", "aibom", "reachability"]);
 const SCOPES = new Set<Scope>(["direct", "transitive", "unknown"]);
 const CATEGORIES = new Set(["source", "dependency", "image", "firmware", "reachability", "aibom"]);
-// 정답의 대표 식별자는 CVE, 예외적으로 GHSA(사람이 큐레이션). 별칭(aliases)도 같은 형식.
+// 정답의 대표 식별자는 CVE, 예외적으로 GHSA(정답 작성 시 기록). 별칭(aliases)도 같은 형식.
 // 별칭에는 Go 취약점 데이터베이스 식별자(GO-YYYY-NNNN)도 허용한다(Go 전용 권고는 CVE 가 늦게 붙거나 없다).
 const VULN_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4})$/i;
 const ALIAS_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|GO-\d{4}-\d+|PYSEC-\d{4}-\d+|NSWG-ECO-\d+)$/i;

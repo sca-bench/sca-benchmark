@@ -111,5 +111,5 @@ Order of introduction: container images, then binaries (ELF, APK), then Android 
 ## Design principles
 
 - Each axis fixes one variable at a time. Lockfile presence, ecosystem, and vulnerable version are changed one at a time to isolate differences between tools.
-- Ground truth is curated by people, not by tools. Vulnerability precision is scored only when the ground truth includes all applicable CVEs for that version (vulnComplete).
+- Ground truth is derived from actual build and install results, not from tool output. Vulnerability precision is scored only when the ground truth includes all applicable CVEs for that version (vulnComplete).
 - Dependence on tool sources is also considered. Agreement between tools that use the same engine (bomlens uses Trivy, grype has syft built in) is not independent verification (see the methodology document).

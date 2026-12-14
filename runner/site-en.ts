@@ -246,7 +246,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
   // RULES
   metrics: {
     title: "Metrics",
-    summary: "Tool results are measured against ground truth curated by people. There are five accuracy metrics, plus reachability and AI model file metrics added this round.",
+    summary: "Tool results are measured against ground truth derived from the actual build. There are five accuracy metrics, plus reachability and AI model file metrics added this round.",
     points: [
       ["Precision", "Share of what the tool reported that is correct. Drops with many false positives"],
       ["Recall", "Share of the ground truth the tool found. Drops with many false negatives"],
@@ -424,7 +424,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     summary: "A vulnerability reported under a different identifier scheme is not penalized twice as both a false negative and a false positive.",
     points: [
       ["Background", "Some tools report with identifiers such as GHSA or NSWG-ECO-516"],
-      ["Rule", "Each CVE in the ground truth has aliases curated by people, and an alias match counts as a true positive"],
+      ["Rule", "Each CVE in the ground truth has aliases recorded in the ground truth, and an alias match counts as a true positive"],
       ["Example", "On npm-vuln-pinned, dependency-check (NPM Audit path, reports only GHSA) has recall 1 and precision 1. It gives no fixed version, so remediation is 0"],
       ["Limitation", "Identifiers whose alias cannot be confirmed remain false positives. NSWG-ECO-516 was accepted as an alias of CVE-2020-8203 after checking the evidence (trivy and bomlens precision 1)"],
     ],

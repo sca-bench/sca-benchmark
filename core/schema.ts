@@ -56,7 +56,7 @@ export type Axis =
   | "aibom"
   | "reachability";
 
-/** 정답 데이터(사람이 큐레이션). expected/<fixture>.json */
+/** 정답 데이터(실제 빌드 결과에서 도출). expected/<fixture>.json */
 export interface Expected {
   fixture: string;
   input: { kind: "source" | "sbom" | "binary" | "firmware" | "image"; ref: string };
@@ -83,14 +83,14 @@ export interface Expected {
   // trivy 의 go 모듈, syft 의 npm 루트 등). 자기 자신은 제3자 컴포넌트가 아니므로 매칭에서
   // 제외한다(TP 도 FP 도 아님). 버전은 무시하고 이름 단위로 거른다.
   rootPurls?: string[];
-  // 자주 나오는 과탐(FP)/미탐(FN)의 근거(사람이 큐레이션). id 는 컴포넌트 purl(버전 무시 매칭)
+  // 자주 나오는 과탐(FP)/미탐(FN)의 근거(정답 작성 시 기록). id 는 컴포넌트 purl(버전 무시 매칭)
   // 또는 취약점 식별자. axis 를 주면 그 축의 항목에만 적용된다(같은 purl 이라도 컴포넌트 미탐과
   // 라이선스 미탐은 원인이 다르다). 채점에는 영향이 없고, 리더보드 드릴다운이 항목 옆에
   // "왜 정답에서 제외됐는가"(과탐), "왜 놓쳤다고 보는가"(미탐)를 보여주는 데 쓴다.
   fpReasons?: { id: string; reason: string; axis?: Axis }[];
   fnReasons?: { id: string; reason: string; axis?: Axis }[];
   components: { purl: string; version: string; licenses: string[]; scope: Scope }[];
-  // aliases: 같은 취약점의 다른 식별자(GHSA 등, 사람이 큐레이션). 도구가 별칭으로 보고해도
+  // aliases: 같은 취약점의 다른 식별자(GHSA 등, 정답 작성 시 기록). 도구가 별칭으로 보고해도
   // 같은 취약점을 찾은 것이므로 TP 로 인정한다(식별자 체계 차이를 이중 벌점하지 않는다).
   // reachability: 도달성 정답. affected 는 취약 코드가 실제로 호출되는 것, not_affected 는 취약 패키지는
   // 들어 있지만 취약 함수가 호출되지 않거나(소스) 취약 패키지가 바이너리에 링크되지 않은 것(바이너리).

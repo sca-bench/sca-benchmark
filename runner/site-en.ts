@@ -138,6 +138,16 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Ground truth", "cobra and pflag, which are actually included in the build. mousetrap is windows-only and excluded"],
     ["Differentiator", "Whether modules and versions are read from the build information embedded in the binary"],
   ],
+  "maven-uber-jar": [
+    ["Input", "One uber JAR built from a Maven application with maven-shade-plugin (no relocation). The pom.properties of each library under META-INF/maven is kept"],
+    ["Ground truth", "The 6 libraries whose classes are in the JAR (2 of them transitive) and all 3 applicable CVEs. Provided and test scope dependencies remain only as declarations in the project pom.xml and are false positives"],
+    ["Differentiator", "Whether libraries and their vulnerabilities are found inside a merged JAR, and whether dependencies that are only declared are excluded"],
+  ],
+  "maven-uber-jar-bare": [
+    ["Input", "The same JAR as maven-uber-jar with only META-INF/maven and MANIFEST.MF removed. No library name or version appears anywhere in the JAR"],
+    ["Ground truth", "Same as maven-uber-jar (confirmed by matching class file SHA-1 against the original Maven Central JARs)"],
+    ["Differentiator", "Whether libraries are identified from class content without metadata. The difference from maven-uber-jar shows how much a tool depends on metadata"],
+  ],
   "npm-nonshipped": [
     ["Input", "npm project. The root lockfile has the production dependency debug and the dev dependency is-number. Subpackages with their own lockfiles under examples/ and test/"],
     ["Ground truth", "Only debug and ms, which go into the shipped artifact"],
@@ -246,7 +256,7 @@ export const GUIDE_EN: { group: string; situation: string; note: string }[] = [
   { group: "Source code", situation: "Rust (Cargo.toml)", note: "Whether crates are found without Cargo.lock" },
   { group: "Source code", situation: "Source without package files", note: "Detection of licenses in file headers" },
   { group: "Build artifacts", situation: "Container images", note: "OS package detection, backport handling, application layer vulnerabilities" },
-  { group: "Build artifacts", situation: "Binaries", note: "File identification and reading build information" },
+  { group: "Build artifacts", situation: "Binaries", note: "File identification, reading build information, identifying libraries in a merged JAR (with and without metadata)" },
   { group: "Build artifacts", situation: "Firmware", note: "Whether the firmware file system is unpacked to find its contents" },
   { group: "AI", situation: "AI model files (mixed formats, including dangerous serialization)", note: "Model components, formats, marking of dangerous serialization" },
   { group: "Vulnerability verdicts", situation: "Uses a vulnerable module, with or without calling the affected function (Go)", note: "Whether VEX not_affected is determined through call analysis and link analysis" },

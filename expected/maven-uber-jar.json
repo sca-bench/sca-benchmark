@@ -1,0 +1,146 @@
+{
+  "fixture": "maven-uber-jar",
+  "lockfile": "n/a",
+  "purpose": "메타데이터(META-INF/maven 의 pom.properties)를 유지한 relocation 없는 uber JAR 하나에서, 합쳐진 라이브러리와 그 취약점을 찾는지, 프로젝트 pom.xml 에 선언만 남은 provided, test scope 의존성을 빼는지 측정한다. 메타데이터를 지운 maven-uber-jar-bare 와 짝이다.",
+  "derivation": {
+    "method": "커밋된 JAR 의 sha256 을 확인하고, 같은 디렉토리의 Maven 프로젝트에서 mvn dependency:list -DincludeScope=runtime 으로 배포 런타임 클래스패스를 뽑은 뒤, JAR 안 META-INF/maven/*/*/pom.properties 목록(프로젝트 자신 제외)과 같은지 대조한다. 취약점은 동결 OSV Maven DB(2026-12-13)에서 여섯 컴포넌트에 걸린 권고 전부를 영향 범위로 대조해 판정하고, 취약 클래스가 JAR 에 있는지 확인했다.",
+    "environment": "maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320, Temurin 21, Maven 3.9.16, maven-shade-plugin 3.6.0, maven-dependency-plugin 3.8.1",
+    "script": "truth/maven-uber-jar/derive.sh",
+    "date": "2026-12-14"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 JAR 두 개와 동결 OSV Maven DB 만으로 독립 도출해 대조. 메타데이터를 지운 JAR 의 클래스 979개를 Maven Central 에서 받은 여섯 아티팩트의 모든 공개 버전(gson 45, commons-lang3 28, commons-text 18, snakeyaml 38, slf4j-api 109, slf4j-simple 118개 판)과 항목 이름, SHA-1 로 대조해 라이브러리 6개와 버전, 적용 CVE 3건과 취약 클래스 존재까지 정답과 일치했다. uber JAR 의 pom.properties 도 같은 결과였고, provided, test scope 의존성의 클래스가 없음도 확인했다.",
+    "date": "2026-12-14",
+    "notes": "어긋난 항목은 없다. 독립 도출이 짚은 한계 하나를 기록한다: slf4j-simple 의 클래스 6개는 2.0.11 부터 2.0.16 까지 바이트가 같아 클래스 내용만으로는 판을 가를 수 없다. 독립 도출은 slf4j-api 가 2.0.16 하고만 일치하고 두 아티팩트가 같은 판으로 함께 출시된다는 점으로 2.0.16 을 골랐다. 정답은 같은 빌드의 dependency:list 로 정해지므로 2.0.16 이 맞고, 메타데이터 없는 JAR 에서 클래스 해시로 판정하는 도구가 2.0.11 에서 2.0.15 사이의 판을 내는 것은 입력의 한계다."
+  },
+  "category": "firmware",
+  "input": {
+    "kind": "binary",
+    "ref": "fixtures/maven-uber-jar/app.jar"
+  },
+  "dbSnapshot": "2026-12-13",
+  "componentsComplete": true,
+  "vulnComplete": true,
+  "notes": "작은 Maven 앱(fixtures/maven-uber-jar 의 pom.xml 과 src)을 maven-shade-plugin 3.6.0 기본 설정(relocation 없음)으로 JAR 하나로 합친 배포물이다. 직접 의존성 4개(commons-text 1.9, snakeyaml 1.33, gson 2.10.1, slf4j-simple 2.0.16)와 전이 2개(commons-lang3 3.11, slf4j-api 2.0.16)의 클래스가 들어 있다. provided scope 의 javax.servlet-api 4.0.1 과 test scope 의 junit 4.13.2(전이 hamcrest-core 1.3)는 shade 가 넣지 않아 JAR 에 클래스가 없다(fpReasons). 라이선스는 각 POM(부모 POM 포함)의 licenses 로 확인했다: commons-text, commons-lang3 은 org.apache:apache:23 의 Apache-2.0, snakeyaml, gson 은 자기 POM 의 Apache-2.0, slf4j 두 아티팩트는 slf4j-bom 2.0.16 의 MIT. shade 가 겹치는 META-INF/LICENSE.txt 중 하나(Apache)만 남기므로 JAR 안 라이선스 파일로는 MIT 를 알 수 없다. JAR 안에는 라이브러리마다 META-INF/maven/<group>/<artifact>/pom.properties 와 pom.xml 이 남아 있고(shade 기본 동작), MANIFEST.MF 는 프로젝트 자신의 것 하나다(라이브러리의 OSGi 매니페스트는 shade 가 버린다). 취약점은 적용 CVE 3건 전수(vulnComplete=true): commons-text 1.9 의 CVE-2022-42889(1.5 이상 1.10.0 미만), commons-lang3 3.11 의 CVE-2025-48924(3.0 이상 3.18.0 미만), snakeyaml 1.33 의 CVE-2022-1471(2.0 미만). 판정 근거는 2026-12 회차 동결 OSV Maven DB(.vuln-db-2026-12-13, GitHub 권고 원본)의 영향 범위이고, 각 CVE 의 GHSA 를 aliases 로 담았다. 같은 DB 에서 여섯 컴포넌트에 걸린 나머지 권고(snakeyaml 의 CVE-2017-18640, CVE-2022-25857, CVE-2022-38749, CVE-2022-38750, CVE-2022-38751, CVE-2022-38752, CVE-2022-41854, gson 의 CVE-2022-25647)는 모두 이 버전보다 앞서 수정돼 적용되지 않는다. slf4j-api, slf4j-simple 2.0.16 에는 권고가 없다. 취약 클래스가 배포 JAR 에 있는지 확인했다(uber, bare 두 JAR 모두): CVE-2022-42889 는 기본 보간기에 script, dns, url 조회를 넣은 org/apache/commons/text/lookup/StringLookupFactory.class 와 ScriptStringLookup.class, DnsStringLookup.class, UrlStringLookup.class, CVE-2025-48924 는 org/apache/commons/lang3/ClassUtils.class(getClass 의 재귀), CVE-2022-1471 은 org/yaml/snakeyaml/constructor/Constructor.class 와 기본으로 이를 쓰는 org/yaml/snakeyaml/Yaml.class. 클래스 파일은 Maven Central 원본과 SHA-1 이 같다. 빌드: truth/maven-uber-jar/build.sh(Maven 3.9.16, Temurin 21 이미지를 sha256 해시로 고정, project.build.outputTimestamp=2026-12-14T00:00:00Z). 다시 빌드하면 두 JAR 모두 같은 바이트가 나온다(build.sh --check). uber JAR sha256 134e7a4a1016dbc2ffcc1ea86dd871772d3673e824e42480e227e7b8cd42fb69(1,494,132 바이트), bare JAR sha256 2d0712ae03cb7f0cdd1c7022a5df6eab043b62ceefd374bba76a19ee4eda34cd(1,468,585 바이트). rootPurls: 스캔한 JAR 자신(프로젝트)을 컴포넌트로 내는 도구가 있어 매칭에서 제외한다. 2026-12-14 시험 실행에서 본 형태는 pom.properties 의 org.openchain.scab/maven-uber-jar, 매니페스트 Main-Class 와 파일 이름으로 만든 org.openchain.scab.App/app(버전 UNKNOWN), 식별 정보가 없는 JAR 에 붙인 unknown/unknown(버전 unknown, 위치 app.jar)이다. 대조 짝: maven-uber-jar-bare 는 같은 빌드에서 META-INF/maven/** 와 MANIFEST.MF 만 뺀 JAR 이고 정답이 같다.",
+  "components": [
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "version": "1.9",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "version": "1.33",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/com.google.code.gson/gson@2.10.1",
+      "version": "2.10.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-simple@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "version": "3.11",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2022-42889",
+      "affectedPurl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "fixedVersion": "1.10.0",
+      "aliases": [
+        "GHSA-599f-7c49-w659"
+      ]
+    },
+    {
+      "cve": "CVE-2025-48924",
+      "affectedPurl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "fixedVersion": "3.18.0",
+      "aliases": [
+        "GHSA-j288-q9x7-2f5v"
+      ]
+    },
+    {
+      "cve": "CVE-2022-1471",
+      "affectedPurl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "fixedVersion": "2.0",
+      "aliases": [
+        "GHSA-mjmj-j48q-9wg2"
+      ]
+    }
+  ],
+  "rootPurls": [
+    "pkg:maven/org.openchain.scab/maven-uber-jar",
+    "pkg:maven/org.openchain.scab.App/app",
+    "pkg:maven/unknown/unknown"
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:maven/junit/junit",
+      "reason": "test scope 의존성이라 maven-shade-plugin 이 uber JAR 에 넣지 않는다. JAR 안에는 프로젝트 자신의 pom.xml(META-INF/maven/org.openchain.scab/maven-uber-jar/pom.xml)에 선언으로만 남는다. 배포물 구성 기준으로 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/org.hamcrest/hamcrest-core",
+      "reason": "test scope 전이(junit 4.13.2)라 uber JAR 에 클래스가 없다. 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/javax.servlet/javax.servlet-api",
+      "reason": "provided scope 의존성이라 실행 환경(서블릿 컨테이너)이 제공하고 uber JAR 에 클래스가 없다. 프로젝트 자신의 pom.xml 에 선언으로만 남는다. 정답에서 제외",
+      "axis": "component"
+    }
+  ],
+  "fnReasons": [
+    {
+      "id": "pkg:maven/org.apache.commons/commons-text",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.apache.commons/commons-lang3",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-api",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-simple",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    }
+  ]
+}

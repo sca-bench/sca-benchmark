@@ -175,6 +175,11 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["정답", "빌드 타깃 linux/amd64 의 ./cmd/caddy 실행 파일에 코드가 남은 모듈 155개"],
     ["변별", "실제 애플리케이션 규모에서 빠짐없이 찾는지, 테스트, 개발 도구, windows 전용 모듈과 링커가 지운 모듈을 빼는지, 복합 라이선스를 모두 내는지"],
   ],
+  "app-saleor": [
+    ["입력", "실제 애플리케이션 Saleor 3.23.54 소스(원격 소스, 커밋과 압축 파일 sha256 으로 고정). pyproject.toml 과 uv.lock 은 원 저장소 그대로"],
+    ["정답", "빌드 타깃 linux/amd64, Python 3.12 에서 uv.lock 으로 운영 설치(--no-dev)한 배포판 151개"],
+    ["변별", "실제 애플리케이션 규모에서 uv.lock 의 개발 그룹 83개, windows 전용 항목, 릴리스 도구용 npm lockfile 을 빼는지, 비표준 라이선스 메타데이터를 SPDX 로 내는지"],
+  ],
   "java-maven": [
     ["입력", "Java Maven 프로젝트"],
     ["정답", "배포물에 들어가는 compile, runtime 범위"],
@@ -679,7 +684,7 @@ const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockC
   "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "app-caddy": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" }, "app-bat": { eco: "Rust", cond: "lock" },
   "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" }, "cpp-conan": { eco: "C/C++", cond: "nolock" },
   "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
-  "license-metadata-hard": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
+  "license-metadata-hard": { eco: "Python", cond: "lock" }, "app-saleor": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
   "app-bookstack": { eco: "PHP", cond: "lock" },
 };
 const COND_LABEL = (): Record<LockCond, string> => ({ lock: L("lockfile", "lockfile 있음"), nolock: L("no lockfile", "lockfile 없음"), repo: L("repo layout", "저장소 구조") });

@@ -2,7 +2,7 @@
 
 English | [한국어](methodology.ko.md)
 
-This document records the sources and the dependencies between tools that you need to know when interpreting the vulnerability and remediation scores on the leaderboard. For the overall methodology (measurement axes, reproducibility grades, ground truth curation), see the repository guide (README.md).
+This document records the sources and the dependencies between tools that you need to know when interpreting the vulnerability and remediation scores on the leaderboard. For the overall methodology (measurement axes, reproducibility grades, ground truth curation), see the repository guide (README.md). For how this method compares with published studies and other benchmarks, see [related-work.md](related-work.md).
 
 ## Component ground truth: the actual build result (the contents of the deliverable)
 

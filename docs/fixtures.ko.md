@@ -8,7 +8,7 @@
 
 fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile 이 있으면 대부분 도구가 수렴해 비교가 덜 유의미하고, lockfile 이 없거나 빌드로만 전이가 풀리는 생태계(Gradle·Go 등)에서 빌드 이해 도구와 매니페스트 파서의 차이가 드러난다.
 
-## 현재 fixture (51종)
+## 현재 fixture (53종)
 
 | fixture | 생태계·입력 | lockfile | 겨냥 축 | 의의·발견 |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | npm-vuln-pinned | npm(lodash 고정) | 있음 | 취약점 precision, 컴포넌트 | 취약 버전 고정 + 적용 CVE 전수(vulnComplete), CVE 별 GHSA 별칭 큐레이션(OSV 교차). 과탐을 측정 — osv, grype, dependency-check(GHSA 별칭 인정) 1.0, trivy 와 bomlens 가 내는 NSWG-ECO-516 은 CVE-2020-8203 의 별칭으로 인정한다 |
 | py-vuln-pinned | Python(requirements, requests 2.31.0 과 jinja2 3.1.2 고정) | 전이까지 == 고정(lockfile 역할) | 취약점 precision, 컴포넌트 | PyPI 생태계의 취약점 precision. 적용 CVE 8건 전수(vulnComplete, requests 3건, jinja2 5건), 전이 5개는 최신판이라 0건. 수정 버전 경계(urllib3 2.8.0 에서 고쳐진 세 건, requests 2.31.0 에서 고쳐진 CVE-2023-32681)와 다른 생태계의 같은 이름 패키지(idna)를 과탐 함정으로 둔다 |
 | maven-vuln-pinned | Maven(commons-fileupload 1.4, httpclient 4.5.12 고정) | 없음(pom) | 취약점 precision, recall, 전이 해석 | 적용 CVE 5건 전수(vulnComplete). 두 건은 전이 commons-io 2.2 에 걸려 전이를 해석해야 찾는다. test scope junit 4.12 의 CVE-2020-15250 은 배포물에 없어 과탐 함정이다. 런타임 컴포넌트 6개 |
+| maven-shaded-dependency | Maven(grpc-netty-shaded 1.70.0, Netty 를 relocation 해 내장한 라이브러리) | 없음(pom) | 의존성 안에 내장된 컴포넌트와 그 취약점 | 런타임 컴포넌트 16개에, grpc-netty-shaded JAR 이 패키지 이름을 바꿔 내장한 원본 17개(grpc-netty 1.70.0, Netty 4.1.110.Final 모듈 12개, netty-transport-native-epoll 네이티브 라이브러리, netty-tcnative 2.0.65.Final 의 클래스와 네이티브 라이브러리, netty-common 이 다시 내장한 jctools-core 3.1.0)를 원래 좌표로 더했다. 어떤 POM 에도 선언돼 있지 않아 의존성 해석만으로는 보이지 않는다. 내장 판은 클래스 2,772개(relocation 접두사를 되돌린 javap 출력)와 네이티브 라이브러리 7개(sha256)를 Maven Central 원본 JAR 과 대조해 확인했고, 앞뒤 판은 맞지 않는다. 적용 CVE 39건 전수(vulnComplete)이고 그중 38건이 내장 Netty 모듈에 걸린다. grpc-netty-shaded 만 내는 도구는 컴포넌트 16/33, CVE 2/39 가 최대다. 도구 결과는 다음 회차에 공개한다 |
 | src-licenses | 소스 파일 | 해당 없음 | 파일 단위 라이선스 | 패키지 메타 라이선스가 아닌 실제 소스 파일 라이선스. scancode 전용 |
 | license-mix | 소스 파일 | 해당 없음 | 파일 단위 라이선스(복합) | 복합·복사 라이선스가 섞인 소스. scancode·bomlens(deep-license)가 검출 |
 | license-metadata-hard | Python(uv.lock, 12개 고정) | 있음 | 라이선스(메타데이터 판정) | 컴포넌트는 lockfile 로 고정하고 라이선스만 비교한다. License 필드가 비었거나(idna, urllib3, packaging) 비표준(requests "Apache 2.0", pyasn1 "BSD", chardet 버전 없는 "LGPL", python-dateutil "Dual License")이거나, LICENSE 파일과 다르거나(simplejson 메타데이터 MIT, LICENSE 는 MIT 또는 AFL-2.1), 예외 표현(clang Apache-2.0 WITH LLVM-exception)인 패키지와 이중 라이선스(packaging OR, python-dateutil AND)를 둔다. 정답은 wheel 의 LICENSE 본문 우선 |
@@ -40,6 +41,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | binary-go | 바이너리 Mach-O(Go, darwin/arm64) | 해당 없음 | 바이너리 OSS 검출(buildinfo) | static Go 바이너리. syft·bomlens 가 buildinfo 로 모듈 정확 검출(cobra·pflag recall 1). 시그니처 매칭 방식은 직접 모듈만 잡고 전이(pflag)는 미검출하는 격차가 있다 |
 | maven-uber-jar | 바이너리 JAR(Maven uber JAR, maven-shade-plugin 3.6.0, relocation 없음, 메타데이터 유지) | 해당 없음 | 합쳐진 JAR 안의 컴포넌트, 라이선스, 취약점 | 라이브러리 6개(직접 4, 전이 2)의 클래스를 담은 JAR 하나로, 라이브러리마다 META-INF/maven 의 pom.properties 가 남아 있다. 적용 CVE 3건 전수(vulnComplete): commons-text 1.9 의 CVE-2022-42889, commons-lang3 3.11 의 CVE-2025-48924, snakeyaml 1.33 의 CVE-2022-1471 이고, 취약 클래스가 JAR 에 있음을 확인했다. provided(javax.servlet-api), test(junit) 의존성은 프로젝트 pom.xml 에 선언으로만 남는다. 같은 디렉토리의 Maven 프로젝트에서 재현 가능하게 빌드했다(sha256 해시 기록). 라이브러리 4개는 라이선스를 JAR 에 없는 부모 POM 에만 적었다. 도구 결과는 다음 회차에 공개한다 |
 | maven-uber-jar-bare | 바이너리 JAR(maven-uber-jar 의 JAR 에서 META-INF/maven 과 MANIFEST.MF 를 지운 것) | 해당 없음 | 메타데이터 없이 합쳐진 라이브러리 식별 | maven-uber-jar 와 변수 하나만 다르다. 메타데이터 항목 28개를 뺐고 나머지 1,061개 항목은 CRC-32 까지 같다. 정답은 같고, 클래스 파일 SHA-1 을 Maven Central 원본 JAR 과 대조해 확인했다(클래스 979개 중 978개 일치, 남은 1개는 애플리케이션 자신). 도구 결과는 다음 회차에 공개한다. Achilles 의 메타데이터를 지운 uber JAR 유형에 해당한다(related-work.ko.md) |
+| maven-shade-relocated | 바이너리 JAR(Maven uber JAR, maven-shade-plugin 3.6.0, scab.shaded 아래로 relocation, 메타데이터 유지) | 해당 없음 | 패키지 이름이 바뀐 채 합쳐진 라이브러리와 취약점 | maven-uber-jar 와 앱, 의존성, 정답이 같고, org.apache.commons, org.yaml.snakeyaml, com.google.gson, org.slf4j 를 scab.shaded 아래로 옮겨 라이브러리 클래스 978개의 이름이 모두 바뀌었다(slf4j 로그 구현은 ServicesResourceTransformer 로 유지). META-INF/maven 의 pom.properties 는 shade 기본 동작대로 남는다. 적용 CVE 3건 전수(vulnComplete)이고 취약 클래스가 옮긴 이름으로 있음을 확인했다. relocation 이 상수 풀을 다시 써 클래스 바이트가 원본과 다르므로, 접두사를 되돌린 클래스마다 정규화한 javap 출력을 Maven Central 원본 JAR 과 대조해 확인했다(클래스 979개 중 978개 일치, 남은 1개는 애플리케이션 자신). 재현 가능하게 빌드했다(sha256 해시 기록). 도구 결과는 다음 회차에 공개한다. Achilles 의 재패키징한 uber JAR 유형에 해당한다(related-work.ko.md) |
 | firmware-busybox | 펌웨어(squashfs) | 해당 없음 | 펌웨어 unpacking | busybox 담은 squashfs. bomlens(FIRMWARE 모드 unblob, amd64 에뮬)는 unpack 해 1.0, syft 는 squashfs 파일시스템을 못 풀어 0. 펌웨어 unpacking 능력이 변별 축 |
 | firmware-openwrt | 펌웨어(OpenWrt 25.12.6 x86/64 공식 rootfs, gzip 압축 squashfs) | 해당 없음 | 실제 배포 펌웨어 unpacking, 패키지 구성 | 공식 릴리스 이미지를 sha256sums 와 GPG 서명으로 검증해 그대로 두었다. 정답은 apk 설치 기록의 182개(kmod 71개 포함, rootfs 안에 .ko 가 실제로 있다). purl 은 pkg:openwrt/<이름>@<apk 버전>, firmware 매칭(name@version)이라 시그니처 도구의 상위 이름과 버전은 맞지 않아 recall 만 본다 |
 | go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외. cdxgen 과 BomLens 1.14.4 이하는 `// indirect` 인 pflag 에 scope: optional 을 붙여 scopeMislabeled 가 1 이다(방법론의 scope 표시 절) |
@@ -85,7 +87,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | 빌드 의존 생태계 | 확보 | Maven, Gradle, Android |
 | 라이선스 정확성 전용 | 부분 | 파일 단위는 src-licenses, license-mix. 패키지 메타데이터 라이선스 난제 fixture 는 2026-12 회차에 보강 |
 | 복사해 포함한 의존성 코드 | 없음 | 소스에 직접 복사된 외부 코드 검출 축 부재 |
-| 바이너리·펌웨어 | 확보 | binary-busybox(classifier), binary-go(buildinfo), maven-uber-jar 와 maven-uber-jar-bare(메타데이터 유무로 나눈 Java uber JAR), firmware-busybox(squashfs 풀기). syft, bomlens 검출 |
+| 바이너리·펌웨어 | 확보 | binary-busybox(classifier), binary-go(buildinfo), maven-uber-jar, maven-uber-jar-bare, maven-shade-relocated(메타데이터 유무와 relocation 으로 나눈 Java uber JAR), firmware-busybox(squashfs 풀기). syft, bomlens 검출 |
 
 ## 완료된 로드맵 (이전 계획 → 반영)
 

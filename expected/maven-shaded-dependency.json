@@ -1,0 +1,708 @@
+{
+  "fixture": "maven-shaded-dependency",
+  "lockfile": "absent",
+  "purpose": "lockfile 없는 Maven 소스에서, 의존성 하나(io.grpc:grpc-netty-shaded 1.70.0)가 relocation 해 자기 JAR 안에 내장한 원본 컴포넌트(grpc-netty, Netty 모듈, netty-tcnative)와 그 취약점을 찾는지 측정한다. 내장 컴포넌트는 어떤 POM 에도 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, 배포물에는 그대로 들어간다.",
+  "derivation": {
+    "method": "임시 사본에서 mvn dependency:list -DincludeScope=runtime 으로 배포 런타임 클래스패스를 뽑는다. 이어서 해석된 grpc-netty-shaded JAR(Maven Central 원본) 안의 근거로 내장 판을 가설로 세운다(MANIFEST.MF 의 Implementation-Version, META-INF/io.netty.versions.properties, 그 Netty 판 netty-bom 의 tcnative.version, META-INF/native 의 네이티브 라이브러리 이름). 가설 판의 원본 JAR 을 Maven Central 에서 받아 클래스는 relocation 접두사를 되돌린 javap -c -p 출력으로, 네이티브 라이브러리는 sha256 으로 대조하고, 앞뒤 판으로 같은 대조를 해 가설 판에서만 모두 맞는지 확인한다. 취약점은 동결 OSV Maven DB(2026-12-13)에서 32개 컴포넌트에 걸린 권고 전부를 영향 범위와 판 목록으로 대조해 판정했다.",
+    "environment": "maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320, Temurin 21, Maven 3.9.16, maven-dependency-plugin 3.8.1",
+    "script": "truth/maven-shaded-dependency/derive.sh",
+    "date": "2026-12-15"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 fixture 소스와 동결 OSV Maven DB 만으로 독립 도출해 대조. 런타임 클래스패스를 해석하고, grpc-netty-shaded JAR 의 클래스 2,772개를 접두사를 되돌린 정규화 javap 출력으로, 네이티브 라이브러리를 sha256 으로 Maven Central 원본과 대조했다. 일반 컴포넌트 16개, 내장 grpc-netty, Netty 모듈, netty-tcnative 와 그 판, 라이선스, 적용 권고 39건(고유 GHSA 기준, 철회 권고 GHSA-57m8-f3v5-hm5m 은 범위 밖)이 정답과 일치했다.",
+    "date": "2026-12-15",
+    "notes": "어긋난 항목 하나를 반영했다: 독립 도출은 netty-common 이 내장한 jctools-core 3.1.0 을 이중 내장 컴포넌트로 찾았고, 처음 정답은 이를 netty-common 클래스로만 세어 빠뜨렸다. 배포물 기준에 따라 정답에 넣고 derive.sh 가 원본 JAR 에 남은 다른 컴포넌트의 pom.properties 를 읽어 함께 내도록 고쳤다. 판을 내용으로 가를 수 없는 모듈(netty-codec-socks, netty-handler-proxy 등)은 두 도출 모두 같은 출시 묶음 근거로 같은 판을 골랐다. 빈 JAR 인 grpc-context 와 listenablefuture 는 Maven 이 해석해 배포물에 들어가는 산출물이라 두 도출 모두 넣었다."
+  },
+  "category": "dependency",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/maven-shaded-dependency"
+  },
+  "dbSnapshot": "2026-12-13",
+  "componentsComplete": true,
+  "vulnComplete": true,
+  "notes": "Maven jar 프로젝트(fixtures/maven-shaded-dependency 의 pom.xml 과 src). 직접 의존성은 grpc-netty-shaded 1.70.0 하나이고, App.java 가 relocation 된 io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder 를 쓴다. 배포 런타임 클래스패스는 16개다(grpc-netty-shaded 와 전이 grpc-api, grpc-core, grpc-context, grpc-util 1.70.0, guava 33.3.1-android, failureaccess 1.0.2, listenablefuture 9999.0-empty-to-avoid-conflict-with-guava, jsr305 3.0.2, checker-qual 3.43.0, j2objc-annotations 3.0.0, error_prone_annotations 2.30.0, gson 2.11.0, com.google.android:annotations 4.1.1.4, perfmark-api 0.27.0, animal-sniffer-annotations 1.24). perfmark-api 는 내장이 아니라 보통의 runtime 의존성이다. test scope 의 junit 4.13.2 와 전이 hamcrest-core 1.3 은 배포물에 없어 뺐다(fpReasons). 내장 컴포넌트 17개: grpc-netty-shaded JAR 은 grpc-java 빌드의 shadow 설정으로 grpc-netty 1.70.0 의 클래스(io.grpc.netty 를 io.grpc.netty.shaded.io.grpc.netty 로), Netty 4.1.110.Final 의 클래스(io.netty 를 io.grpc.netty.shaded.io.netty 로, netty-buffer, netty-codec, netty-codec-http, netty-codec-http2, netty-codec-socks, netty-common, netty-handler, netty-handler-proxy, netty-resolver, netty-transport, netty-transport-classes-epoll, netty-transport-native-unix-common 12개 모듈), netty-tcnative-classes 2.0.65.Final 의 클래스, 이름 앞에 io_grpc_netty_shaded_ 를 붙인 네이티브 라이브러리(netty-transport-native-epoll 4.1.110.Final 의 linux x86_64, aarch_64 두 개와 netty-tcnative-boringssl-static 2.0.65.Final 의 linux, osx, windows 다섯 개)를 담는다. netty-common 은 그 자신이 JCTools 3.1.0 의 클래스를 io.netty.util.internal.shaded.org.jctools 로 내장하므로, 이 클래스도 grpc-netty-shaded JAR 에 함께 들어 있다(이중 내장). 그래서 org.jctools:jctools-core 3.1.0 도 정답에 넣는다. 판은 원본 netty-common 4.1.110.Final JAR 에 남은 jctools-core 의 pom.properties 와 netty-parent 4.1.110.Final 의 dependencyManagement 로 정했다(클래스 91개는 3.0.1 과 3.1.0 모두와 같고 3.0.0, 3.2.0 과는 다르다). 이 컴포넌트에 걸린 권고는 없다. 배포물 구성 기준이므로 내장 원본을 원래 좌표(pkg:maven/io.netty/netty-codec-http2@4.1.110.Final 등)로 정답에 넣고, grpc-netty-shaded 자신도 해석되는 실제 컴포넌트라 정답에 남긴다. 분류자는 purl 에서 뺐다. 내장 판 근거(truth/maven-shaded-dependency/derive.sh 가 매번 다시 확인): MANIFEST.MF 의 Implementation-Version 1.70.0, META-INF/io.netty.versions.properties 의 netty-transport-native-epoll.version=4.1.110.Final(shadow 가 같은 이름의 파일을 하나만 남겨 이 항목만 남았다), netty-bom 4.1.110.Final 의 tcnative.version 2.0.65.Final. 대조 결과 JAR 의 클래스 2,772개가 모두 relocation 접두사 아래에 있고, 가설 판 원본 JAR 14개의 클래스와 하나도 빠짐없이 javap 출력까지 같으며(grpc-netty 201, netty-common 509, netty-codec-http 391, netty-transport 384, netty-handler 359, netty-codec-http2 281, netty-codec 220, netty-buffer 152, netty-codec-socks 107, netty-transport-classes-epoll 67, netty-transport-native-unix-common 32, netty-resolver 29, netty-tcnative-classes 28, netty-handler-proxy 12), 네이티브 라이브러리 7개는 원본 분류자 JAR 의 파일과 sha256 이 같다. 앞뒤 판(Netty 4.1.109.Final 과 4.1.111.Final, tcnative 2.0.64.Final 과 2.0.66.Final, grpc-netty 1.69.0 과 1.71.0)은 클래스 60개와 64개가 어긋나고 epoll 네이티브가 다르다. 다만 내용만으로 판을 가를 수 없는 모듈이 있다: netty-codec-socks, netty-handler-proxy, netty-resolver, netty-transport-classes-epoll, netty-transport-native-unix-common 은 앞뒤 판과 클래스가 같고, netty-codec-http2 는 4.1.111.Final 과, netty-tcnative-classes 와 linux 용 tcnative 네이티브는 2.0.64.Final 과 같다. 이 모듈들은 Netty 와 netty-tcnative 가 모든 모듈을 한 판으로 함께 출시한다는 점, 같은 JAR 안의 epoll 네이티브(4.1.110.Final 하고만 일치)와 osx, windows 용 tcnative 네이티브(2.0.65.Final 하고만 일치), grpc-java v1.70.0 의 gradle/libs.versions.toml(netty = 4.1.110.Final, nettytcnative = 2.0.65.Final)로 판을 정했다. 채점 방식: grpc-netty-shaded 만 내는 도구(POM 의존성 해석만 하는 경우)는 grpc-netty-shaded 를 맞히고 내장 17개를 놓친다(fnReasons). 그런 도구가 얻을 수 있는 최대치는 컴포넌트 16/33, 취약점 2/39 다. CVE-2025-55163(GHSA-prj3-ccx8-p6x4)은 같은 권고가 grpc-netty-shaded 1.75.0 미만도 지목하므로 grpc-netty-shaded 에 붙여 보고해도 찾은 것으로 센다(취약점 축은 CVE 단위 채점). 내장 모듈을 relocation 된 이름(예: io.grpc.netty.shaded.io.netty)으로 내면 원래 좌표와 이름이 달라 맞힌 것으로 보지 않는다. 취약점은 적용 CVE 39건 전수(vulnComplete=true): netty-codec-http 18건, netty-codec-http2 7건(CVE-2026-42587 은 netty-codec-http 와 함께 지목), netty-handler 6건, netty-codec 3건, netty-common 2건(CVE-2024-47535, CVE-2025-25193, Windows 에서의 DoS), netty-handler-proxy 1건, netty-transport-native-epoll 1건, guava 33.3.1-android 의 CVE-2026-102554 1건. 판정 근거는 2026-12 회차 동결 OSV Maven DB(.vuln-db-2026-12-13, GitHub 권고 원본)의 영향 범위이고, 권고마다 ECOSYSTEM 범위와 판 목록이 모두 이 판을 포함한다. 각 CVE 의 GHSA 를 aliases 로 담았다. 같은 DB 에서 33개 컴포넌트에 걸린 나머지 권고 23건은 적용되지 않는다: 21건은 이 판보다 앞서 수정됐고(netty-codec-http 6, netty-handler 6, netty-codec-http2 3, netty-codec 2, guava 3, gson 1. netty-codec-http2 의 3건에는 CVE 가 없는 GHSA-xpw8-rcwv-8f8p 가 있다), netty-transport-classes-epoll 의 CVE-2026-42577 은 4.2 계열만, netty-handler 의 CVE-2023-4586 은 철회됐다. 나머지 컴포넌트(grpc-api, grpc-core, grpc-context, grpc-util, grpc-netty, netty-buffer, netty-codec-socks, netty-resolver, netty-transport, netty-transport-native-unix-common, netty-tcnative 두 아티팩트, perfmark-api 와 주석 라이브러리들)에는 권고가 없다. 범위 밖: netty-tcnative-boringssl-static 의 네이티브 라이브러리에는 BoringSSL 과 Apache APR 이 정적 링크돼 있다(JAR 의 META-INF/license/LICENSE.boringssl.txt, LICENSE.tomcat-native.txt). Maven 좌표가 없고 JAR 안에서 판을 확정할 근거가 없어, binary-busybox 의 musl 처럼 정답에 넣지 않았다. 라이선스는 각 POM(부모 POM 포함)의 licenses 로 확인했다: checker-qual 은 자기 POM 의 MIT, animal-sniffer-annotations 는 animal-sniffer-parent 1.24 의 MIT, guava, failureaccess, listenablefuture 는 guava-parent 의 Apache-2.0, Netty 모듈은 netty-parent 4.1.110.Final, netty-tcnative 는 netty-tcnative-parent 2.0.65.Final 의 Apache-2.0, 나머지는 자기 POM 의 Apache-2.0 이다. rootPurls: 스캔 대상 자기 자신을 컴포넌트로 내는 도구가 있어 매칭에서 제외한다.",
+  "components": [
+    {
+      "purl": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/com.google.android/annotations@4.1.1.4",
+      "version": "4.1.1.4",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "version": "3.0.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.code.gson/gson@2.11.0",
+      "version": "2.11.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+      "version": "2.30.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "version": "1.0.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-android",
+      "version": "33.3.1-android",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+      "version": "3.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.grpc/grpc-api@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.grpc/grpc-context@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.grpc/grpc-core@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.grpc/grpc-util@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+      "version": "0.27.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.43.0",
+      "version": "3.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24",
+      "version": "1.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.grpc/grpc-netty@1.70.0",
+      "version": "1.70.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-buffer@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-codec-socks@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-codec@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-common@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-handler-proxy@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-resolver@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-tcnative-boringssl-static@2.0.65.Final",
+      "version": "2.0.65.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-tcnative-classes@2.0.65.Final",
+      "version": "2.0.65.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-transport-classes-epoll@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-transport-native-epoll@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-transport-native-unix-common@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/io.netty/netty-transport@4.1.110.Final",
+      "version": "4.1.110.Final",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.jctools/jctools-core@3.1.0",
+      "version": "3.1.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-102554",
+      "affectedPurl": "pkg:maven/com.google.guava/guava@33.3.1-android",
+      "fixedVersion": "33.7.2-android",
+      "aliases": [
+        "GHSA-xxph-c9ww-hj94"
+      ]
+    },
+    {
+      "cve": "CVE-2025-55163",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.124.Final",
+      "aliases": [
+        "GHSA-prj3-ccx8-p6x4"
+      ]
+    },
+    {
+      "cve": "CVE-2026-33871",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.132.Final",
+      "aliases": [
+        "GHSA-w9fj-cfpg-grvv"
+      ]
+    },
+    {
+      "cve": "CVE-2026-47244",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-5x3r-wrvg-rp6q"
+      ]
+    },
+    {
+      "cve": "CVE-2026-48043",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-c2gf-v879-257j"
+      ]
+    },
+    {
+      "cve": "CVE-2026-50560",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-563q-j3cm-6jxm"
+      ]
+    },
+    {
+      "cve": "CVE-2026-56819",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-93wv-jw9v-4972"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59900",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-c69g-56f8-xwqj"
+      ]
+    },
+    {
+      "cve": "CVE-2025-58056",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.125.Final",
+      "aliases": [
+        "GHSA-fghv-69vj-qj49"
+      ]
+    },
+    {
+      "cve": "CVE-2025-67735",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.129.Final",
+      "aliases": [
+        "GHSA-84h7-rjj3-6jx4"
+      ]
+    },
+    {
+      "cve": "CVE-2026-33870",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.132.Final",
+      "aliases": [
+        "GHSA-pwqr-wmgm-9rr8"
+      ]
+    },
+    {
+      "cve": "CVE-2026-41417",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-v8h7-rr48-vmmv"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42580",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-m4cv-j2px-7723"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42581",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-xxqh-mfjm-7mv9"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42584",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-57rv-r2g8-2cj3"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42585",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-38f8-5428-x5cv"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42587",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-f6hv-jmp6-3vwv"
+      ]
+    },
+    {
+      "cve": "CVE-2026-50020",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-hvcg-qmg6-jm4c"
+      ]
+    },
+    {
+      "cve": "CVE-2026-55831",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-6jqx-86gh-f27w"
+      ]
+    },
+    {
+      "cve": "CVE-2026-55833",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-mvh2-crg5-v77c"
+      ]
+    },
+    {
+      "cve": "CVE-2026-56745",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-jppx-w49h-x2qq"
+      ]
+    },
+    {
+      "cve": "CVE-2026-56746",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-6cqp-g7gg-8hr5"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59898",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-4mp9-239f-g9hg"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59899",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-q4f6-jm68-57ww"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59903",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.137.Final",
+      "aliases": [
+        "GHSA-8c42-7qj2-3j46"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59921",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-gcjf-9mgh-3p7g"
+      ]
+    },
+    {
+      "cve": "CVE-2025-58057",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec@4.1.110.Final",
+      "fixedVersion": "4.1.125.Final",
+      "aliases": [
+        "GHSA-3p8m-j85q-pgmj"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42583",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-mj4r-2hfc-f8p6"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59901",
+      "affectedPurl": "pkg:maven/io.netty/netty-codec@4.1.110.Final",
+      "fixedVersion": "4.1.136.Final",
+      "aliases": [
+        "GHSA-558v-64gr-wgg4"
+      ]
+    },
+    {
+      "cve": "CVE-2024-47535",
+      "affectedPurl": "pkg:maven/io.netty/netty-common@4.1.110.Final",
+      "fixedVersion": "4.1.115.Final",
+      "aliases": [
+        "GHSA-xq3w-v528-46rv"
+      ]
+    },
+    {
+      "cve": "CVE-2025-25193",
+      "affectedPurl": "pkg:maven/io.netty/netty-common@4.1.110.Final",
+      "fixedVersion": "4.1.118.Final",
+      "aliases": [
+        "GHSA-389x-839f-4rhx"
+      ]
+    },
+    {
+      "cve": "CVE-2026-42578",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler-proxy@4.1.110.Final",
+      "fixedVersion": "4.1.133.Final",
+      "aliases": [
+        "GHSA-45q3-82m4-75jr"
+      ]
+    },
+    {
+      "cve": "CVE-2025-24970",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.118.Final",
+      "aliases": [
+        "GHSA-4g8c-wm8x-jfhw"
+      ]
+    },
+    {
+      "cve": "CVE-2026-44249",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-3qp7-7mw8-wx86"
+      ]
+    },
+    {
+      "cve": "CVE-2026-45416",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-x4gw-5cx5-pgmh"
+      ]
+    },
+    {
+      "cve": "CVE-2026-50010",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-c653-97m9-rcg9"
+      ]
+    },
+    {
+      "cve": "CVE-2026-75595",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.137.Final",
+      "aliases": [
+        "GHSA-c4c3-7fpv-j4q5"
+      ]
+    },
+    {
+      "cve": "CVE-2026-75596",
+      "affectedPurl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "fixedVersion": "4.1.137.Final",
+      "aliases": [
+        "GHSA-fccg-mwvh-qqg4"
+      ]
+    },
+    {
+      "cve": "CVE-2026-45536",
+      "affectedPurl": "pkg:maven/io.netty/netty-transport-native-epoll@4.1.110.Final",
+      "fixedVersion": "4.1.135.Final",
+      "aliases": [
+        "GHSA-w573-9ffj-6ff9"
+      ]
+    }
+  ],
+  "rootPurls": [
+    "pkg:maven/org.openchain.scab/maven-shaded-dependency"
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:maven/junit/junit",
+      "reason": "test scope 의존성이라 배포 jar 에 들어가지 않는다. 배포물 구성 기준으로 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/org.hamcrest/hamcrest-core",
+      "reason": "test scope 전이(junit 4.13.2)라 배포 jar 에 들어가지 않는다. 정답에서 제외",
+      "axis": "component"
+    }
+  ],
+  "fnReasons": [
+    {
+      "id": "pkg:maven/io.grpc/grpc-netty",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded.io.grpc.netty 로 relocation 된 클래스로 들어 있다. grpc-netty-shaded 의 POM 은 이를 의존성으로 선언하지 않아 의존성 해석만으로는 보이지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-buffer",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-codec-http2",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-codec-http",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-codec-socks",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-codec",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-common",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-handler-proxy",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-handler",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-resolver",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-tcnative-boringssl-static",
+      "reason": "grpc-netty-shaded JAR 안에 이름 앞에 io_grpc_netty_shaded_ 를 붙인 네이티브 라이브러리(META-INF/native)로 들어 있다(원본과 sha256 이 같다). 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-tcnative-classes",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-transport-classes-epoll",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-transport-native-epoll",
+      "reason": "grpc-netty-shaded JAR 안에 이름 앞에 io_grpc_netty_shaded_ 를 붙인 네이티브 라이브러리(META-INF/native)로 들어 있다(원본과 sha256 이 같다). 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-transport-native-unix-common",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/io.netty/netty-transport",
+      "reason": "grpc-netty-shaded JAR 안에 io.grpc.netty.shaded 접두사로 relocation 된 클래스로 들어 있다. 어떤 POM 에도 의존성으로 선언돼 있지 않아 의존성 해석만으로는 보이지 않고, JAR 내용을 원본과 대조해야 찾는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/org.jctools/jctools-core",
+      "reason": "netty-common 이 io.netty.util.internal.shaded.org.jctools 로 내장한 클래스가 다시 grpc-netty-shaded JAR 안에 relocation 되어 들어 있다(이중 내장). 어떤 POM 에도 의존성으로 선언돼 있지 않다",
+      "axis": "component"
+    }
+  ]
+}

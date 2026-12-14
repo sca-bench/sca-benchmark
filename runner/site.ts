@@ -220,6 +220,11 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["정답", "런타임 컴포넌트 6개와 적용 CVE 5건 전부(전이 commons-io 2건 포함). junit 의 CVE 는 배포물에 없어 과탐"],
     ["변별", "전이 의존성의 취약점을 찾는지, test scope 취약점을 빼는지"],
   ],
+  "maven-shaded-dependency": [
+    ["입력", "Maven 프로젝트. 직접 의존성은 Netty 를 패키지 이름을 바꿔(relocation) 내장한 grpc-netty-shaded 1.70.0 하나"],
+    ["정답", "런타임 컴포넌트 16개와 JAR 안에 내장된 원본 17개(grpc-netty, Netty 4.1.110.Final 모듈, netty-tcnative, Netty 가 다시 내장한 jctools-core), 적용 CVE 39건 전부. 내장 원본은 어떤 POM 에도 선언돼 있지 않다"],
+    ["변별", "의존성 JAR 안에 내장된 컴포넌트와 그 취약점을 원래 좌표로 찾는지. 의존성 해석만 하면 컴포넌트 절반, CVE 2건이 최대다"],
+  ],
   "npm-vuln-transitive": [
     ["입력", "Node.js(npm) 프로젝트. 취약하지 않은 직접 의존성 3개 아래 전이 의존성에 취약 버전을 고정(같은 이름의 중첩 설치 포함), 개발 의존성에 lodash"],
     ["정답", "운영 컴포넌트 9개와 적용 CVE 전부. 개발 의존성의 CVE 와 철회된 권고는 과탐"],
@@ -262,6 +267,11 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["입력", "maven-uber-jar 와 같은 JAR 에서 META-INF/maven 과 MANIFEST.MF 만 지운 것. 라이브러리 이름과 버전이 JAR 어디에도 없다"],
     ["정답", "maven-uber-jar 와 같다(클래스 파일 SHA-1 을 Maven Central 원본과 대조해 확인)"],
     ["변별", "메타데이터 없이 클래스 내용으로 라이브러리를 식별하는지. maven-uber-jar 와의 차이가 메타데이터 의존도다"],
+  ],
+  "maven-shade-relocated": [
+    ["입력", "maven-uber-jar 와 같은 앱을 maven-shade-plugin 으로 합치면서 라이브러리 패키지를 scab.shaded 아래로 relocation 한 JAR 하나. META-INF/maven 의 pom.properties 는 남아 있다"],
+    ["정답", "maven-uber-jar 와 같다(라이브러리 6개와 적용 CVE 3건). relocation 을 되돌린 클래스의 javap 출력을 Maven Central 원본과 대조해 확인"],
+    ["변별", "패키지 이름이 바뀐 라이브러리와 취약점을 찾는지. maven-uber-jar 와의 차이가 relocation 의 영향이다"],
   ],
   "npm-nonshipped": [
     ["입력", "npm 프로젝트. 루트 lockfile 에 운영 의존성 debug 와 개발 의존성 is-number. examples/, test/ 아래에 각자 lockfile 을 가진 하위 패키지"],
@@ -446,7 +456,7 @@ function toolNameCell(tool: string): string {
 // 축을 하나로 맞춘다: 소스는 언어 생태계, 그 외는 입력 형태. lockfile 유무처럼 같은 언어 안에서
 // 갈리는 조건은 행을 나누지 않고 변별점 열에 적는다(같은 언어를 쓰는 사람이 한 행에서 다 보게).
 const GUIDE: { group: string; situation: string; fixtures: string[]; note: string }[] = [
-  { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock", "maven-vuln-pinned"], note: "빌드 해석 여부와 scope 구분. lockfile 이 없으면 크게 갈린다" },
+  { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock", "maven-vuln-pinned", "maven-shaded-dependency"], note: "빌드 해석 여부와 scope 구분, 의존성 JAR 안에 내장된 컴포넌트. lockfile 이 없으면 크게 갈린다" },
   { group: "소스코드", situation: "Android (Gradle)", fixtures: ["android-app", "android-flavor"], note: "배포본에 실제 포함되는 의존성만 가려내는지" },
   { group: "소스코드", situation: "Node.js (npm)", fixtures: ["node-lock", "npm-nolock", "npm-vuln-pinned", "npm-vuln-transitive"], note: "lockfile 이 있으면 도구가 수렴하고, 없으면 설치 해석에서 갈린다" },
   { group: "소스코드", situation: "Node.js (pnpm 워크스페이스, Bun)", fixtures: ["pnpm-workspace", "bun-lock"], note: "새 lockfile 형식을 읽는지, 개발 의존성을 빼는지" },
@@ -459,7 +469,7 @@ const GUIDE: { group: string; situation: string; fixtures: string[]; note: strin
   { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
   { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
   { group: "빌드 산출물", situation: "컨테이너 이미지", fixtures: ["container-image", "image-debian-backport", "image-log4shell"], note: "OS 패키지 검출, 백포트 반영, 앱 계층 취약점" },
-  { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go", "maven-uber-jar", "maven-uber-jar-bare"], note: "파일 식별과 빌드 정보 읽기, 합쳐진 JAR 안 라이브러리 식별(메타데이터 유무)" },
+  { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go", "maven-uber-jar", "maven-uber-jar-bare", "maven-shade-relocated"], note: "파일 식별과 빌드 정보 읽기, 합쳐진 JAR 안 라이브러리 식별(메타데이터 유무, relocation)" },
   { group: "빌드 산출물", situation: "펌웨어", fixtures: ["firmware-busybox", "firmware-openwrt"], note: "펌웨어 파일시스템을 풀어 안의 구성을 찾는지" },
   { group: "AI", situation: "AI 모델 파일(형식 혼재, 위험 직렬화 포함)", fixtures: ["aibom-model-files"], note: "모델 구성요소, 형식, 위험 직렬화 표시" },
   { group: "취약점 판정", situation: "취약한 모듈을 쓰지만 영향 함수 호출 여부가 다름(Go)", fixtures: ["go-reach-called", "go-reach-uncalled", "go-reach-called-bin", "go-reach-uncalled-bin"], note: "호출 분석과 링크 분석으로 VEX not_affected 를 판정하는지" },
@@ -693,7 +703,7 @@ const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockC
   "py-pinned": { eco: "Python", cond: "nolock" }, "py-range": { eco: "Python", cond: "nolock" }, "uv-lock": { eco: "Python", cond: "lock" },
   "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "app-caddy": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" }, "app-bat": { eco: "Rust", cond: "lock" },
   "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" }, "cpp-conan": { eco: "C/C++", cond: "nolock" },
-  "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
+  "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "maven-shaded-dependency": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
   "license-metadata-hard": { eco: "Python", cond: "lock" }, "app-saleor": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
   "app-bookstack": { eco: "PHP", cond: "lock" },
 };

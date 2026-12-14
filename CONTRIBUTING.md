@@ -59,7 +59,7 @@ If you believe the ground truth data (expected) is wrong, raise it with evidence
 ## Neutrality principles
 
 - No paid rankings.
-- Ground truth is curated by people (not by tools).
+- Ground truth is derived from actual build and install results, not from tool output.
 - Vendor submissions are labeled self-reported.
 - Raw outputs are published (transparency): each score detail on the leaderboard links to the raw output (`results/public/raw/`) that produced the score, and the run record (`results/public/run-info.json`: run date, vulnerability DB snapshot) is published with it. The run logs of the PR preview CI are also public.
 

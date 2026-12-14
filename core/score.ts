@@ -188,7 +188,7 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
 
 export function scoreVulns(exp: Expected, out: ToolOutput): Score {
   // v1: CVE 식별자 단위로 정밀도/재현율(작은 정답 집합 기준). purl 페어링은 후속.
-  // 별칭(aliases, 사람이 큐레이션): 같은 취약점의 다른 식별자(GHSA 등)로 보고해도 같은 취약점을
+  // 별칭(aliases, 정답 작성 시 기록): 같은 취약점의 다른 식별자(GHSA 등)로 보고해도 같은 취약점을
   // 찾은 것이므로 대표 CVE 로 환원해 TP 로 인정한다. 식별자 체계 차이를 미탐+과탐으로
   // 이중 벌점하지 않는다(목적 기준: 취약점 대응은 별칭으로도 가능하다).
   const toCanonical = new Map<string, string>();

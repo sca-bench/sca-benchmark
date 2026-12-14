@@ -15,13 +15,13 @@ Each axis fixes one variable at a time. When a lockfile is present, most tools p
 - License accuracy: fix the components and compare licenses.
 - Vulnerability accuracy and remediation: fix the vulnerable versions and the DB snapshot, then compare.
 
-Ground truth data is curated by people, not by tools. Fixtures whose vulnerability ground truth is not complete are scored on recall only (precision is scored only when the ground truth is complete).
+Ground truth is derived from actual build and install results, not from tool output. Each ground truth file records how it was derived and how it was reviewed (`derivation`, `review`). Every fixture has been checked by an independent re-derivation that did not see the ground truth; no reviewer outside the operator has checked it yet, and disputes with evidence are welcome. Fixtures whose vulnerability ground truth is not complete are scored on recall only (precision is scored only when the ground truth is complete).
 
 ## Structure
 
 ```
 fixtures/   Projects under test (built per axis strategy)
-expected/   Ground truth JSON (per fixture, human-curated)
+expected/   Ground truth JSON (per fixture, derived from the actual build)
 adapters/   Per-tool adapters (normalize to a common output)
 core/       Common schema, identifier normalization and matching, scoring engine
 runner/     Run orchestration + leaderboard generation (CLI)
@@ -61,6 +61,7 @@ The current operator is a maintainer of OWASP BomLens, one of the tools being me
 - Each round uses the public release of each tool as is. Improvements made after seeing the results are reflected in the next round, and no single tool is remeasured within a round.
 - Ground truth is determined from actual build and install results, not from tool output, and each ground truth file records how it was derived. All raw outputs that produced the scores are published.
 - Anyone can dispute ground truth or scoring through the issue templates, and disputes are accepted when the evidence is reproduced (CONTRIBUTING.md).
+- The operator uses the public fixtures and their published results to find and fix BomLens defects. For example, BomLens v1.15.14 (December 2026) fixes false positives and missed components first seen on seven public fixtures in round 2026-12. Every other maintainer has the same files and raw outputs. Because this makes BomLens the tool most exposed to the public fixtures, each round from 2027 onward publishes the gap between BomLens's public average and its average on the private validation fixtures.
 
 ## Contributing (tool listing, fixtures, ground truth disputes)
 

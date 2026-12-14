@@ -824,7 +824,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
   const blocks = new Map<string, string>();
   for (const [fixture, arr] of byFixture) {
     const e = byName.get(fixture);
-    // 과탐/미탐 항목의 근거(expected.fpReasons/fnReasons, 사람이 큐레이션)를 찾아 항목 옆에 보여준다.
+    // 과탐/미탐 항목의 근거(expected.fpReasons/fnReasons, 정답 작성 시 기록)를 찾아 항목 옆에 보여준다.
     // 라이선스 축의 미탐 문자열은 "purl 기대[..] 실제[..]" 형태라 첫 토큰(purl)으로 매칭한다.
     const reasonFor = (list: { id: string; reason: string; axis?: Axis }[] | undefined, x: string, axis: Axis): string | undefined => {
       const token = x.split(" ")[0] ?? x;
@@ -1042,7 +1042,7 @@ interface Reason { id: string; title: string; summary: string; points: Spec; pri
 // REASONS(원인)와 달리 드릴다운 링크 대상이 아니라 항상 전부 보인다.
 const RULES: { id: string; title: string; summary: string; points: Spec }[] = [
   {
-    id: "metrics", title: "지표", summary: "도구가 낸 결과를 사람이 큐레이션한 정답과 대조해 잰다. 정확도 지표 다섯 가지와, 이번 회차에 생긴 도달성과 AI 모델 파일 지표가 있다.",
+    id: "metrics", title: "지표", summary: "도구가 낸 결과를 실제 빌드 결과에서 도출한 정답과 대조해 잰다. 정확도 지표 다섯 가지와, 이번 회차에 생긴 도달성과 AI 모델 파일 지표가 있다.",
     points: [
       ["정밀도", "도구가 낸 것 중 맞은 비율. 과탐이 많으면 하락"],
       ["재현율", "정답 중 찾은 비율. 미탐이 많으면 하락"],
@@ -1241,7 +1241,7 @@ const REASONS: Reason[] = [
     title: "CVE 가 아닌 식별자는 별칭으로 인정한다", summary: "같은 취약점을 다른 식별자 체계로 보고한 것을 미탐과 과탐으로 이중 벌점하지 않는다.",
     points: [
       ["사정", "일부 도구는 GHSA, NSWG-ECO-516 같은 식별자로 보고한다"],
-      ["규칙", "정답의 각 CVE 에 사람이 큐레이션한 별칭(aliases)을 두고 별칭 일치를 정탐으로 인정"],
+      ["규칙", "정답의 각 CVE 에 별칭(aliases)을 기록해 두고 별칭 일치를 정탐으로 인정"],
       ["사례", "npm-vuln-pinned 에서 dependency-check(NPM Audit 경로, GHSA 만 보고)가 재현율 1, 정밀도 1. 고칠 버전은 주지 않아 대응 0"],
       ["한계", "별칭이 확인되지 않는 식별자는 과탐으로 남는다. NSWG-ECO-516 은 근거를 확인해 CVE-2020-8203 의 별칭으로 인정했다(trivy, bomlens 정밀도 1)"],
     ],
@@ -1301,8 +1301,8 @@ const REASONS: Reason[] = [
 
 // 운영자의 이해관계 공개(README 와 같은 내용). 결과를 읽기 전에 보이도록 머리말 바로 아래에 둔다.
 const COI = (): string => LANG === "en"
-  ? `<p class="coi"><b>Operator's conflict of interest</b> The operator is a maintainer of OWASP BomLens, one of the measured tools. To keep results from leaning toward it, scoring axes are taken from public standards, every round measures the public releases of all tools under the same conditions, ground truth comes from actual build results rather than tool output, and all raw outputs behind the scores are published.</p>`
-  : `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 결과가 기울지 않도록 채점 축은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다.</p>`;
+  ? `<p class="coi"><b>Operator's conflict of interest</b> The operator is a maintainer of OWASP BomLens, one of the measured tools. To keep results from leaning toward it, scoring axes are taken from public standards, every round measures the public releases of all tools under the same conditions, ground truth comes from actual build results rather than tool output, and all raw outputs behind the scores are published. The operator also uses the public fixtures to fix BomLens; from 2027 each round publishes the gap between BomLens's public and private validation averages.</p>`
+  : `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 결과가 기울지 않도록 채점 축은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다. 운영자는 공개 fixture 를 BomLens 를 고치는 데도 쓰므로, 2027년 회차부터 BomLens 의 공개 fixture 평균과 비공개 검증 fixture 평균의 차이를 회차마다 공개한다.</p>`;
 
 const reasonSection = (r0: { id: string; title: string; summary: string; points: Spec }): string => {
   const r = localized(r0);
@@ -1857,7 +1857,7 @@ export async function deploySite(outDir: string, deploy: DeployOptions): Promise
     return files.length;
   };
   const nRaw = await listing(path.join(publicResults, "raw"), "raw", "Raw outputs", "Original output of each tool behind the public leaderboard scores. Names follow <fixture>__<tool>.", (f) => !f.startsWith("."));
-  const nExp = await listing(EXPECTED_DIR, "expected", "Ground truth", "Human-curated ground truth per fixture. The notes in each file record how it was derived.", (f) => f.endsWith(".json"));
+  const nExp = await listing(EXPECTED_DIR, "expected", "Ground truth", "Ground truth per fixture, derived from the actual build. The notes in each file record how it was derived.", (f) => f.endsWith(".json"));
   // 안전 점검: 공개 묶음의 페이지와 정답에 비공개 도구 이름이 남아 있으면 배포하지 않는다.
   // 비공개 도구 이름은 코드에 적지 않고 오버레이에서 읽는다(공개 환경에는 오버레이가 없어 점검할 이름도 없다).
   const pub = new Set(OSS_ADAPTERS.map((ad) => ad.tool));

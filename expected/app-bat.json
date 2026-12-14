@@ -1,0 +1,1786 @@
+{
+  "fixture": "app-bat",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/app-bat",
+    "git": {
+      "url": "https://github.com/sharkdp/bat",
+      "commit": "a1a7917e6bdceb8ba0563254b339935df914c9db",
+      "archiveSha256": "756277d3c7a0f39bc1264010ecab500974e9d4a830377c19ddfbdf4aca0af84d"
+    }
+  },
+  "category": "dependency",
+  "buildTarget": "linux/amd64",
+  "lockfile": "present",
+  "purpose": "실제 Rust 애플리케이션(Cargo.lock 299개, 배포물 크레이트 142개)에서 Cargo.lock 이 표시하지 않는 build, dev 의존성, 절차 매크로, 다른 플랫폼 전용 크레이트와 링크되지만 코드가 남지 않는 크레이트를 빼는지, 크레이트의 SPDX 라이선스 식을 그대로 내는지 측정한다.",
+  "componentsComplete": true,
+  "vulnComplete": false,
+  "dbSnapshot": "2026-12-13",
+  "rootPurls": [
+    "pkg:cargo/bat"
+  ],
+  "derivation": {
+    "method": "고정 커밋의 GitHub 압축 파일(sha256 대조) 사본을 x86_64-unknown-linux-gnu 대상으로 cargo build --release --locked(기본 기능) 해 대상용으로 컴파일된 크레이트(--message-format=json 의 대상 디렉토리 산출물)를 cargo tree -e normal,no-proc-macro --target 과 대조하고, 그 가운데 실행 파일의 DWARF(컴파일 단위 comp_dir 과 줄 표 디렉토리, -C collapse-macro-debuginfo=no)에 크레이트 디렉토리가 하나도 나오지 않는 크레이트를 뺀다. 라이선스는 Cargo.toml 의 license 값(cargo tree {l}, 옛 표기 / 는 OR 로)이다. 취약점은 OSV crates.io 권고 가운데 2026-12-13 까지 공개된 것을 크레이트 버전 범위로 대조했다.",
+    "environment": "rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc, rustc 1.100.1, cargo 1.100.1, 교차 링커 gcc-x86-64-linux-gnu 12.2.0(Debian bookworm), readelf(binutils 2.40), OSV crates.io all.zip(2026-12-14 받음, sha256 d4f0b8b84bc87b9370a546ff3545217a7019dca597660ebec3f5d52a23a677ea, 공개일 2026-12-13 까지로 거름)",
+    "script": "truth/app-bat/derive.sh",
+    "date": "2026-12-14"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 압축 파일만으로 cargo auditable build 와 cargo metadata 의존성 그래프 직접 탐색, 실행 파일의 DWARF 컴파일 단위와 줄 표 디렉토리, v0 심볼, .rodata 의 panic 경로라는 다른 방법으로 배포 크레이트, 라이선스, scope, 취약점을 도출해 대조했다. 대상용으로 컴파일되는 189개, 라이선스, scope, 취약점은 모두 일치했다. 초안은 컴파일되어 링크되는 189개 전부였고 독립 도출은 코드가 남은 141개여서 48개가 어긋났다. 반박 전담 에이전트가 app-caddy, android-app 선례를 근거로 코드가 남지 않는 크레이트의 제외를 판정하되, rustc 가 macro_rules 확장 코드를 호출 위치로 기록하는 점을 들어 bitflags 2.13.2 를 다시 넣으라고 판정했다. -C collapse-macro-debuginfo=no 로 다시 빌드해 bitflags-2.13.2 만 새로 나오는 것을 확인하고 정답을 142개로 정했으며, 재도출 스크립트에 코드 존재 대조를 넣었다",
+    "date": "2026-12-14",
+    "notes": "독립 도출은 줄 표 디렉토리와 컴파일 단위로 코드 존재를 판정했고, 초안 작성자의 첫 대조(줄 표의 행만 보는 방법)는 인라인 흔적만 있는 grep-cli, equivalent 등 13개를 놓쳐 너무 좁았다. serde 는 독립 도출이 재수출 껍데기로 분류했으나 반박 검토에서 자체 런타임 도우미가 쓰이지만 최적화로 접힌 경우로 사유를 고쳤다(제외는 유지)."
+  },
+  "notes": "실제 오픈소스 애플리케이션 bat v0.27.0(cat 대체 명령, MIT OR Apache-2.0)을 원격 소스 fixture 로 쓴다. 코드는 저장소에 두지 않고 러너가 커밋 a1a7917e6bdceb8ba0563254b339935df914c9db 의 GitHub 압축 파일을 받아 sha256 을 대조한 뒤 원 저장소 상태 그대로(Cargo.toml, Cargo.lock 포함) 도구에 넘긴다. 정답은 빌드 타깃 linux/amd64(x86_64-unknown-linux-gnu)에서 기본 기능(application, git)으로 cargo build --release --locked 한 실행 파일에 코드가 남는 크레이트다. Cargo.lock 의 크레이트 299개(bat 제외) 가운데 대상용으로 컴파일되어 링크에 넘어가는 것은 189개이고(cargo tree -e normal,no-proc-macro --target 과 실제 빌드의 대상용 산출물이 같음), 링크되지 않는 110개는 절차 매크로와 그 의존성 14개, build-dependencies 전용 20개, dev-dependencies 전용 18개, 다른 플랫폼 전용 40개(windows-sys, winapi 계열 등), 어느 의존성 그래프에도 없는 크레이트(기본 기능에서 꺼진 선택 의존성과 그 의존성) 18개다(fpReasons). 189개 가운데 47개는 컴파일되지만 실행 파일에 그 크레이트 소스에서 나온 코드가 없어 뺐다. app-caddy 에서 링커가 코드를 모두 지운 모듈을, android-app 에서 R8 이 클래스를 모두 지운 아티팩트를 뺀 것과 같은 기준이다. 코드 존재는 strip 을 끄고 줄 표만 넣은 같은 빌드(최적화 결과는 같다)의 DWARF 에서 그 크레이트 디렉토리가 컴파일 단위의 comp_dir 이나 줄 표의 디렉토리 표에 나오는지로 판정했다. rustc 는 다른 크레이트의 macro_rules 확장 코드를 호출 위치로 기록하므로 -C collapse-macro-debuginfo=no 로 빌드해 확장 코드도 정의한 크레이트 위치로 기록하게 했고, 그 결과 bitflags 2.13.2(호출 크레이트 안에 확장된 메서드 템플릿)가 코드가 남은 쪽으로 들어갔다. 뺀 47개는 성격이 셋이다. 다시 내보내기만 하는 껍데기 clap(실제 코드는 clap_builder), 자체 도우미가 최적화로 모두 접힌 serde(실제 코드는 serde_core), 상수, 타입, 트레이트만 기여하는 libc, linux-raw-sys, typenum, stable_deref_trait, crypto-common 등, 쓰이지 않아 LTO 가 모두 지운 gix-transport, gix-protocol, gix-url, gix-revision, rayon, crossbeam-deque, heapless, indexmap, ryu, log 등이다. 일부만 쓰이는 크레이트는 코드가 남은 것으로 보고 호출 여부는 취약점 축에서 다룬다는 규칙은 같다. 이 판정은 심볼과 .rodata 경로를 함께 본 독립 도출과 일치한다. clap 과 serde 는 bat 의 직접 의존성이라 Cargo.lock 이나 매니페스트를 읽는 도구가 거의 모두 내며, 이 둘과 libc 는 툴체인이나 최적화가 바뀌면 판정이 달라질 수 있는 경계 사례다. 정답은 142개(직접 29, 전이 113)다. 표준 라이브러리 안의 hashbrown, memchr 사본은 경로가 달라 섞이지 않으며, crates.io 의 hashbrown 0.17.1 과 memchr 2.8.3 은 bat 쪽 사본의 코드가 남아 정답에 있다. plist 1.10.0 은 bat 가 macOS 에서만 직접 선언하지만 syntect 의 plist-load 기능(bat 의 build-assets 기능이 켬)으로 linux 빌드에도 들어가므로 전이로 정답에 있다. scope 는 bat 의 [dependencies] 가운데 기본 기능에서 켜지고 정답에 있는 것을 direct, 나머지를 transitive 로 한다(직접 선언 32개 가운데 serde_derive 는 절차 매크로, clap 과 serde 는 코드가 남지 않아 빠져 29개). 주 크레이트 bat 은 rootPurls 로 매칭에서 제외한다. 라이선스는 크레이트 단위 선언인 Cargo.toml 의 license 값(SPDX 식)을 그대로 쓰고, 옛 표기 MIT/Apache-2.0 의 / 는 OR 로 바꿨다(정답 크레이트 가운데 license-file 만 있는 것은 없다). 분포는 MIT OR Apache-2.0 101, MIT 19, Unlicense OR MIT 7, Apache-2.0 OR MIT 6, Apache-2.0 3, Zlib 2, 그 밖 4다. ansi_colours 는 LGPL-3.0-or-later, encoding_rs 는 (Apache-2.0 OR MIT) AND BSD-3-Clause 다. onig_sys 는 선언이 MIT 지만 함께 컴파일되는 Oniguruma C 코드는 BSD-2-Clause 다. 선언 기준이라 정답에는 MIT 만 두었다. 취약점 정답은 OSV crates.io 권고 가운데 2026-12-13 까지 공개되고 정답 크레이트 버전이 영향 범위에 드는 것 중 CVE 나 GHSA 식별자가 있는 1건(rustix 1.1.4 의 GHSA-jh2m-fhpj-3vr7, RUSTSEC-2026-0486)이다(vulnComplete=false, recall 만 채점). serde_json 1.0.154 의 RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659 는 RUSTSEC 식별자만 있어 정답 식별자 형식(CVE, GHSA)에 맞지 않아 넣지 않았고, yaml-rust, unsafe-libyaml, bincode 의 유지보수 중단 고지(RUSTSEC-2024-0320, RUSTSEC-2024-0449, RUSTSEC-2025-0141)는 결함이 아닌 고지라 넣지 않았다. heapless 0.8.0 의 RUSTSEC-2026-0574 부터 0582 까지 9건은 heapless 의 코드가 배포물에 없어 적용되지 않는다. purl 은 pkg:cargo/<크레이트 이름>@<버전>이다.",
+  "fpReasons": [
+    {
+      "id": "pkg:cargo/adler2",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/bytemuck",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/byteorder",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/cfg-if",
+      "reason": "대상용으로 컴파일되지만 cfg_if! 매크로는 호출한 크레이트의 항목을 고르기만 하고 자기 코드를 만들지 않는다. -C collapse-macro-debuginfo=no 로 빌드해도 실행 파일에 이 크레이트 위치가 나오지 않아 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/clap",
+      "reason": "bat 의 직접 의존성으로 대상용으로 컴파일되지만 clap 4 크레이트는 clap_builder 를 다시 내보내는 껍데기이고 bat 가 쓰는 crate_version!, crate_name! 매크로는 문자열 상수로 확장된다. 실행 파일에 clap 크레이트 소스에서 나온 코드가 없어 정답에서 제외했다(실제 코드는 clap_builder, clap_lex 로 정답에 있다)"
+    },
+    {
+      "id": "pkg:cargo/clru",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/colorchoice",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/crossbeam-deque",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/crossbeam-epoch",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/crypto-common",
+      "reason": "대상용으로 컴파일되지만 트레이트와 타입 정의만 기여해 실행 파일에 코드가 없다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/derive_more",
+      "reason": "대상용으로 컴파일되지만 쓰이는 것은 절차 매크로(derive_more-impl)가 실행 기기에서 만든 코드뿐이라 실행 파일에 derive_more 크레이트 소스에서 나온 코드가 없다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/either",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/git-version",
+      "reason": "대상용으로 컴파일되지만 git_version! 은 절차 매크로(git-version-macro)를 다시 내보내 버전 문자열 상수로 확장될 뿐이라 실행 파일에 이 크레이트의 코드가 없다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/gix-commitgraph",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-date",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-lock",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-pathspec",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-protocol",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-refspec",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-revision",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-revwalk",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-shallow",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-trace",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-transport",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/gix-url",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/hash32",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/hashbrown",
+      "reason": "Cargo.lock 에 둘이 있다. 0.17.1 은 코드가 남아 정답에 있고, 0.16.1 은 indexmap 쪽에서 대상용으로 컴파일되지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 남지 않는다(DWARF, 심볼, .rodata 경로 모두 없음). 버전이 0.16.1 이면 과탐이다. 표준 라이브러리 안의 hashbrown 사본은 별개다"
+    },
+    {
+      "id": "pkg:cargo/heapless",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/indexmap",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/libc",
+      "reason": "대상용으로 컴파일되지만 FFI 선언과 상수만 기여하고 호출되는 함수는 glibc 에 있다. 실행 파일에 libc 크레이트 소스에서 나온 코드가 없어 정답에서 제외했다(app-caddy 에서 상수만 쓰인 go-tspi 를 뺀 것과 같은 기준)"
+    },
+    {
+      "id": "pkg:cargo/linux-raw-sys",
+      "reason": "대상용으로 컴파일되지만 리눅스 시스템 호출 상수와 타입 정의만 기여해 실행 파일에 이 크레이트 소스에서 나온 코드가 없다. 정답에서 제외했다(app-caddy 의 go-tspi 와 같은 기준)"
+    },
+    {
+      "id": "pkg:cargo/log",
+      "reason": "대상용으로 컴파일되지만 로그 호출이 남지 않아 log 크레이트의 함수(__private_api::log 등)가 실행 파일에 없다. -C collapse-macro-debuginfo=no 로 빌드해도 이 크레이트 위치가 나오지 않아 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/nonempty",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/percent-encoding",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/powerfmt",
+      "reason": "대상용으로 컴파일되지만 실행 파일에 이 크레이트 소스에서 나온 코드가 없다(쓰이는 것은 트레이트와 타입뿐이다). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/rayon-core",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/rayon",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/rgb",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/ryu",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/scopeguard",
+      "reason": "대상용으로 컴파일되지만 실행 파일에 scopeguard 크레이트 소스(src/lib.rs)에서 나온 코드가 없다(DWARF 의 scopeguard.rs 는 hashbrown 내부 모듈이다). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serde",
+      "reason": "bat 의 직접 의존성으로 대상용으로 컴파일되지만 serde 1.0.229 는 대부분 serde_core 를 다시 내보내고, derive 가 부르는 자체 도우미(private::de::missing_field 등)는 최적화로 모두 접혀 실행 파일에 serde 크레이트 소스에서 나온 코드가 남지 않는다(DWARF, 심볼, .rodata 경로 모두 없음). 정답에서 제외했다(실제 코드는 serde_core 로 정답에 있다). 툴체인이 바뀌면 판정이 달라질 수 있는 경계 사례다"
+    },
+    {
+      "id": "pkg:cargo/stable_deref_trait",
+      "reason": "대상용으로 컴파일되지만 트레이트 선언만 기여해 실행 파일에 코드가 없다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/std_prelude",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/termcolor",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/tinyvec",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/tinyvec_macros",
+      "reason": "대상용으로 컴파일되어 링크에 넘어가지만 LTO 와 링커가 코드를 모두 지워 실행 파일에 이 크레이트 소스에서 나온 코드가 남지 않는다(DWARF 컴파일 단위와 줄 표 디렉토리, 심볼, .rodata 의 경로 모두 없음, -C collapse-macro-debuginfo=no 로 빌드해도 없음). 배포물에 코드가 없으므로 정답에서 제외했다(app-caddy 의 심볼 없는 모듈, android-app 에서 R8 이 모두 지운 아티팩트와 같은 기준). Cargo.lock 이나 cargo metadata 를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:cargo/typenum",
+      "reason": "대상용으로 컴파일되지만 타입 수준 정수만 기여해 실행 파일에 코드가 없다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serde_derive",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/thiserror-impl",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/derive_more-impl",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/gix-macros",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/git-version-macro",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/rustversion",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/document-features",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/syn",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/quote",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/proc-macro2",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/unicode-ident",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/convert_case",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/litrs",
+      "reason": "절차 매크로이거나 절차 매크로에서만 쓰이는 크레이트라 빌드할 때 실행 기기에서만 실행되고 실행 파일에 링크되지 않는다(cargo tree -e no-proc-macro 와 --target 빌드의 대상용 산출물로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/anyhow",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/autocfg",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/cc",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/pkg-config",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/shlex",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/find-msvc-tools",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/prettyplease",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/toml",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/toml_datetime",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/toml_parser",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/toml_writer",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/winnow",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serde_with",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serde_with_macros",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serde_spanned",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/darling",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/darling_core",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/darling_macro",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/ident_case",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/rustc_version",
+      "reason": "build-dependencies(bat 의 build/main.rs 나 의존 크레이트의 빌드 스크립트)에서만 쓰여 실행 기기에서 빌드할 때만 실행되고 실행 파일에 링크되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/assert_cmd",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/expect-test",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serial_test",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/serial_test_derive",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/predicates",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/predicates-core",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/predicates-tree",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/wait-timeout",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/nix",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/difflib",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/dissimilar",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/float-cmp",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/normalize-line-endings",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/termtree",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/lazy_static",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/num-traits",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/cfg_aliases",
+      "reason": "dev-dependencies(테스트 전용)라 릴리스 빌드에 컴파일되지 않는다. 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/dashmap",
+      "reason": "Cargo.lock 에 둘이 있다. 6.2.1 은 gix 쪽 의존성으로 정답에 있고, 5.5.3 은 serial_test(dev-dependencies) 전용이라 릴리스 빌드에 컴파일되지 않는다. 버전이 5.5.3 이면 과탐이다"
+    },
+    {
+      "id": "pkg:cargo/windows-sys",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-targets",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-core",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-implement",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-interface",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-link",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows-result",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_x86_64_gnu",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_x86_64_msvc",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_x86_64_gnullvm",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_i686_gnu",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_i686_msvc",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_i686_gnullvm",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_aarch64_msvc",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/windows_aarch64_gnullvm",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/winapi",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/winapi-util",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/winapi-i686-pc-windows-gnu",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/winapi-x86_64-pc-windows-gnu",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/anstyle-wincon",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/crossterm_winapi",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/ntapi",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/dunce",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/encode_unicode",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/core-foundation-sys",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/redox_syscall",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/wasi",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/r-efi",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/glob",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/jiff-tzdb",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/jiff-tzdb-platform",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/jiff-static",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/once_cell_polyfill",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/portable-atomic",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/portable-atomic-util",
+      "reason": "windows, macOS, wasm 등 다른 플랫폼에서만 쓰이는 조건부 의존성이라 x86_64-unknown-linux-gnu 빌드에 컴파일되지 않는다(cargo tree --target 으로 검증). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/execute",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/execute-command-macro",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/execute-command-macro-impl",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/execute-command-tokens",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/fancy-regex",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/bit-set",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/bit-vec",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/defmt",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/defmt-macros",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/defmt-parser",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/bytes",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/gix-note",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/gix-worktree-stream",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/proc-macro-error2",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/proc-macro-error-attr2",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/time-macros",
+      "reason": "기본 기능(application, git)에서 켜지지 않는 선택 의존성이라 빌드에 들어가지 않는다(lessopen 기능의 execute 계열, regex-fancy 기능의 fancy-regex 계열 등). 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:cargo/bitflags",
+      "reason": "Cargo.lock 에 둘이 있다. 2.13.2 는 정답에 있고(템플릿 코드가 호출 크레이트 안에 확장돼 남는다, notes 참조), 1.3.2 는 기본 기능에서 쓰이지 않아 빌드에 들어가지 않는다. 버전이 1.3.2 면 과탐이다"
+    }
+  ],
+  "components": [
+    {
+      "purl": "pkg:cargo/aho-corasick@1.1.5",
+      "version": "1.1.5",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/allocator-api2@0.2.21",
+      "version": "0.2.21",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/ansi_colours@1.2.3",
+      "version": "1.2.3",
+      "licenses": [
+        "LGPL-3.0-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/anstream@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/anstyle-parse@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/anstyle-query@1.1.5",
+      "version": "1.1.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/anstyle@1.0.14",
+      "version": "1.0.14",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/arc-swap@1.9.1",
+      "version": "1.9.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/base64@0.22.1",
+      "version": "0.22.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/bincode@1.3.3",
+      "version": "1.3.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/bitflags@2.13.2",
+      "version": "2.13.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/block-buffer@0.12.1",
+      "version": "0.12.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/bstr@1.12.1",
+      "version": "1.12.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/bugreport@0.6.0",
+      "version": "0.6.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/bytesize@2.7.0",
+      "version": "2.7.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/clap_builder@4.6.0",
+      "version": "4.6.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/clap_lex@1.1.0",
+      "version": "1.1.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/clircle@0.6.1",
+      "version": "0.6.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/console@0.16.4",
+      "version": "0.16.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/content_inspector@0.2.4",
+      "version": "0.2.4",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/cpufeatures@0.3.1",
+      "version": "0.3.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/crc32fast@1.5.2",
+      "version": "1.5.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/crossbeam-channel@0.5.15",
+      "version": "0.5.15",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/crossbeam-utils@0.8.23",
+      "version": "0.8.23",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/crossterm@0.29.0",
+      "version": "0.29.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/dashmap@6.2.1",
+      "version": "6.2.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/deranged@0.5.8",
+      "version": "0.5.8",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/digest@0.11.3",
+      "version": "0.11.3",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/encoding_rs@0.8.35",
+      "version": "0.8.35",
+      "licenses": [
+        "(Apache-2.0 OR MIT) AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/equivalent@1.0.3",
+      "version": "1.0.3",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/errno@0.3.14",
+      "version": "0.3.14",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/etcetera@0.11.0",
+      "version": "0.11.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/faster-hex@0.10.1",
+      "version": "0.10.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/fastrand@2.5.0",
+      "version": "2.5.0",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/filetime@0.2.29",
+      "version": "0.2.29",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/flate2@1.1.9",
+      "version": "1.1.9",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/fnv@1.0.7",
+      "version": "1.0.7",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/foldhash@0.2.0",
+      "version": "0.2.0",
+      "licenses": [
+        "Zlib"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/getrandom@0.4.3",
+      "version": "0.4.3",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-actor@0.44.1",
+      "version": "0.44.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-attributes@0.37.1",
+      "version": "0.37.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-bitmap@0.6.1",
+      "version": "0.6.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-chunk@0.10.1",
+      "version": "0.10.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-command@0.12.1",
+      "version": "0.12.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-config-value@0.21.1",
+      "version": "0.21.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-config@0.62.2",
+      "version": "0.62.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-diff@0.70.0",
+      "version": "0.70.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-discover@0.57.1",
+      "version": "0.57.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-error@0.5.2",
+      "version": "0.5.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-filter@0.36.1",
+      "version": "0.36.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-fs@0.24.1",
+      "version": "0.24.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-glob@0.29.1",
+      "version": "0.29.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-hash@0.28.1",
+      "version": "0.28.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-hashtable@0.18.1",
+      "version": "0.18.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-ignore@0.24.1",
+      "version": "0.24.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-imara-diff@0.3.3",
+      "version": "0.3.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-index@0.58.0",
+      "version": "0.58.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-object@0.66.1",
+      "version": "0.66.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-odb@0.87.0",
+      "version": "0.87.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-pack@0.77.0",
+      "version": "0.77.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-packetline@0.24.1",
+      "version": "0.24.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-parallel@0.50.1",
+      "version": "0.50.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-path@0.14.1",
+      "version": "0.14.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-quote@0.10.1",
+      "version": "0.10.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-ref@0.69.1",
+      "version": "0.69.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-sec@0.16.1",
+      "version": "0.16.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-submodule@0.36.1",
+      "version": "0.36.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-tempfile@26.0.1",
+      "version": "26.0.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-traverse@0.64.0",
+      "version": "0.64.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-utils@0.5.2",
+      "version": "0.5.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-validate@0.13.1",
+      "version": "0.13.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-worktree@0.59.0",
+      "version": "0.59.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix-zlib@0.4.0",
+      "version": "0.4.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/gix@0.90.0",
+      "version": "0.90.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/globset@0.4.20",
+      "version": "0.4.20",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/grep-cli@0.1.12",
+      "version": "0.1.12",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/hashbrown@0.14.5",
+      "version": "0.14.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/hashbrown@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/hybrid-array@0.4.15",
+      "version": "0.4.15",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/is_terminal_polyfill@1.70.2",
+      "version": "1.70.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/itertools@0.14.0",
+      "version": "0.14.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/itoa@1.0.18",
+      "version": "1.0.18",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/jiff@0.2.29",
+      "version": "0.2.29",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/linked-hash-map@0.5.6",
+      "version": "0.5.6",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/lock_api@0.4.14",
+      "version": "0.4.14",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/memchr@2.8.3",
+      "version": "2.8.3",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/memmap2@0.9.11",
+      "version": "0.9.11",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/miniz_oxide@0.8.9",
+      "version": "0.8.9",
+      "licenses": [
+        "MIT OR Zlib OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/minus@5.7.2",
+      "version": "5.7.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/mio@1.2.0",
+      "version": "1.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/nu-ansi-term@0.50.3",
+      "version": "0.50.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/num-conv@0.2.1",
+      "version": "0.2.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/once_cell@1.21.4",
+      "version": "1.21.4",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/onig@6.5.3",
+      "version": "6.5.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/onig_sys@69.9.3",
+      "version": "69.9.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/parking_lot@0.12.5",
+      "version": "0.12.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/parking_lot_core@0.9.12",
+      "version": "0.9.12",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/path_abs@0.5.1",
+      "version": "0.5.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/plist@1.10.0",
+      "version": "1.10.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/prodash@31.0.1",
+      "version": "31.0.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/quick-xml@0.41.0",
+      "version": "0.41.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/regex-automata@0.4.18",
+      "version": "0.4.18",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/regex-syntax@0.8.11",
+      "version": "0.8.11",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/regex@1.13.1",
+      "version": "1.13.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/rustix@1.1.4",
+      "version": "1.1.4",
+      "licenses": [
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/same-file@1.0.6",
+      "version": "1.0.6",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/semver@1.0.28",
+      "version": "1.0.28",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/serde_core@1.0.229",
+      "version": "1.0.229",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "version": "1.0.154",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/serde_yaml@0.9.34+deprecated",
+      "version": "0.9.34+deprecated",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/sha1dc@0.1.5",
+      "version": "0.1.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/sha2@0.11.1",
+      "version": "0.11.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/shell-escape@0.1.5",
+      "version": "0.1.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/shell-words@1.1.1",
+      "version": "1.1.1",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/signal-hook-mio@0.2.5",
+      "version": "0.2.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/signal-hook-registry@1.4.8",
+      "version": "1.4.8",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/signal-hook@0.3.18",
+      "version": "0.3.18",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/simd-adler32@0.3.9",
+      "version": "0.3.9",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/smallvec@1.15.2",
+      "version": "1.15.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/strsim@0.11.1",
+      "version": "0.11.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/syntect@5.3.0",
+      "version": "5.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/sysinfo@0.33.1",
+      "version": "0.33.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/tempfile@3.27.0",
+      "version": "3.27.0",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/terminal-colorsaurus@1.0.3",
+      "version": "1.0.3",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/terminal-trx@0.2.6",
+      "version": "0.2.6",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/terminal_size@0.4.4",
+      "version": "0.4.4",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/textwrap@0.16.2",
+      "version": "0.16.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/thiserror@2.0.21",
+      "version": "2.0.21",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/time-core@0.1.8",
+      "version": "0.1.8",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/time@0.3.47",
+      "version": "0.3.47",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/unicode-bom@2.0.3",
+      "version": "2.0.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/unicode-normalization@0.1.25",
+      "version": "0.1.25",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/unicode-segmentation@1.13.3",
+      "version": "1.13.3",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/unicode-width@0.2.2",
+      "version": "0.2.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "version": "0.2.11",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/utf8parse@0.2.2",
+      "version": "0.2.2",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/walkdir@2.5.0",
+      "version": "2.5.0",
+      "licenses": [
+        "Unlicense OR MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/wild@2.2.1",
+      "version": "2.2.1",
+      "licenses": [
+        "Apache-2.0 OR MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:cargo/xterm-color@1.0.2",
+      "version": "1.0.2",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/yaml-rust@0.4.5",
+      "version": "0.4.5",
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/zlib-rs@0.6.8",
+      "version": "0.6.8",
+      "licenses": [
+        "Zlib"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:cargo/zmij@1.0.23",
+      "version": "1.0.23",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "GHSA-jh2m-fhpj-3vr7",
+      "affectedPurl": "pkg:cargo/rustix@1.1.4",
+      "fixedVersion": "1.1.6"
+    }
+  ]
+}

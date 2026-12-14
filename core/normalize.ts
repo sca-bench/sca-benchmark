@@ -40,9 +40,10 @@ function normalizeName(type: string, name: string, namespace?: string): string {
   return name;
 }
 
-/** 에코시스템별 버전 정규화 — golang 은 v 접두를 흡수한다(도구마다 v1.8.0/1.8.0 로 갈린다). */
+/** 에코시스템별 버전 정규화. golang 과 composer 는 v 접두를 흡수한다(도구마다 v1.8.0/1.8.0 로 갈린다).
+ * Composer 는 태그의 v 접두를 버전 비교에서 무시하므로(v3.1.1 과 3.1.1 은 같은 버전) 같은 컴포넌트로 본다. */
 function normalizeVersion(type: string, version: string): string {
-  if (type === "golang") return version.replace(/^v/i, "");
+  if (type === "golang" || type === "composer") return version.replace(/^v(?=\d)/i, "");
   return version;
 }
 

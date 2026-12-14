@@ -10,6 +10,7 @@
 // go, cargo, 그리고 PIP 해석용 python-inspector(pipx 로 설치, requirements 를 푸는 ORT 의 보조 도구).
 // 도구가 없으면 해당 fixture 만 오류로 건너뛴다(다른 호스트 실행 도구와 같은 조건). 사전조건은 docs/roadmap-tools.md 참조.
 import path from "node:path";
+import os from "node:os";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { cp, rm, mkdir, readFile, writeFile, access } from "node:fs/promises";
@@ -32,6 +33,37 @@ const GRADLE_JAVA_HOME = process.env.SCAB_ORT_GRADLE_JAVA_HOME ?? ["/opt/homebre
 // 실행한다. 이 스크립트는 scancode 어댑터의 venv(.tools-venv/bin)에 이미 있어 PATH 에 얹어 재사용한다.
 const TOOLS_VENV_BIN = process.env.SCAB_TOOLS_VENV ?? path.join(ROOT, ".tools-venv", "bin");
 const WORK = path.join(ROOT, ".ort-work");
+// Go 모듈 캐시. 실행 사이에 유지해 같은 모듈을 다시 받지 않는다(아래 ortGoEnv 참조).
+const GO_MODCACHE = process.env.SCAB_ORT_GOMODCACHE ?? path.join(os.homedir(), ".cache", "scab-ort-gomod");
+
+/**
+ * ORT GoMod 가 실행하는 go 명령의 환경.
+ * ORT 101.0.0 GoMod 는 기본값(forceDirectGoProxy=true)에서 실행마다 빈 GOPATH 를 새로 만들고 GOPROXY=direct 로
+ * 모든 모듈을 각 저장소(git)에서 직접 받는다(GoMod.kt GoModConfig 설명: 모듈 프록시가 .info 의 Origin 을 주지 않을 때를
+ * 대비해 VCS 정보를 정확히 얻으려는 선택). 이 방식은 실제 애플리케이션 규모에서 감당하기 어렵다. app-caddy(모듈 그래프 595개)는
+ * 20분 제한에 두 번 걸렸고, go-midsize 는 저장소 연결 끊김(git fetch 의 RPC failed)이나 직접 받은 압축본이 go.sum 과
+ * 다르다는 검증 실패로 해석이 매번 실패해 컴포넌트를 하나도 내지 못했다.
+ *
+ * 그래서 forceDirectGoProxy=false 로 끄고 Go 의 기본 모듈 프록시와 체크섬 데이터베이스를 쓴다(GOPROXY, GOSUMDB 는 Go 기본값,
+ * go.dev/ref/mod "Module proxies", "Checksum database"). 정답 도출(truth/_lib/go.sh)도 같은 프록시를 쓴다. 결과에는 영향이
+ * 없다. ORT 가 내는 모듈과 버전은 go mod graph, go mod why, go list 가 go.mod 와 go.sum 만으로 정하고, 받은 내용은 어느
+ * 경로로 받든 go.sum 해시로 검증된다. 달라질 수 있는 것은 패키지의 VCS 정보(.info 의 Origin)뿐이고 채점은 이를 쓰지 않는다.
+ * Go 모듈은 선언 라이선스를 내지 않아(GoMod.kt declaredLicenses = emptySet) 라이선스 축도 같다.
+ * 모듈 캐시(GOMODCACHE)는 이 어댑터 전용 경로에 두고 실행 사이에 유지한다. 캐시 내용도 go.sum 으로 검증되므로 결과에
+ * 영향이 없고, -modcacherw 로 쓰기 가능하게 둬 rm -rf 로 지울 수 있다.
+ * TLS: macOS 의 go 는 시스템 키체인을 신뢰하고, 그 밖의 OS 에서는 SSL_CERT_FILE(측정 환경의 CA 묶음)을 읽는다. 따로 넘길 것은 없다.
+ */
+export function ortGoEnv(modcache: string = GO_MODCACHE): Record<string, string> {
+  return {
+    GOPROXY: "https://proxy.golang.org",
+    GOSUMDB: "sum.golang.org",
+    GONOSUMDB: "",
+    GONOPROXY: "",
+    GOPRIVATE: "",
+    GOMODCACHE: modcache,
+    GOFLAGS: "-modcacherw",
+  };
+}
 
 /**
  * analyze 인자. recommended 프로필은 두 가지를 더한다(scanner 단계는 소스 다운로드와 ScanCode 로 매우 느려 넣지 않는다).
@@ -42,7 +74,8 @@ const WORK = path.join(ROOT, ".ort-work");
  *    GradleInspector.kt(101.0.0) 설명대로 javaHome 보다 우선하며, 해당 Temurin 을 내려받아 쓴다.
  */
 export async function ortAnalyzeArgs(src: string, out: string, repoConfig: string | undefined, profile: Profile = runProfile()): Promise<{ args: string[]; settings?: Record<string, string> }> {
-  const props = ["-P", "ort.analyzer.allowDynamicVersions=true"];
+  // forceDirectGoProxy=false: GOPROXY=direct 와 빈 GOPATH 를 쓰지 않고 ortGoEnv 의 환경을 그대로 쓴다(ortGoEnv 설명 참조).
+  const props = ["-P", "ort.analyzer.allowDynamicVersions=true", "-P", "ort.analyzer.packageManagers.GoMod.options.forceDirectGoProxy=false"];
   if (GRADLE_JAVA_HOME) props.push("-P", `ort.analyzer.packageManagers.GradleInspector.options.javaHome=${GRADLE_JAVA_HOME}`);
   const tail = ["-i", src, "-o", out, "-f", "JSON"];
   if (profile !== "recommended") return { args: [...props, "analyze", ...tail] };
@@ -99,7 +132,7 @@ export const ortAdapter: Adapter = {
   },
 
   async run(input: FixtureInput, ctx: AdapterCtx): Promise<ToolOutput> {
-    const env = { ...process.env, JAVA_HOME, PATH: `${path.join(JAVA_HOME, "bin")}:${TOOLS_VENV_BIN}:${process.env.PATH ?? ""}` };
+    const env = { ...process.env, ...ortGoEnv(), JAVA_HOME, PATH: `${path.join(JAVA_HOME, "bin")}:${TOOLS_VENV_BIN}:${process.env.PATH ?? ""}` };
     const ver = await runTolerant(ORT_BIN, ["--version"], { env })
       .then((r) => r.stdout.trim().split("\n").pop()?.trim() ?? "unknown")
       .catch(() => "unknown");

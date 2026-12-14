@@ -2,8 +2,8 @@
   "fixture": "go-reach-uncalled",
   "lockfile": "present",
   "purpose": "같은 모듈과 패키지를 쓰되 취약 함수를 호출하지 않을 때 도구가 not_affected 로 판정하는지 측정한다(go-reach-called 와 짝).",
-  "derivation": {"method":"fixture 사본을 linux/amd64 로 go build -trimpath -ldflags=-buildid= 해 go list -deps 로 링크 모듈과 패키지를, go tool nm 으로 영향 심볼을 확인하고 세 권고의 도달성 라벨을 대조한다.","environment":"golang:1.25.5-alpine@sha256:ac09a5f469f307e5da71e766b0bd59c9c49ea460a528cc3e6686513d64a6f1fb, go1.25.5","script":"truth/go-reach-uncalled/derive.sh","date":"2026-12-13"},
-  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
+  "derivation": {"method":"fixture 사본을 linux/amd64 로 go build -trimpath -ldflags=-buildid= 해 go list -deps 로 링크 모듈과 패키지를, go tool nm 으로 영향 심볼을 확인하고 세 권고의 도달성 라벨을 대조한다. 실행 파일의 심볼 표(go tool nm)에 심볼이 하나도 없는 모듈(링커가 코드를 모두 지운 모듈)은 정답에서 뺀다(2026-12-14 Go 정답 규칙).","environment":"golang:1.25.5-alpine@sha256:ac09a5f469f307e5da71e766b0bd59c9c49ea460a528cc3e6686513d64a6f1fb, go1.25.5","script":"truth/go-reach-uncalled/derive.sh","date":"2026-12-13"},
+  "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13","notes":"2026-12-14 Go 정답 규칙(빌드 정보에 있고 실행 파일 심볼 표에 심볼이 남은 모듈만 정답) 적용을 위한 재확인: linux/amd64 로 빌드한 실행 파일의 심볼 표(go tool nm)를 모듈에 대응시킨 결과 정답 모듈 1개 모두 심볼이 있어 정답을 바꾸지 않았다. 재도출 스크립트에 이 대조를 넣었다. 정답 파일을 본 에이전트가 한 재확인이며 독립 도출은 아니다."},
   "category": "reachability",
   "input": {
     "kind": "source",

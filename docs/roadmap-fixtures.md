@@ -117,6 +117,8 @@ fixtures 와 expected 를 shade, uber, relocation, repackage, jar-with-dependenc
 4. maven-shaded-dependency: 소스 입력에서 relocation 한 코드를 내장한 실제 공개 라이브러리 하나에 의존하는 프로젝트다(후보: io.grpc:grpc-netty-shaded 처럼 Netty 를 내장한 아티팩트). 정답에 내장된 원본 컴포넌트를 넣을지가 쟁점이고, 배포물 기준이라면 넣는다. 내장 버전을 JAR 안 근거(남아 있는 버전 파일이나 클래스 대조)로 확정할 수 있는지 먼저 확인한다. 예상 작업량 2~3일.
 5. maven-patched-fork: 취약 라이브러리를 소스에서 다시 빌드해 버전에 접미사(예: `1.9-fix1`)를 붙이고 프로젝트 안 저장소로 참조한다. 수정을 적용한 경우와 적용하지 않은 경우를 짝으로 둔다. 정답 식별자는 app-bookstack 의 Lexical 사본과 같은 원칙(원래 식별자와 버전)을 따르되, CycloneDX pedigree 로 포크를 적은 도구를 어떻게 매칭할지 먼저 정한다. 예상 작업량 2일과 방법론 결정.
 
+진행 상황(2026-12-14): 1번 maven-uber-jar 와 2번 maven-uber-jar-bare 를 추가했다. 런타임 라이브러리 6개(직접 commons-text 1.9, snakeyaml 1.33, gson 2.10.1, slf4j-simple 2.0.16, 전이 commons-lang3 3.11, slf4j-api 2.0.16), 적용 CVE 3건 전수(vulnComplete), provided, test scope 의존성 각 하나를 두었다. 두 JAR 은 같은 pom 의 shade 실행 두 개로 재현 가능하게 빌드하고(truth/maven-uber-jar/build.sh), 2번은 META-INF/maven/** 와 MANIFEST.MF 만 뺀 것이라 나머지 항목이 CRC-32 까지 같다. 정답 재도출은 1번이 dependency:list 와 JAR 안 pom.properties 대조, 2번이 클래스 파일 SHA-1 을 Maven Central 원본과 대조하는 방식이다. 도구 결과는 다음 회차에 공개한다. 남은 일: 지금 어댑터에서 바이너리 입력을 받는 공개 도구는 syft, trivy, grype, bomlens, osv-scalibr 다. dependency-check(Achilles 와 Schott 외에서 uber JAR 과 재패키징에 무엇이라도 보고한 도구)는 어댑터가 소스 입력만 받으므로, JAR 파일 입력을 받도록 할지 다음 회차 전에 정한다.
+
 취약 클래스를 뺀 변형은 도달성 축의 Java 확장(보류 항목)과 함께 검토한다. 다른 생태계의 같은 문제(npm 묶음, Python wheel 에 들어 있는 라이브러리, Go vendor 디렉토리)는 4번 후보와 실제 애플리케이션 트랙에서 다룬다.
 
 #### Achilles 데이터를 그대로 쓸 수 있나

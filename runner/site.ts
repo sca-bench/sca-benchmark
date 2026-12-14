@@ -253,6 +253,16 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["정답", "빌드에 실제 포함된 cobra 와 pflag. mousetrap 은 windows 전용이라 제외"],
     ["변별", "바이너리에 새겨진 빌드 정보에서 모듈과 버전을 읽는지"],
   ],
+  "maven-uber-jar": [
+    ["입력", "Maven 앱을 maven-shade-plugin 으로 합친 uber JAR 하나(relocation 없음). 라이브러리마다 META-INF/maven 의 pom.properties 가 남아 있다"],
+    ["정답", "JAR 에 클래스가 들어간 라이브러리 6개(전이 2개 포함)와 적용 CVE 3건 전부. provided, test scope 의존성은 프로젝트 pom.xml 에 선언만 남아 과탐"],
+    ["변별", "합쳐진 JAR 안의 라이브러리와 취약점을 찾는지, 선언만 남은 의존성을 빼는지"],
+  ],
+  "maven-uber-jar-bare": [
+    ["입력", "maven-uber-jar 와 같은 JAR 에서 META-INF/maven 과 MANIFEST.MF 만 지운 것. 라이브러리 이름과 버전이 JAR 어디에도 없다"],
+    ["정답", "maven-uber-jar 와 같다(클래스 파일 SHA-1 을 Maven Central 원본과 대조해 확인)"],
+    ["변별", "메타데이터 없이 클래스 내용으로 라이브러리를 식별하는지. maven-uber-jar 와의 차이가 메타데이터 의존도다"],
+  ],
   "npm-nonshipped": [
     ["입력", "npm 프로젝트. 루트 lockfile 에 운영 의존성 debug 와 개발 의존성 is-number. examples/, test/ 아래에 각자 lockfile 을 가진 하위 패키지"],
     ["정답", "배포물에 들어가는 debug, ms 만"],
@@ -449,7 +459,7 @@ const GUIDE: { group: string; situation: string; fixtures: string[]; note: strin
   { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
   { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
   { group: "빌드 산출물", situation: "컨테이너 이미지", fixtures: ["container-image", "image-debian-backport", "image-log4shell"], note: "OS 패키지 검출, 백포트 반영, 앱 계층 취약점" },
-  { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go"], note: "파일 식별과 빌드 정보 읽기" },
+  { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go", "maven-uber-jar", "maven-uber-jar-bare"], note: "파일 식별과 빌드 정보 읽기, 합쳐진 JAR 안 라이브러리 식별(메타데이터 유무)" },
   { group: "빌드 산출물", situation: "펌웨어", fixtures: ["firmware-busybox", "firmware-openwrt"], note: "펌웨어 파일시스템을 풀어 안의 구성을 찾는지" },
   { group: "AI", situation: "AI 모델 파일(형식 혼재, 위험 직렬화 포함)", fixtures: ["aibom-model-files"], note: "모델 구성요소, 형식, 위험 직렬화 표시" },
   { group: "취약점 판정", situation: "취약한 모듈을 쓰지만 영향 함수 호출 여부가 다름(Go)", fixtures: ["go-reach-called", "go-reach-uncalled", "go-reach-called-bin", "go-reach-uncalled-bin"], note: "호출 분석과 링크 분석으로 VEX not_affected 를 판정하는지" },

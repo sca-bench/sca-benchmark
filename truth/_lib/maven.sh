@@ -31,9 +31,11 @@ scab_maven_work() {
 }
 
 # scab_maven_run <이미지> <sh 명령>: /w/src 에서 명령을 실행한다. 로컬 저장소는 /m2.
+# SCAB_MAVEN_DOCKER_ARGS 에 docker run 인자를 더할 수 있다(예: truth/lib/ca.sh 의 $SCAB_CA_DOCKER_ARGS).
 scab_maven_run() {
   _img=$1; shift
-  docker run --rm --memory 2g --user "$(id -u):$(id -g)" \
+  # shellcheck disable=SC2086
+  docker run --rm --memory 2g --user "$(id -u):$(id -g)" ${SCAB_MAVEN_DOCKER_ARGS:-} \
     -v "$WORK:/w" -v "$HOME/.cache/scab-truth/m2:/m2" -w /w/src \
     -e HOME=/w/home -e MAVEN_CONFIG=/w/home/.m2 \
     -e MAVEN_OPTS="-Xmx1g -Duser.home=/w/home -Dmaven.repo.local=/m2" \

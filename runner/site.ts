@@ -676,10 +676,11 @@ const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockC
   "node-lock": { eco: "Node.js", cond: "lock" }, "npm-vuln-pinned": { eco: "Node.js", cond: "lock" }, "pnpm-workspace": { eco: "Node.js", cond: "lock" },
   "bun-lock": { eco: "Node.js", cond: "lock" }, "npm-nolock": { eco: "Node.js", cond: "nolock" }, "npm-nonshipped": { eco: "Node.js", cond: "repo" },
   "py-pinned": { eco: "Python", cond: "nolock" }, "py-range": { eco: "Python", cond: "nolock" }, "uv-lock": { eco: "Python", cond: "lock" },
-  "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "app-caddy": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
+  "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "app-caddy": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" }, "app-bat": { eco: "Rust", cond: "lock" },
   "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" }, "cpp-conan": { eco: "C/C++", cond: "nolock" },
   "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
   "license-metadata-hard": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
+  "app-bookstack": { eco: "PHP", cond: "lock" },
 };
 const COND_LABEL = (): Record<LockCond, string> => ({ lock: L("lockfile", "lockfile 있음"), nolock: L("no lockfile", "lockfile 없음"), repo: L("repo layout", "저장소 구조") });
 const COND_NOTE = (): Record<LockCond, string> => ({
@@ -900,8 +901,9 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     // 매크로 평균 옆에 마이크로 평균과 부트스트랩 95% 구간을 별도 표로 둔다. 개요 표(table.glance)의
     // 칸, 속성, 순서는 외부 사이트가 대조하므로 건드리지 않는다. 행 순서는 개요 표와 같다.
     const statsCtx = { scores, outputs, errored };
-    const pct = (v: number): string => `${Math.round(v * 100)}%`;
     const r4 = (v: number): string => String(Math.round(v * 10000) / 10000);
+    // 표시 백분율은 data 속성에 적은 네 자리 값에서 계산한다(0.48496 이 속성 0.485, 표시 48% 로 어긋나지 않게).
+    const pct = (v: number): string => `${Math.round(Number(r4(v)) * 100)}%`;
     const statsHead = `<tr><th rowspan="2">${L("Tool", "도구")}</th>${cat.cols.map((c) => `<th colspan="3" class="grp">${esc(c.h)}</th>`).join("")}</tr>`
       + `<tr>${cat.cols.map(() => `<th>${L("Average", "평균")}</th><th>${L("Micro", "마이크로")}</th><th>${L("95% interval", "95% 구간")}</th>`).join("")}</tr>`;
     const statsRows = ranked.map(({ t }) => {
@@ -1808,7 +1810,10 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   } catch {
     /* outputs 없으면 개요 생략 */
   }
-  const expected = await loadExpected();
+  // 정답만 있고 이 결과에 측정 기록이 없는 fixture(다음 회차에 처음 측정할 fixture)는 리더보드에서 뺀다.
+  // 넣으면 모든 도구가 0점인 것처럼 평균과 집계에 들어간다(2026-12 회차 뒤 app-caddy 추가 때 실측).
+  const measured = new Set([...scores.map((s) => s.fixture), ...outputs.map((o) => o.fixture)]);
+  const expected = (await loadExpected()).filter((e) => measured.has(e.fixture));
   const byName = new Map(expected.map((e) => [e.fixture, e]));
   let quality: QualityRow[] = [];
   try {

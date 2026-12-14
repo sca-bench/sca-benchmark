@@ -1,0 +1,1676 @@
+{
+  "fixture": "app-bookstack",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/app-bookstack",
+    "git": {
+      "url": "https://github.com/BookStackApp/BookStack",
+      "commit": "ff375a7a05f8699b97c7d0013b6148bf9a8453ad",
+      "archiveSha256": "924330a3eb1d19b844cebc4855edf1936f20eedf18ca28ec365c1f9c6bfcdfbf"
+    }
+  },
+  "category": "dependency",
+  "lockfile": "present",
+  "purpose": "실제 애플리케이션 규모(배포물 구성요소 165개: Composer 114, 묶음에 들어간 npm 40, 복사해 포함한 JavaScript 11)에서 composer.lock 의 packages 와 packages-dev, package-lock.json 의 운영 의존성과 개발 의존성을 구분하는지, 빌드된 채 커밋된 public/dist 의 JavaScript 묶음과 패키지 관리자 없이 복사해 둔 TinyMCE, Lexical 을 찾는지 측정한다.",
+  "componentsComplete": true,
+  "vulnComplete": false,
+  "dbSnapshot": "2026-12-13",
+  "rootPurls": [
+    "pkg:composer/bookstackapp/bookstack",
+    "pkg:npm/bookstack"
+  ],
+  "derivation": {
+    "method": "고정 커밋의 GitHub 압축 파일(sha256 대조) 사본에서 composer install --no-dev 로 실제 설치해 vendor/composer/installed.json 이 composer.lock 의 packages 114개와 같음을 확인하고 lock 의 packages 를 낸다. 프런트엔드는 npm ci 후 저장소의 빌드 스크립트(dev/build/esbuild.mjs production)로 public/dist 를 다시 빌드해 커밋된 .js 5개와 바이트 단위로 같음을 확인하고, esbuild 메타파일에서 묶음에 코드가 들어간 node_modules 패키지 40개와 Lexical 사본의 하위 디렉토리 10개를 뽑는다. public/libs/tinymce 는 tinymce.min.js 머리의 판 표기를 읽는다. 라이선스는 Composer 메타데이터(lock 의 license 배열)와 설치된 package.json 의 license 필드이고, 복사한 코드는 함께 둔 라이선스 파일이다. 취약점은 OSV 의 Packagist 와 npm 권고를 2026-12-13 동결 스냅샷 생성 시각 이전 공개분으로 한정해 버전 범위로 대조했다.",
+    "environment": "php:8.3-cli-alpine@sha256:c3d0127b2eca76fbbab1ea15f4832b4981a22826f5cccfe0cdc350a4fea02118 (PHP 8.3.37), composer:2@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f 에서 꺼낸 Composer 2.11.3, node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 (node v22.24.0, npm 10.9.9), esbuild 0.28.2(package-lock 고정)",
+    "script": "truth/app-bookstack/derive.sh",
+    "date": "2026-12-14"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 다른 방법으로 따로 도출해 대조했다. Composer 는 운영 설치 후 vendor 아래 각 패키지의 composer.json 과 installed.php 를 훑었고, 프런트엔드는 다시 빌드한 묶음의 소스 맵(sources 배열과 매핑 구간)을 읽었다(esbuild 메타파일은 쓰지 않음). Composer 114개와 묶음 npm 40개는 purl, scope, 라이선스가 모두 일치했고, 다시 빌드한 묶음이 커밋된 파일과 바이트 단위로 같다는 결과와 묶음에 코드가 없는 운영 의존성 5개도 같았다. TinyMCE 6.8.4 도 양쪽이 포함했다. 어긋난 것은 Lexical 사본 하나였다(초안은 제외, 독립 도출은 원본 패키지 10개로 포함). 반박 전담 에이전트가 배포물 구성 원칙(코드가 배포물에 남으면 정답, Caddy 와 android-app 의 제외 선례는 코드가 남지 않은 경우)과 같은 fixture 의 TinyMCE 처리를 근거로 포함을 판정해 정답을 165개로 고치고 재도출 스크립트에 넣었다",
+    "date": "2026-12-14",
+    "notes": "Lexical 은 BookStack 이 v0.17.1 을 복사해 고쳐 쓰는 사본이라 원본과 코드가 다를 수 있다. 그래도 원본 판으로 적은 이유는 SBOM 을 받은 쪽이 Lexical 권고를 대조할 근거가 되기 때문이다. 이 11개(Lexical 10, TinyMCE 1)는 매니페스트 없이 들어온 코드라 lockfile 을 읽는 도구는 찾지 못하며, lockfile 축 재현율과 섞인다는 점을 해석할 때 고려한다."
+  },
+  "notes": "실제 오픈소스 애플리케이션 BookStack v26.12(문서 관리 웹 애플리케이션, PHP Laravel, MIT)를 원격 소스 fixture 로 쓴다. 코드는 저장소에 두지 않고 러너가 커밋 ff375a7a05f8699b97c7d0013b6148bf9a8453ad 의 GitHub 압축 파일을 받아 sha256 을 대조한 뒤 원 저장소 상태 그대로(composer.lock, package-lock.json, 빌드된 public/dist 포함) 도구에 넘긴다. 정답은 BookStack 설치 안내의 운영 배포물, 곧 릴리스 소스 그대로에 composer install --no-dev 를 한 결과에 들어 있는 제3자 코드다. 세 부분으로 나뉜다. 첫째, Composer 패키지 114개(직접 24, 전이 90): PHP 8.3 이미지(composer.json 의 config.platform.php 8.3.0, require php ^8.3.0)에서 composer install --no-dev 로 설치한 vendor/composer/installed.json 이 composer.lock 의 packages 114개와 이름과 버전이 같다. 이미지에 없는 확장 ext-gd, ext-zip 은 플랫폼 확인에서만 뺐다(설치 목록은 lock 이 정하므로 영향 없음). packages-dev 36개(phpunit, mockery, larastan, phpstan, php_codesniffer, collision, clockwork, faker, whoops, symfony/dom-crawler, sebastian 계열 등)는 설치되지 않으므로 내면 과탐이다. laravel/framework 가 대체(replace)하는 illuminate/* 는 별도 패키지가 아니라 넣지 않았다. 버전은 Composer 가 적은 그대로 쓴다(114개 가운데 65개가 v 로 시작한다, 예: laravel/framework v13.45.0). 둘째, 빌드된 채 커밋된 public/dist 의 JavaScript 묶음에 들어간 npm 패키지 40개(직접 21, 전이 19). 묶음 처리 판단: BookStack 릴리스는 public/dist 를 저장소에 커밋해 배포하고 설치 때 npm 을 실행하지 않는다. 묶음 안의 CodeMirror, markdown-it 같은 라이브러리 코드는 배포물에 실제로 들어 있고 그 취약점도 배포물에 적용되므로 정답에 넣는다(배포물에 코드가 남으면 정답이라는 app-caddy 와 android-app 의 기준과 같다. 기존 npm fixture 는 묶음이 없고 npm ci --omit=dev 로 설치되는 운영 의존성을 정답으로 하며, 개발 의존성은 빼는 점이 같다). 어느 패키지가 들어갔는지는 node:22 이미지에서 npm ci 후 저장소의 빌드 스크립트(dev/build/esbuild.mjs production, esbuild 0.28.2)로 다시 빌드해 정했다. 다시 빌드한 .js 5개(app, code, legacy-modes, markdown, wysiwyg)가 커밋된 파일과 바이트 단위로 같아, 같은 입력에서 나온 묶음임을 확인했다. esbuild 메타파일에서 출력에 1바이트 이상 남은 입력의 node_modules 패키지만 넣었다. package-lock.json 의 운영 항목 45개 가운데 codemirror 6.0.2(직접 의존성이지만 어디서도 import 하지 않음), @codemirror/lint 6.9.8, @codemirror/search 6.7.3, crelt 1.0.7(묶을 때 코드가 모두 빠짐), argparse 3.0.4(markdown-it 의 명령줄 도구 전용)는 묶음에 코드가 없어 뺐다(Caddy 에서 링커가 코드를 모두 지운 모듈을 뺀 것과 같은 기준). devDependencies 와 그 전이 623개(esbuild, sass, typescript, jest, eslint 등)는 빌드 도구라 배포되지 않는다. CSS 묶음(styles.css, export-styles.css)은 프로젝트 자체 sass 만 쓴다. 셋째, 패키지 관리자 없이 복사해 포함한 JavaScript 11개. public/libs/tinymce 는 TinyMCE 6.8.4 배포본을 고치지 않고 복사한 것이다(tinymce.min.js 머리 표기, license.txt 는 MIT). resources/js/wysiwyg/lexical 은 BookStack 이 Lexical v0.17.1 을 복사해 고쳐 쓰는 사본으로(readme.md, ORIGINAL-LEXICAL-LICENSE 는 MIT, /licenses 페이지에도 v0.17.1 로 적음), wysiwyg.js 묶음에 들어간 하위 디렉토리 10개를 원본 npm 패키지 이름 lexical 과 @lexical/{clipboard, history, html, link, list, rich-text, selection, table, utils} 의 0.17.1 로 적었다(yjs, headless 는 묶음에 없음). 고친 사본이어도 원본 판으로 적는 것은 SBOM 을 받은 쪽이 원본 권고를 대조할 근거가 되기 때문이다. 이 11개는 scope 를 direct 로 둔다. scope 는 composer.json 의 require 와 package.json 의 dependencies 에 있으면 direct, 나머지는 transitive 다. 라이선스는 Composer 메타데이터와 설치된 package.json 의 선언을 따른다. Composer 의 license 배열은 선택(OR)을 뜻하므로 nette/schema 와 nette/utils 는 BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only 로 적었다. dompdf/dompdf 의 LGPL-2.1 은 폐기된 SPDX 식별자라 같은 뜻인 LGPL-2.1-only 로 적었다(LICENSE.LGPL 은 2.1 전문이고 소스 머리말은 판을 밝히지 않는다. 같은 계열 php-font-lib 은 LGPL-2.1-or-later, php-svg-lib 은 LGPL-3.0-or-later). 분포는 MIT 144, BSD-3-Clause 7, Apache-2.0 4, BSD-2-Clause 3, LGPL-2.1-or-later 2, 선택 라이선스 2, LGPL-2.1-only 1, LGPL-3.0-or-later 1, ISC 1 이다. 루트 패키지(composer bookstackapp/bookstack, package-lock 의 이름 bookstack)는 rootPurls 로 매칭에서 뺀다. 취약점 정답은 OSV 권고(Packagist 는 2026-12-14 에 받은 OSV 전체 묶음에서 2026-12-13 동결 스냅샷 생성 시각 2026-12-12T22:42:38Z 이전 공개분만, npm 은 동결 스냅샷의 osv-scalibr npm 묶음)를 버전 범위로 대조한 5건으로, 모두 복사한 TinyMCE 6.8.4 의 XSS 다(vulnComplete=false, recall 만 채점). Composer 114개와 묶음 npm 40개, Lexical 0.17.1 에 해당하는 권고는 없었다(BookStack 이 릴리스 직전에 의존성을 올려 laravel/framework, symfony 계열 등의 2026-12 권고는 모두 수정판 이후다). 동결 스냅샷에 Packagist 묶음이 없어 OSV 묶음을 따로 받았으며, 그 사이 수정된 권고의 범위 변경은 반영되지 않았을 수 있다.",
+  "components": [
+    {
+      "purl": "pkg:composer/aws/aws-crt-php@v1.2.7",
+      "version": "v1.2.7",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/aws/aws-sdk-php@3.412.0",
+      "version": "3.412.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/bacon/bacon-qr-code@v3.1.1",
+      "version": "v3.1.1",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/brick/math@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/carbonphp/carbon-doctrine-types@3.2.1",
+      "version": "3.2.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/dasprid/enum@1.0.7",
+      "version": "1.0.7",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/dflydev/dot-access-data@v3.0.3",
+      "version": "v3.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/doctrine/inflector@2.1.1",
+      "version": "2.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/doctrine/lexer@3.0.3",
+      "version": "3.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/dompdf/dompdf@v3.1.6",
+      "version": "v3.1.6",
+      "licenses": [
+        "LGPL-2.1-only"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/dompdf/php-font-lib@1.0.2",
+      "version": "1.0.2",
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/dompdf/php-svg-lib@1.0.2",
+      "version": "1.0.2",
+      "licenses": [
+        "LGPL-3.0-or-later"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/dragonmantank/cron-expression@v3.6.1",
+      "version": "v3.6.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/egulias/email-validator@4.0.5",
+      "version": "4.0.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/ezyang/htmlpurifier@v4.19.1",
+      "version": "v4.19.1",
+      "licenses": [
+        "LGPL-2.1-or-later"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/firebase/php-jwt@v7.2.2",
+      "version": "v7.2.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/fruitcake/php-cors@v1.4.0",
+      "version": "v1.4.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/graham-campbell/result-type@v1.2.0",
+      "version": "v1.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.17.4",
+      "version": "7.17.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/guzzlehttp/promises@2.6.2",
+      "version": "2.6.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/guzzlehttp/psr7@2.13.7",
+      "version": "2.13.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/guzzlehttp/uri-template@v2.0.1",
+      "version": "v2.0.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/intervention/gif@5.0.2",
+      "version": "5.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/intervention/image@4.4.3",
+      "version": "4.4.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/knplabs/knp-snappy@v1.7.4",
+      "version": "v1.7.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/laravel/framework@v13.45.0",
+      "version": "v13.45.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/laravel/prompts@v0.3.28",
+      "version": "v0.3.28",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/laravel/serializable-closure@v2.2.0",
+      "version": "v2.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/laravel/socialite@v5.30.0",
+      "version": "v5.30.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/laravel/tinker@v3.2.0",
+      "version": "v3.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/league/commonmark@2.10.11",
+      "version": "2.10.11",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/league/config@v1.2.0",
+      "version": "v1.2.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/flysystem-aws-s3-v3@3.35.3",
+      "version": "3.35.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/league/flysystem-local@3.35.3",
+      "version": "3.35.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/flysystem@3.36.0",
+      "version": "3.36.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/html-to-markdown@5.2.4",
+      "version": "5.2.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/league/mime-type-detection@1.17.0",
+      "version": "1.17.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/oauth1-client@v1.12.0",
+      "version": "v1.12.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/oauth2-client@2.9.1",
+      "version": "2.9.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/league/uri-interfaces@7.10.1",
+      "version": "7.10.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/league/uri@7.10.1",
+      "version": "7.10.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/masterminds/html5@2.12.0",
+      "version": "2.12.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/monolog/monolog@3.13.0",
+      "version": "3.13.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/mtdowling/jmespath.php@2.11.0",
+      "version": "2.11.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/nesbot/carbon@3.15.2",
+      "version": "3.15.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/nette/schema@v1.4.0",
+      "version": "v1.4.0",
+      "licenses": [
+        "BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/nette/utils@v4.1.6",
+      "version": "v4.1.6",
+      "licenses": [
+        "BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/nikic/php-parser@v5.10.0",
+      "version": "v5.10.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/nunomaduro/termwind@v2.4.1",
+      "version": "v2.4.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/onelogin/php-saml@4.6.0",
+      "version": "4.6.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/paragonie/constant_time_encoding@v3.1.5",
+      "version": "v3.1.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/paragonie/random_compat@v9.99.100",
+      "version": "v9.99.100",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/phpoption/phpoption@1.10.0",
+      "version": "1.10.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/phpseclib/phpseclib@3.0.59",
+      "version": "3.0.59",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/pragmarx/google2fa@v9.1.0",
+      "version": "v9.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/predis/predis@v3.8.0",
+      "version": "v3.8.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/psr/clock@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/container@2.0.2",
+      "version": "2.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/event-dispatcher@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/http-client@1.0.3",
+      "version": "1.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/http-factory@1.1.0",
+      "version": "1.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/http-message@2.0",
+      "version": "2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/log@3.0.2",
+      "version": "3.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psr/simple-cache@3.0.0",
+      "version": "3.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/psy/psysh@v0.12.24",
+      "version": "v0.12.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/ralouphie/getallheaders@3.0.3",
+      "version": "3.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/ramsey/collection@2.1.1",
+      "version": "2.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/ramsey/uuid@4.10.0",
+      "version": "4.10.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/robrichards/xmlseclibs@4.0.2",
+      "version": "4.0.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/sabberworm/php-css-parser@v9.5.0",
+      "version": "v9.5.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/discord@4.2.0",
+      "version": "4.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/gitlab@4.1.0",
+      "version": "4.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/manager@4.10.0",
+      "version": "4.10.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/microsoft-azure@5.2.1",
+      "version": "5.2.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/okta@4.5.0",
+      "version": "4.5.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/socialiteproviders/twitch@5.4.0",
+      "version": "5.4.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/ssddanbrown/htmldiff@v2.0.0",
+      "version": "v2.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:composer/symfony/clock@v7.4.21",
+      "version": "v7.4.21",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/console@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/css-selector@v7.4.22",
+      "version": "v7.4.22",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/deprecation-contracts@v3.8.1",
+      "version": "v3.8.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/error-handler@v7.4.22",
+      "version": "v7.4.22",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/event-dispatcher-contracts@v3.8.1",
+      "version": "v3.8.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/event-dispatcher@v7.4.17",
+      "version": "v7.4.17",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/filesystem@v7.4.25",
+      "version": "v7.4.25",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/finder@v7.4.25",
+      "version": "v7.4.25",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/http-foundation@v7.4.25",
+      "version": "v7.4.25",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/http-kernel@v7.4.25",
+      "version": "v7.4.25",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/mailer@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/mime@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-ctype@v1.37.0",
+      "version": "v1.37.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-intl-grapheme@v1.44.1",
+      "version": "v1.44.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-intl-idn@v1.43.0",
+      "version": "v1.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-intl-normalizer@v1.43.0",
+      "version": "v1.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-mbstring@v1.44.1",
+      "version": "v1.44.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-php80@v1.43.0",
+      "version": "v1.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-php83@v1.44.1",
+      "version": "v1.44.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-php84@v1.43.0",
+      "version": "v1.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-php85@v1.44.0",
+      "version": "v1.44.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-php86@v1.44.1",
+      "version": "v1.44.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-time@v1.42.0",
+      "version": "v1.42.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/polyfill-uuid@v1.43.0",
+      "version": "v1.43.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/process@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/routing@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/service-contracts@v3.8.1",
+      "version": "v3.8.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/string@v7.4.25",
+      "version": "v7.4.25",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/translation-contracts@v3.8.1",
+      "version": "v3.8.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/translation@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/uid@v7.4.21",
+      "version": "v7.4.21",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/symfony/var-dumper@v7.4.24",
+      "version": "v7.4.24",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/tijsverkoyen/css-to-inline-styles@v2.4.0",
+      "version": "v2.4.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/vlucas/phpdotenv@v5.8.1",
+      "version": "v5.8.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/voku/portable-ascii@2.1.1",
+      "version": "2.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:composer/xemlock/htmlpurifier-html5@v0.1.12",
+      "version": "v0.1.12",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/autocomplete@6.20.4",
+      "version": "6.20.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/commands@6.11.2",
+      "version": "6.11.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-css@6.3.1",
+      "version": "6.3.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-html@6.4.12",
+      "version": "6.4.12",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-javascript@6.2.5",
+      "version": "6.2.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-json@6.0.2",
+      "version": "6.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-markdown@6.5.2",
+      "version": "6.5.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-php@6.0.2",
+      "version": "6.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/lang-xml@6.1.0",
+      "version": "6.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/language@6.13.1",
+      "version": "6.13.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/legacy-modes@6.5.5",
+      "version": "6.5.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/state@6.7.6",
+      "version": "6.7.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/streamparser@6.0.0",
+      "version": "6.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/theme-one-dark@6.1.3",
+      "version": "6.1.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40codemirror/view@6.44.2",
+      "version": "6.44.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/clipboard@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/history@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/html@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/link@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/list@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/rich-text@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/selection@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/table@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lexical/utils@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/common@1.5.7",
+      "version": "1.5.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/css@1.3.9",
+      "version": "1.3.9",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/highlight@1.2.5",
+      "version": "1.2.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/html@1.3.13",
+      "version": "1.3.13",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/javascript@1.5.7",
+      "version": "1.5.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/json@1.0.3",
+      "version": "1.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/lr@1.4.13",
+      "version": "1.4.13",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/markdown@1.8.2",
+      "version": "1.8.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/php@1.0.6",
+      "version": "1.0.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40lezer/xml@1.0.6",
+      "version": "1.0.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40marijn/find-cluster-break@1.0.4",
+      "version": "1.0.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/%40ssddanbrown/codemirror-lang-smarty@1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/%40ssddanbrown/codemirror-lang-twig@1.1.1",
+      "version": "1.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/entities@8.1.0",
+      "version": "8.1.0",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/idb-keyval@6.3.0",
+      "version": "6.3.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/lexical@0.17.1",
+      "version": "0.17.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/linkify-it@6.1.0",
+      "version": "6.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/markdown-it-task-lists@2.1.1",
+      "version": "2.1.1",
+      "licenses": [
+        "ISC"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/markdown-it@15.0.3",
+      "version": "15.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/mdurl@2.1.0",
+      "version": "2.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/punycode.js@2.3.1",
+      "version": "2.3.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/snabbdom@3.6.4",
+      "version": "3.6.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/sortablejs@1.15.7",
+      "version": "1.15.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/style-mod@4.1.5",
+      "version": "4.1.5",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/tinymce@6.8.4",
+      "version": "6.8.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:npm/uc.micro@3.0.0",
+      "version": "3.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:npm/w3c-keyname@2.2.8",
+      "version": "2.2.8",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2024-29881",
+      "affectedPurl": "pkg:npm/tinymce@6.8.4",
+      "fixedVersion": "7.0.0",
+      "aliases": [
+        "GHSA-5359-pvf2-pw78"
+      ]
+    },
+    {
+      "cve": "CVE-2026-47759",
+      "affectedPurl": "pkg:npm/tinymce@6.8.4",
+      "fixedVersion": "7.9.3",
+      "aliases": [
+        "GHSA-q742-qvgc-gc2f"
+      ]
+    },
+    {
+      "cve": "CVE-2026-47760",
+      "affectedPurl": "pkg:npm/tinymce@6.8.4",
+      "fixedVersion": "7.1.0",
+      "aliases": [
+        "GHSA-mh5m-5hw4-5c69"
+      ]
+    },
+    {
+      "cve": "CVE-2026-47761",
+      "affectedPurl": "pkg:npm/tinymce@6.8.4",
+      "fixedVersion": "7.9.3",
+      "aliases": [
+        "GHSA-vg35-5wq7-3x7w"
+      ]
+    },
+    {
+      "cve": "CVE-2026-47762",
+      "affectedPurl": "pkg:npm/tinymce@6.8.4",
+      "fixedVersion": "7.9.3",
+      "aliases": [
+        "GHSA-v98h-vmpc-fpqv"
+      ]
+    }
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:composer/fakerphp/faker",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/filp/whoops",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/hamcrest/hamcrest-php",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/iamcal/sql-parser",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/itsgoingd/clockwork",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/larastan/larastan",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/mockery/mockery",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/myclabs/deep-copy",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/nunomaduro/collision",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phar-io/manifest",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phar-io/version",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpstan/phpstan",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/php-code-coverage",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/php-file-iterator",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/php-invoker",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/php-text-template",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/php-timer",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/phpunit/phpunit",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/cli-parser",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/comparator",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/complexity",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/diff",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/environment",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/exporter",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/global-state",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/lines-of-code",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/object-enumerator",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/object-reflector",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/recursion-context",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/type",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/sebastian/version",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/squizlabs/php_codesniffer",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/ssddanbrown/asserthtml",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/staabm/side-effects-detector",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/symfony/dom-crawler",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:composer/theseer/tokenizer",
+      "reason": "require-dev 로만 들어온 개발 패키지(composer.lock 의 packages-dev)라 composer install --no-dev 가 설치하지 않는다. 운영 설치의 vendor/composer/installed.json 으로 확인했다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/codemirror",
+      "reason": "package-lock.json 의 운영 의존성(dev 아님)이지만 public/dist 묶음에 코드가 하나도 들어가지 않는다(esbuild 메타파일과 소스 맵으로 확인). BookStack 은 codemirror 묶음 패키지를 import 하지 않고 @codemirror/* 를 직접 쓰며, lint 와 search 패널 코드와 그것이 쓰는 crelt 는 묶을 때 모두 빠진다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40codemirror/lint",
+      "reason": "package-lock.json 의 운영 의존성(dev 아님)이지만 public/dist 묶음에 코드가 하나도 들어가지 않는다(esbuild 메타파일과 소스 맵으로 확인). BookStack 은 codemirror 묶음 패키지를 import 하지 않고 @codemirror/* 를 직접 쓰며, lint 와 search 패널 코드와 그것이 쓰는 crelt 는 묶을 때 모두 빠진다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40codemirror/search",
+      "reason": "package-lock.json 의 운영 의존성(dev 아님)이지만 public/dist 묶음에 코드가 하나도 들어가지 않는다(esbuild 메타파일과 소스 맵으로 확인). BookStack 은 codemirror 묶음 패키지를 import 하지 않고 @codemirror/* 를 직접 쓰며, lint 와 search 패널 코드와 그것이 쓰는 crelt 는 묶을 때 모두 빠진다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/crelt",
+      "reason": "package-lock.json 의 운영 의존성(dev 아님)이지만 public/dist 묶음에 코드가 하나도 들어가지 않는다(esbuild 메타파일과 소스 맵으로 확인). BookStack 은 codemirror 묶음 패키지를 import 하지 않고 @codemirror/* 를 직접 쓰며, lint 와 search 패널 코드와 그것이 쓰는 crelt 는 묶을 때 모두 빠진다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/argparse",
+      "reason": "markdown-it 의 의존성이지만 markdown-it 의 명령줄 도구만 쓰므로 public/dist 묶음에 코드가 들어가지 않는다(esbuild 메타파일과 소스 맵으로 확인)",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40eslint/js",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40lezer/generator",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40swc/core",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40swc/jest",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40types/jest",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/%40types/sortablejs",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/esbuild",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/eslint",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/globals",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/jest",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/jest-environment-jsdom",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/npm-run-all",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/sass",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:npm/typescript",
+      "reason": "package.json 의 devDependencies(빌드, 테스트, 린트 도구)라 배포물에 들어가지 않는다. 묶음은 커밋된 public/dist 로 배포되고 node_modules 는 배포하지 않는다",
+      "axis": "component"
+    }
+  ]
+}

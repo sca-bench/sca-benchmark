@@ -39,6 +39,14 @@ test("componentKey: golang 은 v 접두 버전을 흡수한다", () => {
   );
 });
 
+test("componentKey: composer 도 v 접두 버전을 흡수한다(app-bookstack 실측)", () => {
+  assert.equal(
+    componentKey("pkg:composer/bacon/bacon-qr-code@v3.1.1"),
+    componentKey("pkg:composer/bacon/bacon-qr-code@3.1.1"),
+  );
+  assert.notEqual(componentKey("pkg:composer/a/b@dev-main"), componentKey("pkg:composer/a/b@ev-main"));
+});
+
 test("componentKey: go_package 와 github 타입을 golang 으로 통합한다(go-mod 실측)", () => {
   const canonical = componentKey("pkg:golang/github.com/spf13/cobra@1.8.0");
   assert.equal(componentKey("pkg:go_package/github.com/spf13/cobra@1.8.0"), canonical);

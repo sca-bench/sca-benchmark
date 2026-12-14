@@ -11,6 +11,30 @@ import { parseCycloneDX } from "../core/cyclonedx.js";
 import { normalizeLicense } from "../core/normalize.js";
 import { run, which, saveRaw } from "./util.js";
 import { bomlensFreezeEnv } from "./vulndb.js";
+import { runProfile, type Profile } from "./profile.js";
+
+/** Android Gradle 프로젝트인가(루트나 한 단계 아래 모듈의 빌드 스크립트가 com.android 플러그인을 쓰는가). */
+export async function isAndroidProject(dir: string): Promise<boolean> {
+  const scripts = ["build.gradle", "build.gradle.kts"];
+  const dirs = [dir, ...(await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory() && !d.name.startsWith(".")).map((d) => path.join(dir, d.name))];
+  for (const d of dirs) {
+    for (const s of scripts) {
+      const text = await readFile(path.join(d, s), "utf8").catch(() => "");
+      if (/com\.android\.(application|library)/.test(text)) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * recommended 프로필의 BomLens 환경 변수. Android 소스 스캔에 BOMLENS_ANDROID_R8=1 을 준다: R8 로 축소한 릴리스
+ * 변형을 빌드해 R8 이 클래스를 하나도 남기지 않은 라이브러리를 뺀다(docs/reference/docker-image.md 의 opt-in 스위치).
+ * 이 스위치를 모르는 판은 변수를 무시한다. R8 빌드가 실패하거나 시간을 넘기면 BomLens 가 기본 동작으로 돌아간다(같은 문서).
+ */
+export async function bomlensProfileEnv(input: FixtureInput, profile: Profile = runProfile()): Promise<Record<string, string>> {
+  if (profile !== "recommended" || input.kind !== "source") return {};
+  return (await isAndroidProject(input.path)) ? { BOMLENS_ANDROID_R8: "1" } : {};
+}
 
 // BomLens 보안 리포트(--security)는 Trivy sbom 결과(json)다. 취약점과 고칠 버전을 뽑는다.
 // --reachability(1.13.3 부터)를 켜면 finding 마다 bomlens:reachability 객체가 붙는다
@@ -239,6 +263,8 @@ export const bomlensAdapter: Adapter = {
       // 재현성: 1.15.1 부터 BomLens 는 호스트의 Maven(~/.m2)과 Gradle 캐시를 읽기 전용으로 쓰고, 1.13.7 부터 Trivy DB 를
       // 호스트 폴더(~/.cache/bomlens/trivy)에 캐시한다. 기계마다 결과와 DB 날짜가 달라지지 않게 둘 다 끄거나 고정한다.
       // SCAB_BOMLENS_TRIVY_CACHE 를 주면 그 폴더를, 없으면 작업 디렉토리 안의 폴더를 Trivy 캐시로 쓴다(회차 단위로 비운다).
+      const profileEnv = await bomlensProfileEnv(input);
+      if (Object.keys(profileEnv).length) base.settings = { ...profileEnv };
       const env = {
         ...process.env,
         FETCH_LICENSE: "true",
@@ -248,6 +274,7 @@ export const bomlensAdapter: Adapter = {
         // 동결(SCAB_VULN_DB_DIR) 중이면 다른 취약점 도구와 같은 날의 Trivy DB 사본을 갱신 없이 쓴다(위 캐시 설정을 덮어쓴다).
         ...(await bomlensFreezeEnv(WORK)),
         ...bomlensImageEnv(),
+        ...profileEnv,
       };
       // 도달성 fixture 에서는 판정을 켠다. 이 옵션을 모르는 판(1.13.2 이하)에 넘기면 스캔이 실패하므로,
       // 실행할 scan-sbom.sh 가 옵션을 아는 경우에만 넘긴다.

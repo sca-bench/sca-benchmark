@@ -45,6 +45,10 @@ export interface ToolOutput {
   durationMs: number;
   rawPath?: string; // 원시 출력 파일 경로(투명성 공개용)
   error?: string;
+  // 실행 프로필(SCAB_PROFILE, default 또는 recommended). 러너가 채운다. 두 프로필의 결과를 섞지 않기 위한 표시.
+  profile?: "default" | "recommended";
+  // 결과에 영향을 주는 실행 조건(켠 권장 설정, 호스트 툴체인 유무 등). 값은 사람이 읽는 짧은 문자열.
+  settings?: Record<string, string>;
 }
 
 export type Axis =
@@ -56,10 +60,23 @@ export type Axis =
   | "aibom"
   | "reachability";
 
+/**
+ * 원격 소스 입력(실제 애플리케이션 fixture). 이미지 fixture 가 ref 를 sha256 해시로 고정하듯 커밋과 압축 파일
+ * 해시로 고정한다. 러너가 GitHub 의 커밋 압축 파일(tar.gz)을 받아 해시를 대조하고 풀어 도구에 넘긴다.
+ */
+export interface GitSource {
+  url: string; // https://github.com/<owner>/<repo>
+  commit: string; // 40자리 커밋 해시(태그나 브랜치 이름은 움직이므로 쓰지 않는다)
+  archiveSha256: string; // codeload.github.com/<owner>/<repo>/tar.gz/<commit> 의 sha256
+  subdir?: string; // 저장소 안에서 스캔할 하위 디렉토리(모노레포의 애플리케이션 경로). 없으면 저장소 루트
+}
+
 /** 정답 데이터(실제 빌드 결과에서 도출). expected/<fixture>.json */
 export interface Expected {
   fixture: string;
-  input: { kind: "source" | "sbom" | "binary" | "firmware" | "image"; ref: string };
+  // ref: 저장소 안 입력 경로(fixtures/<name>) 또는 이미지 참조. git 이 있으면 입력은 저장소 밖에서 받은
+  // 고정 커밋의 소스이고, ref 의 디렉토리에는 출처와 라이선스를 적은 README 만 둔다.
+  input: { kind: "source" | "sbom" | "binary" | "firmware" | "image"; ref: string; git?: GitSource };
   dbSnapshot?: string; // 취약점 정답 기준 DB 스냅샷 날짜(YYYY-MM-DD)
   // 취약점 정답이 이 fixture 의 적용 CVE 전부를 담는가. false 면 precision 은 의미 없어 recall 만 채점한다.
   vulnComplete?: boolean;

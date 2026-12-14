@@ -18,11 +18,16 @@ import { rescoreRawDirs, toOutRow, stripAnsi, dropToolLimited, isPub, countTrans
 import { run, runTolerant, which, toolsBin } from "../adapters/util.js";
 import { vulnDbRoot, vulnDbDate } from "../adapters/vulndb.js";
 import { collectQuality, writeQuality } from "./quality.js";
+import { ensureGitSource, ArchiveHashMismatch } from "./fetch-source.js";
+import { runProfile, resultsDirName } from "../adapters/profile.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_DIR = path.join(ROOT, "expected");
-const PUBLIC_DIR = path.join(ROOT, "results", "public");
-const PRIVATE_DIR = path.join(ROOT, "results", "private");
+// 실행 프로필(SCAB_PROFILE). default 는 기존 results/public, results/private 를, 그 밖의 프로필은
+// results/public-<프로필>, results/private-<프로필> 을 쓴다(두 프로필 결과가 섞이지 않게). docs/tool-settings.md 참조.
+const PROFILE = runProfile();
+const PUBLIC_DIR = path.join(ROOT, "results", resultsDirName("public", PROFILE));
+const PRIVATE_DIR = path.join(ROOT, "results", resultsDirName("private", PROFILE));
 
 // 비공개 검증(holdout): 비공개 fixture 와 정답(gitignore). 공개 fixture 에 과적합한 도구를 걸러내는 용도로,
 // 입력·정답·원시 출력·점수 전부 비공개 경로로만 흐른다(results/private 의 holdout-*.json).
@@ -79,11 +84,17 @@ async function holdoutNames(): Promise<Set<string>> {
   return new Set((await loadExpected(undefined, HOLDOUT_EXPECTED_DIR)).map((e) => e.fixture));
 }
 
-function inputOf(exp: Expected): FixtureInput {
+/** fixture 의 입력 경로. 원격 소스(input.git)는 고정 커밋을 받아 해시를 대조한 사본의 경로다. */
+async function inputPath(exp: Expected): Promise<string> {
+  if (exp.input.git) return ensureGitSource(exp.fixture, exp.input.git);
+  return exp.input.kind === "image" ? exp.input.ref : path.join(ROOT, exp.input.ref);
+}
+
+async function inputOf(exp: Expected): Promise<FixtureInput> {
   return {
     fixture: exp.fixture,
     kind: exp.input.kind as InputKind,
-    path: exp.input.kind === "image" ? exp.input.ref : path.join(ROOT, exp.input.ref),
+    path: await inputPath(exp),
     category: exp.category,
     axes: exp.axes,
   };
@@ -141,7 +152,20 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   let transientErrors = 0; // 미지원이 아닌 실행 오류(네트워크 등) — 점수 없이 사라지므로 눈에 띄게 집계한다.
 
   for (const exp of expecteds) {
-    const input = inputOf(exp);
+    let input: FixtureInput;
+    try {
+      input = await inputOf(exp);
+    } catch (e) {
+      // 해시 불일치는 입력이 정답과 달라졌다는 뜻이라 실행 전체를 멈춘다. 받기 실패(네트워크)는 그 fixture 만 건너뛴다.
+      if (e instanceof ArchiveHashMismatch) {
+        logger.error(e.message);
+        process.exit(1);
+      }
+      logger.error(`  ✗ ${exp.fixture}: 입력 소스를 받지 못했다(${(e as Error).message}). 이 fixture 는 건너뛴다`);
+      transientErrors++;
+      continue;
+    }
+    if (exp.input.git) logger.info(`  - ${exp.fixture}: ${exp.input.git.url}@${exp.input.git.commit.slice(0, 12)} 받기, sha256 대조 통과(입력 ${input.path})`);
     for (const ad of adapters) {
       if (!ad.supports(input.kind)) continue;
       // fixture 가 도구를 한정하면(예: 라이선스 검출 fixture) 그 외 도구는 건너뛴다.
@@ -156,6 +180,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
       // 비공개 검증은 등급과 무관하게 전부 private(원시 출력에 holdout 입력 내용이 드러나므로).
       const rawDir = holdout || ad.grade !== 1 || ad.private ? path.join(PRIVATE_DIR, "raw") : path.join(PUBLIC_DIR, "raw");
       const out = await ad.run(input, { rawDir });
+      out.profile = PROFILE;
       allOutputs.push(toOutRow(out));
       if (out.error) {
         logger.info(`  ✗ ${exp.fixture} / ${ad.tool}: ${stripAnsi(out.error)}`);
@@ -213,6 +238,8 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   // 실행 기록(투명성): 언제, 어떤 취약점 DB 스냅샷으로 실행했는지 공개 결과에 남긴다(도구별 버전은 outputs.json).
   await writeFile(path.join(PUBLIC_DIR, "run-info.json"), JSON.stringify({
     generatedAt: new Date().toISOString(),
+    // 실행 프로필(default 또는 recommended). 설정 내용은 docs/tool-settings.md, 행별 설정은 outputs.json 의 settings.
+    profile: PROFILE,
     dbSnapshot: vulnDbDate() ?? null,
     platform: `${process.platform}-${process.arch}`,
     nodeVersion: process.version,
@@ -385,6 +412,11 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
       const osvEnv = { ...process.env, OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY: osvDir };
       await runTolerant("osv-scanner", ["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", osvTarget], { env: osvEnv });
       const imageRefs = (await loadExpected()).filter((e) => e.input.kind === "image").map((e) => e.input.ref);
+      // 원격 소스 fixture 는 fixtures/ 아래에 코드가 없으므로 받은 사본도 훑어 그 생태계 DB 를 적재한다.
+      for (const e of (await loadExpected()).filter((x) => x.input.git)) {
+        const src = await ensureGitSource(e.fixture, e.input.git!).catch(() => undefined);
+        if (src) await runTolerant("osv-scanner", ["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", src], { env: osvEnv }).catch(() => undefined);
+      }
       for (const ref of imageRefs) {
         await runTolerant("osv-scanner", ["scan", "image", "--offline-vulnerabilities", "--download-offline-databases", ref], { env: osvEnv })
           .catch(() => logger.warn(`  · osv-scanner image 생태계 적재 실패(계속): ${ref}`));
@@ -548,11 +580,22 @@ if (cmd === "run") {
   const none = res.filter((r) => r.status === "no-script").length;
   logger.info(`truth-check: 일치 ${res.length - bad.length - none}, 불일치 또는 실패 ${bad.length}, 스크립트 없음 ${none}`);
   if (bad.length) process.exit(1);
+} else if (cmd === "fixture-path" && fixture) {
+  // fixture 의 입력 경로를 표준 출력에 한 줄로 낸다. 원격 소스 fixture 는 받아서 해시를 대조한 새 사본의 경로다.
+  // 정답 재도출 스크립트(truth/<fixture>/derive.sh)가 이 경로를 복사해 빌드한다.
+  const [exp] = await loadExpected(fixture);
+  if (!exp) { logger.error(`정답 데이터가 없습니다(expected/${fixture}.json).`); process.exit(1); }
+  try {
+    process.stdout.write(`${await inputPath(exp)}\n`);
+  } catch (e) {
+    logger.error((e as Error).message);
+    process.exit(1);
+  }
 } else if (cmd === "vuln-db" && rest[0] === "refresh") {
   // 동결 대상 디렉토리는 'refresh' 뒤의 첫 비플래그 인자(없으면 SCAB_VULN_DB_DIR).
   const target = rest.slice(1).find((a) => !a.startsWith("--"));
   await refreshVulnDb(target);
 } else {
-  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
+  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|truth-check [fixture]|fixture-path <fixture>|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
   process.exit(1);
 }

@@ -67,6 +67,8 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <이름>  # 
 
 자기 도구를 리더보드에 올리려면 [CONTRIBUTING.ko.md](CONTRIBUTING.ko.md)를 보라 — CycloneDX 를 내는 도구는 코드 없이 `adapters/community-tools.json` 한 항목의 PR 로 등재되고, PR 을 열면 CI 가 도구를 실행해 점수를 미리 보여준다. 상용 도구는 자체 보고(grade 3) 경로(`docs/vendor-submission.ko.md`)가 있다. fixture 제안과 정답 이의 제기는 이슈 템플릿(도구 등재 요청, fixture 제안, 정답 이의 제기)을 쓴다.
 
+도구별 실행 방식과, 도구 공식 문서가 권장하는 설정을 켜는 선택 프로필(`SCAB_PROFILE=recommended`)은 [docs/tool-settings.ko.md](docs/tool-settings.ko.md)에 있다. 도구 메인테이너가 더 나은 설정을 PR 로 제안하는 것을 환영한다.
+
 ## 라이선스
 
 [Apache License 2.0](LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.

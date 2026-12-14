@@ -30,6 +30,8 @@ docs/private/
 # 백업 사본(results/private.bak-<날짜> 등)도 같은 내용이므로 접두사로 함께 막는다.
 results/private/
 results/private*
+# 권장 설정 프로필(SCAB_PROFILE=recommended)의 결과. 공개 방식을 정하기 전까지 커밋하지 않는다(docs/tool-settings.md).
+results/public-recommended/
 
 # holdout(과적합·게이밍 방지로 비공개): 정답과 fixture 입력, 결과 모두 커밋하지 않는다.
 expected/holdout/

@@ -5,12 +5,14 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import os from "node:os";
 import path from "node:path";
 import type { Score } from "../core/schema.js";
 import type { OutRow } from "../runner/rescore.js";
-import { isPub } from "../runner/rescore.js";
+import { isPub, redactHome, toOutRow } from "../runner/rescore.js";
 import { loadPublicAdapters } from "../runner/registry.js";
-import { EXPECTED_DIR, PUBLIC_RESULTS_DIR } from "./helpers.js";
+import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
 
 let allow: Set<string>;
 before(async () => {
@@ -67,4 +69,22 @@ test("isPub: 공개 필터는 grade 1 이면서 private 도구가 아닌 것만 
   assert.equal(isPub(2, "syft", priv), false); // 상용 등급
   assert.equal(isPub(3, "syft", priv), false); // 자체 보고 등급
   assert.equal(isPub(1, "secret-tool", priv), false); // 재현 가능해도 결과 비공개 트랙
+});
+
+test("원격 소스 fixture(input.git)는 받은 코드를 저장소에 싣지 않고 출처 README 만 둔다", () => {
+  // 받은 코드가 fixtures/<name>/ 에 복사돼 커밋되면 공개 저장소가 제3자 소스를 다시 배포하게 되고,
+  // 스캔 입력이 고정 커밋인지 저장소 사본인지도 흐려진다. 추적 파일과 추적되지 않은 파일을 모두 본다.
+  for (const f of readdirSync(EXPECTED_DIR).filter((n) => n.endsWith(".json"))) {
+    const e = JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")) as { fixture: string; input: { git?: unknown } };
+    if (!e.input.git) continue;
+    const rel = `fixtures/${e.fixture}`;
+    const ls = (extra: string[]) => execFileSync("git", ["ls-files", ...extra, "--", rel], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+    assert.deepEqual([...ls([]), ...ls(["--others", "--exclude-standard"])].sort(), [`${rel}/README.md`], `${e.fixture}: ${rel}/ 에는 README.md 만 둔다`);
+  }
+});
+
+test("toOutRow: 오류 메시지의 홈 경로를 ~ 로 바꾼다(공개 outputs.json 에 계정 이름이 남지 않게)", () => {
+  assert.equal(redactHome("Command failed: /home/alice/.local/bin/ort analyze", "/home/alice"), "Command failed: ~/.local/bin/ort analyze");
+  const row = toOutRow({ tool: "t", toolVersion: "1", fixture: "f", axis: "component", grade: 1, components: [], vulnerabilities: [], durationMs: 0, error: `failed ${os.homedir()}/x` });
+  assert.equal(row.error, "failed ~/x");
 });

@@ -44,6 +44,31 @@
 
 정답은 실제 빌드 산출물에서 재도출 스크립트로 초안을 뽑고, 사람은 도구 출력과 어긋나는 항목만 검토한다. 선행 조건은 큰 fixture 의 정답 절차(2단계)와 집계 기준(3단계)이다.
 
+#### 실제 애플리케이션 트랙(원격 소스)
+
+2026-12 에 이 후보를 "실제 애플리케이션 트랙"으로 시작했다. 위 기준 가운데 "저장소에 포함할 수 있다"는 원격 소스 fixture 로 바꿨다. 코드는 저장소에 두지 않고 `expected/<name>.json` 의 `input.git` 에 저장소 주소, 커밋, GitHub 압축 파일의 sha256 을 적으면, 러너가 받아 해시를 대조한 사본을 도구에 넘긴다(`docs/fixtures.md` 의 해당 절). 현실성이 목적이므로 lockfile 은 원 저장소 상태 그대로 두고, 애플리케이션(라이브러리가 아님), 허용형 라이선스, 최근 6개월 안의 활동, 런타임 컴포넌트 50~500개, 고정 컨테이너에서 15분 안의 빌드를 조건으로 삼는다. 앞으로 종합 순위는 이 트랙으로 계산하고 작은 fixture 는 진단용으로 남길 계획이다.
+
+첫 시범 fixture 는 app-caddy(Caddy v2.11.9, Go)다. 배포물 모듈 155개를 go list -deps, 빌드 정보, 실행 파일 심볼 표로 도출했고, 정답을 보지 않은 에이전트가 심볼 표 방법으로 따로 도출해 대조했다.
+
+후보는 아래와 같다. 커밋은 2026-12-14 에 확인한 최신 정식 릴리스 태그(릴리스가 없으면 기본 브랜치 최신 커밋)다. 컴포넌트 수는 lockfile 이나 매니페스트에서 개발 의존성을 빼고 센 추정치이고, 빌드해 확인한 것은 app-caddy 뿐이다.
+
+| 후보 | 생태계 | 제안 커밋 | lockfile | 빌드 명령 | 예상 컴포넌트 | 시험이 되는 이유 |
+|---|---|---|---|---|---|---|
+| caddyserver/caddy (Apache-2.0, 시범 완료) | Go | v2.11.9, 0d98caea58f794f88e709b1bef2880996a471bca | 있음(go.sum) | `go build ./cmd/caddy` (linux/amd64, CGO_ENABLED=0) | 155(실측, 모듈 그래프 595) | go.mod 167줄 가운데 테스트, 개발 도구, windows 전용 8개와 링커가 지운 4개가 배포물에 없다. 복합 라이선스(Apache-2.0 AND BSD-3-Clause) 모듈이 27개다 |
+| cli/cli (MIT) | Go | v2.107.0, 402901daf95f1035868ff9b3ca73ed4e5a9c9e5c | 있음(go.sum) | `go build ./cmd/gh` | 120~160(go.mod require 169줄) | Caddy 와 같은 생태계의 두 번째 표본. go.mod 를 그대로 내는 도구와 링크 결과의 차이를 다른 의존성 구성에서 확인한다 |
+| louislam/uptime-kuma (MIT) | npm | 2.5.13, 949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05 | 있음(package-lock.json v3) | `npm ci --omit=dev` (+ 화면 빌드 `npm run build`) | 약 620(운영 의존성) | 화면 라이브러리(vue 등)가 devDependencies 인데 dist/ 에 묶여 배포된다. 운영 의존성 기준과 배포물 기준이 갈린다. 500 을 넘으므로 서버 의존성으로 범위를 정하거나 다른 후보와 비교해 정한다 |
+| ether/etherpad (Apache-2.0) | npm(pnpm 워크스페이스) | v3.3.26, 4aff163c33d26becf72d2f0fc1f5148c8976b931 | 있음(pnpm-lock.yaml 9.0) | `pnpm install --frozen-lockfile --prod` (앱 디렉토리 src) | 약 520(linux 기준, 플랫폼 전용 57개 제외) | pnpm 워크스페이스, 플랫폼별 네이티브 패키지(esbuild 등), 개발 의존성으로 묶는 관리 화면. 500 을 조금 넘는다 |
+| netbox-community/netbox (Apache-2.0) | Python(pip) | v4.7.7, 7bc9aa6a9edf6f4f1ef0fa8fc226babfb3c5bb8e | 없음(requirements.txt 에 직접 의존성 45개만 고정) | `pip install -r requirements.txt` 후 설치 목록 | 90~110 | 전이 버전이 고정되지 않아 도구가 해석하거나 추측해야 한다. 문서 도구(mkdocs 등)가 운영 requirements 에 섞여 있어 정답 범위를 정해야 한다 |
+| saleor/saleor (BSD-3-Clause) | Python(uv) | 3.23.54, 1353a8ef2334c2e62d10fe0396e9147f1e34a8bb | 있음(uv.lock 237개) | `uv sync --frozen --no-dev` | 약 139 | 개발 그룹을 가르지 않는 도구는 100개 가까이 과포함한다(Superset 은 정식판이 오래되고 화면 빌드가 커서 대체했다) |
+| OpenRefine/OpenRefine (BSD-3-Clause) | Maven(다중 모듈) | 3.10.1, bde8a36dc188f7846aeafc2910969e7d0fbc8e7c | 없음(pom) | `mvn -DskipTests package` 후 배포 묶음의 lib/ | 200~300 | 다중 모듈 reactor, provided 와 test scope, 확장 모듈, 빼야 할 benchmark 모듈. 정식판이 2026-03 이라 오래된 편이다 |
+| spring-projects/spring-petclinic (Apache-2.0) | Gradle | main, 1a87d2987d2cb7bd4247859db286b068cad1c40c (2026-12-03) | 없음 | `./gradlew bootJar` 후 BOOT-INF/lib | 80~100 | build.gradle 과 pom.xml 이 함께 있어 도구가 어느 쪽을 읽는지 드러난다. BOM 이 정한 버전, developmentOnly(devtools)와 checkstyle 구성 제외를 본다. 예제 앱이라 규모가 작으면 conductor-oss/conductor v3.34.12(334a3e572848a5ff2ec8c14bb379030b902544cc)를 대신 검토한다 |
+| sharkdp/bat (MIT OR Apache-2.0) | Rust(Cargo) | v0.27.0, a1a7917e6bdceb8ba0563254b339935df914c9db | 있음(Cargo.lock 300개) | `cargo build --release --locked` | 180~230 | Cargo.lock 은 개발, 빌드, 대상 플랫폼 전용 크레이트를 표시하지 않아 lockfile 을 읽는 도구가 과포함한다. git 기능의 libgit2(C 코드)도 있다 |
+| BookStackApp/BookStack (MIT) | PHP(Composer) | v26.12, ff375a7a05f8699b97c7d0013b6148bf9a8453ad | 있음(composer.lock) | `composer install --no-dev` | 114(packages, packages-dev 36 제외) | packages 와 packages-dev 구분을 지키는지, 커밋된 public/dist 의 JavaScript 묶음을 어떻게 다루는지 본다 |
+| rubygems/rubygems.org (MIT) | Ruby(Bundler) | master, c0e06a8e2f4a04b8c783b2f65423f2e4fd86c712 (2026-12-11) | 있음(Gemfile.lock) | `bundle install` (development, test, assets, avo 그룹 제외) | 약 223 | Gemfile 그룹이 런타임 범위를 정하고, lock 에 11개 플랫폼별 변형(nokogiri, ffi 등)이 있다. 유료 소스를 쓰는 avo 그룹은 빼야 한다 |
+| dotnet/eShop (MIT) | .NET(NuGet) | main, f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd (2026-11-30) | 없음(중앙 패키지 관리, packages.lock.json 없음) | `dotnet publish src/Ordering.API -c Release -r linux-x64` 후 deps.json | 100~150 | Directory.Packages.props 를 그대로 읽는 도구는 서비스마다 71개(Aspire, 테스트 패키지 포함)를 낸다. 프로젝트 참조와 공유 프레임워크도 갈린다. 참조용 예제 앱이고 릴리스 태그가 없다 |
+
+다음 순서는 lockfile 유무와 생태계가 겹치지 않게 고른다. Go 다음으로 정답 절차가 분명한 것은 bat(Cargo.lock), BookStack(composer.lock), saleor(uv.lock)이고, lockfile 이 없는 netbox, spring-petclinic 이 그다음이다. npm 두 후보는 500 을 넘는 규모라 범위를 정한 뒤 넣는다. 정답에 심볼 표 대조를 더하면서 Go 규칙이 "빌드 정보에 있으면 정답"에서 "배포물에 코드가 남으면 정답"으로 바뀌었으므로, go-midsize 와 go-mod 도 같은 대조로 다시 확인한다.
+
 ### 4. 복사해 포함한 오픈소스 코드와 C/C++
 
 겨냥 축은 매니페스트 없이 들어온 컴포넌트의 검출이다. 방법론이 "도구가 갈리는 입력"으로 꼽은 항목인데 해당 fixture 가 없다.
@@ -60,6 +85,11 @@
 OpenWrt 공식 릴리스 이미지 하나를 체크섬으로 고정한다. OpenWrt 릴리스는 이미지마다 포함 패키지와 버전을 적은 manifest 파일을 함께 내므로, 이를 정답 초안으로 쓰고 이미지를 풀어 실제 포함 여부를 대조한다. 도구 후보인 cve-bin-tool 과 같은 회차에 추가한다.
 
 2026-12 회차에 firmware-openwrt(OpenWrt 25.12.6 x86/64 공식 rootfs, .img.gz 그대로)를 추가했다. 공개 도구 3종(syft, osv-scalibr, bomlens)이 모두 컴포넌트 0개를 내 도구 간 차이가 없었다(gzip 으로 압축한 squashfs 를 풀지 못함). 다음 회차에 gzip 만 푼 squashfs(.img) 변형 fixture 를 하나 더 만들어, "압축만 풀어 주면 안의 패키지 기록(/lib/apk/db/installed)을 찾는가"를 따로 잰다. 현 fixture 는 실제 배포 파일을 그대로 다루는지 재는 용도로 유지한다. 변형의 입력 sha256 해시는 원본 해시와 함께 기록한다.
+
+### 다음 회차 반영 결정(2026-12-14)
+
+- app-caddy 측정 결과는 2026-12 회차 결과에 넣지 않고 다음 회차 전체 측정 때 공개한다. 이미 게시한 회차의 fixture 구성을 바꾸지 않기 위해서다.
+- Go 정답 기준을 "배포물에 코드가 남는 모듈"로 통일한다. 다음 회차 전에 go-mod, go-midsize 등 기존 Go fixture 를 실행 파일 심볼 표 대조로 다시 확인한다(android 의 R8 기준과 같은 원칙).
 
 ## 보류
 

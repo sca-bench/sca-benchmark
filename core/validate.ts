@@ -55,6 +55,20 @@ export function validateExpected(data: unknown, source: string): Expected {
       ctx.fail("input.kind", `${[...INPUT_KINDS].join("|")} 중 하나여야 합니다(현재 ${JSON.stringify(input.kind)})`);
     }
     if (!isStr(input.ref)) ctx.fail("input.ref", "비어 있지 않은 문자열이어야 합니다");
+    if (input.git !== undefined) {
+      const g = input.git as Record<string, unknown> | null;
+      if (typeof g !== "object" || g === null) ctx.fail("input.git", "객체여야 합니다");
+      else {
+        if (input.kind !== "source") ctx.fail("input.git", "kind 가 source 인 입력에만 쓸 수 있습니다");
+        if (!isStr(g.url) || !/^https:\/\/github\.com\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\/?$/.test(g.url)) ctx.fail("input.git.url", "https://github.com/<owner>/<repo> 형식이어야 합니다");
+        if (!isStr(g.commit) || !/^[0-9a-f]{40}$/.test(g.commit)) ctx.fail("input.git.commit", "40자리 소문자 커밋 해시여야 합니다(태그, 브랜치 이름은 움직인다)");
+        if (!isStr(g.archiveSha256) || !/^[0-9a-f]{64}$/.test(g.archiveSha256)) ctx.fail("input.git.archiveSha256", "64자리 소문자 sha256 이어야 합니다");
+        if (g.subdir !== undefined && (!isStr(g.subdir) || path.isAbsolute(g.subdir) || g.subdir.split(/[\\/]/).includes(".."))) {
+          ctx.fail("input.git.subdir", "저장소 안의 상대 경로여야 합니다(절대 경로, .. 금지)");
+        }
+        if (isStr(e.fixture) && input.ref !== `fixtures/${e.fixture}`) ctx.fail("input.ref", `git 입력이면 출처 README 를 두는 fixtures/${e.fixture} 여야 합니다`);
+      }
+    }
   }
 
   if (e.dbSnapshot !== undefined && (!isStr(e.dbSnapshot) || !/^\d{4}-\d{2}-\d{2}$/.test(e.dbSnapshot))) {

@@ -8,6 +8,20 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { runTolerant, which, saveRaw } from "./util.js";
+import { runProfile, type Profile } from "./profile.js";
+
+/**
+ * recommended 프로필의 플러그인 인자(소스 입력만). OSV-SCALIBR README 는 기본으로 "recommended" 플러그인만 돌고
+ * --plugins= 로 더 켤 수 있다고 하고, docs/supported_inventory_types.md 의 Enrichers 표가 pom.xml 과
+ * requirements.txt 의 전이 의존성 해석 플러그인을 싣는다(pomxml 은 unsafe 표시라 --allow-unsafe-plugins 가 필요하다).
+ * "default" 는 플래그 없이 도는 기본 세트와 같다(0.5.4 에서 py-pinned, java-maven, go-mod, node-lock 결과가 같음을 확인).
+ * 같은 엔진을 쓰는 osv-scanner 가 Maven 전이 해석을 기본으로 켜는 것과 조건을 맞춘다. 네트워크(deps.dev)가 필요하다.
+ */
+export const SCALIBR_RECOMMENDED_PLUGINS = "default,transitivedependency/pomxml,transitivedependency/requirements";
+export function scalibrPluginArgs(input: FixtureInput, profile: Profile = runProfile()): string[] {
+  if (profile !== "recommended" || input.kind !== "source") return [];
+  return [`--plugins=${SCALIBR_RECOMMENDED_PLUGINS}`, "--allow-unsafe-plugins"];
+}
 
 // raw(CycloneDX json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
 function parseRaw(rawContent: string, fixture: string): ToolOutput {
@@ -75,7 +89,9 @@ export const osvScalibrAdapter: Adapter = {
         await cp(input.path, path.join(iso, path.basename(input.path)));
         res = await scan(["--root", iso]);
       } else {
-        res = await scan(["--root", input.path]);
+        const plugins = scalibrPluginArgs(input);
+        if (plugins.length) base.settings = { plugins: SCALIBR_RECOMMENDED_PLUGINS, allowUnsafePlugins: "true" };
+        res = await scan(["--root", input.path, ...plugins]);
       }
       base.durationMs = res.durationMs;
       const content = res.content;

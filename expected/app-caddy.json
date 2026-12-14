@@ -1,0 +1,1428 @@
+{
+  "fixture": "app-caddy",
+  "input": {
+    "kind": "source",
+    "ref": "fixtures/app-caddy",
+    "git": {
+      "url": "https://github.com/caddyserver/caddy",
+      "commit": "0d98caea58f794f88e709b1bef2880996a471bca",
+      "archiveSha256": "7b8de20699ec38a43c97d70dd5347ed8e19d3db96d0c9d76ded020f018cb6e5e"
+    }
+  },
+  "category": "dependency",
+  "buildTarget": "linux/amd64",
+  "lockfile": "present",
+  "purpose": "실제 애플리케이션 규모(배포물 모듈 155개, 모듈 그래프 595개)에서 재현율과, go.mod 와 go.sum 에 있거나 빌드 정보에만 남고 배포물에 코드가 없는 모듈(테스트, 개발 도구, windows 전용, 링커가 지운 모듈)을 과포함하는지, 복합 라이선스를 모두 내는지 측정한다.",
+  "componentsComplete": true,
+  "vulnComplete": false,
+  "dbSnapshot": "2026-12-13",
+  "rootPurls": [
+    "pkg:golang/github.com/caddyserver/caddy/v2"
+  ],
+  "derivation": {
+    "method": "고정 커밋의 GitHub 압축 파일(sha256 대조) 사본에서 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go list -deps ./cmd/caddy 로 링크 모듈을 뽑아 go build 결과물의 빌드 정보(go version -m)와 대조하고, 실행 파일의 심볼 표(go tool nm)에 코드가 하나도 남지 않은 모듈을 뺀다(windows/amd64 결과와 go list -m all 의 미링크 모듈을 함께 기록). 라이선스는 모듈 캐시의 라이선스 파일 본문을 licensecheck 로 판정하고 복합 판정은 파일을 읽어 정했다. 취약점은 2026-12-13 동결 OSV 데이터베이스의 Go 권고를 모듈 버전 범위로 대조했다.",
+    "environment": "golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280, go1.27.4, github.com/google/licensecheck v0.3.1",
+    "script": "truth/app-caddy/derive.sh",
+    "date": "2026-12-14"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 압축 파일만으로 실행 파일을 빌드해 심볼 표(go tool nm)를 모듈에 대응시키는 다른 방법으로 배포 모듈과 라이선스를 도출해 대조했다. 155개는 모듈, 버전, 라이선스가 모두 일치했고, 초안의 159개 가운데 빌드 정보에는 있으나 심볼이 없는 4개가 어긋났다. 반박 전담 에이전트가 android-app 선례(R8 이 모두 지운 아티팩트 제외)를 근거로 제외를 판정해 정답을 155개로 고치고, 재도출 스크립트에 심볼 표 대조를 넣었다. scope 기준(첫 블록만 대 // indirect 주석)과 라이선스 기준(모듈 라이선스 파일 대 링크된 코드)은 반박을 시도했으나 초안 기준을 유지했다",
+    "date": "2026-12-14",
+    "notes": "독립 도출은 첫 require 블록만 direct 로 보아 직접 46개였다. 정답은 // indirect 주석 기준이라 직접 53개다. 링크되는 패키지만 보면 klauspost/compress 는 BSD-3-Clause, chroma 는 MIT 이지만 컴포넌트 단위 선언 기준을 유지했다."
+  },
+  "notes": "실제 오픈소스 애플리케이션 Caddy v2.11.9(웹 서버, Apache-2.0)를 원격 소스 fixture 로 쓴다. 코드는 저장소에 두지 않고 러너가 커밋 0d98caea58f794f88e709b1bef2880996a471bca 의 GitHub 압축 파일을 받아 sha256 을 대조한 뒤 원 저장소 상태 그대로(go.mod, go.sum 포함) 도구에 넘긴다. 정답은 빌드 타깃 linux/amd64 에서 ./cmd/caddy 를 빌드할 때 실제 링크되는 모듈이다. golang:1.27.4-alpine 에서 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go list -deps ./cmd/caddy 로 링크 모듈 159개를 뽑고, go build 로 만든 실행 파일의 빌드 정보(go version -m)가 같은 159개임을 대조했다. 그다음 실행 파일의 심볼 표(go tool nm)에서 패키지 경로를 모듈에 대응시켜, 링커가 코드를 모두 지워 심볼이 하나도 없는 4개(github.com/beorn7/perks v1.0.1, github.com/google/go-tspi v0.3.0, github.com/mattn/go-colorable v0.1.15, github.com/mattn/go-isatty v0.0.24)를 뺀 155개(직접 53, 전이 102)를 정답으로 했다. perks/quantile 은 쓰지 않는 Summary 쪽, go-tspi 는 상수만 쓰는 tspiconst, go-colorable 과 go-isatty 는 mgutz/ansi 의 쓰지 않는 출력 함수 쪽에서 import 된다. 배포물에 코드가 없으면 그 모듈의 취약점도 배포물에 적용되지 않으므로, R8 로 클래스가 모두 제거된 아티팩트를 뺀 android-app 과 같은 기준이다. 일부만 쓰이는 모듈은 링크된 것으로 보고 호출 여부는 취약점 축(도달성)에서 다룬다는 규칙은 그대로이며, 이 넷은 모듈 전체가 제거된 경우라 다르다. 빌드 정보를 그대로 읽는 도구가 넷을 내면 과포함이다. 표준 라이브러리와 주 모듈 자신은 빼고, 주 모듈은 rootPurls 로 매칭에서 제외한다. scope 는 Go 가 간접 의존을 표시하는 // indirect 주석을 기준으로, 어느 require 블록이든 이 주석이 없는 줄을 direct, 나머지를 transitive 로 한다(Caddy 는 둘째 require 블록에도 xxhash/v2, golang.org/x/sys 같은 직접 의존성이 있다. go-midsize 는 그런 줄이 모두 첫 블록에 있어 두 기준의 결과가 같다). 과포함 판정 근거: go.mod 의 require 167줄 가운데 8개는 링크되지 않는다(테스트 전용 testify, 개발 도구 golang.org/x/tools 와 x/mod, 코드 생성기 protoc-gen-go-grpc, windows 전용 mousetrap 과 tailscale/go-winio, 테스트 의존성 kylelemons/godebug, howett.net/plist). 모듈 그래프(go list -m all)는 595개라 go.sum 이나 모듈 그래프 전체를 내는 도구는 배포물에 없는 440개를 과포함한다. 라이선스는 모듈 캐시의 LICENSE, COPYING 파일 본문으로 판정했다(truth/_lib/golicense 의 github.com/google/licensecheck 판정을 근거로 쓰고, 둘 이상이 나온 모듈은 파일을 읽어 정했다). 규칙: 라이선스는 컴포넌트 단위 선언으로, 모듈 라이선스 파일에 적힌 라이선스를 모두 적고 파일마다 적용 범위가 다르면 AND 로 잇는다. 링크된 패키지만 따지지 않는다(android-app 이 R8 로 일부 클래스가 잘린 아티팩트에도 POM 라이선스 전체를 적은 것과 같은 기준). 따라서 klauspost/compress 의 Apache-2.0(gzhttp), MIT(s2 쪽) 부분과 chroma 의 OFL-1.1(svg 글꼴)은 Caddy 빌드에 링크되지 않지만 정답에 남는다. 그 결과 go.opentelemetry.io 아래 모듈 26개(contrib 포함)와 cel.dev/cel-go 는 LICENSE 에 Apache-2.0 본문과 Go 표준 라이브러리에서 옮긴 코드의 BSD-3-Clause 고지가 함께 있어 Apache-2.0 AND BSD-3-Clause(27개), github.com/klauspost/compress 는 Apache-2.0 AND BSD-3-Clause AND MIT, github.com/alecthomas/chroma/v2 는 코드 MIT 와 내장 글꼴(formatters/svg) OFL-1.1 이라 MIT AND OFL-1.1, github.com/AndreasBriese/bbloom 은 bbloom.go 가 MIT, siphash.go 가 퍼블릭 도메인 헌정(CC0)이라 MIT AND CC0-1.0, go.yaml.in/yaml/v3 와 gopkg.in/yaml.v3 는 go-midsize 와 같이 MIT AND Apache-2.0 으로 적었다. github.com/zeebo/blake3 는 CC0-1.0, github.com/go-sql-driver/mysql 은 MPL-2.0 이다. 분포는 MIT 49, Apache-2.0 39, BSD-3-Clause 31, Apache-2.0 AND BSD-3-Clause 27, BSD-2-Clause 2, MIT AND Apache-2.0 2, 그 밖 5다. 취약점 정답은 2026-12-13 동결 OSV 데이터베이스(Go 생태계)에서 링크 모듈의 버전이 영향 범위에 드는 권고를 모듈 단위로 찾은 12건이다(vulnComplete=false, recall 만 채점). go-jose/v3 v3.0.5 의 4건은 v3 에 수정판이 없어 fixedVersion 을 비웠다(v4 로 옮겨야 한다). CVE, GHSA 별칭이 없는 GO-2026-5932(golang.org/x/crypto/openpgp 패키지 사용 중단 고지)는 정답 식별자 형식에 맞지 않고 결함이 아닌 고지라 넣지 않았다. 표준 라이브러리 취약점은 컴포넌트가 아니라 빼었다. purl 은 pkg:golang/<모듈 경로>@<버전>이다.",
+  "components": [
+    {
+      "purl": "pkg:golang/cel.dev/cel-go@v0.32.0",
+      "version": "v0.32.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/cel.dev/expr@v0.25.3",
+      "version": "v0.25.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@v0.2.8",
+      "version": "v0.2.8",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/auth@v0.23.3",
+      "version": "v0.23.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/compute/metadata@v0.9.1",
+      "version": "v0.9.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/dario.cat/mergo@v1.0.2",
+      "version": "v1.0.2",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/filippo.io/bigmod@v0.1.0",
+      "version": "v0.1.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/filippo.io/edwards25519@v1.2.0",
+      "version": "v1.2.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+      "version": "v0.0.0-20190825152654-46b345b51c96",
+      "licenses": [
+        "MIT AND CC0-1.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+      "version": "v1.6.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+      "version": "v1.4.8",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+      "version": "v1.1.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+      "version": "v3.5.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
+      "version": "v3.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
+      "version": "v2.27.0",
+      "licenses": [
+        "MIT AND OFL-1.1"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
+      "version": "v4.13.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
+      "version": "v0.0.0-20210328193216-ff5ff6dc229b",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0",
+      "version": "v1.25.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/caddyserver/certmagic@v0.25.6",
+      "version": "v0.25.6",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/caddyserver/zerossl@v0.1.6",
+      "version": "v0.1.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/ccoveille/go-safecast/v2@v2.0.1",
+      "version": "v2.0.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3",
+      "version": "v5.0.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+      "version": "v2.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/cespare/xxhash@v1.1.0",
+      "version": "v1.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/chzyer/readline@v1.5.1",
+      "version": "v1.5.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.5",
+      "version": "v1.6.5",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0",
+      "version": "v3.21.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/cpuguy83/go-md2man/v2@v2.0.7",
+      "version": "v2.0.7",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dgraph-io/badger/v2@v2.2007.4",
+      "version": "v2.2007.4",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dgraph-io/badger@v1.6.2",
+      "version": "v1.6.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dgraph-io/ristretto@v0.2.0",
+      "version": "v0.2.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dgryski/go-farm@v0.0.0-20240924180020-3414d57e47da",
+      "version": "v0.0.0-20240924180020-3414d57e47da",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dlclark/regexp2/v2@v2.8.0",
+      "version": "v2.8.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/dunglas/go-urlpattern@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/dunglas/httpsfv@v1.1.1",
+      "version": "v1.1.1",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+      "version": "v1.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0",
+      "version": "v1.1.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.4",
+      "version": "v2.9.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-chi/chi/v5@v5.4.0",
+      "version": "v5.4.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+      "version": "v3.0.5",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6",
+      "version": "v4.1.6",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4",
+      "version": "v1.4.4",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-logr/stdr@v1.2.2",
+      "version": "v1.2.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/go-sql-driver/mysql@v1.10.1",
+      "version": "v1.10.1",
+      "licenses": [
+        "MPL-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/golang/protobuf@v1.5.4",
+      "version": "v1.5.4",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/golang/snappy@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/google/certificate-transparency-go@v1.3.3",
+      "version": "v1.3.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/google/go-tpm@v0.9.8",
+      "version": "v0.9.8",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/google/s2a-go@v0.1.10",
+      "version": "v0.1.10",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+      "version": "v1.6.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@v0.3.22",
+      "version": "v0.3.22",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@v2.25.0",
+      "version": "v2.25.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+      "version": "v2.30.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/huandu/xstrings@v1.6.1",
+      "version": "v1.6.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
+      "version": "v5.11.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+      "version": "v2.2.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/compress@v1.20.1",
+      "version": "v1.20.1",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause AND MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.0",
+      "version": "v2.4.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/libdns/libdns@v1.1.1",
+      "version": "v1.1.1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/manifoldco/promptui@v0.9.0",
+      "version": "v0.9.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/mgutz/ansi@v0.0.0-20200706080929-d51e80ef957d",
+      "version": "v0.0.0-20200706080929-d51e80ef957d",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/mholt/acmez/v3@v3.1.7",
+      "version": "v3.1.7",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/miekg/dns@v1.1.73",
+      "version": "v1.1.73",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/mitchellh/copystructure@v1.2.0",
+      "version": "v1.2.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/mitchellh/go-ps@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/mitchellh/reflectwalk@v1.0.2",
+      "version": "v1.0.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822",
+      "version": "v0.0.0-20191010083416-a7dc8b61c822",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/nlnwa/whatwg-url@v0.6.2",
+      "version": "v0.6.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58",
+      "version": "v0.0.0-20210728143218-7b4eea64cf58",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/pires/go-proxyproto@v0.15.0",
+      "version": "v0.15.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/pkg/errors@v0.9.1",
+      "version": "v0.9.1",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/client_golang@v1.24.1",
+      "version": "v1.24.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.3",
+      "version": "v0.6.3",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/common@v0.71.0",
+      "version": "v0.71.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/otlptranslator@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/procfs@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/quic-go/qpack@v0.6.0",
+      "version": "v0.6.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/quic-go/quic-go@v0.63.0",
+      "version": "v0.63.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/rs/xid@v1.6.0",
+      "version": "v1.6.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
+      "version": "v2.1.0",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+      "version": "v1.4.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
+      "version": "v1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
+      "version": "v1.10.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/slackhq/nebula@v1.11.2",
+      "version": "v1.11.2",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/certificates@v0.30.2",
+      "version": "v0.30.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/cli-utils@v0.12.2",
+      "version": "v0.12.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/go-attestation@v0.4.4-0.20260814222900-a849f4e2cd68",
+      "version": "v0.4.4-0.20260814222900-a849f4e2cd68",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/linkedca@v0.26.0",
+      "version": "v0.26.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/nosql@v0.8.0",
+      "version": "v0.8.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/pkcs7@v0.2.3",
+      "version": "v0.2.3",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/scep@v0.0.0-20260331191114-261f960a40d1",
+      "version": "v0.0.0-20260331191114-261f960a40d1",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/smallstep/truststore@v0.13.0",
+      "version": "v0.13.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/spf13/cast@v1.10.0",
+      "version": "v1.10.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+      "version": "v1.10.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+      "version": "v1.0.10",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/tailscale/tscert@v0.0.0-20251216020129-aea342f6d747",
+      "version": "v0.0.0-20251216020129-aea342f6d747",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/urfave/cli@v1.22.17",
+      "version": "v1.22.17",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/x448/float16@v0.8.4",
+      "version": "v0.8.4",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/github.com/yuin/goldmark-highlighting/v2@v2.0.0-20230729083705-37449abec8cc",
+      "version": "v2.0.0-20230729083705-37449abec8cc",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/yuin/goldmark@v1.8.6",
+      "version": "v1.8.6",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/github.com/zeebo/blake3@v0.2.4",
+      "version": "v0.2.4",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.etcd.io/bbolt@v1.5.0",
+      "version": "v1.5.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1",
+      "version": "v1.2.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@v0.71.0",
+      "version": "v0.71.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@v0.71.0",
+      "version": "v0.71.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+      "version": "v0.71.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@v0.71.0",
+      "version": "v0.71.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@v0.68.0",
+      "version": "v0.68.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@v0.22.0",
+      "version": "v0.22.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel@v1.46.0",
+      "version": "v1.46.0",
+      "licenses": [
+        "Apache-2.0 AND BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0",
+      "version": "v1.11.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.step.sm/crypto@v0.91.0",
+      "version": "v0.91.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/automaxprocs@v1.6.0",
+      "version": "v1.6.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/multierr@v1.11.0",
+      "version": "v1.11.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/zap/exp@v0.3.0",
+      "version": "v0.3.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/zap@v1.28.0",
+      "version": "v1.28.0",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.5",
+      "version": "v3.0.5",
+      "licenses": [
+        "MIT AND Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/crypto/x509roots/fallback@v0.0.0-20261030153154-30a33513ff6d",
+      "version": "v0.0.0-20261030153154-30a33513ff6d",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/crypto@v0.57.0",
+      "version": "v0.57.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba",
+      "version": "v0.0.0-20260908205506-85c1c2202aba",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/net@v0.60.0",
+      "version": "v0.60.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/oauth2@v0.37.0",
+      "version": "v0.37.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/sync@v0.23.0",
+      "version": "v0.23.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/sys@v0.48.0",
+      "version": "v0.48.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/term@v0.46.0",
+      "version": "v0.46.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/text@v0.42.0",
+      "version": "v0.42.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/time@v0.16.0",
+      "version": "v0.16.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/api@v0.298.0",
+      "version": "v0.298.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+      "version": "v0.0.0-20260921155816-b14227669459",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+      "version": "v0.0.0-20260921155816-b14227669459",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/grpc@v1.83.2",
+      "version": "v1.83.2",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12",
+      "version": "v1.36.12",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+      "version": "v3.0.1",
+      "licenses": [
+        "MIT AND Apache-2.0"
+      ],
+      "scope": "direct"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-116585",
+      "affectedPurl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+      "aliases": [
+        "GHSA-4w3g-jfj2-cw2q",
+        "GO-2026-6811"
+      ]
+    },
+    {
+      "cve": "CVE-2026-116586",
+      "affectedPurl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+      "aliases": [
+        "GHSA-vvm8-gf78-28g4",
+        "GO-2026-6812"
+      ]
+    },
+    {
+      "cve": "CVE-2026-116587",
+      "affectedPurl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+      "aliases": [
+        "GHSA-mgcc-cww5-fp2q",
+        "GO-2026-6810"
+      ]
+    },
+    {
+      "cve": "GHSA-6mp9-8xrw-74r4",
+      "affectedPurl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+      "aliases": [
+        "GO-2026-6813"
+      ]
+    },
+    {
+      "cve": "CVE-2026-116591",
+      "affectedPurl": "pkg:golang/github.com/klauspost/compress@v1.20.1",
+      "fixedVersion": "v1.20.2",
+      "aliases": [
+        "GHSA-fpmh-frq8-7rj8",
+        "GO-2026-6865"
+      ]
+    },
+    {
+      "cve": "CVE-2026-118681",
+      "affectedPurl": "pkg:golang/github.com/go-chi/chi/v5@v5.4.0",
+      "fixedVersion": "v5.5.0",
+      "aliases": [
+        "GHSA-rqrp-8cg2-5958",
+        "GO-2026-6824"
+      ]
+    },
+    {
+      "cve": "CVE-2026-128085",
+      "affectedPurl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.46.0",
+      "fixedVersion": "v1.47.0",
+      "aliases": [
+        "GHSA-q7gw-24fr-5p69",
+        "GO-2026-6974"
+      ]
+    },
+    {
+      "cve": "CVE-2026-128086",
+      "affectedPurl": "pkg:golang/go.opentelemetry.io/otel@v1.46.0",
+      "fixedVersion": "v1.47.0",
+      "aliases": [
+        "GHSA-rrfc-gjm9-cgrj",
+        "GO-2026-6975"
+      ]
+    },
+    {
+      "cve": "CVE-2026-78661",
+      "affectedPurl": "pkg:golang/golang.org/x/net@v0.60.0",
+      "fixedVersion": "v0.62.0",
+      "aliases": [
+        "GO-2026-6860"
+      ]
+    },
+    {
+      "cve": "CVE-2026-97045",
+      "affectedPurl": "pkg:golang/golang.org/x/net@v0.60.0",
+      "fixedVersion": "v0.62.0",
+      "aliases": [
+        "GO-2026-6866"
+      ]
+    },
+    {
+      "cve": "CVE-2026-97044",
+      "affectedPurl": "pkg:golang/golang.org/x/net@v0.60.0",
+      "fixedVersion": "v0.64.0",
+      "aliases": [
+        "GO-2026-7051"
+      ]
+    },
+    {
+      "cve": "CVE-2026-97047",
+      "affectedPurl": "pkg:golang/golang.org/x/net@v0.60.0",
+      "fixedVersion": "v0.64.0",
+      "aliases": [
+        "GO-2026-7052"
+      ]
+    }
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:golang/github.com/stretchr/testify",
+      "reason": "go.mod 에 직접 의존성(// indirect 없음)으로 있지만 Caddy 의 테스트에서만 쓰여 ./cmd/caddy 의 linux/amd64 빌드에 링크되지 않는다. go list -deps 와 빌드 정보(go version -m)로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/golang.org/x/tools",
+      "reason": "go.mod 에 직접 의존성으로 있지만 코드 생성과 개발 도구용이라 ./cmd/caddy 빌드에 링크되지 않는다. go list -deps 와 빌드 정보로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/github.com/inconshreveable/mousetrap",
+      "reason": "cobra 가 windows 에서만 import 하는 전이 의존성이라 linux/amd64 빌드에 링크되지 않는다(windows/amd64 빌드에는 링크됨). go list -deps 로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/github.com/tailscale/go-winio",
+      "reason": "windows 전용 패키지라 linux/amd64 빌드에 링크되지 않는다(windows/amd64 빌드에는 링크됨). go list -deps 로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/github.com/kylelemons/godebug",
+      "reason": "go.mod 에 // indirect 로 있지만 의존 모듈의 테스트에서만 쓰여 linux/amd64 빌드에 링크되지 않는다. go list -deps 와 빌드 정보로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/google.golang.org/grpc/cmd/protoc-gen-go-grpc",
+      "reason": "go.mod 에 // indirect 로 있는 코드 생성 도구라 ./cmd/caddy 빌드에 링크되지 않는다. go list -deps 와 빌드 정보로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/golang.org/x/mod",
+      "reason": "go.mod 에 // indirect 로 있지만 golang.org/x/tools 쪽에서만 쓰여 ./cmd/caddy 빌드에 링크되지 않는다. go list -deps 와 빌드 정보로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/howett.net/plist",
+      "reason": "go.mod 에 // indirect 로 있지만 linux/amd64 빌드에서 import 되지 않아 링크되지 않는다. go list -deps 와 빌드 정보로 검증해 정답에서 제외했다"
+    },
+    {
+      "id": "pkg:golang/github.com/beorn7/perks",
+      "reason": "패키지가 컴파일돼 빌드 정보(go version -m)에는 남지만 링커가 코드를 모두 지워 실행 파일의 심볼 표(go tool nm), DWARF, pclntab 파일 표에 남지 않는다. 배포물에 코드가 없으므로 정답에서 제외했다(android-app 에서 R8 이 클래스를 모두 지운 아티팩트를 뺀 것과 같은 기준). 빌드 정보를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:golang/github.com/google/go-tspi",
+      "reason": "패키지가 컴파일돼 빌드 정보(go version -m)에는 남지만 링커가 코드를 모두 지워 실행 파일의 심볼 표(go tool nm), DWARF, pclntab 파일 표에 남지 않는다. 배포물에 코드가 없으므로 정답에서 제외했다(android-app 에서 R8 이 클래스를 모두 지운 아티팩트를 뺀 것과 같은 기준). 빌드 정보를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:golang/github.com/mattn/go-colorable",
+      "reason": "패키지가 컴파일돼 빌드 정보(go version -m)에는 남지만 링커가 코드를 모두 지워 실행 파일의 심볼 표(go tool nm), DWARF, pclntab 파일 표에 남지 않는다. 배포물에 코드가 없으므로 정답에서 제외했다(android-app 에서 R8 이 클래스를 모두 지운 아티팩트를 뺀 것과 같은 기준). 빌드 정보를 그대로 읽는 도구는 이것을 낸다"
+    },
+    {
+      "id": "pkg:golang/github.com/mattn/go-isatty",
+      "reason": "패키지가 컴파일돼 빌드 정보(go version -m)에는 남지만 링커가 코드를 모두 지워 실행 파일의 심볼 표(go tool nm), DWARF, pclntab 파일 표에 남지 않는다. 배포물에 코드가 없으므로 정답에서 제외했다(android-app 에서 R8 이 클래스를 모두 지운 아티팩트를 뺀 것과 같은 기준). 빌드 정보를 그대로 읽는 도구는 이것을 낸다"
+    }
+  ]
+}

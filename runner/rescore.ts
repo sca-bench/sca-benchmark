@@ -1,6 +1,7 @@
 // raw 재채점 핵심 — 보존된 raw 출력을 어댑터 parseRaw 로 복원해 expected 와 대조한다.
 // CLI(score 명령)와 테스트(골든 재채점 회귀)가 이 한 함수를 공유한다. 필터 규칙(tools 한정,
 // optIn, axes)이 두 곳에 복제되면 드리프트로 채점이 갈리므로 여기 한 곳에만 둔다.
+import os from "node:os";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import type { Expected, Score, ToolOutput } from "../core/schema.js";
@@ -21,18 +22,29 @@ export interface OutRow {
   transitive?: number;
   unknownScope?: number;
   vulnerabilities?: number;
+  // 실행 프로필과 결과에 영향을 준 실행 조건(ToolOutput 에서 그대로 옮긴다, 없으면 생략).
+  profile?: ToolOutput["profile"];
+  settings?: ToolOutput["settings"];
 }
 
 /** ToolOutput 을 검출 요약 행(OutRow)으로 만든다. run 과 score 가 공유한다. */
+/** 문자열 안의 홈 디렉토리 경로를 ~ 로 바꾼다. */
+export function redactHome(s: string, home = os.homedir()): string {
+  return home && home !== "/" ? s.split(home).join("~") : s;
+}
+
 export function toOutRow(out: ToolOutput): OutRow {
   return {
     tool: out.tool, toolVersion: out.toolVersion, fixture: out.fixture, grade: out.grade,
-    durationMs: out.durationMs, error: out.error,
+    // 오류 메시지에는 도구 경로가 들어가 측정 기기의 홈 경로(계정 이름)가 공개 결과에 남는다. ~ 로 바꾼다.
+    durationMs: out.durationMs, error: out.error && redactHome(out.error),
     components: out.components.length,
     direct: out.components.filter((c) => c.scope === "direct").length,
     transitive: out.components.filter((c) => c.scope === "transitive").length,
     unknownScope: out.components.filter((c) => c.scope === "unknown").length,
     vulnerabilities: out.vulnerabilities.length,
+    ...(out.profile ? { profile: out.profile } : {}),
+    ...(out.settings && Object.keys(out.settings).length ? { settings: out.settings } : {}),
   };
 }
 
@@ -150,6 +162,9 @@ export async function rescoreRawDirs(
       if (po) {
         out.toolVersion = po.toolVersion;
         out.durationMs = po.durationMs;
+        // 실행 프로필과 실행 조건도 raw 에 없으므로 보존한다(재채점이 지우지 않게).
+        if (po.profile) out.profile = po.profile;
+        if (po.settings) out.settings = po.settings;
       }
       // 재채점은 parseRaw 복원 결과를 그대로 신뢰한다(모든 어댑터가 run 과 parseRaw 를 공유하고,
       // bomlens 도 합본 raw 로 복원 가능). 이전의 "빈 산출물 축은 기존 점수 보존" 안전장치는

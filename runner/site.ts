@@ -16,6 +16,7 @@ import { isUnsupportedInputError } from "./rescore.js";
 import { withPrivateTools } from "./expected-overlay.js";
 import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
+import { runProfile, resultsDirName } from "../adapters/profile.js";
 import { CATEGORY_NOTE_EN, FIXTURE_DESC_EN, TOOL_TRAITS_EN, GUIDE_EN, TEXT_EN } from "./site-en.js";
 
 // 렌더링 언어. buildSite 가 언어마다 바꿔 가며 같은 데이터로 두 판을 만든다.
@@ -30,8 +31,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_DIR = path.join(ROOT, "site");
 const EXPECTED_DIR = path.join(ROOT, "expected");
 // 공개 사이트는 results/public(OSS, 재현 가능)만 읽는다. 로컬에서 비공개 오버레이까지 포함한 전체를 보려면 --private.
-const publicResults = path.join(ROOT, "results", "public");
-const privateResults = path.join(ROOT, "results", "private");
+// 실행 프로필(SCAB_PROFILE)이 default 가 아니면 그 프로필의 결과 디렉토리를 읽고, 공개판도 site/ 대신
+// results/public-<프로필>/site 에 만든다(공개 리더보드인 site/ 는 default 프로필 결과만 담는다).
+const PROFILE = runProfile();
+const publicResults = path.join(ROOT, "results", resultsDirName("public", PROFILE));
+const privateResults = path.join(ROOT, "results", resultsDirName("private", PROFILE));
+const PUBLIC_SITE_DIR = PROFILE === "default" ? SITE_DIR : path.join(publicResults, "site");
 // 공개 저장소 주소(fixture 입력 원본, 문서, 이슈 링크의 base).
 const REPO_URL = "https://github.com/sca-bench/sca-benchmark";
 /** 공개 저장소 문서 링크. 한국어판은 같은 문서의 한국어본(*.ko.md)으로 잇는다. */
@@ -164,6 +169,11 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["입력", "실제 Go 프로그램(glow v3.1.0) 소스. go.mod 와 go.sum 에 버전까지 고정"],
     ["정답", "빌드 타깃 linux/amd64 에 실제 링크되는 모듈 68개"],
     ["변별", "규모가 있을 때 빠짐없이 찾는지, go.sum 에만 있는 windows 전용, 테스트 의존성을 빼는지"],
+  ],
+  "app-caddy": [
+    ["입력", "실제 애플리케이션 Caddy v2.11.9 소스(원격 소스, 커밋과 압축 파일 sha256 으로 고정). go.mod 와 go.sum 은 원 저장소 그대로"],
+    ["정답", "빌드 타깃 linux/amd64 의 ./cmd/caddy 실행 파일에 코드가 남은 모듈 155개"],
+    ["변별", "실제 애플리케이션 규모에서 빠짐없이 찾는지, 테스트, 개발 도구, windows 전용 모듈과 링커가 지운 모듈을 빼는지, 복합 라이선스를 모두 내는지"],
   ],
   "java-maven": [
     ["입력", "Java Maven 프로젝트"],
@@ -373,6 +383,8 @@ export function measured(e: Expected, axis: Axis): boolean {
 
 /** 검증 대상 입력 원본 링크(공개 저장소). 이미지 검증 대상은 입력이 저장소에 없어 정답 파일로 잇는다. */
 function fixtureLink(e: Expected): { href: string; label: string } {
+  // 원격 소스 fixture 는 코드가 저장소에 없으므로 원 저장소의 고정 커밋으로 잇는다.
+  if (e.input.git) return { href: `${e.input.git.url.replace(/\/$/, "")}/tree/${e.input.git.commit}${e.input.git.subdir ? `/${e.input.git.subdir}` : ""}`, label: L("View input source ↗", "입력 원본 보기 ↗") };
   const rel = categoryOf(e) === "image" ? `blob/main/expected/${e.fixture}.json` : `tree/main/fixtures/${e.fixture}`;
   return { href: `${REPO_URL}/${rel}`, label: L("View input source ↗", "입력 원본 보기 ↗") };
 }
@@ -427,7 +439,7 @@ const GUIDE: { group: string; situation: string; fixtures: string[]; note: strin
   { group: "소스코드", situation: "Python (requirements.txt)", fixtures: ["py-pinned", "py-range", "py-vuln-pinned"], note: "간접 의존성과 버전 범위 해석, 취약점 판정" },
   { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock", "license-metadata-hard"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지, 메타데이터가 부실한 라이선스를 판정하는지" },
   { group: "소스코드", situation: "PHP, Ruby (lockfile 없음)", fixtures: ["php-nolock", "ruby-nolock"], note: "lockfile 없이 의존성을 해석하는지, 개발 의존성을 빼는지" },
-  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod", "go-midsize"], note: "실제 링크와 선언 전체의 차이, 실제 프로그램 규모에서의 재현율" },
+  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod", "go-midsize", "app-caddy"], note: "실제 링크와 선언 전체의 차이, 실제 프로그램과 애플리케이션 규모에서의 재현율" },
   { group: "소스코드", situation: "C/C++ (Conan)", fixtures: ["cpp-conan"], note: "conanfile 을 읽는지, 전이 의존성을 찾는지, 빌드 도구를 빼는지" },
   { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
   { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
@@ -664,7 +676,7 @@ const FIXTURE_ECO: Record<string, { eco: (typeof ECO_ORDER)[number]; cond: LockC
   "node-lock": { eco: "Node.js", cond: "lock" }, "npm-vuln-pinned": { eco: "Node.js", cond: "lock" }, "pnpm-workspace": { eco: "Node.js", cond: "lock" },
   "bun-lock": { eco: "Node.js", cond: "lock" }, "npm-nolock": { eco: "Node.js", cond: "nolock" }, "npm-nonshipped": { eco: "Node.js", cond: "repo" },
   "py-pinned": { eco: "Python", cond: "nolock" }, "py-range": { eco: "Python", cond: "nolock" }, "uv-lock": { eco: "Python", cond: "lock" },
-  "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
+  "go-mod": { eco: "Go", cond: "lock" }, "go-midsize": { eco: "Go", cond: "lock" }, "app-caddy": { eco: "Go", cond: "lock" }, "go-vuln-subpackage": { eco: "Go", cond: "lock" }, "rust-cargo": { eco: "Rust", cond: "nolock" },
   "php-nolock": { eco: "PHP", cond: "nolock" }, "ruby-nolock": { eco: "Ruby", cond: "nolock" }, "cpp-conan": { eco: "C/C++", cond: "nolock" },
   "maven-vuln-pinned": { eco: "Java", cond: "nolock" }, "py-vuln-pinned": { eco: "Python", cond: "lock" },
   "license-metadata-hard": { eco: "Python", cond: "lock" }, "npm-vuln-transitive": { eco: "Node.js", cond: "lock" },
@@ -1838,7 +1850,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   }
   const round = hl.round ?? "";
 
-  const outDir = outDirOverride ?? (usePrivate ? privateResults : SITE_DIR);
+  const outDir = outDirOverride ?? (usePrivate ? privateResults : PUBLIC_SITE_DIR);
   for (const lang of ["en", "ko"] as Lang[]) {
     LANG = lang;
     const langDir = lang === "en" ? outDir : path.join(outDir, "ko");
@@ -1969,7 +1981,7 @@ ${errBlock}`;
     await writeFile(path.join(langDir, "analysis.html"), page(analysis, "analysis", usePrivate, generatedAt, runMeta, navItems));
   }
   LANG = "en";
-  const where = outDirOverride ? `${outDirOverride} (배포)` : usePrivate ? "results/private (비공개)" : "site (공개)";
+  const where = outDirOverride ? `${outDirOverride} (배포)` : `${path.relative(ROOT, outDir)} (${usePrivate ? "비공개" : "공개"}, 프로필 ${PROFILE})`;
   logger.info(`리더보드 생성: ${where}, {index,analysis}.html(영어)와 ko/{index,analysis}.html(한국어) (도구 ${tools.length}, fixture ${fixtures.length}, 채점 ${scores.length})`);
 }
 
@@ -1991,6 +2003,8 @@ function publicExpected(raw: string): string {
 }
 
 export async function deploySite(outDir: string, deploy: DeployOptions): Promise<void> {
+  // 공개 게시는 default 프로필 결과만 한다. 다른 프로필을 게시하려면 리더보드에 프로필 구분부터 넣어야 한다.
+  if (PROFILE !== "default") throw new Error(`site --deploy 는 default 프로필에서만 쓴다(SCAB_PROFILE=${PROFILE})`);
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
   await buildSite(false, outDir, deploy);

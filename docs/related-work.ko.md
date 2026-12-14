@@ -24,6 +24,14 @@
 | Imtiaz 외, ESEM 2021 | SCA 도구 간 취약점 보고 차이 | 없음(저자가 명시) | Maven 과 npm, 저장소 44개로 된 애플리케이션 하나 | OWASP Dependency-Check 5.3.2, Eclipse Steady 3.1.10 을 포함한 9종 | 링크 없음 |
 | Mandl 외, 사전 공개 2026 | 여러 생태계의 취약점 검출 | OSV 에서 도출한 데이터셋과 재구축 도구(초록만 읽음) | 여러 생태계 | 초록에 없음 | 재구축 도구 공개 |
 | SBOM-Generator-Benchmark(GitHub) | 소스, 빌드 산출물, 이미지 단계의 내용 정확성, 형식 준수, 취약점 조회 | 빌드 산출물에서 손으로 작성, 사례마다 확인 스크립트 | 사례 7개, 생태계 5개 | Syft 1.51.0, Trivy 0.74.0, cdxgen 11.3.2 를 포함한 생성 도구 14종 | 저장소, 버전 기록 |
+| Agarwal 외, 2026(GitHub, Zenodo) | 소스, 빌드 산출물, 이미지 단계의 생성 도구 정밀도와 재현율, 필드 정확성, 취약점 스캔에 주는 영향 | 패키지 DB, 패키지 메타데이터, 빌드 기록에서 추출하고 독립 도구 대조와 평가자 2명의 표본 감사로 확인 | 대상 45개(이미지 34개), Maven, Gradle, npm, Python, Go, C, OS 패키지 | Syft 1.57.2, Trivy 0.76.2, cdxgen 13.2.0, 스캐너는 Grype 와 Trivy | 코드(MIT), 데이터(CC BY 4.0), Zenodo 보관 |
+| Zehetleitner, 2026(GitHub) | 아홉 가지 방식으로 들어온 C 라이브러리 하나의 검출 | 구성으로 정해짐 | C/C++, zlib 변형 9개 | Syft 1.45.1, Trivy 0.71.0, Conan 2.29.0, pkgconf bomtool 2.5.1, Surfactant 0.0.0rc17, CENTRIS | 저장소(MIT) |
+| Raman 외, 2026(GitHub) | 컨테이너 이미지에서 생성 도구 정밀도와 재현율 시범 측정 | 패키지 DB, Python 메타데이터, JAR 좌표 | 이미지 7개 | Syft 1.54.1, Trivy 0.75.0, cdxgen 13.0.0 | 저장소, 라이선스 파일 없음 |
+| Ning 외, IEEE Access 2024 | C/C++ 바이너리의 이름과 버전 검출 | 배포판 패키지의 이름과 버전, 펌웨어는 전문가 확인 | 라이브러리 1,190개(파일 16,713개)와 결합, 난독화, 자동차 펌웨어 집합 | 상용 바이너리 분석 제품 3종, 학술 서비스 1종 | 데이터 링크 없음 |
+| Dann 외, IEEE TSE 2021(Achilles) | 수정되지 않은 Java 의존성과 수정된 의존성에서 알려진 취약 의존성 검출 | 스캐너 3종의 (아티팩트, CVE) 보고를 취약 바이트코드 포함 여부로 판정 | Maven, 아티팩트 버전 723개에 대한 판정 2,505건, 스캐너 실험은 아티팩트 7개와 CVE 15개 | Dependency-Check, Eclipse Steady, GitHub Security Alerts, 익명 처리한 상용 스캐너 3종(버전 없음) | 시험 사례, 생성기, 사례 연구(LGPL-3.0) |
+| Schott 외, 사전 공개 2025 | 수정된 Java 취약 의존성의 바이트코드 기반 검출 | 수정하지 않은 프로젝트에서 각 도구와 일치한 결과(Achilles 정답은 쓰지 않음) | Maven, 생성 프로젝트 5개에 아티팩트 56개 | Dependency-Check 11.1.0, OSV-Scanner 1.4.3, Eclipse Steady 3.2.5, Dependabot(2024-12), 상용 스캐너 1종 | 도구 저장소 |
+| Rasheed 외, 사전 공개 2026 | 선언되지 않은 코드 수준 의존성과 컴포넌트 변형이 SBOM, VEX 기반 스캔에 주는 영향 | 설계한 사례마다 기대 결과 | Maven, 애플리케이션 4개와 SBOM 파일 4개 | Grype 0.109.0, Trivy 0.69.3, OSV-Scanner 2.3.3, CVE-Bin-Tool 3.4 | 벤치마크 저장소 |
+| Sharma 외, IEEE S&P 매거진 2024 | SCA 도구의 기능과 보고 취약점 비교 | 없음 | Maven, 프로젝트 5개 | OSV-Scanner, Dependency-Check, Dependabot, 상용 도구 2종의 무료판(버전 없음) | 없음 |
 
 ## SBOM 생성 정확성 연구
 
@@ -75,6 +83,36 @@ Felix Reichmann, Wolfgang Krane, Alena Naiakshina, Martin Johns, Simon Koch. <ht
 
 우리와의 비교: 빌드를 기준으로 보는 점은 같다. 포함 방식 범주는 fixture 를 분류하는 데 쓸 만하다. 우리는 패키지 관리자, 빌드, 바이너리를 다루지만 소스 복사와 런타임 로딩 fixture 는 아직 없다([roadmap-fixtures.md](roadmap-fixtures.md)).
 
+### A Ground-Truth Study of SBOM Generation for Container Images (2026)
+
+Chahak Agarwal, Devdeep Sarkar, Preet Chandrakar, B. Thangaraju. 저장소: <https://github.com/Preet018/SBOM-Generators-Comparative-Study>(커밋 93ec309, 2026-12-13 기준으로 읽음). 재현 자료: Zenodo [10.5281/zenodo.24776426](https://doi.org/10.5281/zenodo.24776426). 논문은 투고 중이고 저장소에 원고가 있다.
+
+이미지 sha256 해시로 고정한 Syft 1.57.2, Trivy 0.76.2, cdxgen 13.2.0 으로 대상 45개를 스캔한다. 작은 프로젝트 4개를 세 단계(소스 트리, 빌드 산출물, 여러 기반 이미지 위의 컨테이너 이미지)에서, 널리 쓰는 공개 이미지 8개, OS 기반 이미지 5개, shaded JAR, 복사해 포함한 C 라이브러리, 정적 링크 같은 어려운 사례를 심은 이미지를 대상으로 한다. 정답은 패키지 DB, `pom.properties`(Spring Boot 묶음 안의 JAR 포함), 설치된 `package.json`, `dist-info`, Go 빌드 정보, ELF 헤더, 소스 맵에서 읽고, 각 이미지 안에서 독립 도구와 대조하는 자동 점검 230건과 평가자 2명의 표본 감사로 확인했다. 정답 항목은 필수(primary)와, 내도 맞고 빠뜨려도 감점하지 않는 보조(secondary, 예: shaded 라이브러리의 메타데이터, Debian 바이너리의 소스 패키지)로 나눈다. 이미지에서 합산 재현율은 Syft 0.882, Trivy 0.787, cdxgen 0.821 이고 정밀도는 0.955~0.995 이며, 이미지별 평균으로 바꾸거나 큰 이미지 하나를 빼면 순위가 뒤집힌다. 소스 트리와 빌드 산출물에서 재현율은 0.287, 0.472, 0.711 이다. 어떤 도구도 JavaScript 빌드에 묶인 의존성, 정적 링크했거나 복사해 포함한 C 코드, Python wheel 안에 들어 있는 네이티브 라이브러리를 찾지 못한다. cdxgen 은 이미지에 프로젝트의 Java 툴체인이 없으면 경고 없이 빈 Gradle SBOM 을 내고, Maven Central 이 요청 수를 제한하면 Java 재현율이 경고 없이 떨어진다. 취약점은 DB 를 동결한 Grype 와 Trivy 에 넣어 보면 각 스캐너가 같은 업체 SBOM 에서는 기준 CVE 의 약 99% 를 찾지만 다른 업체 SBOM 에서는 훨씬 적게 찾는다(Trivy SBOM 을 넣은 Grype 43%).
+
+우리와의 비교: 지금까지 찾은 연구 가운데 방법이 우리와 가장 가깝다. 배포물 내용을 정답으로 삼고, 도구와 DB 를 고정하며, 원시 출력을 공개하고, 항목마다 한계를 적는다. 다만 생성 도구 3종을 한 번 잰 결과이고, 라이선스 전용 축과 도달성 축이 없으며, 소스 단계 정답은 배포되는 부분이 아니라 빌드 도구의 전체 해석 결과에 scope 를 적은 것이다. 툴체인이 없을 때 경고 없이 빈 결과를 내는 문제는 우리 gradle-toolchain25 fixture 가 재는 내용이고, 네트워크 상태에 따라 재현율이 바뀌는 문제는 우리가 `run-info.json` 에 실행 조건을 남기는 이유와 같다.
+
+### How Dependency-Acquisition Mechanisms Shape SBOM Generation Quality in C/C++ (2026)
+
+Franz Zehetleitner(세미나 논문). 저장소: <https://github.com/FranzZehetleitner/sbom-quality-benchmark>(마지막 커밋 2026-07-06, MIT).
+
+작은 C++ 프로그램 하나가 zlib 를 쓰고, zlib 가 프로젝트에 들어오는 방식을 아홉 가지로 바꾼다. 없음(대조), lockfile 을 쓴 Conan, 시스템 패키지 관리자, git 서브모듈, CMake FetchContent, 소스 전체 복사, 일부 복사(15개 파일 중 6개), 미리 빌드한 공유 라이브러리, 미리 빌드한 정적 라이브러리다. 도구 6종을 0~5 단계(위치, 이름, 버전, 식별자, 루트와의 의존 관계)로 채점한다. Syft 와 Trivy 는 Conan 매니페스트가 있을 때만 높은 단계에 이르고 나머지 변형에서는 0 이나 1 이다. 소스 지문 비교 도구 CENTRIS 는 zlib 소스가 있으면 일부만 복사한 경우에도 이름을 찾고, 바이너리 도구는 이름만 찾으며, 시스템 패키지는 pkg-config 를 읽는 도구만 찾는다. 저자는 대부분의 방식에서 식별 정보가 디스크에 남아 있는데도 도구가 읽지 않는다고 결론짓는다.
+
+우리와의 비교: 우리 cpp-conan fixture 는 첫 번째 방식만 다루고, 복사해 포함한 C 코드는 아직 로드맵 항목이다([roadmap-fixtures.md](roadmap-fixtures.md)). 의존성 하나를 고정하고 들어오는 방식만 바꾸는 설계는 우리가 쓰는 변수 하나 고정 원칙과 같아, 복사한 코드 fixture 를 만들 때 본보기로 삼을 만하다.
+
+### 컨테이너 이미지 SBOM 생성 도구 시범 비교 (2026)
+
+Rahul Raman 외(IIIT Bangalore). 저장소: <https://github.com/Rahul09123/SBOM-Generators-Compared>(마지막 커밋 2026-11-26, 라이선스 파일 없음).
+
+sha256 해시로 고정한 이미지 7개에서 Syft 1.54.1, Trivy 0.75.0, cdxgen 13.0.0 을 한 번씩 실행하고, Debian 과 Alpine 패키지 DB, Python `dist-info`, JAR 안의 Maven 좌표로 만든 목록과 대조한다. 통제한 Python 이미지와 Java 이미지에서는 세 도구 모두 목록의 모든 컴포넌트를 찾았고, 기반 이미지에서 cdxgen 의 정밀도가 낮은 것은 바이너리 패키지 이름 옆에 Debian 소스 패키지 이름을 함께 내기 때문이다. 저자는 시범 측정이며 순위를 뒷받침하지 않는다고 밝힌다. 우리가 purl 정규화와 별칭으로 처리하는 이름 표기 문제를 같은 방식으로 보여 준다.
+
+### C/C++ 바이너리 구성 분석 (IEEE Access 2024)
+
+Yuqiao Ning, Yanan Zhang, Chao Ma, Zhen Guo, Longhai Yu, "Empirical Study of Software Composition Analysis Tools for C/C++ Binary Programs", IEEE Access 12, 2024, DOI [10.1109/ACCESS.2023.3341224](https://doi.org/10.1109/ACCESS.2023.3341224)(공개 접근).
+
+상용 바이너리 분석 제품 3종과 학술 서비스 1종이 Debian, RPM, Conan 패키지에서 가져온 바이너리(라이브러리 1,190개, 파일 16,713개), 여러 라이브러리를 합치거나 소스를 고쳐 컴파일한 바이너리, 자동차 펌웨어에서 추출해 보안 전문가가 이름과 버전을 확인한 라이브러리에서 라이브러리를 식별한다. 이름 검출은 Debian 과 RPM 파일에서 꽤 정확하지만(정밀도 0.51~1.00, 재현율 0.83~1.00) 세 번째 출처(결과 표에는 NetBSD 로 적힘)에서는 크게 떨어지는데, 파일에 이름 정보가 적기 때문이다. 버전 검출은 이보다 낮고, 자동차 펌웨어 집합에서는 정확도가 45% 아래로 떨어진다. 데이터셋은 공개되지 않았다.
+
+우리와의 비교: 바이너리 분석이 남아 있는 문자열과 파일 이름에 기대므로 보조 축으로 두는 우리 방침을 뒷받침한다. 우리 바이너리 fixture(binary-busybox, binary-go, firmware-busybox, firmware-openwrt)는 수가 적지만 공개되어 있고, binary-go 도 내장 메타데이터(Go 빌드 정보)에 기대는 같은 성질을 보여 준다.
+
 ### A Landscape Study of Open Source and Proprietary Tools for SBOM (2024)
 
 Mehdi Mirakhorli, Derek Garcia 외(University of Hawaii at Manoa). <https://arxiv.org/abs/2402.11151>.
@@ -125,6 +163,40 @@ lockfile 이 있는 Python, Rust, Ruby, PHP 저장소 2,414개에서 Syft 와 Tr
 
 우리와의 비교: lockfile 이 있을 때의 수렴은 우리 node-lock, gradle-lock 결과와 같고, 그래서 우리 컴포넌트 fixture 는 lockfile 없는 입력에 집중한다. 그 fixture 의 목적에 대해서는 의견이 다르다. 실제 프로젝트 상당수(Maven, lock 모드를 쓰지 않는 Gradle, 빌드 전의 Go, Python requirements 파일)는 완전한 lockfile 이 없고, 그 경우를 도구가 어떻게 처리하는지가 사용자가 실제로 받는 결과다. 논문의 92% 는 도달할 수 없는 취약점을 거짓으로 센 값이다. 우리 취약점 축은 배포된 버전에 적용되는 CVE 를 모두 참으로 세고 도달성은 별도 축으로 다루므로, 우리 정밀도(CVE 목록이 완전한 fixture 에서 0.50~1.00)는 다른 질문에 대한 답이다.
 
+### Identifying Challenges for OSS Vulnerability Scanners: A Study and Test Suite (IEEE TSE 2021, Achilles)
+
+Andreas Dann, Henrik Plate, Ben Hermann, Serena Elisa Ponta, Eric Bodden. IEEE Transactions on Software Engineering, DOI [10.1109/TSE.2021.3101739](https://doi.org/10.1109/TSE.2021.3101739). 사전 공개본: <https://sse.cs.tu-dortmund.de/storages/sse-cs/r/Publications/Preprints/dphpb21-tse-achilles.pdf>(<https://www.bodden.de/pubs/dph+21identifying.pdf> 의 사본은 같은 게재 승인본이다). 시험 사례: <https://github.com/secure-software-engineering/achilles-benchmark-depscanners>(커밋 78b391f, 2025-07-09 기준으로 읽음, LGPL-3.0).
+
+한 대형 소프트웨어 회사의 Java 프로젝트 7,024개의 의존성 목록에서 출발한다. 가장 많이 쓰는 라이브러리 20개의 관찰된 버전 723개에 대해, 매칭 방식과 DB 가 다른 스캐너 3종(코드를 대조하는 Eclipse Steady, 이름을 NVD 와 대조하는 Dependency-Check, 상용 스캐너 1종)이 (아티팩트, CVE) 보고 2,505건을 냈다. 보고마다 단계별 절차로 판정했다. 수정 커밋을 찾아 취약 바이트코드를 JAR 과 대조하고(SootDiff), 커밋이 없으면 연결된 이슈를 읽고, 그것도 없으면 NVD CPE 를 대조한다. 859건(34%)이 참, 1,646건이 거짓이었다. 이어서 저자들은 수정된 의존성 네 종류를 관찰했다. 버전을 바꿔 다시 컴파일한 포크(patched), 여러 라이브러리를 새 식별자의 JAR 하나로 합친 uber JAR, `pom.xml` 과 매니페스트를 지운 uber JAR, 클래스의 패키지 이름을 바꾼(relocation, 재패키징) uber JAR 이다. Maven Central 에서 추적한 취약 클래스 254개 가운데 87% 가 다른 아티팩트에 다시 묶인 형태로, 56% 가 다시 컴파일된 형태로 있었고, 재패키징된 사본은 클래스 17개에서 찾았다. 아티팩트 7개와 CVE 15개로 수정 유형마다 프로젝트를 하나씩 만들어 스캐너 6종을 채점했다. 수정하지 않은 JAR 에서 F1 은 0.50(Dependency-Check, 정밀도 0.34)부터 1.00(정답 구축에 쓰인 Eclipse Steady)까지이고, GitHub Security Alerts 와 상용 스캐너 2종은 uber JAR 에서 아무것도 찾지 못하며, 재패키징된 클래스에서 무엇이라도 보고한 것은 Dependency-Check 와 상용 스캐너 1종뿐이다. 저자들은 정답을 만드는 데 쓴 스캐너를 평가에도 썼다는 점과, 세 스캐너가 모두 놓친 보고는 정답에 들어갈 수 없다는 점을 밝힌다.
+
+저장소에는 (아티팩트, CVE) 하나에 JSON 파일 하나가 있고, `vulnerable` 판정, 날짜, 알려진 경우 취약 클래스 파일과 수정 커밋이 적혀 있다. JavaFX 생성기는 고른 사례로 Maven 프로젝트와 `truth.json` 을 만들고 수정 방식을 고를 수 있다(식별자 유지, 변경, 무작위. 메타데이터 유지, 제거. JAR 분리, uber JAR 하나. 클래스 원본, 재컴파일, 재패키징. 취약 클래스 제거 선택). 논문의 사례 연구 프로젝트 5개와 그 JAR 도 들어 있다. 현재 커밋 기준으로 라이브러리 70개의 아티팩트 버전 535개에 대한 사례 2,612건, 식별자 301개(16개는 CVE 가 아님)가 있다. 2,486건의 판정 날짜가 2018년이고, 2025년 7월에 사례 52건을 더하고 판정 9건을 고쳤다.
+
+우리와의 비교: Achilles 는 우리 취약점 축보다 훨씬 크고(판정한 보고 수천 건 대 우리 적용 CVE 수십 개), 우리 fixture 에는 없는 수정 유형을 다룬다. 다른 점은 세 가지다. 판정 단위가 (아티팩트, CVE) 보고라서 한 fixture 의 CVE 목록은 2018년 스캐너 3종 결과의 합집합만큼만 완전하고, 이는 우리 `vulnComplete` 가 아니라 재현율만 보는 fixture 에 해당한다. 참과 거짓을 JAR 에 취약 코드가 있는지로 정하는데, 우리는 동결한 스냅샷에서 권고가 정한 패키지와 버전 범위로 정한다. 둘은 대부분 같지만 권고가 프레임워크 전체를 지목하거나 수정이 여러 모듈에 걸친 경우에 갈린다. 또 생성된 프로젝트가 모든 의존성을 직접 선언하므로 의존성 해석이 아니라 매칭을 잰다. 자세한 검토와 여기서 나온 fixture 제안은 [roadmap-fixtures.md](roadmap-fixtures.md)에 있다.
+
+### Bytecode-centric Detection of Known-to-be-vulnerable Dependencies in Java Projects (사전 공개 2025)
+
+Stefan Schott, Serena Elisa Ponta, Wolfram Fischer, Jonas Klauke, Eric Bodden. <https://arxiv.org/abs/2510.19393>. 도구: <https://github.com/stschott/jaralyzer>.
+
+수정 커밋이 바꾼 파일만 컴파일해 바이트코드를 대조하는 스캐너를 제안하고, Achilles 생성기로 평가한다. 아티팩트 56개를 넣은 Maven 프로젝트 5개(수정 없음과 네 수정 유형)다. 원 사례 연구의 Achilles 정답에서 오류를 찾았기 때문에(영향받지 않는 httpclient 버전에 CVE 하나를 붙였고, spring-webmvc 에 CVE 하나가 빠졌다) 그 정답을 쓰지 않고 도구마다 일대일로 비교한다. 수정하지 않은 프로젝트에서 두 도구가 함께 보고한 CVE 가운데 수정한 프로젝트에서도 계속 보고하는 수를 센다. GitHub Dependabot, OSV-Scanner, 상용 스캐너는 uber JAR 에서 하나도 보고하지 않고, 재패키징된 클래스에서 무엇이라도 보고하는 다른 도구는 Dependency-Check 뿐이다. 저자들의 도구는 앞의 세 유형에서 함께 보고한 CVE 를 모두 유지하고 재패키징에서 최대 6% 를 놓친다. 자기 제안을 평가한 연구다.
+
+우리와의 비교: 두 가지를 가져올 수 있다. 한 번 만들고 다시 도출하지 않은 정답에는 오류가 남으며, 이는 회차마다 재도출하고 독립 검토하는 우리 절차를 뒷받침한다. 또 완전한 CVE 목록이 없을 때는 수정하지 않은 입력에서 낸 보고 가운데 수정한 입력에서도 계속 내는 비율이 완전한 정답 없이도 쓸 수 있는 공정한 견고성 척도다.
+
+### Hidden Dependencies and Component Variants in SBOM-Based Software Composition Analysis (사전 공개 2026)
+
+Shawn Rasheed, Max McPhee, Lisa Patterson, Stephen MacDonell, Jens Dietrich. <https://arxiv.org/abs/2604.21278>. 벤치마크: <https://github.com/ssc-fort/sbom-vex-benchmarks>.
+
+작은 연구 두 개다. 첫째, 애플리케이션 4개가 취약한 log4j-core 에 의존하는 라이브러리에 의존한다. 세 애플리케이션은 log4j 를 선언하지 않고 직접 호출하고(정적 참조, 인터페이스, 리플렉션), 하나는 쓰지 않는다. 라이브러리가 영향받지 않는다는 VEX 문서를 주면 Grype 와 CVE-Bin-Tool 은 이를 적용하지 않고(쓰지 않는 경우도 계속 보고), Trivy 는 모든 애플리케이션에 적용한다(쓰는 세 경우도 지운다). 둘째, 이름을 바꾼 log4j-api 사본을 변형 메타데이터(CycloneDX `pedigree.variants`, SPDX `hasVariant`)가 있는 SBOM 과 없는 SBOM 으로 기술한다. CycloneDX 파일 둘에서는 어떤 도구도 취약점을 보고하지 않고, 세 도구가 변형 메타데이터가 있는 SPDX 파일에서만 보고한다.
+
+우리와의 비교: 우리 도달성 fixture 는 Go 이고 스캐너에 넘긴 VEX 문서가 아니라 빌드 결과와 심볼 표로 판정한다. 사본 사례는 Achilles 의 재패키징 문제를 SBOM 수준에서 본 것이다. 우리 정답은 고친 사본을 원래 식별자로 적지만(app-bookstack 의 Lexical 사본), 도구가 변형 메타데이터를 쓰는지는 재지 않는다.
+
+### Understanding Similarities and Differences between Software Composition Analysis Tools (IEEE S&P 매거진 2024)
+
+Pranet Sharma, Zhenpeng Shi, Şevval Şimşek, David Starobinski, David Sastre Medina. IEEE Security & Privacy, DOI [10.1109/MSEC.2024.3410957](https://doi.org/10.1109/MSEC.2024.3410957). 저자 사본: <https://people.bu.edu/staro/Vulnerability-Scanner-Survey.pdf>.
+
+무료로 쓸 수 있는 SCA 도구 5종(OSV-Scanner, Dependency-Check, GitHub Dependabot, 상용 도구 2종의 무료판, 버전 없음)으로 Maven 프로젝트 5개를 스캔하고 연동 방식, DB, 자동 수정, 보고 형식, 보고 취약점을 비교한다. 정답은 없다. DB 를 공유하는 도구끼리는 결과가 비슷하지만 같지는 않고, test scope 의존성을 분석하는지가 도구마다 다르며(Dependabot 과 OSV-Scanner 는 테스트에서만 쓰는 H2 의 CVE 를 보고한다), 모든 도구가 전이 의존성의 CVE 하나를 놓친다.
+
+우리와의 비교: scope 발견은 우리 maven-vuln-pinned fixture 가 test scope junit 의 CVE 를 오탐 함정으로 두어 재는 내용이다. 논문은 어느 보고가 맞는지 판정하지 않는다.
+
 ### A Ground-Truth-Based Evaluation of Vulnerability Detection Across Multiple Ecosystems (사전 공개 2026)
 
 Peter Mandl, Paul Mandl, Martin Häusl, Maximilian Auch. <https://arxiv.org/abs/2604.21111>.
@@ -145,9 +217,37 @@ Javed 와 Toor([arXiv 2101.03844](https://arxiv.org/abs/2101.03844))는 Java 컨
 
 우리와의 비교: 방법이 우리와 가장 가까운 공개 프로젝트다(빌드 산출물 기준 정답, 도구 고정, 운영자 이해관계 공개). 같은 종류의 입력에서 발견도 일치한다. Maven 소스에서 Syft 의 재현율이 낮고(우리 java-maven 에서 0.31), 링크되지 않는 Go 모듈을 낸다(우리 go-mod 의 Windows 전용 mousetrap 모듈을 Syft, Trivy, osv-scanner, osv-scalibr, ORT 가 낸다). scope 표시도 우리가 `scope: excluded` 를 다루는 방식과 같다. 규모가 작고(사례 7개), 라이선스와 도달성 축, 저장소 라이선스 파일이 없으며, 갱신 주기를 밝히지 않았다.
 
+### Achilles
+
+Achilles 시험 사례는 위 논문 항목에서 설명했다. 공개 저장소 가운데 SCA 도구용으로 판정한 사례가 가장 많고(2,612건), 관리는 드문드문 이어진다(2025년 7월에 판정을 고치고 사례를 더했고, 자동 의존성 갱신 요청은 열린 채로 남아 있다). 리더보드가 아니라 시험 사례와 생성기이고, 논문의 사례 연구 말고는 도구 결과를 내지 않는다.
+
+### SBOM benchmark corpus(Pirikara)
+
+<https://github.com/Pirikara/sbom-benchmark>(2026-12-01 생성, 마지막 커밋 2026-12-08, MIT).
+
+실행 스크립트, 점수, 순위 없이 사례만 담은 모음이다. 플랫폼과 sha256 해시로 고정한 공개 컨테이너 이미지 7개와 각 이미지의 패키지 관리자로 관찰한 패키지 목록, 그리고 41개 입력 형식(대부분 생태계의 lockfile 과 매니페스트, 아티팩트 메타데이터)에 대해 손으로 쓴 작은 메타데이터 사례 629개가 있다. 사례마다 입력 해시, 이름을 붙인 범위 안의 기대 패키지와 scope, 근거, 적용할 수 있는 지표를 적는다. 이미지 사례는 재현율만, 손으로 쓴 사례만 정밀도를 허용한다. 범위를 정한 모델 15개가 몇 가지 요인의 모든 조합을 열거한다(예: Maven 72개, Go 72개). 관리자는 SBOM 생성 도구를 개발하며 그 출력을 정답으로 쓰지 않는다고 밝힌다.
+
+우리와의 비교: 사례마다 적용할 수 있는 지표를 밝히는 규칙은 우리 `componentsComplete`, `vulnComplete` 표시와 비슷하다. 손으로 쓴 사례는 형식 해석을 따로 재는 것이고, 우리 fixture 는 빌드할 수 있는 프로젝트이며 정답은 배포 결과다. 라이선스와 취약점 축이 없고 결과도 없다.
+
+### 임베디드와 펌웨어 저장소
+
+- <https://github.com/carloskcheung/embedded-sca-benchmark>(마지막 커밋 2026-10-30, 라이선스 파일 없음): 실제 제품처럼 꾸민 임베디드 저장소 하나(FreeRTOS 펌웨어, Zephyr 펌웨어, Yocto 이미지, C 데몬)에 컴포넌트 21개를 심고, 들어온 방식(전체, 일부, 수정, 이름을 바꾼 복사본, west 매니페스트, Yocto 레시피, 패치가 붙은 레시피, 펌웨어 바이너리)을 적었다. 스크립트는 CycloneDX 나 SPDX 파일에서 찾은 컴포넌트, 버전, 라이선스를 채점하며 재현율만 본다. 상용 스캐너 하나를 시험하려고 만들었고, Yocto 자체 SPDX 출력의 점수(Yocto 컴포넌트 9개와 버전 모두 맞음, 라이선스 4개는 Yocto 표기로 남음)를 함께 둔다.
+- <https://github.com/cres-intelligence/firmware-sbom-benchmark>(마지막 커밋 2026-10-14, Apache-2.0): 재현 가능하게 빌드한 펌웨어 사례 5개(Cortex-M3 와 RISC-V 의 FreeRTOS-Plus-TCP, Mbed TLS, GNU ld 와 LLD)이고, 정답은 링크 맵에서 읽은, 링커가 남긴 것이다. 예를 들어 Mbed TLS 아카이브 멤버 86개 가운데 3개만 이미지에 들어간다. 채점기는 여덟 가지 항목을 다루며 정답이 확립되지 않은 항목은 채점하지 않는다. 펌웨어 SBOM 도구를 파는 회사가 관리하고, 다른 도구의 결과는 내지 않는다. 디버그 섹션을 배포 바이트로 셌던 오류를 고친 기록을 남겼다.
+- <https://github.com/moonkick64/SCA-Benchmark-Dataset>(마지막 커밋 2026-03-14, 스크립트는 Apache-2.0): C/C++ 라이브러리 30개(각 한 버전)를 소스 묶음에서 컴파일해 ELF 파일 하나에 정적 링크한다. 대상(x86_64, arm64, arm32), 최적화 수준, 디버그 정보 여부를 고를 수 있다. 정답은 `libraries.json` 의 라이브러리 목록이고, 도구 결과와 채점 코드는 없다.
+
+우리와의 비교: 세 저장소 모두 소스 트리가 아니라 링크 결과를 정답으로 본다는 점에서 우리와 같다(펌웨어 모음은 오브젝트 파일 단위로 적용하고, 우리 Go 와 Rust fixture 는 모듈과 크레이트 단위로 적용한다). 우리 펌웨어 fixture 는 Linux 배포판 이미지이고, 마이크로컨트롤러 펌웨어, Yocto 빌드, 여러 라이브러리를 정적 링크한 C 바이너리는 없다.
+
+### 취약점 스캐너 저장소
+
+- <https://github.com/osty-dev/sca-scanner-benchmark>(2026-12-06 생성, Apache-2.0): Trivy 0.77.0, Grype 0.122.1, OSV-Scanner 2.7.1(과 관리자 자신의 도구)로 배포판 이미지 4개를 세 번씩 스캔하고, 모든 보고를 Debian, Ubuntu, Alpine 보안 추적 자료와 대조한다. DB 날짜를 기록하고 원시 출력을 커밋했다. 오픈소스 스캐너 3종에서 백포트 오탐은 없었다고 보고한다. 측정 대상 도구 2종을 개발하는 회사가 관리한다.
+- <https://github.com/maksimrin8-design/sca-analyze>(2026-11, 라이선스 파일 없음): 커밋으로 고정한 GitHub 프로젝트 30개에서 OSV-Scanner 와 Grype 를 실행하는 워크플로다. 확인을 마친 정답은 아직 1건이고, 모르는 보고는 오탐으로 세지 않는다.
+- <https://github.com/ssc-fort/sbom-vex-benchmarks> 는 위 Rasheed 외의 벤치마크다.
+
+우리와의 비교: 첫 저장소는 이미지 취약점을 배포판 보안 추적 자료와 대조하며, 이는 우리 image-debian-backport 정답을 만든 방식과 같다. 두 저장소 모두 여러 도구의 DB 를 같은 날짜로 동결하지는 않는다.
+
 ### 그 밖의 저장소
 
-DSN 2024 논문의 공개 자료(<https://github.com/DeepBitsTechnology/sbom-benchmark>)에는 시험 매니페스트와 소규모 정답이 있지만 리더보드는 없다. 도구 9종을 fixture 36개에서 비교한 보고서([gist](https://gist.github.com/mlieberman85/cb0ed7b600efb211dce0633e2c392626))는 도구 하나를 평가하려고 작성됐고, 정답을 어떻게 도출했는지 설명하지 않는다. `ci-jy/sbom-truth-check` 저장소는 찾을 수 없어(404) 여기서 다루지 않았다.
+DSN 2024 논문의 공개 자료(<https://github.com/DeepBitsTechnology/sbom-benchmark>)에는 시험 매니페스트와 소규모 정답이 있지만 리더보드는 없다. 도구 9종을 fixture 36개에서 비교한 보고서([gist](https://gist.github.com/mlieberman85/cb0ed7b600efb211dce0633e2c392626))는 도구 하나를 평가하려고 작성됐고, 정답을 어떻게 도출했는지 설명하지 않는다. <https://github.com/interlynk-io/sbombenchmark.dev>(마지막 커밋 2023-03-28, Apache-2.0)에는 생성한 SBOM 을 문서 품질로 채점한 모음을 설명하는 README 만 있고 정답이 없으며, 웹 주소는 지금 상용 SBOM 준수 점검 서비스로 연결된다. <https://github.com/JamesKlouda/python-ros-sbom-benchmarks>(2025)는 Python 프로젝트 몇 개의 기준 SBOM 을 설치된 메타데이터로 만든다. `ci-jy/sbom-truth-check` 와 `hiroaki-fujinuma-ph/sca-benchmark-for-dependabot` 은 읽지 못했다. 2026-12-14 기준 둘 다 404 를 돌려준다(계정은 있고 저장소는 비공개이거나 삭제됐다).
 
 ## SBOM 문서 품질 점검 도구
 
@@ -182,23 +282,27 @@ DSN 2024 논문의 공개 자료(<https://github.com/DeepBitsTechnology/sbom-ben
 
 ## 우리 설계가 같은 점과 다른 점
 
-정답. 대부분의 연구는 패키지 관리자나 빌드 도구의 결과(`mvn dependency:tree`, `npm list`, `pip install`, lockfile)를 기준으로 삼고, 여러 연구가 선언했지만 설치되지 않는 의존성은 오탐이라는 원칙을 지지한다(Yu 외, Benedetti 외, Reichmann 외, SBOM-Generator-Benchmark). 우리 정답은 한 단계 더 나아가 빌드 산출물에 실제로 남는 것을 쓴다(예: 실행 파일에 코드가 남는 Go 모듈). scope 는 연구마다 다르다. Balliu 외와 Wu 외는 test 의존성을 넣고, Benedetti 외는 optional extras 를 넣으며, Prado 외는 개발 의존성을 오류로 세는 것을 반대한다. 우리 선택은 배포용 SBOM 을 잰다는 목적에서 나오며, `scope: excluded` 를 명시한 도구는 감점하지 않는다.
+정답. 대부분의 연구는 패키지 관리자나 빌드 도구의 결과(`mvn dependency:tree`, `npm list`, `pip install`, lockfile)를 기준으로 삼고, 여러 연구가 선언했지만 설치되지 않는 의존성은 오탐이라는 원칙을 지지한다(Yu 외, Benedetti 외, Reichmann 외, SBOM-Generator-Benchmark). 우리 정답은 한 단계 더 나아가 빌드 산출물에 실제로 남는 것을 쓴다(예: 실행 파일에 코드가 남는 Go 모듈). Agarwal 외, SBOM-Generator-Benchmark, 펌웨어 모음도 같은 기준을 쓰며, 펌웨어 모음은 링커가 남긴 오브젝트 파일까지 내려간다. Achilles 는 JAR 에 취약 코드가 있는지로 참을 정하는데, 같은 생각을 코드 수준에서 적용한 것이다. scope 는 연구마다 다르다. Balliu 외와 Wu 외는 test 의존성을 넣고, Benedetti 외는 optional extras 를 넣으며, Prado 외는 개발 의존성을 오류로 세는 것을 반대한다. 우리 선택은 배포용 SBOM 을 잰다는 목적에서 나오며, `scope: excluded` 를 명시한 도구는 감점하지 않는다.
 
 lockfile. Zhou 외와 Prado 외는 도구가 수렴하는 lockfile 입력으로 잰다. 우리는 컴포넌트를 고정해야 하는 곳(라이선스, 취약점 축)에는 lockfile 을 쓰고, 도구가 갈리는 컴포넌트 검출을 잴 때는 lockfile 을 뺀다.
 
-표본 규모. 학술 연구는 저장소 수백~수천 개를 쓰지만 대부분은 검증된 정답이 없고, 검증된 정답을 쓰는 연구는 우리처럼 수십 개 프로젝트나 합성 사례를 쓴다. 실제 애플리케이션 fixture(Caddy, bat, BookStack, Saleor)는 검증된 표본을 키우는 단계이고, 리더보드의 부트스트랩 구간은 지금 fixture 집합으로 어디까지 판가름할 수 있는지를 보여 준다.
+표본 규모. 학술 연구는 저장소 수백~수천 개를 쓰지만 대부분은 검증된 정답이 없고, 검증된 정답을 쓰는 연구는 우리처럼 수십 개 프로젝트나 합성 사례를 쓴다. 해당 분야에서 우리보다 분명히 큰 집합이 둘 있다. Achilles 는 Java 에 대해 판정한 (아티팩트, CVE) 사례 2,612건을 갖고, Agarwal 외는 이미지 34개를 포함한 대상 45개를 감사한 정답으로 채점한다. 실제 애플리케이션 fixture(Caddy, bat, BookStack, Saleor)는 검증된 표본을 키우는 단계이고, 리더보드의 부트스트랩 구간은 지금 fixture 집합으로 어디까지 판가름할 수 있는지를 보여 준다.
 
-버전과 DB. Balliu 외, Wang 외, Prado 외, SBOM-Generator-Benchmark 는 도구 버전을 기록한다. Imtiaz 외와 Benedetti 외는 DB 를 동결하는 대신 도구를 같은 시점에 실행하고, SBOM-Generator-Benchmark 는 DB 빌드 날짜를 기록한다. 여러 취약점 도구의 DB 를 같은 날 함께 동결하고 스냅샷마다 완전한 CVE 목록을 다시 확인하는 다른 연구는 찾지 못했다.
+버전과 DB. Balliu 외, Wang 외, Prado 외, Agarwal 외, SBOM-Generator-Benchmark 는 도구 버전을 기록하고, Agarwal 외는 취약점 비교에서 Grype 와 Trivy 의 DB 도 동결한다. Imtiaz 외와 Benedetti 외는 DB 를 동결하는 대신 도구를 같은 시점에 실행하고, SBOM-Generator-Benchmark 는 DB 빌드 날짜를 기록한다. 여러 취약점 도구의 DB 를 같은 날 함께 동결하고 스냅샷마다 완전한 CVE 목록을 다시 확인하는 다른 연구는 찾지 못했다.
 
 반복 측정. 같은 도구를 1년 뒤 다시 잰 연구는 Wang 외뿐이었다. 대부분의 연구와 저장소는 한 번 잰 결과다. 우리 회차는 새로 고정한 버전과 새 DB 스냅샷으로 측정을 반복한다.
 
 중립성. 측정 대상과의 관계를 밝힌 자료(Balliu 외, SBOM-Generator-Benchmark), SBOM 업체 소속 저자가 쓴 자료(Yu 외), 자기 제안을 함께 평가한 자료(Benedetti 외)가 있다. 다른 분야의 벤치마크 프로그램은 우리에게 일부만 있는 절차를 둔다. 게시 전 검토 기간과 제출물의 상호 검토(MLPerf), 결과가 구매용 순위가 아니라는 명시(SATE)다. 우리 운영자의 이해관계와 적용 규칙은 [README.ko.md](../README.ko.md)에 있다.
 
-위 자료 가운데, 우리가 아는 한 버전을 매긴 회차로 다시 실행하면서 여러 생태계에 걸쳐 컴포넌트, 라이선스, 취약점 정확도를 리더보드로 게시하는 공개 SCA 벤치마크는 따로 찾지 못했다. SBOM-Generator-Benchmark 가 더 작은 범위에서 비슷한 일을 하고, 검색 엔진에 잡히지 않는 프로젝트는 놓쳤을 수 있다.
+수정된 의존성. Achilles, Schott 외, Rasheed 외, Zehetleitner 는 코드를 다시 묶거나, 재패키징하거나, 다시 컴파일하거나, 복사하거나, 이름을 바꾸면 도구가 컴포넌트와 취약점을 놓친다는 것을 보인다. 우리 fixture 가운데 이런 종류는 app-bookstack 의 복사한 JavaScript 와 R8 로 줄인 android-app 뿐이고, 제안은 [roadmap-fixtures.md](roadmap-fixtures.md)에 있다.
+
+위 자료 가운데, 우리가 아는 한 버전을 매긴 회차로 다시 실행하면서 여러 생태계에 걸쳐 컴포넌트, 라이선스, 취약점 정확도를 리더보드로 게시하는 공개 SCA 벤치마크는 따로 찾지 못했다. 일부가 겹치는 프로젝트는 여럿 있다. Achilles 는 Java 취약점 검출에 대해 우리보다 훨씬 큰 판정 시험 사례지만 반복한 도구 결과를 내지 않고, Agarwal 외는 생성 도구 3종을 신중하게 감사해 한 번 잰 측정이며, SBOM-Generator-Benchmark 는 더 작은 범위에서 비슷한 일을 하고, Pirikara 모음과 펌웨어 모음은 도구 순위 없이 사례만 공개한다. 검색 엔진이나 GitHub 검색에 잡히지 않는 프로젝트는 놓쳤을 수 있다.
 
 ## 전문을 읽지 못한 자료
 
 - Wu 외, TOSEM 2026: 출판사 페이지가 접근을 거부해 초록과 재현 자료만 읽었다.
 - Mandl 외, 사전 공개 2026: 초록만 읽었다.
-- `ci-jy/sbom-truth-check`: 저장소를 찾을 수 없었다.
+- `ci-jy/sbom-truth-check` 와 `hiroaki-fujinuma-ph/sca-benchmark-for-dependabot`: 둘 다 404 를 돌려준다(2026-12-14 에 다시 확인).
+- Achilles: 출판사 사이트의 게재본은 열지 않았고, 사전 공개본과 저자 사이트의 게재 승인본을 읽었다. 논문에 도구 버전은 적혀 있지 않다.
+- Ning 외, IEEE Access 2024: 전문을 읽었지만 데이터셋이 공개되지 않아 수치를 확인할 수 없다.
 - Rabbi 외, SAC 2024: 원래 링크가 다른 곳으로 이동해, 저자 사이트에 올라 있는 사본을 읽었다.

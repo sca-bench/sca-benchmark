@@ -105,6 +105,11 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Ground truth", "6 runtime components and all 5 applicable CVEs (including 2 in the transitive commons-io). The junit CVE is not in the shipped artifact, so reporting it is a false positive"],
     ["Differentiator", "Whether the tool finds vulnerabilities in transitive dependencies and excludes test-scope vulnerabilities"],
   ],
+  "maven-shaded-dependency": [
+    ["Input", "Maven project whose only direct dependency is grpc-netty-shaded 1.70.0, which embeds Netty under a renamed (relocated) package"],
+    ["Ground truth", "16 runtime components, the 17 originals embedded in the JAR (grpc-netty, Netty 4.1.110.Final modules, netty-tcnative, and jctools-core, which Netty itself embeds) and all 39 applicable CVEs. No POM declares the embedded originals"],
+    ["Differentiator", "Whether components embedded inside a dependency JAR and their vulnerabilities are found under their original coordinates. Dependency resolution alone reaches at most half the components and 2 CVEs"],
+  ],
   "npm-vuln-transitive": [
     ["Input", "Node.js (npm) project. Vulnerable versions pinned in transitive dependencies under 3 non-vulnerable direct dependencies (including nested installs of the same name), with lodash as a dev dependency"],
     ["Ground truth", "9 production components and all applicable CVEs. CVEs in dev dependencies and withdrawn advisories are false positives"],
@@ -147,6 +152,11 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Input", "The same JAR as maven-uber-jar with only META-INF/maven and MANIFEST.MF removed. No library name or version appears anywhere in the JAR"],
     ["Ground truth", "Same as maven-uber-jar (confirmed by matching class file SHA-1 against the original Maven Central JARs)"],
     ["Differentiator", "Whether libraries are identified from class content without metadata. The difference from maven-uber-jar shows how much a tool depends on metadata"],
+  ],
+  "maven-shade-relocated": [
+    ["Input", "One JAR of the same application as maven-uber-jar, merged with maven-shade-plugin while relocating the library packages under scab.shaded. The pom.properties under META-INF/maven is kept"],
+    ["Ground truth", "Same as maven-uber-jar (6 libraries and 3 applicable CVEs), confirmed by matching the javap output of the classes, with the relocation undone, against the original Maven Central JARs"],
+    ["Differentiator", "Whether libraries and their vulnerabilities are found after their packages are renamed. The difference from maven-uber-jar shows the effect of relocation"],
   ],
   "npm-nonshipped": [
     ["Input", "npm project. The root lockfile has the production dependency debug and the dev dependency is-number. Subpackages with their own lockfiles under examples/ and test/"],
@@ -243,7 +253,7 @@ export const TOOL_TRAITS_EN: Record<string, string> = {
 };
 
 export const GUIDE_EN: { group: string; situation: string; note: string }[] = [
-  { group: "Source code", situation: "Java (Maven, Gradle)", note: "Whether the build is resolved and scopes are told apart. Results diverge widely without a lockfile" },
+  { group: "Source code", situation: "Java (Maven, Gradle)", note: "Whether the build is resolved and scopes are told apart, components embedded in a dependency JAR. Results diverge widely without a lockfile" },
   { group: "Source code", situation: "Android (Gradle)", note: "Whether only dependencies actually included in the shipped edition are picked out" },
   { group: "Source code", situation: "Node.js (npm)", note: "With a lockfile the tools converge; without one they diverge on install resolution" },
   { group: "Source code", situation: "Node.js (pnpm workspace, Bun)", note: "Whether new lockfile formats are read and dev dependencies are excluded" },
@@ -256,7 +266,7 @@ export const GUIDE_EN: { group: string; situation: string; note: string }[] = [
   { group: "Source code", situation: "Rust (Cargo.toml)", note: "Whether crates are found without Cargo.lock" },
   { group: "Source code", situation: "Source without package files", note: "Detection of licenses in file headers" },
   { group: "Build artifacts", situation: "Container images", note: "OS package detection, backport handling, application layer vulnerabilities" },
-  { group: "Build artifacts", situation: "Binaries", note: "File identification, reading build information, identifying libraries in a merged JAR (with and without metadata)" },
+  { group: "Build artifacts", situation: "Binaries", note: "File identification, reading build information, identifying libraries in a merged JAR (with and without metadata, relocated)" },
   { group: "Build artifacts", situation: "Firmware", note: "Whether the firmware file system is unpacked to find its contents" },
   { group: "AI", situation: "AI model files (mixed formats, including dangerous serialization)", note: "Model components, formats, marking of dangerous serialization" },
   { group: "Vulnerability verdicts", situation: "Uses a vulnerable module, with or without calling the affected function (Go)", note: "Whether VEX not_affected is determined through call analysis and link analysis" },

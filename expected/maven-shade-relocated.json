@@ -1,0 +1,146 @@
+{
+  "fixture": "maven-shade-relocated",
+  "lockfile": "n/a",
+  "purpose": "라이브러리 패키지를 relocation 한(재패키징한) uber JAR 하나에서, 패키지 이름이 바뀐 라이브러리와 그 취약점을 찾는지, 프로젝트 pom.xml 에 선언만 남은 provided, test scope 의존성을 빼는지 측정한다. relocation 없이 합친 maven-uber-jar 와 짝이다(라이브러리, 버전, 빌드 설정이 같고 relocation 만 다르다).",
+  "derivation": {
+    "method": "커밋된 JAR 의 sha256 을 확인하고, 같은 디렉토리의 Maven 프로젝트를 다시 빌드해 같은 바이트가 나오는지 확인한다. 같은 빌드 로그의 shade 포함 목록(Including ... in the shaded jar), mvn dependency:list -DincludeScope=runtime, JAR 안 META-INF/maven/*/*/pom.properties(프로젝트 자신 제외) 세 목록이 같은지, dependency-reduced-pom.xml 에 provided, test 의존성만 남는지 대조한다. 독립 확인으로 런타임 의존성 원본 JAR 을 Maven Central 에서 받아, 입력 JAR 의 클래스 이름과 javap -c -p 출력에서 scab/shaded/ 접두사를 지워 relocation 을 되돌린 뒤 원본 클래스의 javap 출력과 정규화 SHA-1 로 대조한다(상수 풀 번호, 줄 맞춤 공백, ldc_w, 바이트코드 위치를 정규화. truth/_lib/JarJavapSha1.java). 입력 클래스 979개 중 978개가 원본과 같고 남은 1개는 애플리케이션 자신이며, 원본 여섯 JAR 의 클래스가 모두 들어 있다. 취약점은 동결 OSV Maven DB(2026-12-13)에서 여섯 컴포넌트에 걸린 권고 전부를 영향 범위로 대조해 판정하고, 취약 클래스가 relocation 한 이름으로 JAR 에 있는지 확인했다.",
+    "environment": "maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320, Temurin 21, Maven 3.9.16, maven-shade-plugin 3.6.0, maven-dependency-plugin 3.8.1",
+    "script": "truth/maven-shade-relocated/derive.sh",
+    "date": "2026-12-15"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 JAR 과 동결 OSV Maven DB 만으로 독립 도출해 대조. relocation 접두사를 지운 클래스 이름과 정규화한 javap -c -p 출력을 Maven Central 원본 JAR 과 대조해, 라이브러리 클래스 977개(gson 의 module-info 제외)가 여섯 아티팩트와 빠짐없이 일치했고 인접 판과는 갈렸다. 라이브러리 6개와 버전, 적용 CVE 3건, 취약 클래스의 존재, provided, test scope 의존성 클래스의 부재까지 정답과 일치했다.",
+    "date": "2026-12-15",
+    "notes": "어긋난 항목은 없다. maven-uber-jar 와 같은 한계가 있다: slf4j-simple 의 클래스 6개는 2.0.11 부터 2.0.16 까지 내용이 같아 클래스만으로는 판을 가를 수 없고, 독립 도출은 pom.properties 와 함께 들어 있는 slf4j-api 2.0.16 으로 판을 정했다. 이 범위에 권고가 없어 취약점 판정은 달라지지 않는다."
+  },
+  "category": "firmware",
+  "input": {
+    "kind": "binary",
+    "ref": "fixtures/maven-shade-relocated/app.jar"
+  },
+  "dbSnapshot": "2026-12-13",
+  "componentsComplete": true,
+  "vulnComplete": true,
+  "notes": "작은 Maven 앱(fixtures/maven-shade-relocated 의 pom.xml 과 src, maven-uber-jar 와 같은 의존성과 코드)을 maven-shade-plugin 3.6.0 으로 JAR 하나로 합치면서 라이브러리 패키지를 relocation 한 배포물이다. relocation 은 org.apache.commons, org.yaml.snakeyaml, com.google.gson, org.slf4j 네 패턴을 각각 scab.shaded. 아래로 옮긴다. 그래서 라이브러리 클래스 978개가 모두 scab/shaded/ 아래에 있고 원래 패키지 이름의 클래스는 없다. org.slf4j 도 옮긴 이유: 라이브러리를 내장하는 배포물은 보통 로깅 API 까지 함께 옮겨 실행 환경의 다른 판과 충돌하지 않게 하고, 여섯 라이브러리를 모두 옮겨야 relocation 이라는 변수 하나만 maven-uber-jar 와 다르게 된다. slf4j-api 는 ServiceLoader 로 META-INF/services/org.slf4j.spi.SLF4JServiceProvider 를 읽어 slf4j-simple 을 찾으므로, ServicesResourceTransformer 를 넣어 이 파일의 이름과 내용을 옮긴 이름(META-INF/services/scab.shaded.org.slf4j.spi.SLF4JServiceProvider, scab.shaded.org.slf4j.simple.SimpleServiceProvider)으로 바꿨다. 이것이 없으면 실행 시 로그 구현을 찾지 못한다. java -jar 로 실행해 slf4j-simple 형식의 로그가 나오는 것을 확인했다. META-INF/maven 의 pom.properties 와 pom.xml 은 shade 기본 동작대로 남겼다(relocation 은 클래스와 서비스 파일만 바꾸고 이 경로는 옮기지 않는다). 실제 배포물에 흔한 형태이기 때문이고, 메타데이터를 지운 경우는 maven-uber-jar-bare 가 따로 잰다. 따라서 이 fixture 는 pom.properties 를 읽는 도구라면 클래스 위치와 무관하게 찾을 수 있고, 메타데이터를 쓰지 않고 클래스 이름이나 내용으로 식별하는 도구에는 relocation 이 장애가 된다. provided scope 의 javax.servlet-api 4.0.1 과 test scope 의 junit 4.13.2(전이 hamcrest-core 1.3)는 shade 가 넣지 않아 JAR 에 클래스가 없다(fpReasons). shade 가 만든 dependency-reduced-pom.xml 에는 이 둘만 남는다. 라이선스는 maven-uber-jar 와 같다: commons-text, commons-lang3 은 org.apache:apache:23 의 Apache-2.0, snakeyaml, gson 은 자기 POM 의 Apache-2.0, slf4j 두 아티팩트는 slf4j-bom 2.0.16 의 MIT. shade 가 겹치는 META-INF/LICENSE.txt 중 하나(Apache)만 남긴다. 취약점은 적용 CVE 3건 전수(vulnComplete=true): commons-text 1.9 의 CVE-2022-42889(1.5 이상 1.10.0 미만), commons-lang3 3.11 의 CVE-2025-48924(3.0 이상 3.18.0 미만), snakeyaml 1.33 의 CVE-2022-1471(2.0 미만). 판정 근거는 2026-12 회차 동결 OSV Maven DB(.vuln-db-2026-12-13, GitHub 권고 원본)의 영향 범위이고, 각 CVE 의 GHSA 를 aliases 로 담았다. 같은 DB 에서 여섯 컴포넌트에 걸린 나머지 권고(snakeyaml 의 CVE-2017-18640, CVE-2022-25857, CVE-2022-38749, CVE-2022-38750, CVE-2022-38751, CVE-2022-38752, CVE-2022-41854, gson 의 CVE-2022-25647)는 모두 이 버전보다 앞서 수정돼 적용되지 않는다. slf4j-api, slf4j-simple 2.0.16 에는 권고가 없다. 취약 클래스가 relocation 한 이름으로 JAR 에 있고 원본과 디스어셈블 결과가 같다(접두사를 되돌린 뒤): CVE-2022-42889 는 scab/shaded/org/apache/commons/text/lookup/StringLookupFactory.class 와 ScriptStringLookup.class, DnsStringLookup.class, UrlStringLookup.class, CVE-2025-48924 는 scab/shaded/org/apache/commons/lang3/ClassUtils.class, CVE-2022-1471 은 scab/shaded/org/yaml/snakeyaml/constructor/Constructor.class 와 scab/shaded/org/yaml/snakeyaml/Yaml.class. 권고는 원래 Maven 좌표에 걸려 있으므로 relocation 한 사본도 같은 CVE 가 적용된다. 클래스 파일 바이트는 relocation 으로 상수 풀이 다시 쓰여 원본과 SHA-1 이 다르다. 그래서 독립 확인은 javap 출력 대조로 했다. 정규화가 판을 가를 만큼 엄격한지 보려고 commons-lang3 3.12.0 과도 대조했더니 339개 중 269개만 같았다(3.11 은 339개 모두). META-INF/versions/9/module-info.class 는 gson, slf4j-api, slf4j-simple 에 같은 이름으로 있어 shade 가 gson 의 것 하나만 남겼다. 빌드: truth/maven-shade-relocated/build.sh(Maven 3.9.16, Temurin 21 이미지를 sha256 해시로 고정, project.build.outputTimestamp=2026-12-15T00:00:00Z). 다시 빌드하면 같은 바이트가 나온다(build.sh --check, derive.sh 도 다시 빌드해 확인). JAR sha256 b736abf481634af43a7fcd1b4a815a445b937683b1aecc2a8121ace965af5f51(1,533,451 바이트). rootPurls: 스캔한 JAR 자신(프로젝트)을 컴포넌트로 내는 도구가 있어 매칭에서 제외한다. 2026-12-15 시험 실행에서 본 형태는 pom.properties 의 org.openchain.scab/maven-shade-relocated(syft, trivy, bomlens, osv-scalibr)와 매니페스트 Main-Class 와 파일 이름으로 만든 org.openchain.scab.App/app(버전 UNKNOWN, syft, bomlens)이다. 식별 정보가 없는 JAR 에 붙는 unknown/unknown 은 maven-uber-jar 와 맞춰 함께 둔다. 대조 짝: maven-uber-jar 는 같은 의존성을 relocation 없이 합친 JAR 이고 정답이 같다.",
+  "components": [
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "version": "1.9",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "version": "1.33",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/com.google.code.gson/gson@2.10.1",
+      "version": "2.10.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-simple@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "version": "3.11",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2022-42889",
+      "affectedPurl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "fixedVersion": "1.10.0",
+      "aliases": [
+        "GHSA-599f-7c49-w659"
+      ]
+    },
+    {
+      "cve": "CVE-2025-48924",
+      "affectedPurl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "fixedVersion": "3.18.0",
+      "aliases": [
+        "GHSA-j288-q9x7-2f5v"
+      ]
+    },
+    {
+      "cve": "CVE-2022-1471",
+      "affectedPurl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "fixedVersion": "2.0",
+      "aliases": [
+        "GHSA-mjmj-j48q-9wg2"
+      ]
+    }
+  ],
+  "rootPurls": [
+    "pkg:maven/org.openchain.scab/maven-shade-relocated",
+    "pkg:maven/org.openchain.scab.App/app",
+    "pkg:maven/unknown/unknown"
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:maven/junit/junit",
+      "reason": "test scope 의존성이라 maven-shade-plugin 이 JAR 에 넣지 않는다. JAR 안에는 프로젝트 자신의 pom.xml(META-INF/maven/org.openchain.scab/maven-shade-relocated/pom.xml)에 선언으로만 남는다. 배포물 구성 기준으로 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/org.hamcrest/hamcrest-core",
+      "reason": "test scope 전이(junit 4.13.2)라 JAR 에 클래스가 없다. 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/javax.servlet/javax.servlet-api",
+      "reason": "provided scope 의존성이라 실행 환경(서블릿 컨테이너)이 제공하고 JAR 에 클래스가 없다. 프로젝트 자신의 pom.xml 에 선언으로만 남는다. 정답에서 제외",
+      "axis": "component"
+    }
+  ],
+  "fnReasons": [
+    {
+      "id": "pkg:maven/org.apache.commons/commons-text",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다. relocation 은 META-INF/maven 의 pom.xml 을 옮기지 않으므로 이 사정은 maven-uber-jar 와 같다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.apache.commons/commons-lang3",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다. relocation 은 META-INF/maven 의 pom.xml 을 옮기지 않으므로 이 사정은 maven-uber-jar 와 같다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-api",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다. relocation 은 META-INF/maven 의 pom.xml 을 옮기지 않으므로 이 사정은 maven-uber-jar 와 같다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-simple",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다. relocation 은 META-INF/maven 의 pom.xml 을 옮기지 않으므로 이 사정은 maven-uber-jar 와 같다",
+      "axis": "license"
+    }
+  ]
+}

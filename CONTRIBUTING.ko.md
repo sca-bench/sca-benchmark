@@ -45,7 +45,7 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 �
 
 라이선스상 결과를 공개·재현하기 어렵다. 두 경로가 있다.
 
-1. **벤더 자체 보고(grade 3, self-reported)**: 표준 fixture 의 원시 출력을 정해진 형식으로 제출하면, 운영진이 벤치마크 채점 코드로 재채점해 "독립 재현 안 됨" 표기와 함께 게시한다. 제출물과 검증, 게시 규칙은 `docs/vendor-submission.ko.md` 에 있다. 이슈 템플릿 "도구 등재 요청"으로 시작한다.
+1. **벤더 자체 보고(grade 3, self-reported)**: 표준 fixture 의 원시 출력을 정해진 형식으로 제출하면, 운영진이 벤치마크 채점 코드로 재채점해 "독립 재현 안 됨" 표기와 함께 게시한다. 제출물과 검증, 게시 규칙은 `docs/vendor-submission.ko.md` 에 있다. `runner/cli.ts submission inputs` 와 `submission prepare` 로 회차 입력을 받고, `submission check` 로 제출물을 검사하고 점수를 미리 본 뒤 이슈 템플릿 "도구 등재 요청"을 연다.
 2. **라이선스 보유자 비공개 실행**: `adapters/private` 오버레이로 자기 환경에서 실행할 수 있다. 그 결과는 공개 리더보드에 올리지 않는다.
 
 ## 정답 이의 제기

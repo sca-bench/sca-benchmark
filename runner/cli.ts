@@ -20,6 +20,7 @@ import { vulnDbRoot, vulnDbDate } from "../adapters/vulndb.js";
 import { collectQuality, writeQuality } from "./quality.js";
 import { ensureGitSource, ArchiveHashMismatch } from "./fetch-source.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
+import { scoreStoredSubmissions, replaceSubmissionRows, roundExpecteds, loadSubmission, scoreSubmission, reportCheck, importSubmission, refreshSubmissionResults, hashSubmission, fixtureInputs, prepareInputs, activeSubmissions, MANIFEST_FILE } from "./submission.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_DIR = path.join(ROOT, "expected");
@@ -227,8 +228,13 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
     return;
   }
 
-  // 비공개(전체)와 공개(재현 가능 등급, private 도구 제외)를 따로 쓴다.
-  const pub2 = (grade: number, tool: string): boolean => isPub(grade, tool, privTools);
+  // 자체 보고 제출(grade 3)은 보관된 제출에서 매번 새로 채점해 바꿔 넣는다(재현 가능 행과 키가 겹치지 않는다).
+  const subs = await scoreStoredSubmissions({ publicDir: PUBLIC_DIR, privateDir: PRIVATE_DIR }, roundExpecteds(await loadExpected(), mergedOutputs));
+  mergedScores = replaceSubmissionRows(mergedScores, subs.scores);
+  mergedOutputs = replaceSubmissionRows(mergedOutputs, subs.outputs);
+
+  // 비공개(전체)와 공개(재현 가능 등급, private 도구 제외, 공개 쪽 자체 보고 제출)를 따로 쓴다.
+  const pub2 = (grade: number, tool: string): boolean => isPub(grade, tool, privTools, subs.publicKeys);
   const pubScores = mergedScores.filter((s) => pub2(s.grade, s.tool));
   const pubOutputs = mergedOutputs.filter((o) => pub2(o.grade, o.tool));
   await writeResults(PRIVATE_DIR, mergedScores, mergedOutputs);
@@ -291,8 +297,8 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
 
   // 재채점한 (도구, fixture) 만 교체하고 나머지 기존 결과는 보존한다(fixture 한정 재채점에서 다른 fixture 보존).
   const ran = new Set(allOutputs.map((o) => `${o.tool}|${o.fixture}`));
-  const mergedScores = [...dropToolLimited(prev.scores.filter((s) => !ran.has(`${s.tool}|${s.fixture}`)), expecteds), ...allScores];
-  const mergedOutputs = [...dropToolLimited(prev.outputs.filter((o) => !ran.has(`${o.tool}|${o.fixture}`)), expecteds), ...allOutputs];
+  let mergedScores = [...dropToolLimited(prev.scores.filter((s) => !ran.has(`${s.tool}|${s.fixture}`)), expecteds), ...allScores];
+  let mergedOutputs = [...dropToolLimited(prev.outputs.filter((o) => !ran.has(`${o.tool}|${o.fixture}`)), expecteds), ...allOutputs];
 
   if (holdout) {
     await mkdir(PRIVATE_DIR, { recursive: true });
@@ -302,7 +308,11 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
     return;
   }
 
-  const pub2 = (grade: number, tool: string): boolean => isPub(grade, tool, privTools);
+  // 자체 보고 제출(grade 3)도 보관된 raw 에서 다시 채점한다(채점 로직이 바뀌면 같이 반영되게).
+  const subs = await scoreStoredSubmissions({ publicDir: PUBLIC_DIR, privateDir: PRIVATE_DIR }, roundExpecteds(expecteds.filter((e) => !holdoutSet.has(e.fixture)), mergedOutputs));
+  mergedScores = replaceSubmissionRows(mergedScores, subs.scores);
+  mergedOutputs = replaceSubmissionRows(mergedOutputs, subs.outputs);
+  const pub2 = (grade: number, tool: string): boolean => isPub(grade, tool, privTools, subs.publicKeys);
   const pubScores = mergedScores.filter((s) => pub2(s.grade, s.tool));
   const pubOutputs = mergedOutputs.filter((o) => pub2(o.grade, o.tool));
   await writeResults(PRIVATE_DIR, mergedScores, mergedOutputs);
@@ -533,6 +543,88 @@ async function mkdtempSafe(): Promise<string> {
   return mkdtemp(path.join(os.tmpdir(), "scab-vulndb-"));
 }
 
+/** 회차 이름(reports/highlights.json)과 그 회차의 취약점 DB 동결일(results/public/run-info.json). */
+async function roundMeta(): Promise<{ round?: string; dbSnapshot?: string }> {
+  const j = async (f: string): Promise<Record<string, unknown>> => JSON.parse(await readFile(f, "utf8").catch(() => "{}")) as Record<string, unknown>;
+  const hl = await j(path.join(ROOT, "reports", "highlights.json"));
+  const ri = await j(path.join(PUBLIC_DIR, "run-info.json"));
+  return { round: typeof hl.round === "string" ? hl.round : undefined, dbSnapshot: typeof ri.dbSnapshot === "string" ? ri.dbSnapshot : undefined };
+}
+
+/**
+ * 자체 보고(grade 3) 제출 명령. docs/vendor-submission.md 참조.
+ *   submission inputs [--out <file>]          회차의 공개 fixture 입력 목록(JSON)
+ *   submission prepare <dir> [--only a,b]     모든 입력을 <dir> 에 준비(원격 소스는 받아 해시 대조)
+ *   submission hash <dir>                     raw 의 sha256 을 매니페스트에 채운다(없으면 틀을 만든다)
+ *   submission check <dir> [--round R]        매니페스트와 raw 를 검사하고 점수 미리보기(아무것도 쓰지 않는다)
+ *   submission import <dir> [--private] [--results <dir>] [--allow-late]   운영자: 결과에 넣고 리더보드를 다시 만든다
+ *   submission list [--results <dir>]         보관된 제출(도구마다 현재 쓰는 것)
+ */
+async function submissionCommand(args: string[]): Promise<void> {
+  const sub = args[0];
+  const arg = (flag: string): string | undefined => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+  const flagVals = new Set(["--out", "--only", "--round", "--results"].map((f) => arg(f)).filter((x): x is string => !!x));
+  const target = args.slice(1).find((a) => !a.startsWith("--") && !flagVals.has(a));
+  // 제출 대상은 이번 회차에 측정한 공개 fixture 다(공개 결과의 도구 행 기준).
+  const pubOutputs = JSON.parse(await readFile(path.join(PUBLIC_DIR, "outputs.json"), "utf8").catch(() => "[]")) as OutRow[];
+  const expecteds = roundExpecteds(await loadExpected(), pubOutputs);
+  const meta = await roundMeta();
+  const resultsRoot = arg("--results") ? path.resolve(arg("--results")!) : undefined;
+  const pubDir = resultsRoot ? path.join(resultsRoot, "public") : PUBLIC_DIR;
+  const privDir = resultsRoot ? path.join(resultsRoot, "private") : PRIVATE_DIR;
+  const need = (what: string): string => {
+    if (!target) { logger.error(`usage: scab submission ${sub} <${what}>`); process.exit(1); }
+    return path.resolve(target);
+  };
+  if (sub === "inputs") {
+    const m = await fixtureInputs(ROOT, expecteds, meta);
+    const text = JSON.stringify(m, null, 2) + "\n";
+    const out = arg("--out");
+    if (out) {
+      await writeFile(path.resolve(out), text);
+      logger.info(`${m.fixtures.length} fixture inputs for round ${m.round ?? "?"} written to ${out}`);
+    } else process.stdout.write(text);
+  } else if (sub === "prepare") {
+    const dir = need("output dir");
+    const only = arg("--only") ? new Set(arg("--only")!.split(",").map((s) => s.trim())) : undefined;
+    const m = await fixtureInputs(ROOT, expecteds, meta);
+    const r = await prepareInputs(ROOT, dir, m, expecteds, { only });
+    for (const f of r.failed) logger.error(`  x ${f.fixture}: ${f.error}`);
+    logger.info(`prepared ${r.prepared.length} inputs in ${dir} (inputs.json lists kind, build target and sha256 of each)${r.failed.length ? `, ${r.failed.length} failed` : ""}`);
+    if (r.failed.length) process.exit(1);
+  } else if (sub === "hash") {
+    const dir = need("submission dir");
+    const r = await hashSubmission(dir);
+    logger.info(`${r.created ? "created" : "updated"} ${path.join(dir, MANIFEST_FILE)} with sha256 of ${(r.manifest.raws as unknown[]).length} raw files. Fill in the remaining fields, then run: submission check ${target}`);
+  } else if (sub === "check") {
+    const dir = need("submission dir");
+    const loaded = await loadSubmission(dir, { expecteds, round: arg("--round") ?? meta.round, dbSnapshot: meta.dbSnapshot });
+    const ok = !loaded.problems.some((p) => p.level === "error");
+    reportCheck(loaded, loaded.parsed.size ? scoreSubmission(loaded, expecteds) : undefined);
+    if (!ok) process.exit(1);
+  } else if (sub === "import") {
+    const dir = need("submission dir");
+    const isPrivate = args.includes("--private");
+    const into = isPrivate ? privDir : pubDir;
+    const { dest } = await importSubmission(dir, { expecteds, round: meta.round, dbSnapshot: meta.dbSnapshot, allowLate: args.includes("--allow-late") }, { resultsDir: into }).catch((e: Error) => {
+      logger.error(e.message);
+      process.exit(1);
+    });
+    const privTools = new Set((await loadAdapters()).filter((a) => a.private).map((a) => a.tool));
+    const r = await refreshSubmissionResults({ publicDir: pubDir, privateDir: privDir }, expecteds, privTools);
+    logger.info(`imported into ${path.relative(ROOT, dest) || dest} (${isPrivate ? "private" : "public"}); results: public ${r.pub}, all ${r.total}; active submissions: ${r.submissions.map((s) => `${s.key} ${s.manifest.round}${s.public ? "" : " (private)"}`).join(", ")}`);
+    if (resultsRoot) await buildSite(isPrivate, path.join(into, "site"), undefined, { publicDir: pubDir, privateDir: privDir });
+    else await buildSite(isPrivate);
+  } else if (sub === "list") {
+    for (const [label, d] of [["public", pubDir], ["private", privDir]] as const) {
+      for (const a of await activeSubmissions(d)) logger.info(`${label}  ${a.tool}  round ${a.round}  ${path.relative(d, a.dir)}  (${a.history} submission${a.history > 1 ? "s" : ""} in this round)`);
+    }
+  } else {
+    logger.error("usage: scab submission <inputs [--out file]|prepare <dir> [--only a,b]|hash <dir>|check <dir> [--round YYYY-MM]|import <dir> [--private] [--results dir] [--allow-late]|list [--results dir]>");
+    process.exit(1);
+  }
+}
+
 const cmd = process.argv[2];
 const rest = process.argv.slice(3);
 const usePrivate = rest.includes("--private");
@@ -591,11 +683,13 @@ if (cmd === "run") {
     logger.error((e as Error).message);
     process.exit(1);
   }
+} else if (cmd === "submission") {
+  await submissionCommand(rest);
 } else if (cmd === "vuln-db" && rest[0] === "refresh") {
   // 동결 대상 디렉토리는 'refresh' 뒤의 첫 비플래그 인자(없으면 SCAB_VULN_DB_DIR).
   const target = rest.slice(1).find((a) => !a.startsWith("--"));
   await refreshVulnDb(target);
 } else {
-  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|truth-check [fixture]|fixture-path <fixture>|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
+  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|truth-check [fixture]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
   process.exit(1);
 }

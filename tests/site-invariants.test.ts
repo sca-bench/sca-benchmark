@@ -10,6 +10,7 @@ import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
 import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
+import { publicSubmissionKeys } from "../runner/submission.js";
 import type { Score, Expected } from "../core/schema.js";
 import { validateExpected } from "../core/validate.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, mkOut } from "./helpers.js";
@@ -75,10 +76,11 @@ test("드릴다운 앵커 무결성: 참조하는 #dd-*, #fx-* 가 전부 존재
   }
 });
 
-test("공개 뷰 누수: grade 2/3(상용, 자체 보고) 배지가 없다", () => {
+test("공개 뷰 누수: grade 2 배지가 없고, grade 3 배지는 공개 쪽에 보관된 자체 보고 제출이 있을 때만 있다", async () => {
+  const hasPublicSubmission = (await publicSubmissionKeys(PUBLIC_RESULTS_DIR)).size > 0;
   for (const html of [index, analysis, indexKo, analysisKo]) {
     assert.ok(!html.includes('badge g2'), "공개 뷰에 상용 등급 배지가 있다");
-    assert.ok(!html.includes('badge g3'), "공개 뷰에 자체 보고 등급 배지가 있다");
+    if (!hasPublicSubmission) assert.ok(!html.includes('badge g3'), "공개 제출이 없는데 공개 뷰에 자체 보고 배지가 있다");
   }
 });
 

@@ -4,7 +4,7 @@
 // 언어: 영어가 기본(<out>/*.html)이고 한국어판을 <out>/ko/*.html 에 함께 만든다. 각 페이지에 언어 전환 링크를 둔다.
 import type { QualityRow } from "./quality.js";
 import { META_FIELDS, COMPONENT_FIELDS } from "../core/quality.js";
-import { readFile, writeFile, mkdir, readdir, rm, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, rm, stat, cp } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,7 @@ import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
 import { CATEGORY_NOTE_EN, FIXTURE_DESC_EN, TOOL_TRAITS_EN, GUIDE_EN, TEXT_EN } from "./site-en.js";
+import { activeSubmissions, isSubmissionKey, submissionKey, vulnDbOffsets, MANIFEST_FILE, type SubmissionManifest } from "./submission.js";
 
 // 렌더링 언어. buildSite 가 언어마다 바꿔 가며 같은 데이터로 두 판을 만든다.
 export type Lang = "en" | "ko";
@@ -34,9 +35,9 @@ const EXPECTED_DIR = path.join(ROOT, "expected");
 // 실행 프로필(SCAB_PROFILE)이 default 가 아니면 그 프로필의 결과 디렉토리를 읽고, 공개판도 site/ 대신
 // results/public-<프로필>/site 에 만든다(공개 리더보드인 site/ 는 default 프로필 결과만 담는다).
 const PROFILE = runProfile();
-const publicResults = path.join(ROOT, "results", resultsDirName("public", PROFILE));
-const privateResults = path.join(ROOT, "results", resultsDirName("private", PROFILE));
-const PUBLIC_SITE_DIR = PROFILE === "default" ? SITE_DIR : path.join(publicResults, "site");
+const PUBLIC_RESULTS = path.join(ROOT, "results", resultsDirName("public", PROFILE));
+const PRIVATE_RESULTS = path.join(ROOT, "results", resultsDirName("private", PROFILE));
+const PUBLIC_SITE_DIR = PROFILE === "default" ? SITE_DIR : path.join(PUBLIC_RESULTS, "site");
 // 공개 저장소 주소(fixture 입력 원본, 문서, 이슈 링크의 base).
 const REPO_URL = "https://github.com/sca-bench/sca-benchmark";
 /** 공개 저장소 문서 링크. 한국어판은 같은 문서의 한국어본(*.ko.md)으로 잇는다. */
@@ -1096,7 +1097,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
         : "";
       // 투명성: 이 점수를 만든 원시 출력(raw)으로 바로 간다. 공개(raw 가 저장소에 있는) 도구만 링크.
       const rawName = `${fixture}__${tool}.rawbom.json`;
-      const rawHtml = existsSync(path.join(publicResults, "raw", rawName))
+      const rawHtml = existsSync(path.join(PUBLIC_RESULTS, "raw", rawName))
         ? `<div class="dd-rel">${L("Raw output", "원시 출력")}: <a ${repoLinkAttrs(rawHref(rawName))}>${esc(rawName)}</a></div>`
         : "";
       // 발견 총계와 직접/간접 내역 — 도구가 scope 를 보고할 때만 내역이 나온다. 매니페스트만 읽어
@@ -1829,19 +1830,113 @@ function qualitySection(rows: QualityRow[]): string {
 <div class="tscroll"><table class="quality"><thead>${headRow(L("Component fields", "구성요소 항목"))}</thead><tbody>${compRows}</tbody></table></div></div></section>`;
 }
 
-export async function buildSite(usePrivate = false, outDirOverride?: string, deploy?: DeployOptions): Promise<void> {
+// ── 자체 보고 제출(grade 3) ─────────────────────────────────────
+interface SiteSubmission { key: string; manifest: SubmissionManifest; relDir: string; isPublic: boolean }
+
+/** 보관된 제출 중 지금 점수에 쓰이는 것의 매니페스트를 읽는다(공개 쪽이 먼저, 같은 도구의 비공개 제출은 뺀다). */
+async function loadSubmissionInfos(resultsDirs: string[], subScores: Score[]): Promise<SiteSubmission[]> {
+  const keys = new Set(subScores.map((s) => s.tool));
+  const out: SiteSubmission[] = [];
+  for (const [i, d] of resultsDirs.entries()) {
+    for (const a of await activeSubmissions(d)) {
+      const key = submissionKey(a.tool);
+      if (!keys.has(key) || out.some((x) => x.key === key)) continue;
+      try {
+        const manifest = JSON.parse(await readFile(path.join(a.dir, MANIFEST_FILE), "utf8")) as SubmissionManifest;
+        out.push({ key, manifest, relDir: path.relative(d, a.dir).split(path.sep).join("/"), isPublic: i === 0 });
+      } catch {
+        /* 매니페스트를 읽지 못한 보관본은 채점에서도 빠진다 */
+      }
+    }
+  }
+  return out;
+}
+
+/** 제출 파일 링크. 배포 묶음은 사본(submissions/)으로, 그 밖에는 공개 저장소로 잇는다. 비공개 제출은 링크하지 않는다. */
+function submissionHref(sub: SiteSubmission, file: string): string | undefined {
+  if (!sub.isPublic) return undefined;
+  const rel = `${sub.relDir}/${file}`.split("/").map(encodeURIComponent).join("/");
+  return DEPLOY ? `${up()}${rel}` : `${REPO_URL}/blob/main/results/public/${rel}`;
+}
+
+/**
+ * 자체 보고 구간. 재현 가능 등급의 표와 섞지 않고, 제출마다 실행 정보(버전, 회차, 실행일, 환경, 설정, 취약점 DB 날짜와
+ * fixture 스냅샷의 차이)와 카테고리별 평균을 보인다. 값은 벤치마크 코드가 제출 raw 를 채점한 것이다.
+ */
+function selfReportedSection(subs: SiteSubmission[], subScores: Score[], subOutputs: OutputRow[], expected: Expected[]): string {
+  if (!subs.length) return "";
+  const badge = `<span class="badge g3">${L("Vendor self-reported, not independently reproduced", "벤더 자체 보고, 독립 재현 안 됨")}</span>`;
+  const blocks = subs.map((sub) => {
+    const m = sub.manifest;
+    const sc = subScores.filter((x) => x.tool === sub.key);
+    const fxWith = new Set(sc.map((x) => x.fixture));
+    const vulnFx = new Set(sc.filter((x) => x.axis === "vulnerability").map((x) => x.fixture));
+    const offsets = vulnDbOffsets(m, expected, vulnFx);
+    const offsetText = offsets.map((o) => o.days === 0
+      ? L(`same day as the fixture snapshot ${o.snapshot} (${o.fixtures} fixtures)`, `검증 대상 스냅샷 ${o.snapshot} 과 같은 날(검증 대상 ${o.fixtures}개)`)
+      : L(`${Math.abs(o.days)} days ${o.days > 0 ? "after" : "before"} the fixture snapshot ${o.snapshot} (${o.fixtures} fixtures)`, `검증 대상 스냅샷 ${o.snapshot} 보다 ${Math.abs(o.days)}일 ${o.days > 0 ? "뒤" : "앞"}(검증 대상 ${o.fixtures}개)`)).join("; ");
+    const spec: Spec = [
+      [L("Version", "버전"), m.version],
+      [L("Round", "회차"), m.round],
+      [L("Run date", "실행일"), m.runDate],
+      [L("Environment", "실행 환경"), m.environment],
+      [L("Settings (same for every fixture)", "설정(모든 검증 대상에 같은 설정)"), m.settings],
+      ...(m.vulnDbDate ? [[L("Vulnerability database date", "취약점 데이터베이스 날짜"), `${m.vulnDbDate}${offsetText ? `, ${offsetText}` : ""}`] as [string, string]] : []),
+      [L("Fixtures scored", "채점한 검증 대상"), String(fxWith.size)],
+      [L("Private validation", "비공개 검증"), L("Not applied (the inputs are private)", "적용 안 함(입력이 비공개)")],
+      [L("Contact", "연락처"), m.contact],
+    ];
+    const rows: string[] = [];
+    for (const cat of CATEGORIES) {
+      const fxs = expected.filter((e) => categoryOf(e) === cat.key && fxWith.has(e.fixture));
+      if (!fxs.length) continue;
+      for (const col of cat.cols) {
+        const used = fxs.map((e) => ({ e, s: sc.find((x) => x.fixture === e.fixture && x.axis === col.axis) }))
+          .map(({ e, s }) => ({ e, v: s ? col.get(s.metrics) : undefined }))
+          .filter((x): x is { e: Expected; v: number } => x.v !== undefined && col.den(x.e) > 0);
+        if (!used.length) continue;
+        const avg = used.reduce((a, x) => a + x.v, 0) / used.length;
+        const noInput = used.filter((x) => x.v === 0 && inputUnsupported(sub.key, x.e.fixture, subOutputs)).length;
+        rows.push(`<tr><td class="l">${esc(cat.label)}</td><td class="l">${esc(col.h)}</td>${pctCell(avg, { den: used.reduce((a, x) => a + col.den(x.e), 0), noInput })}<td>${used.length}</td></tr>`);
+      }
+    }
+    const links = [[L("Manifest", "매니페스트"), MANIFEST_FILE] as const, ...[...(m.raws ?? [])].sort((a, b) => a.fixture.localeCompare(b.fixture)).map((r) => [r.fixture, r.file] as const)]
+      .map(([label, file]) => { const h = submissionHref(sub, file); return h ? `<a ${repoLinkAttrs(h)}>${esc(label)}</a>` : ""; }).filter(Boolean).join(", ");
+    const url = m.homepage ? `<a class="toollink" href="${esc(m.homepage)}" target="_blank" rel="noopener">${esc(m.tool)}</a>` : esc(m.tool);
+    return `<h3 class="subh" id="self-${esc(m.tool)}">${url} ${badge}</h3>${specList(spec)}`
+      + `<div class="tscroll"><table class="glance"><thead><tr><th class="l">${L("Category", "카테고리")}</th><th class="l">${L("Metric", "지표")}</th><th>${L("Average", "평균")}</th><th>${L("Fixtures", "검증 대상")}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+      + (links ? `<p class="meta">${L("Submitted files", "제출 파일")}: ${links}</p>` : "");
+  }).join("");
+  return `<section id="self-reported"><h2>${L("Vendor self-reported results", "벤더 자체 보고 결과")}</h2>`
+    + `<p class="meta">${L(
+      "The vendor ran the tool on the round's public fixtures and submitted the raw outputs. The benchmark code scored them with the same rules as the tables above. These results are not independently reproduced, so they are shown here and not ranked with the reproducible tools. Missing fixtures of an input kind the vendor declared count as 0.",
+      "벤더가 회차의 공개 검증 대상에 도구를 직접 돌려 원시 출력을 제출했고, 벤치마크 코드가 위 표와 같은 규칙으로 채점했다. 독립 재현을 거치지 않았으므로 재현 가능한 도구와 함께 순위를 매기지 않고 여기에 따로 둔다. 벤더가 지원한다고 밝힌 입력 종류에서 빠진 검증 대상은 0 으로 센다.",
+    )} <a ${repoLinkAttrs(docHref("docs/vendor-submission.md"))}>${L("Submission rules", "제출 규칙")}</a></p>${blocks}</section>`;
+}
+
+export async function buildSite(usePrivate = false, outDirOverride?: string, deploy?: DeployOptions, resultsOverride?: { publicDir: string; privateDir: string }): Promise<void> {
   DEPLOY = deploy ?? null;
   await loadSiteExtra(usePrivate);
+  // resultsOverride: 결과 디렉토리를 바꿔 읽는다(제출 가져오기를 임시 결과에서 시험할 때, 테스트).
+  const publicResults = resultsOverride?.publicDir ?? PUBLIC_RESULTS;
+  const privateResults = resultsOverride?.privateDir ?? PRIVATE_RESULTS;
   const dir = usePrivate ? privateResults : publicResults;
-  const scores = JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[];
-  let outputs: OutputRow[] = [];
+  const allScores = JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[];
+  let allOutputs: OutputRow[] = [];
   try {
-    outputs = JSON.parse(await readFile(path.join(dir, "outputs.json"), "utf8")) as OutputRow[];
+    allOutputs = JSON.parse(await readFile(path.join(dir, "outputs.json"), "utf8")) as OutputRow[];
   } catch {
     /* outputs 없으면 개요 생략 */
   }
+  // 자체 보고 제출(grade 3) 행은 재현 가능 등급과 섞어 순위를 매기지 않는다. 본 표에서 빼고 별도 구간에 둔다.
+  const scores = allScores.filter((s) => !isSubmissionKey(s.tool));
+  const outputs = allOutputs.filter((o) => !isSubmissionKey(o.tool));
+  const subScores = allScores.filter((s) => isSubmissionKey(s.tool));
+  const subOutputs = allOutputs.filter((o) => isSubmissionKey(o.tool));
+  const submissions = await loadSubmissionInfos(usePrivate ? [publicResults, privateResults] : [publicResults], subScores);
   // 정답만 있고 이 결과에 측정 기록이 없는 fixture(다음 회차에 처음 측정할 fixture)는 리더보드에서 뺀다.
   // 넣으면 모든 도구가 0점인 것처럼 평균과 집계에 들어간다(2026-12 회차 뒤 app-caddy 추가 때 실측).
+  // 제출 행은 이 집합을 넓히지 않는다(제출은 회차에 측정한 fixture 만 대상으로 한다).
   const measured = new Set([...scores.map((s) => s.fixture), ...outputs.map((o) => o.fixture)]);
   const expected = (await loadExpected()).filter((e) => measured.has(e.fixture));
   const byName = new Map(expected.map((e) => [e.fixture, e]));
@@ -1930,6 +2025,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
       const n = expected.filter((e) => categoryOf(e) === k && fixtures.includes(e.fixture)).length;
       return cat && n ? [{ href: `#cat-${k}`, label: cat.label.replace(/\s*\(.*\)$/, ""), count: n, group: GROUP_OF[k] }] : [];
     });
+    if (submissions.length) navItems.push({ href: "#self-reported", label: L("Self-reported", "자체 보고"), count: submissions.length, group: L("Vendor submissions", "벤더 제출") });
     if (quality.length) navItems.push({ href: "#sbom-quality", label: L("SBOM quality", "SBOM 품질"), group: L("Quality", "품질") });
 
     const hlItems = LANG === "en" ? hl.itemsEn : hl.items;
@@ -2004,7 +2100,7 @@ ${COI()}
 ${highlights}
 ${categoryCards(scores, outputs, expected, quality, dep?.ecoAvg)}
 ${howto}
-${categoryTables(scores, outputs, expected, fxBlocks, { usePrivate, depMatrix: dep?.html, toolDataDates })}
+${categoryTables(scores, outputs, expected, fxBlocks, { usePrivate, depMatrix: dep?.html, toolDataDates })}${selfReportedSection(submissions, subScores, subOutputs, expected)}
 ${qualitySection(quality)}
 ${holdoutSection(scores, holdoutScores, byName, holdoutByName)}
 ${errBlock}`;
@@ -2068,12 +2164,16 @@ export async function deploySite(outDir: string, deploy: DeployOptions): Promise
     await writeFile(path.join(outDir, sub, "index.html"), html);
     return files.length;
   };
-  const nRaw = await listing(path.join(publicResults, "raw"), "raw", "Raw outputs", "Original output of each tool behind the public leaderboard scores. Names follow <fixture>__<tool>.", (f) => !f.startsWith("."));
+  const nRaw = await listing(path.join(PUBLIC_RESULTS, "raw"), "raw", "Raw outputs", "Original output of each tool behind the public leaderboard scores. Names follow <fixture>__<tool>.", (f) => !f.startsWith("."));
+  // 공개 쪽 자체 보고 제출(매니페스트와 raw)은 그대로 옮긴다(벤더 파일이라 내용을 바꾸지 않는다).
+  if (existsSync(path.join(PUBLIC_RESULTS, "submissions"))) await cp(path.join(PUBLIC_RESULTS, "submissions"), path.join(outDir, "submissions"), { recursive: true });
   const nExp = await listing(EXPECTED_DIR, "expected", "Ground truth", "Ground truth per fixture, derived from the actual build. The notes in each file record how it was derived.", (f) => f.endsWith(".json"));
   // 안전 점검: 공개 묶음의 페이지와 정답에 비공개 도구 이름이 남아 있으면 배포하지 않는다.
   // 비공개 도구 이름은 코드에 적지 않고 오버레이에서 읽는다(공개 환경에는 오버레이가 없어 점검할 이름도 없다).
   const pub = new Set(OSS_ADAPTERS.map((ad) => ad.tool));
-  const privNames = (await loadAdapters()).map((ad) => ad.tool).filter((t) => !pub.has(t));
+  // 벤더가 자체 보고로 공개 제출한 도구는 이름이 공개 페이지에 나오는 것이 정상이라 점검에서 뺀다.
+  const submitted = new Set((await activeSubmissions(PUBLIC_RESULTS)).map((a) => a.tool));
+  const privNames = (await loadAdapters()).map((ad) => ad.tool).filter((t) => !pub.has(t) && !submitted.has(t));
   const esc2 = (x: string): string => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const leak = privNames.length ? new RegExp(`\\b(${privNames.map(esc2).join("|")})\\b`, "i") : /(?!)/;
   for (const f of ["index.html", "analysis.html", "ko/index.html", "ko/analysis.html", "raw/index.html", "expected/index.html", ...(await readdir(path.join(outDir, "expected"))).filter((x) => x !== "index.html").map((x) => `expected/${x}`)]) {

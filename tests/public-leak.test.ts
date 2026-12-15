@@ -12,25 +12,31 @@ import type { Score } from "../core/schema.js";
 import type { OutRow } from "../runner/rescore.js";
 import { isPub, redactHome, toOutRow } from "../runner/rescore.js";
 import { loadPublicAdapters } from "../runner/registry.js";
+import { publicSubmissionKeys } from "../runner/submission.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
 
 let allow: Set<string>;
+// 공개 쪽에 보관된 자체 보고 제출(grade 3)의 도구 키(<tool>@self-reported). 이 키의 행만 grade 3 으로 공개될 수 있다.
+let submitted: Set<string>;
 before(async () => {
   allow = new Set((await loadPublicAdapters()).map((a) => a.tool));
+  submitted = await publicSubmissionKeys(PUBLIC_RESULTS_DIR);
 });
 
 const scores = (): Score[] => JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "scores.json"), "utf8"));
 const outputs = (): OutRow[] => JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "outputs.json"), "utf8"));
 
-test("공개 scores.json: 전 행이 grade 1 이고 공개 어댑터 도구다", () => {
+test("공개 scores.json: 전 행이 grade 1 공개 어댑터 도구이거나, 공개 쪽에 보관된 자체 보고 제출이다", () => {
   for (const s of scores()) {
+    if (s.grade === 3 && submitted.has(s.tool)) continue;
     assert.equal(s.grade, 1, `${s.tool}/${s.fixture}: 공개 결과에 grade ${s.grade} 행이 있다`);
     assert.ok(allow.has(s.tool), `${s.tool}: 공개 레지스트리에 없는 도구가 공개 점수에 있다(비공개 오버레이 누수 의심)`);
   }
 });
 
-test("공개 outputs.json: 전 행이 grade 1 이고 공개 어댑터 도구다", () => {
+test("공개 outputs.json: 전 행이 grade 1 공개 어댑터 도구이거나, 공개 쪽에 보관된 자체 보고 제출이다", () => {
   for (const o of outputs()) {
+    if (o.grade === 3 && submitted.has(o.tool)) continue;
     assert.equal(o.grade, 1, `${o.tool}/${o.fixture}: 공개 결과에 grade ${o.grade} 행이 있다`);
     assert.ok(allow.has(o.tool), `${o.tool}: 공개 레지스트리에 없는 도구가 공개 outputs 에 있다`);
   }
@@ -69,6 +75,11 @@ test("isPub: 공개 필터는 grade 1 이면서 private 도구가 아닌 것만 
   assert.equal(isPub(2, "syft", priv), false); // 상용 등급
   assert.equal(isPub(3, "syft", priv), false); // 자체 보고 등급
   assert.equal(isPub(1, "secret-tool", priv), false); // 재현 가능해도 결과 비공개 트랙
+  // 자체 보고 제출은 공개 쪽에 보관된 것만 공개한다(비공개 쪽 시험 가져오기는 공개되지 않는다).
+  const subs = new Set(["vendor-tool@self-reported"]);
+  assert.equal(isPub(3, "vendor-tool@self-reported", priv, subs), true);
+  assert.equal(isPub(3, "other-tool@self-reported", priv, subs), false);
+  assert.equal(isPub(1, "vendor-tool@self-reported", priv, subs), false);
 });
 
 test("원격 소스 fixture(input.git)는 받은 코드를 저장소에 싣지 않고 출처 README 만 둔다", () => {

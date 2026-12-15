@@ -13,7 +13,20 @@ labels: tool-request
 ## 등재 경로 (하나 선택)
 
 - [ ] OSS 어댑터 기여 — 어댑터 PR 을 직접 보냅니다. CONTRIBUTING.md 의 "OSS 도구" 절과 `.claude/skills/add-adapter` 절차를 참고하세요. 이 이슈에는 도구 소개와 계획만 적어도 됩니다.
-- [ ] 벤더 자체 보고(상용) — docs/vendor-submission.md 의 제출 형식을 따릅니다. "독립 재현 안 됨" 표기와 함께 게시됩니다.
+- [ ] 벤더 자체 보고 - docs/vendor-submission.md 를 따릅니다. "벤더 자체 보고, 독립 재현 안 됨" 표기와 함께 별도 등급으로 게시됩니다.
+
+## 벤더 자체 보고 제출(해당할 때)
+
+- 대상 회차(예: 2026-12):
+- 제출 디렉토리(첨부하거나 링크): `submission.json` 과 fixture 별 raw(CycloneDX JSON 또는 SPDX 2.x JSON)
+- `npx tsx runner/cli.ts submission check <dir>` 출력(오류 없이 끝나야 합니다):
+
+```
+(여기에 붙여 넣기)
+```
+
+- [ ] 모든 fixture 에 같은 설정 하나를 썼습니다(`singleConfiguration: true`, 설정은 `settings` 에 적었습니다).
+- [ ] 매니페스트와 원시 출력이 점수와 함께 공개되는 데 동의합니다(`publicationConsent: true`).
 
 ## 참고
 

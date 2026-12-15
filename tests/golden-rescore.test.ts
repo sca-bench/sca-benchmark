@@ -13,6 +13,7 @@ import { rescoreRawDirs, countTransientErrors, type OutRow } from "../runner/res
 import { loadPublicAdapters } from "../runner/registry.js";
 import { validateExpected } from "../core/validate.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR } from "./helpers.js";
+import { isSubmissionKey, scoreStoredSubmissions, roundExpecteds } from "../runner/submission.js";
 
 const RAW_DIR = path.join(PUBLIC_RESULTS_DIR, "raw");
 const key = (s: { tool: string; fixture: string; axis: string }): string => `${s.tool}|${s.fixture}|${s.axis}`;
@@ -75,6 +76,7 @@ test("골든 재채점(역방향): scores.json 의 모든 행은 raw 로 재현�
   const errored = new Set(committed.outputs.filter((o) => o.error).map((o) => `${o.tool}|${o.fixture}`));
 
   for (const c of committed.scores) {
+    if (isSubmissionKey(c.tool)) continue; // 자체 보고 제출 행은 아래 제출 골든 테스트가 본다
     const ok = reproduced.has(key(c)) || errored.has(`${c.tool}|${c.fixture}`);
     assert.ok(ok, `${key(c)}: 출처 불명 점수 — 공개 raw 로 재현되지 않고 outputs.json 에 오류 기록도 없다`);
   }
@@ -95,4 +97,14 @@ test("run-info.json 의 transientErrors 가 공개 결과의 오류 셀 수와 �
   const { scores, outputs } = loadCommitted();
   const runInfo = JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "run-info.json"), "utf8")) as { transientErrors?: number };
   assert.equal(runInfo.transientErrors, countTransientErrors(scores, outputs), "부분 실행 값이 남았다 — 공개 결과 기준으로 맞춘다");
+});
+
+test("골든 재채점(자체 보고): 공개 쪽에 보관된 제출을 다시 채점한 결과가 scores.json 의 제출 행과 같다", async () => {
+  const committed = loadCommitted().scores.filter((s) => isSubmissionKey(s.tool));
+  const { scores } = await scoreStoredSubmissions({ publicDir: PUBLIC_RESULTS_DIR }, roundExpecteds(loadAllExpected(), loadCommitted().outputs));
+  assert.deepEqual(
+    scores.map((s) => ({ k: key(s), metrics: s.metrics, detail: s.detail, grade: s.grade })).sort((a, b) => a.k.localeCompare(b.k)),
+    committed.map((s) => ({ k: key(s), metrics: s.metrics, detail: s.detail, grade: s.grade })).sort((a, b) => a.k.localeCompare(b.k)),
+    "보관된 제출의 재채점과 scores.json 이 다르다. npm run score 로 재생성해 같이 커밋한다",
+  );
 });

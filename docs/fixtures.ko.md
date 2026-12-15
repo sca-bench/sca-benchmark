@@ -8,7 +8,7 @@
 
 fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile 이 있으면 대부분 도구가 수렴해 비교가 덜 유의미하고, lockfile 이 없거나 빌드로만 전이가 풀리는 생태계(Gradle·Go 등)에서 빌드 이해 도구와 매니페스트 파서의 차이가 드러난다.
 
-## 현재 fixture (53종)
+## 현재 fixture (54종)
 
 | fixture | 생태계·입력 | lockfile | 겨냥 축 | 의의·발견 |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | maven-uber-jar | 바이너리 JAR(Maven uber JAR, maven-shade-plugin 3.6.0, relocation 없음, 메타데이터 유지) | 해당 없음 | 합쳐진 JAR 안의 컴포넌트, 라이선스, 취약점 | 라이브러리 6개(직접 4, 전이 2)의 클래스를 담은 JAR 하나로, 라이브러리마다 META-INF/maven 의 pom.properties 가 남아 있다. 적용 CVE 3건 전수(vulnComplete): commons-text 1.9 의 CVE-2022-42889, commons-lang3 3.11 의 CVE-2025-48924, snakeyaml 1.33 의 CVE-2022-1471 이고, 취약 클래스가 JAR 에 있음을 확인했다. provided(javax.servlet-api), test(junit) 의존성은 프로젝트 pom.xml 에 선언으로만 남는다. 같은 디렉토리의 Maven 프로젝트에서 재현 가능하게 빌드했다(sha256 해시 기록). 라이브러리 4개는 라이선스를 JAR 에 없는 부모 POM 에만 적었다. 도구 결과는 다음 회차에 공개한다 |
 | maven-uber-jar-bare | 바이너리 JAR(maven-uber-jar 의 JAR 에서 META-INF/maven 과 MANIFEST.MF 를 지운 것) | 해당 없음 | 메타데이터 없이 합쳐진 라이브러리 식별 | maven-uber-jar 와 변수 하나만 다르다. 메타데이터 항목 28개를 뺐고 나머지 1,061개 항목은 CRC-32 까지 같다. 정답은 같고, 클래스 파일 SHA-1 을 Maven Central 원본 JAR 과 대조해 확인했다(클래스 979개 중 978개 일치, 남은 1개는 애플리케이션 자신). 도구 결과는 다음 회차에 공개한다. Achilles 의 메타데이터를 지운 uber JAR 유형에 해당한다(related-work.ko.md) |
 | maven-shade-relocated | 바이너리 JAR(Maven uber JAR, maven-shade-plugin 3.6.0, scab.shaded 아래로 relocation, 메타데이터 유지) | 해당 없음 | 패키지 이름이 바뀐 채 합쳐진 라이브러리와 취약점 | maven-uber-jar 와 앱, 의존성, 정답이 같고, org.apache.commons, org.yaml.snakeyaml, com.google.gson, org.slf4j 를 scab.shaded 아래로 옮겨 라이브러리 클래스 978개의 이름이 모두 바뀌었다(slf4j 로그 구현은 ServicesResourceTransformer 로 유지). META-INF/maven 의 pom.properties 는 shade 기본 동작대로 남는다. 적용 CVE 3건 전수(vulnComplete)이고 취약 클래스가 옮긴 이름으로 있음을 확인했다. relocation 이 상수 풀을 다시 써 클래스 바이트가 원본과 다르므로, 접두사를 되돌린 클래스마다 정규화한 javap 출력을 Maven Central 원본 JAR 과 대조해 확인했다(클래스 979개 중 978개 일치, 남은 1개는 애플리케이션 자신). 재현 가능하게 빌드했다(sha256 해시 기록). 도구 결과는 다음 회차에 공개한다. Achilles 의 재패키징한 uber JAR 유형에 해당한다(related-work.ko.md) |
+| maven-patched-fork | 바이너리 JAR(Maven uber JAR, maven-shade-plugin 3.6.0, relocation 없음, 메타데이터 유지, commons-text 1.9 를 보안 수정을 백포트해 다시 빌드) | 해당 없음 | 수정이 들어간 취약 범위 버전의 과탐, 다시 컴파일한 라이브러리 식별 | maven-uber-jar 와 앱, 의존성, 컴포넌트 정답이 같고 commons-text 1.9 만 다르다. 공식 태그 rel/commons-text-1.9 의 소스(커밋과 압축 파일 sha256 고정)에 1.10.0 의 CVE-2022-42889 수정(커밋 b9b40b90, TEXT-225) 가운데 기본 보간기에서 dns, script, url 조회를 빼는 부분을 백포트해 Temurin 17 로 다시 빌드했고, 좌표와 버전(1.9), pom.properties 는 그대로다. 배포판의 백포트(image-debian-backport)와 같은 방식이다. 적용 CVE 2건 전수(vulnComplete): commons-lang3 3.11 의 CVE-2025-48924, snakeyaml 1.33 의 CVE-2022-1471. CVE-2022-42889 는 버전 범위에 들지만 수정이 들어 있어 과탐이다. 근거는 javap 대조(패치 없는 대조판과 바이트가 다른 클래스는 StringLookupFactory 하나, 그 안에서 addDefaultStringLookups 만 다름)와 실행 확인(createInterpolator 가 script, dns, url 을 치환하지 않음, Central 원본은 치환)이다. 다시 컴파일해 commons-text 클래스 135개 모두 Central 원본과 SHA-1 이 다르다. 재현 가능하게 빌드했다(sha256 해시 기록). 도구 결과는 다음 회차에 공개한다. Achilles 의 다시 컴파일한 포크 유형에서 버전을 바꾸지 않은 경우에 해당한다(related-work.ko.md) |
 | firmware-busybox | 펌웨어(squashfs) | 해당 없음 | 펌웨어 unpacking | busybox 담은 squashfs. bomlens(FIRMWARE 모드 unblob, amd64 에뮬)는 unpack 해 1.0, syft 는 squashfs 파일시스템을 못 풀어 0. 펌웨어 unpacking 능력이 변별 축 |
 | firmware-openwrt | 펌웨어(OpenWrt 25.12.6 x86/64 공식 rootfs, gzip 압축 squashfs) | 해당 없음 | 실제 배포 펌웨어 unpacking, 패키지 구성 | 공식 릴리스 이미지를 sha256sums 와 GPG 서명으로 검증해 그대로 두었다. 정답은 apk 설치 기록의 182개(kmod 71개 포함, rootfs 안에 .ko 가 실제로 있다). purl 은 pkg:openwrt/<이름>@<apk 버전>, firmware 매칭(name@version)이라 시그니처 도구의 상위 이름과 버전은 맞지 않아 recall 만 본다 |
 | go-mod | Go(go.mod+go.sum) | linux/amd64 실제 빌드 | 배포물 구성 정확도 | 정답=실제 링크(cobra·pflag). mousetrap 은 windows 전용 전이라 linux 빌드에 미링크 → 제외(go list -deps 검증). 빌드 이해 cdxgen·bomlens 1.0(p1 r1), 매니페스트 파서 syft·osv·trivy 는 mousetrap 과포함 p0.667, dependency-check 는 빌드·테스트 전이까지 과포함(p 낮음), grype 0(매처). 목적(배포물) 기준의 변별. golang v 접두와 purl 타입 별칭(go_package, github)은 normalize 가 흡수, 루트 모듈(scab-go-mod)은 rootPurls 로 매칭 제외. cdxgen 과 BomLens 1.14.4 이하는 `// indirect` 인 pflag 에 scope: optional 을 붙여 scopeMislabeled 가 1 이다(방법론의 scope 표시 절) |
@@ -87,7 +88,7 @@ fixture 는 도구가 갈리는 입력을 의도적으로 설계한다. lockfile
 | 빌드 의존 생태계 | 확보 | Maven, Gradle, Android |
 | 라이선스 정확성 전용 | 부분 | 파일 단위는 src-licenses, license-mix. 패키지 메타데이터 라이선스 난제 fixture 는 2026-12 회차에 보강 |
 | 복사해 포함한 의존성 코드 | 없음 | 소스에 직접 복사된 외부 코드 검출 축 부재 |
-| 바이너리·펌웨어 | 확보 | binary-busybox(classifier), binary-go(buildinfo), maven-uber-jar, maven-uber-jar-bare, maven-shade-relocated(메타데이터 유무와 relocation 으로 나눈 Java uber JAR), firmware-busybox(squashfs 풀기). syft, bomlens 검출 |
+| 바이너리·펌웨어 | 확보 | binary-busybox(classifier), binary-go(buildinfo), maven-uber-jar, maven-uber-jar-bare, maven-shade-relocated, maven-patched-fork(메타데이터 유무, relocation, 수정을 백포트한 다시 빌드로 나눈 Java uber JAR), firmware-busybox(squashfs 풀기). syft, bomlens 검출 |
 
 ## 완료된 로드맵 (이전 계획 → 반영)
 

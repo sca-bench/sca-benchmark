@@ -12,3 +12,5 @@ gradlew.bat  text eol=crlf
 fixtures/**/*.img.gz binary
 # 바이너리 JAR fixture 는 빌드한 바이트 그대로 둔다(sha256 해시로 검증).
 fixtures/**/*.jar binary
+# 소스 패치는 patch(1) 로 적용하므로 줄바꿈을 바꾸지 않는다.
+*.patch      text eol=lf

@@ -1,5 +1,5 @@
 // JAR 안 클래스 파일의 javap -c -p 출력을 정규화해 SHA-1 목록을 낸다. JDK 11 이상에서 소스 파일 그대로 실행한다.
-//   java JarJavapSha1.java [--strip <접두사>] <JAR>...
+//   java JarJavapSha1.java [--strip <접두사>] [--dump <디렉토리>] <JAR>...
 // 출력: 한 줄에 "<JAR 파일 이름> <SHA-1> <항목 이름>"(공백 구분). 디렉토리 항목과 .class 가 아닌 항목은 뺀다.
 // relocation 한 클래스는 상수 풀이 다시 쓰여 클래스 파일 바이트로는 원본과 대조할 수 없다. 그래서 바이트 대신
 // 디스어셈블 결과(필드, 메서드 시그니처와 바이트코드 명령)를 비교한다. 정규화는 다음과 같다.
@@ -10,7 +10,9 @@
 //   - ldc_w 를 ldc 로 바꾼다. 상수 풀 순서가 바뀌면 같은 상수를 넣는 명령의 형태만 달라질 수 있다.
 //   - 바이트코드 위치(명령 앞, 분기와 switch 대상, 예외 표)를 메서드 안 명령 순번으로 바꾼다. ldc 가 ldc_w 로
 //     바뀌면 명령 길이가 달라져 뒤따르는 위치가 모두 밀리기 때문이다. 명령 순서와 분기 구조는 그대로 비교된다.
+// --dump 를 주면 정규화한 출력을 <디렉토리>/<JAR 파일 이름>/<항목 이름>.javap 에도 써서 diff 로 비교할 수 있게 한다.
 // truth/maven-shade-relocated/derive.sh 가 relocation 한 JAR 의 클래스를 Maven Central 원본 JAR 과 대조하는 데 쓴다.
+// truth/maven-patched-fork/derive.sh 는 다시 빌드한 클래스를 대조판, Central 원본과 비교하고 --dump 로 차이를 남긴다.
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintWriter;
@@ -33,9 +35,11 @@ import java.util.zip.ZipFile;
 public class JarJavapSha1 {
     public static void main(String[] args) throws Exception {
         String strip = null;
+        Path dump = null;
         List<String> jars = new ArrayList<>();
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("--strip")) strip = args[++i];
+            else if (args[i].equals("--dump")) dump = Path.of(args[++i]);
             else jars.add(args[i]);
         }
         ToolProvider javap = ToolProvider.findFirst("javap").orElseThrow();
@@ -63,6 +67,11 @@ public class JarJavapSha1 {
                     String norm = renumber(lines);
                     MessageDigest md = MessageDigest.getInstance("SHA-1");
                     String entry = strip != null ? e.getName().replace(strip, "") : e.getName();
+                    if (dump != null) {
+                        Path d = dump.resolve(name).resolve(entry + ".javap");
+                        Files.createDirectories(d.getParent());
+                        Files.writeString(d, norm, StandardCharsets.UTF_8);
+                    }
                     System.out.println(name + " " + HexFormat.of().formatHex(md.digest(norm.getBytes(StandardCharsets.UTF_8))) + " " + entry);
                 }
             }

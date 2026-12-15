@@ -158,6 +158,11 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Ground truth", "Same as maven-uber-jar (6 libraries and 3 applicable CVEs), confirmed by matching the javap output of the classes, with the relocation undone, against the original Maven Central JARs"],
     ["Differentiator", "Whether libraries and their vulnerabilities are found after their packages are renamed. The difference from maven-uber-jar shows the effect of relocation"],
   ],
+  "maven-patched-fork": [
+    ["Input", "One uber JAR of the same application as maven-uber-jar. commons-text 1.9 was rebuilt from source with the CVE-2022-42889 fix backported, keeping the coordinates, the version (1.9) and pom.properties of the Maven Central release"],
+    ["Ground truth", "The same 6 libraries as maven-uber-jar. 2 applicable CVEs; CVE-2022-42889 is a false positive because the fix is in the shipped code (confirmed with javap and at run time that the default interpolator has no script, dns or url lookup)"],
+    ["Differentiator", "Whether a library whose version is in the vulnerable range but carries the fix is not reported, and whether a recompiled library with different class bytes is still identified"],
+  ],
   "npm-nonshipped": [
     ["Input", "npm project. The root lockfile has the production dependency debug and the dev dependency is-number. Subpackages with their own lockfiles under examples/ and test/"],
     ["Ground truth", "Only debug and ms, which go into the shipped artifact"],

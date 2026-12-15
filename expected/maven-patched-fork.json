@@ -1,0 +1,143 @@
+{
+  "fixture": "maven-patched-fork",
+  "lockfile": "n/a",
+  "purpose": "버전은 취약 범위(commons-text 1.9)이지만 소스에서 다시 빌드하며 보안 수정(CVE-2022-42889)을 백포트한 라이브러리가 좌표와 버전을 바꾸지 않은 채 uber JAR 에 들어 있을 때, 도구가 그 라이브러리를 식별하면서 이미 고쳐진 CVE 를 과탐하지 않는지 측정한다. 배포판이 버전을 올리지 않고 보안 수정을 백포트하는 방식(image-debian-backport)의 Java 판이고, 수정 없는 maven-uber-jar 와 짝이다.",
+  "derivation": {
+    "method": "커밋된 JAR 의 sha256 을 확인하고 build.sh --check 로 commons-text 백포트판과 앱 JAR 을 다시 빌드해 바이트가 같은지 확인한다. mvn dependency:list -DincludeScope=runtime 결과(commons-text 는 프로젝트 안 파일 저장소의 백포트판으로 해석됨을 확인)와 JAR 안 META-INF/maven/*/*/pom.properties 목록이 같은지 대조한다. 같은 소스를 패치 없이 같은 이미지로 빌드한 대조판과 비교해 클래스 바이트가 다른 것이 StringLookupFactory 하나이고 javap 출력은 addDefaultStringLookups 메서드만 다름을, Maven Central 원본 1.9 와 비교해 javap 출력 차이가 컴파일러 차이(대조판에도 있는 10개 클래스)와 그 메서드뿐임을 확인한다. 기본 보간기의 조회 목록과 실제 치환을 입력 JAR 과 Central 원본으로 실행해 비교한다. 취약점은 동결 OSV Maven DB(2026-12-13)에서 여섯 컴포넌트에 걸린 권고 전부를 영향 범위로 대조하고, 적용 여부는 배포된 코드 기준으로 판정했다.",
+    "environment": "commons-text 빌드 maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584(Temurin 17, maven-bundle-plugin 5.1.9 로 교체), 앱 빌드와 대조 maven:3.9.16-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320(Temurin 21, Maven 3.9.16), maven-shade-plugin 3.6.0, maven-dependency-plugin 3.8.1",
+    "script": "truth/maven-patched-fork/derive.sh",
+    "date": "2026-12-15"
+  },
+  "review": {
+    "method": "independent-agent",
+    "by": "정답을 보지 않은 에이전트가 JAR 과 동결 OSV Maven DB 만으로 독립 도출해 대조. 다섯 라이브러리는 클래스가 Maven Central 원본과 바이트까지 같고, commons-text 는 클래스 135개의 집합이 1.9 와 같으나(1.8, 1.10.0 과는 다름) 바이트가 모두 달라 정규화 javap 출력으로 비교했다. 남은 차이 19개 중 18개는 컴파일러 차이이고 하나가 StringLookupFactory.addDefaultStringLookups 의 dns, script, url 제외임을 찾았다. 실행 확인에서 입력 JAR 은 세 조회를 치환하지 않고 Central 1.9 는 치환했다. 라이브러리 6개와 버전, 적용 CVE 2건, CVE-2022-42889 가 판으로는 걸리지만 적용되지 않는다는 판정, provided, test scope 의존성 클래스의 부재까지 정답과 일치했다.",
+    "date": "2026-12-15",
+    "notes": "어긋난 항목은 없다. 독립 도출이 짚은 점 둘을 기록한다. JAR 안 프로젝트 pom.xml 의 주석이 백포트를 설명하지만 독립 도출은 이를 근거로 쓰지 않고 바이트코드와 실행 확인으로 판정했다. CVE-2025-48924 의 ClassUtils 는 앱이 호출하지 않지만, 이 fixture 의 취약점 축은 배포물에 수정되지 않은 취약 코드가 있는지로 판정하므로 정답에 남는다."
+  },
+  "category": "firmware",
+  "input": {
+    "kind": "binary",
+    "ref": "fixtures/maven-patched-fork/app.jar"
+  },
+  "dbSnapshot": "2026-12-13",
+  "componentsComplete": true,
+  "vulnComplete": true,
+  "notes": "작은 Maven 앱(maven-uber-jar 와 같은 pom 의존성과 src)을 maven-shade-plugin 3.6.0 기본 설정(relocation 없음)으로 JAR 하나로 합친 배포물이다. maven-uber-jar 와 다른 점은 commons-text 1.9 하나다. 이 fixture 의 commons-text 는 Maven Central 판이 아니라, 공식 태그 rel/commons-text-1.9 의 커밋 cb85bed468e99d34b88d0c81fe20eb3b1615660e 소스(GitHub 압축 파일 sha256 e8caa5eb0edb17a7bc50bb40c23084b3321c7b813331525bfc1929d382dd0b82)에 CVE-2022-42889 수정을 백포트해 다시 빌드한 것이다(fixtures/maven-patched-fork/patches/CVE-2022-42889.patch). 원 수정은 1.10.0 의 커밋 b9b40b903e2d1f9935039803c9852439576780ea(PR #341, JIRA TEXT-225)이고, 기본 조회 목록에서 dns, url, script 를 빼면서 목록을 시스템 속성으로 정하는 기능을 함께 넣었다. 백포트는 보안 수정에 해당하는 앞부분만 옮겨, StringLookupFactory.addDefaultStringLookups 가 DefaultStringLookup.DNS, SCRIPT, URL 을 기본 목록에 넣지 않게 한다(코드 5줄 추가). 좌표와 버전은 org.apache.commons:commons-text:1.9 그대로이고 접미사를 붙이지 않았으며, JAR 안 META-INF/maven/org.apache.commons/commons-text/pom.properties 도 version=1.9 다. 배포판이 버전을 올리지 않고 보안 수정을 백포트하는 방식과 같다. 다시 빌드한 JAR 과 그 pom 은 프로젝트 안 파일 저장소(fixtures/maven-patched-fork/repo/)에 있고 앱의 pom.xml 이 이를 Central 보다 먼저 찾는다. 정답 컴포넌트는 maven-uber-jar 와 같은 6개이고 commons-text 는 pkg:maven/org.apache.commons/commons-text@1.9 로 적는다(JAR 안 좌표가 그렇다). 취약점은 적용 CVE 2건 전수(vulnComplete=true): commons-lang3 3.11 의 CVE-2025-48924(3.0 이상 3.18.0 미만, 취약 클래스 org/apache/commons/lang3/ClassUtils.class), snakeyaml 1.33 의 CVE-2022-1471(2.0 미만, org/yaml/snakeyaml/constructor/Constructor.class 와 Yaml.class). 동결 OSV Maven DB(.vuln-db-2026-12-13)에서 여섯 컴포넌트에 걸린 권고 11건을 다시 확인했다. 버전 범위로는 commons-text 1.9 의 CVE-2022-42889(GHSA-599f-7c49-w659, 1.5 이상 1.10.0 미만)도 걸리지만, 수정이 배포된 코드에 들어 있으므로 적용되지 않는다(fpReasons). 나머지(snakeyaml 의 CVE-2017-18640, CVE-2022-25857, CVE-2022-38749, CVE-2022-38750, CVE-2022-38751, CVE-2022-38752, CVE-2022-41854, gson 의 CVE-2022-25647)는 이 버전보다 앞서 수정돼 적용되지 않고, slf4j-api, slf4j-simple 2.0.16 에는 권고가 없다. CVE-2022-42889 가 적용되지 않는 근거(truth/maven-patched-fork/derive.sh): 입력 JAR 에서 StringLookupFactory.INSTANCE.addDefaultStringLookups 가 넣는 조회는 base64, base64decoder, base64encoder, const, date, env, file, java, localhost, properties, resourcebundle, sys, urldecoder, urlencoder, xml 이고 dns, script, url 이 없다. StringSubstitutor.createInterpolator().replace 로 ${dns:address|localhost}, ${url:UTF-8:file:...}, ${script:javascript:1+1} 를 넣으면 셋 다 치환되지 않고 그대로 남는다. Central 원본 1.9 에서는 dns 가 127.0.0.1, url 이 파일 내용으로 치환되고 script 는 조회를 시도한다(JDK 21 에 JavaScript 엔진이 없어 엔진을 찾다 실패). javap 정규화 출력으로 보면 StringLookupFactory 는 Central 원본과 addDefaultStringLookups 메서드만 다르고, 그 차이는 DNS, SCRIPT, URL 과 같으면 건너뛰는 비교 세 개다. 다시 빌드의 영향: commons-text 는 Temurin 17 로 컴파일했고(Central 판은 Build-Jdk-Spec 1.8) 클래스 135개 모두 Central 원본과 SHA-1 이 다르다. 그래서 클래스 해시로 식별하는 도구는 commons-text 를 놓치거나 다르게 식별할 수 있다. 바이트가 달라진 것은 컴파일러 탓이고 내용 차이는 아니다. 같은 소스를 패치 없이 같은 이미지로 빌드한 대조판과 비교하면 바이트가 다른 클래스는 StringLookupFactory 하나이고, 대조판과 Central 원본의 javap 출력은 클래스 10개(enum 의 $values 합성 메서드, try-with-resources 코드 생성 등)만 다르다. 어떻게 식별되든 정답 컴포넌트는 commons-text 1.9 다(좌표가 JAR 에 있다). 매니페스트는 Central 판과 빌드 정보 헤더만 다르다(Build-Jdk-Spec 17, Created-By 에 플러그인 판, Build-Jdk, Built-By, Bnd-LastModified 없음). commons-parent 51 의 maven-bundle-plugin 4.2.1 은 빌드 시각을 넣어 재현되지 않아 5.1.9 로 바꿨고, Export-Package, Import-Package 등 OSGi 헤더는 Central 판과 같다. 라이선스는 maven-uber-jar 와 같다(commons-text, commons-lang3 은 org.apache:apache:23 의 Apache-2.0, snakeyaml, gson 은 자기 POM 의 Apache-2.0, slf4j 두 아티팩트는 slf4j-bom 2.0.16 의 MIT). provided scope 의 javax.servlet-api 4.0.1 과 test scope 의 junit 4.13.2(전이 hamcrest-core 1.3)는 JAR 에 클래스가 없다(fpReasons). 빌드: truth/maven-patched-fork/build.sh(commons-text 는 Temurin 17, 앱은 Temurin 21 이미지를 sha256 해시로 고정, project.build.outputTimestamp 고정). 다시 빌드하면 commons-text JAR(sha256 9be69e0100eacb85fcb529687c88b27beda9c489e0404618f79064136d87254c, 217,623 바이트)과 앱 JAR(sha256 ed4f7739236c8c85ca70401fb53fa91254847e6d6df2b7cb73d5a9b5d0e4d5e2, 1,495,775 바이트) 모두 같은 바이트가 나온다(build.sh --check). 앱 빌드는 이 fixture 전용 로컬 저장소를 쓰고 매번 commons-text 를 지워, 다른 fixture 가 받아 둔 같은 좌표의 Central 판이 섞이지 않게 한다. rootPurls: 스캔한 JAR 자신(프로젝트)을 컴포넌트로 내는 도구가 있어 매칭에서 제외한다(maven-uber-jar 와 같은 형태). 버전 접미사(예: 1.9-fix1)를 붙이는 변형은 고르지 않았다. 접미사 버전을 정답으로 하면 원래 좌표로 알아본 도구가, 1.9 를 정답으로 하면 JAR 에 적힌 접미사 버전을 그대로 낸 도구가 감점되어, 어느 쪽을 정답으로 해도 올바르게 보고한 도구가 불이익을 받기 때문이다.",
+  "components": [
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "version": "1.9",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "version": "1.33",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/com.google.code.gson/gson@2.10.1",
+      "version": "2.10.1",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-simple@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "direct"
+    },
+    {
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "version": "3.11",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "scope": "transitive"
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.16",
+      "version": "2.0.16",
+      "licenses": [
+        "MIT"
+      ],
+      "scope": "transitive"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2025-48924",
+      "affectedPurl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "fixedVersion": "3.18.0",
+      "aliases": [
+        "GHSA-j288-q9x7-2f5v"
+      ]
+    },
+    {
+      "cve": "CVE-2022-1471",
+      "affectedPurl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "fixedVersion": "2.0",
+      "aliases": [
+        "GHSA-mjmj-j48q-9wg2"
+      ]
+    }
+  ],
+  "rootPurls": [
+    "pkg:maven/org.openchain.scab/maven-patched-fork",
+    "pkg:maven/org.openchain.scab.App/app",
+    "pkg:maven/unknown/unknown"
+  ],
+  "fpReasons": [
+    {
+      "id": "pkg:maven/junit/junit",
+      "reason": "test scope 의존성이라 maven-shade-plugin 이 uber JAR 에 넣지 않는다. JAR 안에는 프로젝트 자신의 pom.xml(META-INF/maven/org.openchain.scab/maven-patched-fork/pom.xml)에 선언으로만 남는다. 배포물 구성 기준으로 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/org.hamcrest/hamcrest-core",
+      "reason": "test scope 전이(junit 4.13.2)라 uber JAR 에 클래스가 없다. 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "pkg:maven/javax.servlet/javax.servlet-api",
+      "reason": "provided scope 의존성이라 실행 환경(서블릿 컨테이너)이 제공하고 uber JAR 에 클래스가 없다. 프로젝트 자신의 pom.xml 에 선언으로만 남는다. 정답에서 제외",
+      "axis": "component"
+    },
+    {
+      "id": "CVE-2022-42889",
+      "reason": "commons-text 1.9 는 버전 범위(1.5 이상 1.10.0 미만)에 들지만, 이 JAR 의 commons-text 는 1.10.0 의 수정(커밋 b9b40b90, TEXT-225)을 백포트해 다시 빌드한 것이다. 기본 보간기에 dns, script, url 조회가 없고(javap 로 addDefaultStringLookups 가 세 조회를 건너뜀을 확인), StringSubstitutor.createInterpolator() 가 ${script:...}, ${dns:...}, ${url:...} 를 치환하지 않는다(Central 원본 1.9 는 치환). 배포된 코드에 수정이 들어 있으므로 버전만 보고 내면 과탐",
+      "axis": "vulnerability"
+    }
+  ],
+  "fnReasons": [
+    {
+      "id": "pkg:maven/org.apache.commons/commons-text",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.apache.commons/commons-lang3",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(commons-parent 51 을 거친 org.apache:apache:23)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-api",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    },
+    {
+      "id": "pkg:maven/org.slf4j/slf4j-simple",
+      "reason": "JAR 안 pom.xml 에 licenses 가 없고 부모 POM(slf4j-parent 2.0.16 을 거친 slf4j-bom 2.0.16)에만 있다. 부모 POM 은 JAR 에 들어가지 않으므로 Maven 저장소에서 부모를 받아 따라가지 않는 도구는 라이선스를 비워 둔다",
+      "axis": "license"
+    }
+  ]
+}

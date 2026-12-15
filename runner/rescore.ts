@@ -61,9 +61,12 @@ export function dropToolLimited<T extends { tool: string; fixture: string }>(row
   return rows.filter((r) => !limited.has(r.fixture) || limited.get(r.fixture)!.has(r.tool));
 }
 
-/** 공개 결과 필터 — 재현 가능 등급(grade 1)이고 private 도구가 아닌 것만 results/public 에 쓴다.
+/** 공개 결과 필터. 재현 가능 등급(grade 1)이고 private 도구가 아닌 것, 그리고 공개 쪽에 보관된 자체 보고 제출
+ * (grade 3, 도구 이름 <tool>@self-reported, runner/submission.ts)만 results/public 에 쓴다.
  * 공개/비공개 분리는 전적으로 이 함수에 의존한다(tests/public-leak.test.ts 가 결과물을 검사). */
-export function isPub(grade: number, tool: string, privTools: Set<string>): boolean {
+export function isPub(grade: number, tool: string, privTools: Set<string>, publicSubmissions: Set<string> = new Set()): boolean {
+  // 제출 키(<tool>@self-reported)는 grade 3 일 때만, 공개 쪽 제출일 때만 통과한다.
+  if (grade === 3 || tool.endsWith("@self-reported")) return grade === 3 && publicSubmissions.has(tool);
   return grade === 1 && !privTools.has(tool);
 }
 

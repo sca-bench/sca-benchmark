@@ -45,7 +45,7 @@ The operator separately maintains private fixtures of the same types as the publ
 
 Their licenses make it difficult to publish and reproduce results. There are two paths.
 
-1. **Vendor self-reported (grade 3, self-reported)**: when the vendor submits the raw output for the standard fixtures in the defined format, the operators rescore it with the benchmark scoring code and publish it labeled "not independently reproduced". The submission, verification, and publication rules are in `docs/vendor-submission.md`. Start with the "Tool listing request" issue template.
+1. **Vendor self-reported (grade 3, self-reported)**: when the vendor submits the raw output for the standard fixtures in the defined format, the operators rescore it with the benchmark scoring code and publish it labeled "not independently reproduced". The submission, verification, and publication rules are in `docs/vendor-submission.md`. `runner/cli.ts submission inputs` and `submission prepare` give the round's inputs, and `submission check` validates a submission and previews its scores before you open the "Tool listing request" issue.
 2. **Private runs by license holders**: license holders can run the tool in their own environment using the `adapters/private` overlay. Those results are not published on the public leaderboard.
 
 ## Disputing ground truth

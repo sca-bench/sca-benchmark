@@ -1,32 +1,61 @@
-# Vendor Self-Reported Submission Format
+# Vendor Self-Reported Submission
 
 English | [한국어](vendor-submission.ko.md)
 
-This is the path to the leaderboard for tools that are difficult to reproduce externally because of their licenses, such as commercial tools. Results are published in a separate grade (grade 3) labeled "Vendor self-reported (not independently reproduced)". They are not mixed with the reproducible (grade 1) grade on the public leaderboard.
+This is the path to the leaderboard for tools we do not run ourselves, for example because their license or account terms make independent reproduction difficult. The vendor runs the tool on the round's public fixtures and submits the raw outputs. The benchmark code scores them. Results are published in a separate grade (grade 3) labeled "Vendor self-reported, not independently reproduced" and are not ranked together with the reproducible (grade 1) tools.
 
-## Submission
+## Which round and which fixtures
 
-Attach the following to an issue (tool listing request template).
+A submission targets one measurement round (for example `2026-12`). The fixture set of a round is the public fixtures measured in that round, and each round freezes its vulnerability database on one date (the DB freeze, shown as the vulnerability database snapshot on the leaderboard).
 
-1. Run information
-   - Tool name, exact version, and run date
-   - Summary of the run environment (OS, and any tool settings that affect the results)
-   - If submitting the vulnerability axis: the reference date of the tool's vulnerability DB (the difference from the benchmark dbSnapshot is shown)
-2. Raw output per fixture
-   - The tool's original output files for all public fixtures (or for all supported input types), preferably CycloneDX JSON
-   - Submitting raw output is treated as consent to its publication (transparency principle: the leaderboard publishes raw outputs)
-3. Reproduction procedure
-   - Commands or settings that produce the same result with the same tool version (detailed enough for a license holder to reproduce)
+- `npx tsx runner/cli.ts submission inputs --out inputs.json` lists every input of the current round: fixture, input kind, build target, scored axes, and how the input is pinned (repository path with a sha256 over its files, remote repository with commit and archive sha256, or container image reference with its sha256 hash).
+- `npx tsx runner/cli.ts submission prepare <dir>` puts every input in `<dir>/<fixture>/` (repository fixtures as tracked files only, remote sources downloaded and checked against their sha256, binaries and firmware as files, images as `image-ref.txt`) and writes `inputs.json` next to them.
+- Deadline: 30 days after the round's DB freeze. `runDate` must be on or after the freeze. Late submissions wait for the next round.
+
+## What to submit
+
+A directory with `submission.json` (the manifest) and one raw output file per fixture.
+
+```json
+{
+  "schema": 1,
+  "tool": "example-scanner",
+  "version": "4.2.1",
+  "round": "2026-12",
+  "runDate": "2026-12-20",
+  "environment": "Ubuntu 24.04 x86_64, JDK 21, Node 22",
+  "settings": "example-scanner scan <input> --format cyclonedx-json --offline",
+  "singleConfiguration": true,
+  "axes": ["component", "license", "vulnerability"],
+  "inputKinds": ["source", "image"],
+  "vulnDbDate": "2026-12-19",
+  "contact": "Jane Doe <jane@example.com>",
+  "homepage": "https://example.com/scanner",
+  "reproduction": "how a license holder reproduces the run",
+  "publicationConsent": true,
+  "raws": [
+    { "fixture": "node-lock", "file": "raw/node-lock.cdx.json", "format": "cyclonedx-json", "sha256": "..." }
+  ]
+}
+```
+
+- Formats: CycloneDX JSON or SPDX 2.x JSON. SPDX packages count when they carry a `purl` external reference; licenses come from `licenseConcluded`, or `licenseDeclared` when the former is empty or NOASSERTION. Vulnerabilities are read only from CycloneDX, so submit CycloneDX for every fixture when `axes` includes `vulnerability` (a VEX `analysis.state` of `not_affected` counts as a reachability verdict).
+- One configuration for all fixtures, stated in `settings` and confirmed by `singleConfiguration: true`. Per-fixture tuning is not accepted.
+- `inputKinds` declares the input kinds the tool supports. A fixture of a declared kind without a raw scores 0, the same rule we apply to the tools we run. Fixtures restricted to specialist tools (file licenses, reachability, AI model files) are scored only when you submit a raw for them.
+- `vulnDbDate` is required for the vulnerability axis. The leaderboard shows its difference from each fixture's snapshot.
+- `sha256` of every raw is in the manifest. `submission hash <dir>` fills it in (and writes a manifest template when none exists, listing `raw/<fixture>.<anything>.json`).
+
+Before submitting, run `npx tsx runner/cli.ts submission check <dir>`. It validates the manifest and every raw, reports missing fixtures and unparseable files, and prints a preview score table. It writes nothing. Then open a "Tool listing request" issue and attach the directory (or a link to it) with the check output.
 
 ## Verification and publication
 
-1. The operators rescore the submitted raw output with the benchmark's normalization and scoring code (the vendor does not calculate scores; scores are always produced by the benchmark code).
-2. If the raw output format cannot be parsed, the operators agree on a format with the vendor and request a resubmission.
-3. Labels on publication: tool name, version, run date, and a "Vendor self-reported, not independently reproduced" badge.
-4. Private validation fixtures (overfitting check) cannot be applied to the vendor submission path because their inputs are private. The published page shows "Private validation not applied".
+1. The operators run `submission import <dir>`. The benchmark code rescores the raws (the vendor does not calculate scores). Import refuses a submission with any check error.
+2. Published: the scores, the manifest and the raw outputs, labeled with the tool name, version, round, run date, settings, vulnerability database date and the "Vendor self-reported, not independently reproduced" badge. Private validation fixtures are not applied, because their inputs are private.
+3. Scores are stored under the tool name `<tool>@self-reported`, so a submission can never replace the rows of a tool we run ourselves under the same name.
+4. Resubmission: the latest valid submission for a round replaces earlier ones. Earlier submissions stay in `results/public/submissions/<tool>/<round>/` as history.
 
-## Neutrality
+## Disputes and neutrality
 
-- No paid rankings. Submission and publication are free, and publication order and display follow the same rules as for other tools.
-- Vendors raise disputes about ground truth data through the same path (ground truth dispute issue, reproducible evidence).
-- If submitted results differ greatly from the public tools and a benchmark consistency review is needed, the operators may confirm the cause before publication and include that information in the publication.
+- Disputes about ground truth use the "Ground truth dispute" issue template with reproducible evidence, the same path as everyone else.
+- No paid rankings. Submission and publication are free and follow the same display rules as other tools.
+- If submitted results differ greatly from the reproducible tools, the operators may check the cause before publication and note it with the results.

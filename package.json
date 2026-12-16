@@ -13,7 +13,8 @@
     "check": "npm run typecheck && npm test",
     "bench": "tsx runner/cli.ts run",
     "score": "tsx runner/cli.ts score",
-    "site": "tsx runner/cli.ts site"
+    "site": "tsx runner/cli.ts site",
+    "try": "tsx runner/try.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

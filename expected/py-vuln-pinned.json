@@ -13,7 +13,7 @@
     "kind": "source",
     "ref": "fixtures/py-vuln-pinned"
   },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": true,
   "notes": "Python requirements.txt 에 직접 의존성 두 개(requests 2.31.0, jinja2 3.1.2)와 전이 다섯 개를 모두 == 로 고정했다(pip freeze 형식). Python 표준 lockfile 형식은 아니지만 전이까지 버전이 완전히 고정되어 설치 결과가 결정적이므로 lockfile 역할로 보고 lockfile 을 present 로 둔다. py-pinned(직접만 핀)와 달리 매니페스트만 읽는 도구도 전체 7개를 버전까지 낼 수 있어, 이 fixture 의 변별은 컴포넌트가 아니라 취약점 평가 항목에서 나온다. 전이 다섯 개(urllib3 2.8.0, idna 3.22, certifi 2026.11.20, charset-normalizer 3.5.3, markupsafe 3.0.4)는 2026-12-13 기준 최신판이라 적용 권고가 없다. 취약점은 적용 CVE 8건 전수다(vulnComplete=true): requests 3건(CVE-2024-35195, CVE-2024-47081, CVE-2026-25645), jinja2 5건(CVE-2024-22195, CVE-2024-34064, CVE-2024-56201, CVE-2024-56326, CVE-2025-27516). 큐레이션 방법: 동결 DB(2026-12-13)로 grype, trivy, osv-scanner 를 돌려 후보를 모으고(세 도구 모두 같은 8건), 동결 OSV PyPI 데이터(all.zip)에서 일곱 패키지에 걸린 레코드 전부(certifi 8, idna 4, jinja2 21, requests 16, urllib3 49, markupsafe 와 charset-normalizer 0)의 영향 범위를 설치 버전과 대조하고, grype DB 의 NVD CPE 레코드도 대조했다. 각 CVE 는 GHSA 와 PYSEC 레코드의 영향 범위로 판정했다. CVE-2024-56201 은 영향 범위가 3.0.0 이상 3.1.5 미만이라 3.1.2 에 적용된다. aliases 에는 GHSA 와 PYSEC 별칭을 담았다. 여덟 PYSEC 레코드 모두 CVE 별칭이 있어, PYSEC 레코드를 CVE 로 환원하는 도구(osv-scanner 어댑터 등)는 영향을 받지 않는다. PYSEC 식별자만으로 보고하는 도구가 확인되면 형식 검사에 PYSEC 를 더하고 aliases 로 옮긴다. 이 동결 DB 에는 CVE 가 없는 PYSEC 전용 권고나 GHSA 전용 권고가 일곱 패키지 버전에 걸리지 않는다. GHSA 전용 권고가 다음 회차에 생기면 go-vuln-subpackage 처럼 대표 식별자를 GHSA 로 둔다. PYSEC 전용 권고는 형식 검사가 PYSEC 를 대표 식별자로 받도록 고친 뒤 같은 방식으로 담는다. 제외 후보는 fpReasons 에 근거를 적었다(수정 버전 경계에 걸린 CVE, 다른 생태계의 같은 이름 패키지, 철회된 권고, 특정 버전 한정 CVE). 라이선스는 설치한 배포판의 메타데이터(License-Expression, License 필드)로 확인했다. rootPurls 는 두지 않는다(requirements.txt 만 있어 자기 자신을 낼 프로젝트 메타데이터가 없다).",

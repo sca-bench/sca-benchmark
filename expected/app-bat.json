@@ -16,7 +16,7 @@
   "purpose": "실제 Rust 애플리케이션(Cargo.lock 299개, 배포물 크레이트 142개)에서 Cargo.lock 이 표시하지 않는 build, dev 의존성, 절차 매크로, 다른 플랫폼 전용 크레이트와 링크되지만 코드가 남지 않는 크레이트를 빼는지, 크레이트의 SPDX 라이선스 식을 그대로 내는지 측정한다.",
   "componentsComplete": true,
   "vulnComplete": false,
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "rootPurls": [
     "pkg:cargo/bat"
   ],

@@ -20,8 +20,13 @@ import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
 import { readdirSync } from "node:fs";
 
 const ROUND = "2026-12";
-const FREEZE = "2026-12-13";
-const TODAY = "2026-12-15";
+// 회차마다 바뀌므로 현재 회차 정답(image-log4shell)의 스냅샷 날짜를 쓴다.
+const FREEZE = (JSON.parse(readFileSync(path.join(EXPECTED_DIR, "image-log4shell.json"), "utf8")) as { dbSnapshot: string }).dbSnapshot;
+const day = (n: number): string => new Date(Date.parse(FREEZE) + n * 86_400_000).toISOString().slice(0, 10);
+// 실제 오늘보다 뒤면 제출이 거부되므로 동결일 당일로 둔다.
+const RUN_DATE = day(0);
+const LATE_DB = day(7);
+const TODAY = day(2);
 let tmp: string;
 let expecteds: Expected[];
 let pubDir: string;
@@ -63,7 +68,7 @@ async function makeSubmission(name: string, files: [string, { file?: string; tex
 }
 
 const baseFields = {
-  version: "9.9.9", round: ROUND, runDate: "2026-12-14", environment: "Ubuntu 24.04 x86_64", settings: "tool scan <input> -o cyclonedx-json",
+  version: "9.9.9", round: ROUND, runDate: RUN_DATE, environment: "Ubuntu 24.04 x86_64", settings: "tool scan <input> -o cyclonedx-json",
   contact: "test@example.org", singleConfiguration: true, publicationConsent: true,
 };
 
@@ -87,7 +92,7 @@ before(async () => {
   // 제출 B: trivy 를 벤더처럼, 취약점 평가 항목 포함(취약점 DB 날짜를 동결일보다 7일 뒤로).
   subB = await makeSubmission("sub-b", [
     ["npm-vuln-pinned", { file: rawOf("npm-vuln-pinned", "trivy") }, "cdx.json"],
-  ], { ...baseFields, tool: "trivy", axes: ["component", "license", "vulnerability"], inputKinds: ["image"], vulnDbDate: "2026-12-20" });
+  ], { ...baseFields, tool: "trivy", axes: ["component", "license", "vulnerability"], inputKinds: ["image"], vulnDbDate: LATE_DB });
 });
 
 after(() => rmSync(tmp, { recursive: true, force: true }));
@@ -132,7 +137,7 @@ test("check: 해시 불일치, 회차 불일치, SPDX 와 취약점 평가 항�
   for (const f of readdirSync(path.join(subA, "raw"))) { mkdirSync(path.join(bad, "raw"), { recursive: true }); copyFileSync(path.join(subA, "raw", f), path.join(bad, "raw", f)); }
   const m = readJson<Record<string, unknown> & { raws: { sha256: string }[] }>(path.join(subA, MANIFEST_FILE));
   m.raws[0]!.sha256 = "0".repeat(64);
-  writeFileSync(path.join(bad, MANIFEST_FILE), JSON.stringify({ ...m, round: "2026-10", axes: ["component", "vulnerability"], vulnDbDate: "2026-12-14", singleConfiguration: false }));
+  writeFileSync(path.join(bad, MANIFEST_FILE), JSON.stringify({ ...m, round: "2026-10", axes: ["component", "vulnerability"], vulnDbDate: RUN_DATE, singleConfiguration: false }));
   const msgs = (await loadSubmission(bad, { ...ctx(), today: "2027-02-01" })).problems.filter((p) => p.level === "error").map((p) => p.message).join("\n");
   assert.match(msgs, /sha256 mismatch/);
   assert.match(msgs, /not the current round/);
@@ -144,8 +149,8 @@ test("check: 해시 불일치, 회차 불일치, SPDX 와 취약점 평가 항�
 test("import: grade 3 행이 들어가고, 같은 이름의 grade 1 행은 바뀌지 않으며, 비공개 가져오기는 공개되지 않는다", async () => {
   const before0 = readJson<Score[]>(path.join(pubDir, "scores.json"));
   const g1Before = before0.filter((s) => s.tool === "syft" || s.tool === "trivy");
-  await importSubmission(subA, ctx(), { resultsDir: pubDir, now: new Date("2026-12-15T01:00:00Z") });
-  await importSubmission(subB, ctx(), { resultsDir: privDir, now: new Date("2026-12-15T01:00:00Z") });
+  await importSubmission(subA, ctx(), { resultsDir: pubDir, now: new Date(`${TODAY}T01:00:00Z`) });
+  await importSubmission(subB, ctx(), { resultsDir: privDir, now: new Date(`${TODAY}T01:00:00Z`) });
   const r = await refreshSubmissionResults({ publicDir: pubDir, privateDir: privDir }, expecteds, new Set());
   assert.ok(r.submissions.some((s) => s.key === "syft@self-reported" && s.public));
   assert.ok(r.submissions.some((s) => s.key === "trivy@self-reported" && !s.public));
@@ -168,7 +173,7 @@ test("import: grade 3 행이 들어가고, 같은 이름의 grade 1 행은 바�
 test("재제출: 같은 회차의 나중 제출이 앞 제출을 대신하고, 앞 제출은 이력으로 남는다", async () => {
   const m = readJson<Record<string, unknown>>(path.join(subA, MANIFEST_FILE));
   writeFileSync(path.join(subA, MANIFEST_FILE), JSON.stringify({ ...m, version: "9.9.10" }, null, 2));
-  await importSubmission(subA, ctx(), { resultsDir: pubDir, now: new Date("2026-12-15T02:00:00Z") });
+  await importSubmission(subA, ctx(), { resultsDir: pubDir, now: new Date(`${TODAY}T02:00:00Z`) });
   const act = await activeSubmissions(pubDir);
   assert.equal(act.length, 1);
   assert.equal(act[0]!.history, 2);
@@ -188,10 +193,10 @@ test("사이트: 자체 보고 구간에 배지, 실행일, 취약점 DB 날짜 
   assert.match(pubHtml, /<section id="self-reported">/);
   assert.match(pubHtml, /badge g3">Vendor self-reported, not independently reproduced/);
   assert.match(koHtml, /벤더 자체 보고, 독립 재현 안 됨/);
-  assert.match(pubHtml, /<dt>Run date<\/dt><dd>2026-12-14<\/dd>/);
+  assert.match(pubHtml, new RegExp(`<dt>Run date</dt><dd>${RUN_DATE}</dd>`));
   assert.ok(!pubHtml.includes("trivy@self-reported") && !/id="self-trivy"/.test(pubHtml), "비공개 제출이 공개 사이트에 있다");
   assert.match(privHtml, /id="self-trivy"/);
-  assert.match(privHtml, /2026-12-20, 7 days after the fixture snapshot 2026-12-13/);
+  assert.match(privHtml, new RegExp(`${LATE_DB}, 7 days after the fixture snapshot ${FREEZE}`));
   // 본 표(카테고리 개요)의 도구 행에는 제출 키가 없다.
   const glance = pubHtml.split('<section id="self-reported">')[0]!;
   assert.ok(!glance.includes("@self-reported"), "제출 행이 재현 가능 등급 표에 섞였다");
@@ -200,7 +205,7 @@ test("사이트: 자체 보고 구간에 배지, 실행일, 취약점 DB 날짜 
 test("입력 목록: 모든 공개 fixture 를 담고, 저장소 안 입력은 sha256, 원격 소스는 커밋과 압축 해시, 이미지는 sha256 해시를 적는다", async () => {
   const m = await fixtureInputs(ROOT, expecteds, { round: ROUND, dbSnapshot: FREEZE });
   assert.equal(m.fixtures.length, expecteds.length);
-  assert.equal(m.deadline, "2027-01-12");
+  assert.equal(m.deadline, day(30));
   for (const f of m.fixtures) {
     const i = f.input;
     if (i.type === "git") assert.match(i.commit + i.archiveSha256, /^[0-9a-f]{40}[0-9a-f]{64}$/);

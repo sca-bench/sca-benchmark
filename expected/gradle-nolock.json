@@ -9,7 +9,7 @@
     "kind": "source",
     "ref": "fixtures/gradle-nolock"
   },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": false,
   "notes": "Gradle, lockfile 없음(dependency locking 미사용). 빌드로만 전이가 풀리는 생태계에서 전이 검출 방식 차이를 측정한다. jackson-databind 2.13.0(직접)이 전이로 jackson-core, jackson-annotations 를 끈다(gradle dependencies 로 폐쇄 확인). 직접은 버전까지, 전이는 이름만(하이브리드). 전이 폐쇄가 3개로 확인돼 componentsComplete=true. jackson-bom 은 의존성 관리 메타(jar 아님)라 컴포넌트에서 제외하며, 도구가 그것을 내면 과탐으로 본다. 취약점은 jackson-databind 2.13.0 의 CVE-2020-36518 한 건만 담아 recall 만 본다(vulnComplete=false). 일부 도구는 gradle 분석에 gradlew(wrapper)를 요구하므로 fixture 에 gradle wrapper 를 포함한다. wrapper 는 빌드 부트스트랩일 뿐 의존성 lockfile 이 아니라 lockfile-less 통제는 유지된다. 정답 도출 절차(2026-07-03 재검증 일치): 임시 사본에서 ./gradlew dependencies --configuration runtimeClasspath — gradle-lock 과 동일한 구성(databind 직접, annotations 와 core 전이, jackson-bom 은 constraint 로만). lockfile 생성 부산물이 fixture 에 남지 않도록 반드시 사본에서 실행한다. 5회차 동결(2026-12-13) 재검증: 정답 CVE 1건(CVE-2020-36518) 유효(OSV 조회, 철회 없음, 영향 범위와 고침 버전 2.13.2.1 그대로).",

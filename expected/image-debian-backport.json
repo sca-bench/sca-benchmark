@@ -9,7 +9,7 @@
     "kind": "image",
     "ref": "gcr.io/distroless/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9"
   },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "buildTarget": "linux/amd64",
   "componentsComplete": true,
   "vulnComplete": true,
@@ -726,7 +726,7 @@
     },
     {
       "id": "CVE-2026-121481",
-      "reason": "CVE 레코드(OpenSSL CNA)의 영향 범위가 4.0.0 이상 4.0.4 미만과 4.1.0 이상 4.1.1 미만뿐이라 libssl3 3.0.17 에는 미적용이다. OpenSSL 공식 취약점 목록에는 아직 없고, Debian 추적기가 모든 배포판을 open(미분류)으로 두어 distro 데이터를 쓰는 도구도 과탐한다",
+      "reason": "CVE 레코드(OpenSSL CNA)의 영향 범위가 4.0.0 이상 4.0.4 미만과 4.1.0 이상 4.1.1 미만뿐이라 libssl3 3.0.17 에는 미적용이다. OpenSSL 공식 취약점 목록에는 아직 없고, Debian 추적기가 모든 배포판을 미해결로 두어 distro 데이터를 쓰는 도구도 과탐한다. 2026-12-16 재확인: CVE 레코드의 영향 범위와 OpenSSL 수정 PR(33652)의 대상 브랜치는 여전히 4.0 과 4.1 뿐이고, Debian 은 trixie 를 postponed 로 분류했다. 판단은 그대로다",
       "axis": "vulnerability"
     }
   ]

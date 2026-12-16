@@ -81,6 +81,11 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
   // 오류 셀 수는 그 작업 하나의 것이므로 합친 결과로 다시 센다.
   const info = JSON.parse(await readFile(path.join(artifactsRoot, dirs[0]!, "run-info.json"), "utf8")) as Record<string, unknown>;
   info.transientErrors = countTransientErrors(scores, outputs);
+  // BomLens, ScanCode 작업은 tools.lock 의 실행 파일을 설치하지 않아 toolsLock 이 null 이다. 기록이 있는 작업의 값을 쓴다.
+  for (const d of dirs) {
+    if (info.toolsLock) break;
+    info.toolsLock = (JSON.parse(await readFile(path.join(artifactsRoot, d, "run-info.json"), "utf8")) as { toolsLock?: unknown }).toolsLock ?? null;
+  }
   await writeFile(path.join(baseDir, "run-info.json"), JSON.stringify(info, null, 2));
   return summary;
 }

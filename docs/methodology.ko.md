@@ -99,7 +99,7 @@ grype 는 취약점 매처지만 매칭하려면 패키지를 알아야 하므�
 
 단 grype 출력(matches)은 취약점이 있는 패키지만 담는다. 그래서 grype 의 컴포넌트는 전체 인벤토리가 아니라 취약 패키지에 한정되고, 컴포넌트 재현율이 낮게 나온다(예: 컴포넌트 3개 중 취약한 1개). grype 가 컴포넌트 생성 도구가 아니라 매처라서다. 컴포넌트 완전성은 syft 등 생성기로 평가하고, grype 의 컴포넌트 점수는 "취약 패키지 한정"으로 해석한다.
 
-이 때문에 다음 회차부터 grype 는 컴포넌트 평가 항목에서 채점하지 않고 취약점 평가 항목(과 도달성)만 채점한다. 컴포넌트 평가 항목의 grype 칸은 측정 대상 아님으로 비워 둔다. 2026-12 회차까지의 공개 결과에는 grype 의 컴포넌트 점수가 남아 있다.
+이 때문에 2026-12 재측정(2026-12-16)부터 grype 는 컴포넌트 평가 항목에서 채점하지 않고 취약점 평가 항목(과 도달성)만 채점한다. 컴포넌트 평가 항목의 grype 칸은 측정 대상 아님으로 비워 둔다. 그 전(2026-12-14 까지)에 게시한 결과에는 grype 의 컴포넌트 점수가 들어 있다.
 
 ## dependency-check 의 어떤 항목을 컴포넌트로 세는가
 
@@ -162,6 +162,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 | 3 | 2026-10-14 | 측정 도구를 tools.lock 고정 버전으로 교체(도구 버전 고정 절 참고). grype DB 빌드 2026-10-13, trivy DB 2026-10-13. dependency-check 는 NVD API 키가 없어 2회차 데이터(마지막 성공 갱신 2026-06-28)를 `SCAB_VULN_DB_REUSE_DC` 로 재사용 — 이 도구만 DB 시점이 약 3.5개월 이르다. vulnComplete 3종 재검증: image-debian-backport 에 Debian 보안 추적기로 확인한 CVE 23건 추가(42건에서 65건), npm-vuln-pinned 와 image-log4shell 은 정답 변화 없음 |
 | 4 | 2026-11-14 | 도구 버전 규칙을 동결일 기준 최신 정식판으로 바꿨다. grype DB 빌드 2026-11-13, trivy DB 2026-11-14. dependency-check 는 NVD API 키로 같은 날 데이터를 받았다(재사용 없음). 사내 프록시가 osv-scanner 의 DB 다운로드를 끊어 OSV 생태계 파일을 직접 받아 넣었고, dependency-check 의 NPM Audit API 응답도 끊겨 npm-vuln-pinned 의 그 칸은 오류로 남겼다. vulnComplete 재검증: npm-vuln-pinned 에서 CVE-2026-2950 을 뺐고(권고 수정으로 lodash 영향 범위가 4.17.23 이상으로 좁아짐), image-debian-backport 에 4건을 보탰다(65건에서 69건). OpenSSL 3.5 이상 전용 4건은 미적용으로 과탐 사유에 적었다. image-log4shell 은 변화 없음. 새 fixture go-vuln-subpackage 는 이 스냅샷으로 정답을 만들었다 |
 | 5 | 2026-12-13 | grype DB 빌드 2026-12-12, trivy DB 2026-12-12. dependency-check 는 NVD API 로 같은 날 전체를 받았다(사내 TLS 가로채기는 사내 CA 를 넣은 Java truststore 로 처리). cve-bin-tool 은 어댑터를 만들었으나 NVD 1.1 JSON 피드 폐기와 NVD 통계 엔드포인트 접근 거부로 DB 를 만들지 못해 측정을 다음 회차로 미뤘다. vulnComplete 재검증: npm-vuln-pinned, image-log4shell, go-vuln-subpackage 는 변화 없음, image-debian-backport 에 glibc 9건과 OpenSSL 4건을 보탰다(69건에서 82건). OpenSSL CVE-2026-121481 은 CVE 레코드의 영향 범위가 4.x 뿐이라 미적용으로 두었으나 Debian 추적기가 bookworm 을 미해결로 두고 있어 다음 회차에 다시 본다. 새 vulnComplete fixture maven-vuln-pinned, py-vuln-pinned, npm-vuln-transitive 는 이 스냅샷으로 정답을 만들었다 |
+| 6 | 2026-12-16 | 2026-12 재측정. 표준 GitHub 러너에서 처음 동결했고, 취약점 DB 5종을 모두 같은 날 받았다. 5회차 결과는 공표 전에 이 측정으로 대체한다. vulnComplete 재검증(패키지 fixture 는 OSV 와 컴포넌트별 대조, 이미지 fixture 는 도구 보고의 변화 확인): npm-vuln-transitive 에 2026-12-15 에 공개된 CVE-2026-137201(semver)을 보탰고, 나머지는 변화 없다 |
 
 ### 회차마다 fixture 를 어떻게 점검하나
 

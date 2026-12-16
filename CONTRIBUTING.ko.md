@@ -4,9 +4,9 @@
 
 sca-benchmark 리더보드에 SCA 도구를 추가하는 방법이다.
 
-## 모델: 기여로 통합, 비공개 검증 fixture 로 확인
+## 모델: 기여로 통합
 
-AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderboard)과 비공개 문제 검증형(SWE-bench)을 결합한다. SCA 도구는 결정적이고 실행 코드라, 모델 파일 제출이 아니라 어댑터 기여로 통합한다.
+AI 모델 리더보드(Hugging Face Open LLM Leaderboard)처럼 모든 도구를 한곳에서 자동으로 평가한다. SCA 도구는 결정적이고 실행 코드라, 모델 파일 제출이 아니라 어댑터 기여로 통합한다.
 
 ## OSS 도구 (grade 1, 공개 리더보드)
 
@@ -37,11 +37,9 @@ AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderbo
 
 CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 전용 어댑터를 쓴다: `adapters/<tool>.ts` 에 `Adapter` 를 구현하고(`run` 이 `ToolOutput` 반환, `.claude/skills/add-adapter` 스킬 참조) `runner/registry.ts` 에 등록해 PR 을 보낸다.
 
-### 비공개 검증 fixture (과적합 방지)
+### 기존 fixture 와 새 fixture (맞춤 조정 확인)
 
-공개 fixture 와 같은 유형의 비공개 fixture(`fixtures/holdout/`, 정답은 `expected/holdout/` — 둘 다 gitignore)를 운영자가 별도로 유지한다. `npx tsx runner/cli.ts run --holdout` 으로 같은 도구들을 실행해 같은 평가 항목을 채점하고, 결과는 `results/private/holdout-scores.json` 에만 남는다(공개 리더보드에 올리지 않음). 비공개 리더보드가 도구별로 공개 fixture 평균과 비공개 검증 평균을 나란히 보여, 공개 평균이 비공개 검증보다 뚜렷이 높으면(0.2 이상) 과적합 신호로 표시한다. 비공개 검증 fixture 의 입력과 정답, 개별 점수는 공개하지 않는다 — 공개하면 과적합 방지 효과가 사라진다.
-
-나중에 내용이 바뀌지 않았음을 확인할 수 있도록, 회차 측정 전에 비공개 검증 fixture 마다 파일 수와 묶음 해시를 `results/public/holdout-hashes.json` 으로 공개하고 `run-info.json` 에 그 파일의 sha256 을 남긴다. 각 fixture 는 2회차 동안 쓴 뒤 공개 fixture 로 전환하며, 이때 `npx tsx runner/cli.ts holdout-hashes verify` 로 처음 공개한 해시와 같은지 확인한다(방법론의 회차마다 fixture 점검 절 참조).
+회차마다 새 fixture 를 넣고, 도구별로 기존 fixture 평균과 새 fixture 평균을 나란히 보인다. 자세한 내용은 [GOVERNANCE.ko.md](GOVERNANCE.ko.md#기존-fixture-와-새-fixture)에 있다.
 
 ## 상용 도구
 

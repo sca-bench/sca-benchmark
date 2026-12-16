@@ -45,6 +45,23 @@ grype 는 취약점이 있는 패키지만 출력하므로 이번부터 컴포�
 
 네 애플리케이션 모두에서 앞선 도구는 없다. bat 에서는 가장 높은 값이 0.67 이다. Saleor 에서 ORT 가 0 인 것은 uv.lock 을 읽지 않기 때문이다.
 
+### 기존 fixture 와 새 fixture (컴포넌트 F1)
+
+컴포넌트를 채점하는 35종을 2026-12-14 이전부터 있던 30종과 새로 넣은 5종(실제 애플리케이션 4종, maven-shaded-dependency)으로 나눈 평균이다.
+
+| 도구 | 기존 30종 | 새 5종 |
+|---|---|---|
+| BomLens | 0.99 | 0.77 |
+| cdxgen | 0.84 | 0.57 |
+| ORT | 0.74 | 0.50 |
+| trivy | 0.53 | 0.84 |
+| osv-scanner | 0.52 | 0.61 |
+| osv-scalibr | 0.44 | 0.31 |
+| syft | 0.44 | 0.61 |
+| dependency-check | 0.34 | 0.35 |
+
+BomLens 는 새 fixture 에서 0.22 낮고 trivy 보다도 낮다. 운영자가 기존 공개 fixture 로 BomLens 의 결함을 찾아 고쳐 온 영향일 수 있고, 새 fixture 가 실제 애플리케이션 위주라 더 어려운 영향일 수도 있다. 새 5종에는 모두 lockfile 이나 pom 이 있어, lockfile 이 없는 입력에서 0 을 받는 도구(trivy, syft, osv-scanner)는 오히려 높다. 새 fixture 는 도구 버전을 확정하기 전(2026-12-14)에 공개됐으므로, 이번 회차에서는 도구가 처음 보는 입력이라고 단정할 수 없다.
+
 ### 다른 라이브러리를 내장한 의존성
 
 maven-shaded-dependency 는 Netty 를 패키지 이름을 바꿔 내장한 라이브러리(grpc-netty-shaded)를 쓴다. 적용 CVE 39건 가운데 38건이 내장된 Netty 에 있어, 취약점 재현율은 가장 높은 도구도 0.10 이다.

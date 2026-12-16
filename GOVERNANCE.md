@@ -26,7 +26,7 @@ BomLens defect reports and improvement requests are handled in the BomLens repos
 
 A round is measured once per quarter, in the following order.
 
-1. Test plan published: at the start of the round, the fixture list, tool versions (`tools.lock`), vulnerability DB freeze date, and run settings profile are published as an issue, together with the per-file sha256 hash list of the private validation fixtures.
+1. Test plan published: at the start of the round, the fixture list, tool versions (`tools.lock`), vulnerability DB freeze date, and run settings profile are published as an issue.
 2. Comments open: anyone can comment on the test plan issue. Once individual notices start, every measured tool's maintainers also receive the test plan in the same format.
 3. Measurement: the official measurement runs on a linux/amd64 CI runner. Tools that only license holders can run and self-reported tools are not mixed into these results.
 4. Review before publication: the draft results are posted on a public branch and in the test plan issue, and comments are accepted for 14 days. Once individual notices start, the results are also sent to every maintainer. In the same period, the external reviewers check the ground truth of new fixtures and changes that involve the operator's interests.
@@ -36,9 +36,9 @@ A round is measured once per quarter, in the following order.
 
 Individual notices to maintainers are planned to start in the second half of 2027. Until then the benchmark is in a startup period, in which the measurement environment and the ground truth review are being stabilized. Results from this period have not been individually checked by the maintainers, and the round record says so. Disputes are accepted as issues at any time, before or after publication.
 
-## Private validation fixtures
+## Existing and new fixtures
 
-To prevent overfitting, some fixtures are not published. Before each round is measured, the per-file sha256 hash list is published so that anyone can later confirm the contents did not change. Each private validation fixture is used for two rounds and then becomes a public fixture, and the same number of new ones are made. When a fixture is published, its file hashes must match the list published earlier.
+Tools can end up tuned to fixtures whose ground truth is public. To make that visible, each round adds new fixtures, and the leaderboard record shows each tool's average on the existing fixtures next to its average on the new ones. New fixtures are published only after the tool versions for the round are fixed, so no measured release can have been changed in response to them. A lower average on new fixtures is not proof of tuning, because new fixtures can also be harder. The operator sees new fixtures before they are published, and this remains a limit for BomLens.
 
 ## Corrections log
 

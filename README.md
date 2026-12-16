@@ -65,7 +65,7 @@ The current operator is a maintainer of OWASP BomLens, one of the tools being me
 - Each round uses the public release of each tool as is. Improvements made after seeing the results are reflected in the next round, and no single tool is remeasured within a round.
 - Ground truth is determined from actual build and install results, not from tool output, and each ground truth file records how it was derived. All raw outputs that produced the scores are published.
 - Anyone can dispute ground truth or scoring through the issue templates, and disputes are accepted when the evidence is reproduced (CONTRIBUTING.md).
-- The operator uses the public fixtures and their published results to find and fix BomLens defects. For example, BomLens v1.15.14 (December 2026) fixes false positives and missed components first seen on seven public fixtures in round 2026-12. Every other maintainer has the same files and raw outputs. Because this makes BomLens the tool most exposed to the public fixtures, each round from 2027 onward publishes the gap between BomLens's public average and its average on the private validation fixtures.
+- The operator uses the public fixtures and their published results to find and fix BomLens defects. For example, BomLens v1.15.14 (December 2026) fixes false positives and missed components first seen on seven public fixtures in round 2026-12. Every other maintainer has the same files and raw outputs. Because this makes BomLens the tool most exposed to the public fixtures, each round publishes its average on existing fixtures next to its average on fixtures new to that round.
 
 ## Contributing (tool listing, fixtures, ground truth disputes)
 

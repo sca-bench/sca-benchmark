@@ -1,3 +1,5 @@
+<img src="docs/assets/logo.svg" alt="SCA Bench 로고" width="64" height="64">
+
 # SCA Bench
 
 [English](README.md) | 한국어

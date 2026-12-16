@@ -24,7 +24,7 @@ import { ensureGitSource, archiveUrl } from "./fetch-source.js";
 
 export const SELF_REPORTED_SUFFIX = "@self-reported";
 export const MANIFEST_FILE = "submission.json";
-/** 제출이 채점받을 수 있는 축. 도달성은 취약점 축에서 따라온다(CycloneDX 의 analysis.state). */
+/** 제출이 채점받을 수 있는 평가 항목. 도달성은 취약점 평가 항목에서 따라온다(CycloneDX 의 analysis.state). */
 export const SUBMISSION_AXES: readonly Axis[] = ["component", "license", "vulnerability", "aibom"];
 export const SUBMISSION_KINDS: readonly InputKind[] = ["source", "binary", "firmware", "image"];
 export type SubmissionFormat = "cyclonedx-json" | "spdx-json";
@@ -177,7 +177,7 @@ export function parseSubmissionRaw(content: string): ParsedRaw {
   const d = doc as { bomFormat?: string; components?: CdxCompLike[]; vulnerabilities?: CdxVulnLike[] };
   if (d && d.bomFormat === "CycloneDX") {
     const sbom = parseCycloneDX(doc);
-    // VEX 판정: analysis.state 가 not_affected 면 "보고는 하되 영향 없음"으로 본다(도달성 축).
+    // VEX 판정: analysis.state 가 not_affected 면 "보고는 하되 영향 없음"으로 본다(도달성 평가 항목).
     const states = (d.vulnerabilities ?? []).filter((v) => v.id).map((v) => v.analysis?.state);
     sbom.vulnerabilities.forEach((v, i) => { if (states[i] === "not_affected") v.reachable = false; });
     // 파일 항목(type: file)의 라이선스는 파일 단위 라이선스 검증 대상에서 쓴다(파서는 파일 항목을 컴포넌트에서 뺀다).

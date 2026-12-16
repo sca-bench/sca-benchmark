@@ -1,11 +1,13 @@
 // OWASP dependency-check 어댑터 — NVD 를 CPE 매칭으로 취약점 탐지(purl 매칭과 다른 패러다임, 오탐 비교에 유용).
 // NVD 데이터는 미리 받아둔다(.dc-data, --noupdate). Python 은 실험 분석기 필요(--enableExperimental).
+// 바이너리 입력은 Java 아카이브(JAR, WAR, EAR) 하나를 그대로 스캔한다. 아카이브 분석은 dependency-check 의 기본 기능이다
+// (Archive Analyzer, JAR Analyzer). uber JAR 안의 META-INF/maven/*/pom.properties 는 "app.jar (shaded: g:a:v)" 항목으로 나온다.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile, rm, mkdir, access } from "node:fs/promises";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
-import { runTolerant, which, saveRaw } from "./util.js";
+import { runTolerant, which, saveRaw, errorSummary, errorDetail, requireJavaArchive } from "./util.js";
 import { dcDataDir } from "./vulndb.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -34,13 +36,18 @@ async function resolveMavenJars(srcDir: string, jarDir: string): Promise<boolean
 
 interface DcException { message?: string; cause?: DcException }
 
+interface DcVuln { name?: string; severity?: string; cvssv3?: { baseScore?: number } }
+interface DcDependency {
+  fileName?: string;
+  packages?: { id?: string }[];
+  vulnerabilities?: DcVuln[];
+  // 같은 라이브러리 묶음으로 본 다른 JAR(예: grpc-api, grpc-context 를 grpc-core 아래로)를 접어 넣는다.
+  // 접힌 항목은 packages 대신 packageIds 로 식별자를 준다.
+  relatedDependencies?: { fileName?: string; packageIds?: { id?: string }[]; packages?: { id?: string }[]; vulnerabilities?: DcVuln[] }[];
+}
 interface DcReport {
   scanInfo?: { analysisExceptions?: { exception?: DcException }[] };
-  dependencies?: {
-    fileName?: string;
-    packages?: { id?: string }[];
-    vulnerabilities?: { name?: string; severity?: string; cvssv3?: { baseScore?: number } }[];
-  }[];
+  dependencies?: DcDependency[];
 }
 
 /** 온라인 분석기(NPM Audit 등)가 네트워크 실패로 꺼졌으면 그 사유를 돌려준다.
@@ -69,15 +76,24 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const compSeen = new Set<string>();
   const comps: ToolOutput["components"] = [];
   const vulns: NormalizedVuln[] = [];
+  // relatedDependencies 로 접힌 JAR 도 독립된 컴포넌트다. 접힌 쪽을 버리면 실제로 식별한 라이브러리가
+  // 미탐으로 채점된다(maven-shaded-dependency 에서 grpc-api, grpc-context, grpc-util, grpc-netty-shaded 가 grpc-core 아래로 접힘).
+  const entries: { fileName?: string; ids: (string | undefined)[]; vulns: DcVuln[] }[] = [];
   for (const d of j.dependencies ?? []) {
-    const purl = (d.packages ?? []).map((p) => p.id).find((id) => id?.startsWith("pkg:"));
+    entries.push({ fileName: d.fileName, ids: (d.packages ?? []).map((p) => p.id), vulns: d.vulnerabilities ?? [] });
+    for (const r of d.relatedDependencies ?? []) {
+      entries.push({ fileName: r.fileName, ids: [...(r.packageIds ?? []), ...(r.packages ?? [])].map((p) => p.id), vulns: r.vulnerabilities ?? [] });
+    }
+  }
+  for (const d of entries) {
+    const purl = d.ids.find((id) => id?.startsWith("pkg:"));
     if (purl && !compSeen.has(purl)) {
       compSeen.add(purl);
       // purl 에서 name@version 추출(pkg:type/namespace/name@version).
       const m = purl.match(/\/([^/@]+)@([^?#]+)/);
       comps.push({ purl, name: m?.[1] ?? "", version: m?.[2] ?? "", licenses: [], scope: "unknown" });
     }
-    for (const v of d.vulnerabilities ?? []) {
+    for (const v of d.vulns) {
       const id = (v.name ?? "").toUpperCase();
       if (!id) continue;
       // 비CVE 식별자(NPM Audit 의 GHSA 등)도 그대로 통과시킨다. vulnComplete fixture 에서
@@ -100,7 +116,7 @@ export const dependencyCheckAdapter: Adapter = {
   grade: 1,
   // 매니페스트에서 패키지를 식별하므로 컴포넌트도 낸다(다만 전이는 해석 안 함). 취약점은 NVD/CPE 매칭.
   produces: ["component", "vulnerability"],
-  supports: (kind: InputKind) => kind === "source",
+  supports: (kind: InputKind) => kind === "source" || kind === "binary",
   available: () => which("dependency-check"),
   parseRaw,
 
@@ -119,9 +135,11 @@ export const dependencyCheckAdapter: Adapter = {
     const outDir = path.join(ctx.rawDir, `${input.fixture}__dc-out`);
     const jarDir = path.join(ctx.rawDir, `${input.fixture}__dc-jars`);
     try {
+      // 바이너리 입력은 Java 아카이브 하나만 받는다(그 밖의 바이너리는 미지원).
+      if (input.kind === "binary") requireJavaArchive("dependency-check", input.path);
       await mkdir(outDir, { recursive: true });
-      // Maven 프로젝트면 JAR 로 해석해 그걸 스캔한다(아니면 소스 디렉토리 직접 스캔).
-      const scanPath = (await resolveMavenJars(input.path, jarDir)) ? jarDir : input.path;
+      // 바이너리(JAR)는 그대로, Maven 프로젝트면 JAR 로 해석해 그걸 스캔한다(아니면 소스 디렉토리 직접 스캔).
+      const scanPath = input.kind === "binary" ? input.path : (await resolveMavenJars(input.path, jarDir)) ? jarDir : input.path;
       const r = await runTolerant("dependency-check", [
         "--scan", scanPath,
         "--format", "JSON",
@@ -145,7 +163,8 @@ export const dependencyCheckAdapter: Adapter = {
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
     } catch (e) {
-      base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+      base.error = errorSummary(e);
+      base.errorDetail = errorDetail(e);
     } finally {
       await rm(outDir, { recursive: true, force: true });
       await rm(jarDir, { recursive: true, force: true });

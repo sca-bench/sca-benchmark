@@ -16,6 +16,8 @@ export interface OutRow {
   grade: ToolOutput["grade"];
   durationMs: number;
   error?: string;
+  // 입력 미지원이 아닌 오류가 재실행에서도 났다(실행 오류 규칙). 이런 칸은 0 으로 채점해 평균에 넣는다.
+  errorPersistent?: boolean;
   // 검출 요약: 발견 컴포넌트 수와 직접/전이/미상, 발견 취약점 수.
   components?: number;
   direct?: number;
@@ -72,9 +74,9 @@ export function isPub(grade: number, tool: string, privTools: Set<string>, publi
 
 /** 일시 오류 셀 수 — 오류가 기록됐는데 점수 행이 없는 (도구, fixture). 리더보드가 ⚠ 로 그리는 셀과 같은 기준이다.
  * 미지원(입력 형식을 못 다룸)은 0점 행이 있으므로 세지 않는다. */
-export function countTransientErrors(scores: Pick<Score, "tool" | "fixture">[], outputs: Pick<OutRow, "tool" | "fixture" | "error">[]): number {
+export function countTransientErrors(scores: Pick<Score, "tool" | "fixture">[], outputs: Pick<OutRow, "tool" | "fixture" | "error" | "errorPersistent">[]): number {
   const scored = new Set(scores.map((s) => `${s.tool}|${s.fixture}`));
-  return new Set(outputs.filter((o) => o.error && !scored.has(`${o.tool}|${o.fixture}`)).map((o) => `${o.tool}|${o.fixture}`)).size;
+  return new Set(outputs.filter((o) => o.error && !o.errorPersistent && !scored.has(`${o.tool}|${o.fixture}`)).map((o) => `${o.tool}|${o.fixture}`)).size;
 }
 
 /** 입력 형식을 다루지 못해 스캔이 성립하지 않은 오류(미지원). 일시 오류와 달리 0점으로 채점한다. */
@@ -170,7 +172,7 @@ export async function rescoreRawDirs(
         if (po.settings) out.settings = po.settings;
       }
       // 재채점은 parseRaw 복원 결과를 그대로 신뢰한다(모든 어댑터가 run 과 parseRaw 를 공유하고,
-      // bomlens 도 합본 raw 로 복원 가능). 이전의 "빈 산출물 축은 기존 점수 보존" 안전장치는
+      // bomlens 도 합본 raw 로 복원 가능). 이전의 "빈 산출물 평가 항목은 기존 점수 보존" 안전장치는
       // 정당한 빈 출력(도구가 실제 0건)까지 옛 점수로 고착시켜, expected 나 채점 로직 변경이
       // 그 셀에 영원히 반영되지 않았다(채점 감사에서 stale 2건 실측). 대신 0 이 아니던 점수가
       // 0 으로 떨어지면 경고를 남겨 구형 raw 회귀를 눈에 띄게 한다.

@@ -45,8 +45,9 @@ test("공개 outputs.json: 전 행이 grade 1 공개 어댑터 도구이거나, 
 test("공개 raw 파일명의 도구도 공개 어댑터여야 한다", () => {
   const rawDir = path.join(PUBLIC_RESULTS_DIR, "raw");
   if (!existsSync(rawDir)) return;
-  for (const f of readdirSync(rawDir).filter((f) => f.endsWith(".rawbom.json"))) {
-    const stem = f.slice(0, -".rawbom.json".length);
+  // 원시 출력과 오류 전문(<fixture>__<tool>.error.log) 모두 공개 도구 것만 있어야 한다.
+  for (const f of readdirSync(rawDir).filter((f) => f.endsWith(".rawbom.json") || f.endsWith(".error.log"))) {
+    const stem = f.endsWith(".error.log") ? f.slice(0, -".error.log".length) : f.slice(0, -".rawbom.json".length);
     const sep = stem.indexOf("__");
     assert.ok(sep > 0, `${f}: raw 파일명이 <fixture>__<tool>.rawbom.json 규약이 아니다`);
     const tool = stem.slice(sep + 2);
@@ -66,6 +67,18 @@ test("공개 결과의 모든 fixture 는 공개 정답(expected/*.json)에 있�
   for (const f of readdirSync(rawDir).filter((f) => f.endsWith(".rawbom.json"))) {
     const fx = f.slice(0, f.indexOf("__"));
     assert.ok(publicFixtures.has(fx), `${f}: 공개 정답에 없는 fixture 의 raw 가 공개 디렉토리에 있다`);
+  }
+});
+
+test("공개 비공개 검증 fixture 해시 목록(holdout-hashes.json)은 fixture 이름, 파일 수, 묶음 해시만 담는다", () => {
+  // 파일 경로나 파일별 해시는 비공개 fixture 의 내용을 드러낼 수 있어 results/private 의 상세 목록에만 둔다.
+  const f = path.join(PUBLIC_RESULTS_DIR, "holdout-hashes.json");
+  if (!existsSync(f)) return;
+  const list = JSON.parse(readFileSync(f, "utf8")) as Record<string, unknown> & { fixtures: Record<string, unknown>[] };
+  assert.deepEqual(Object.keys(list).filter((k) => !["schema", "algorithm", "round", "bundleRule", "fixtures"].includes(k)), [], "공개 목록에 예상하지 않은 최상위 키가 있다");
+  for (const e of list.fixtures) {
+    assert.deepEqual(Object.keys(e).sort(), ["bundle", "files", "fixture"], `${String(e.fixture)}: 공개 목록 항목에 이름, 파일 수, 묶음 해시 외의 값이 있다`);
+    assert.match(String(e.bundle), /^[0-9a-f]{64}$/);
   }
 });
 

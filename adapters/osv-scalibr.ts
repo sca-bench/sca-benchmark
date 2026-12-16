@@ -1,6 +1,6 @@
 // OSV-SCALIBR 어댑터 — Google 의 인벤토리 추출 엔진(osv-scanner v2 의 백엔드). 소스 매니페스트,
 // 설치본, 바이너리(Go buildinfo 등), 컨테이너 이미지(apk/deb/rpm)에서 컴포넌트를 추출해 CycloneDX 로 낸다.
-// 취약점 매칭은 기본 실행에서 하지 않아 생성기로 둔다(vulnerability 축 채점 제외).
+// 취약점 매칭은 기본 실행에서 하지 않아 생성기로 둔다(vulnerability 평가 항목 채점 제외).
 import os from "node:os";
 import path from "node:path";
 import { mkdtemp, mkdir, cp, readFile, rm } from "node:fs/promises";

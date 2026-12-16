@@ -1,4 +1,4 @@
-// 채점 엔진 — 정답 데이터(Expected)와 도구 출력(ToolOutput)을 받아 축별 지표를 낸다.
+// 채점 엔진 — 정답 데이터(Expected)와 도구 출력(ToolOutput)을 받아 평가 항목별 지표를 낸다.
 import type { Expected, ToolOutput, Score, Axis } from "./schema.js";
 import { matchSets, componentKey, licenseFamily, licenseSatisfied, splitLicenseExpression, normalizeVulnId, type MatchResult } from "./normalize.js";
 
@@ -127,19 +127,38 @@ export function scoreComponents(exp: Expected, out: ToolOutput): Score {
   // 전이를 찾는 도구가 과탐으로 불리해지므로 recall 만 본다(과탐 목록도 비운다).
   if (exp.componentsComplete) {
     const metrics = prf(m.truePositives.length, m.falsePositives.length, m.falseNegatives.length);
-    return mkScore(out, "component", { ...metrics, ...scopeMetric }, withScope(m));
+    return mkScore(out, "component", { ...metrics, ...scopeMetric, ...negativeMetrics(exp, comps, metrics.recall) }, withScope(m));
   }
   const recall = m.truePositives.length + m.falseNegatives.length === 0
     ? 1
     : round(m.truePositives.length / (m.truePositives.length + m.falseNegatives.length));
-  return mkScore(out, "component", { recall, ...scopeMetric }, withScope({ ...m, falsePositives: [] }));
+  return mkScore(out, "component", { recall, ...scopeMetric, ...negativeMetrics(exp, comps, recall) }, withScope({ ...m, falsePositives: [] }));
+}
+
+/**
+ * 정의된 음성(exp.negatives)에 대한 지표. OWASP Benchmark 의 Youden 지수를 컴포넌트 평가 항목에 옮긴 것이다.
+ * - negatives: 음성 수, negativesReported: 그중 도구가 낸 수(이름 단위, 버전 무시)
+ * - fpr: negativesReported / negatives
+ * - youden: 재현율(TPR) - fpr. 1 이면 배포물을 다 찾고 음성은 하나도 내지 않은 것, 0 이면 무작위 수준이다.
+ * 음성이 없는 fixture 와 바이너리, 펌웨어(이름@버전 매칭)에서는 아무 키도 붙이지 않는다(기존 점수 형식 유지).
+ * 음성은 정답 컴포넌트와 이름이 겹치지 않으므로(검증에서 강제) 보고된 음성은 언제나 과탐의 부분집합이다.
+ */
+export function negativeMetrics(exp: Expected, comps: ToolOutput["components"], recall: number): Record<string, number> {
+  const negs = exp.negatives ?? [];
+  if (negs.length === 0 || exp.category === "firmware") return {};
+  const reported = new Set(comps.map((c) => componentKey(c.purl, { ignoreVersion: true })).filter((k): k is string => !!k));
+  const keys = [...new Set(negs.map((p) => componentKey(p, { ignoreVersion: true })).filter((k): k is string => !!k))];
+  if (keys.length === 0) return {};
+  const hit = keys.filter((k) => reported.has(k)).length;
+  const fpr = round(hit / keys.length);
+  return { negatives: keys.length, negativesReported: hit, fpr, youden: round(recall - fpr) };
 }
 
 export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
   // 도구가 찾은 컴포넌트에 한해, 기대 라이선스가 실제 출력에 들어 있는지 본다(패밀리 일치).
-  // 찾지 못한 컴포넌트는 컴포넌트 축에서 이미 감점되므로 분모에 넣지 않는다(축마다 변수 하나만 잰다).
+  // 찾지 못한 컴포넌트는 컴포넌트 평가 항목에서 이미 감점되므로 분모에 넣지 않는다(평가 항목마다 변수 하나만 잰다).
   // 찾은 것이 하나도 없으면 판정할 대상이 없어 licenseMatchRate 를 내지 않는다(평균에서 빠진다).
-  // 예외: 파일 단위 라이선스 fixture(category source)는 컴포넌트 축이 없고 라이선스 검출 자체가 측정 대상이라,
+  // 예외: 파일 단위 라이선스 fixture(category source)는 컴포넌트 평가 항목이 없고 라이선스 검출 자체가 측정 대상이라,
   // 찾지 못한 것도 오답으로 센다.
   const detectionIsLicense = exp.category === "source";
   const actByKey = new Map<string, Set<string>>();
@@ -286,7 +305,7 @@ export function scoreReachability(exp: Expected, out: ToolOutput): Score {
 }
 
 /**
- * AI 모델 파일(aibom 축). 정답 모델마다 도구 출력에서 이름(names 중 하나, 대소문자 무시)이 같은 모델을 찾는다.
+ * AI 모델 파일(aibom 평가 항목). 정답 모델마다 도구 출력에서 이름(names 중 하나, 대소문자 무시)이 같은 모델을 찾는다.
  * - modelRecall: 정답 모델 중 찾은 비율
  * - formatAccuracy: 정답 모델 중 형식까지 맞힌 비율(못 찾으면 틀린 것으로 센다)
  * - dangerousRecall: 위험 직렬화 정답 중 위험으로 표시한 비율
@@ -352,7 +371,7 @@ function mkScore(
   };
 }
 
-/** 정답 데이터가 담은 채점 축(데이터 기준). scoreAll 의 축 게이팅과 site 의 measured 가
+/** 정답 데이터가 담은 평가 항목(데이터 기준). scoreAll 의 평가 항목 게이팅과 site 의 measured 가
  * 이 한 함수를 공유한다 — 두 곳에 따로 복제되면 드리프트로 표가 깨진다.
  * exp.axes 한정은 여기서 적용하지 않는다(채점 후 필터, 호출부 책임 — 기존 동작 유지). */
 export function expectedAxes(exp: Expected): Axis[] {
@@ -366,9 +385,16 @@ export function expectedAxes(exp: Expected): Axis[] {
   return axes;
 }
 
+/** 이 fixture 에서 실제로 채점하는 평가 항목: 정답 데이터가 담은 평가 항목(expectedAxes)을 exp.axes 한정으로 거른 것.
+ * 어댑터에 넘기는 FixtureInput.axes 가 이것이다. exp.axes 만 넘기면 axes 를 적지 않은 fixture(예: go-vuln-subpackage)는
+ * 도달성을 채점하면서도 어댑터가 판정 옵션(osv-scanner --all-vulns, bomlens --reachability, grype 합본)을 켜지 않는다. */
+export function scoredAxes(exp: Expected): Axis[] {
+  return expectedAxes(exp).filter((a) => !exp.axes || exp.axes.includes(a));
+}
+
 /**
- * 정답 데이터가 담은 축과 도구가 기여하는 축(produces)의 교집합만 채점한다.
- * 생성 도구(syft 등)를 취약점 축에서 채점하지 않도록 막는다.
+ * 정답 데이터가 담은 평가 항목과 도구가 기여하는 평가 항목(produces)의 교집합만 채점한다.
+ * 생성 도구(syft 등)를 취약점 평가 항목에서 채점하지 않도록 막는다.
  */
 export function scoreAll(exp: Expected, out: ToolOutput, produces: Axis[]): Score[] {
   const can = new Set(produces);

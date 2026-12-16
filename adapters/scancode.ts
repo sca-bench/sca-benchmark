@@ -1,4 +1,4 @@
-// ScanCode Toolkit 어댑터 — 소스 파일을 직접 읽어 라이선스를 검출(파일 단위, 라이선스 축의 권위 도구).
+// ScanCode Toolkit 어댑터 — 소스 파일을 직접 읽어 라이선스를 검출(파일 단위, 라이선스 평가 항목의 권위 도구).
 // 검출된 파일별 SPDX 표현식을 모아 합성 컴포넌트 하나로 만들어 기대 라이선스 집합과 비교한다.
 import path from "node:path";
 import { fileURLToPath } from "node:url";

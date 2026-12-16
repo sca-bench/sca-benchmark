@@ -1,8 +1,8 @@
-# SCA Benchmark
+# SCA Bench
 
 English | [한국어](README.ko.md)
 
-A neutral benchmark that measures how accurate SCA (Software Composition Analysis) tools are across various development environments, using ground truth data, and publishes the results on a public leaderboard. It is run by the independent organization [sca-bench](https://github.com/sca-bench). The leaderboard is at https://sca-bench.github.io/leaderboard/.
+SCA Bench is a neutral benchmark that measures how accurate SCA (Software Composition Analysis) tools are across various development environments, using ground truth data, and publishes the results on a public leaderboard. It is run by the independent organization [sca-bench](https://github.com/sca-bench). The leaderboard is at https://sca-bench.github.io/leaderboard/.
 
 ## Why
 
@@ -57,7 +57,7 @@ Transparency: the raw outputs that produced the scores are published under `resu
 
 ## Operator's interests
 
-The current operator is a maintainer of OWASP BomLens, one of the tools being measured. To keep results from favoring the operator's tool, the following rules apply.
+The current operator is a maintainer of OWASP BomLens, one of the tools being measured. To keep results from favoring the operator's tool, the following rules apply. Decisions that change BomLens's scores need approval from an external reviewer ([GOVERNANCE.md](GOVERNANCE.md)).
 
 - Scoring axes are chosen from public standards (CISA, G7 AI SBOM minimum elements, and others) and this repository's roadmap, not from any tool's feature list. Axes on which the operator's tool loses are included in the same round.
 - Each round uses the public release of each tool as is. Improvements made after seeing the results are reflected in the next round, and no single tool is remeasured within a round.
@@ -73,7 +73,15 @@ How each tool is invoked, and the optional recommended profile (`SCAB_PROFILE=re
 
 ## License
 
-[Apache License 2.0](LICENSE). Third-party software in `fixtures/` (the BusyBox executable, modules included in the Go executable, the Gradle Wrapper) is used only as benchmark input and remains under its original license. The list, license texts, and the corresponding BusyBox source are in [NOTICE](NOTICE) and `third_party/`.
+The code is licensed under the [Apache License 2.0](LICENSE) (`Apache-2.0`).
+
+The ground truth data in `expected/` and the scoring results in `results/public/` (`scores.json`, `outputs.json`, `quality.json`, `run-info.json`) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`). When you reuse or cite them, credit "SCA Bench (sca-bench)", link to https://github.com/sca-bench/sca-benchmark, name the license, and state the round and tool versions. See [expected/README.md](expected/README.md) and [results/public/README.md](results/public/README.md).
+
+These are not covered by either license:
+
+- `results/public/raw/` holds each tool's original output as it was produced, published so that scores can be checked. It contains text that the tools copy from their data sources, such as vulnerability advisories and package metadata, so it keeps the terms of those tools and sources.
+- `results/public/submissions/` holds files that vendors submitted. They keep the vendor's terms.
+- Third-party software in `fixtures/` (the BusyBox executable, modules included in the Go executable, the Gradle Wrapper) is used only as benchmark input and remains under its original license. The list, license texts, and the corresponding BusyBox source are in [NOTICE](NOTICE) and `third_party/`.
 
 ## Status
 

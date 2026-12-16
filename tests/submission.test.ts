@@ -84,7 +84,7 @@ before(async () => {
     ["npm-nolock", { file: rawOf("npm-nolock", "syft") }, "cdx.json"],
     ["py-pinned", { text: toSpdx(rawOf("py-pinned", "syft")) }, "spdx.json"],
   ], { ...baseFields, tool: "syft", axes: ["component", "license"], inputKinds: ["source"] });
-  // 제출 B: trivy 를 벤더처럼, 취약점 축 포함(취약점 DB 날짜를 동결일보다 7일 뒤로).
+  // 제출 B: trivy 를 벤더처럼, 취약점 평가 항목 포함(취약점 DB 날짜를 동결일보다 7일 뒤로).
   subB = await makeSubmission("sub-b", [
     ["npm-vuln-pinned", { file: rawOf("npm-vuln-pinned", "trivy") }, "cdx.json"],
   ], { ...baseFields, tool: "trivy", axes: ["component", "license", "vulnerability"], inputKinds: ["image"], vulnDbDate: "2026-12-20" });
@@ -126,7 +126,7 @@ test("check: 올바른 제출은 오류가 없고, 빠진 fixture 는 경고로 
   assert.equal(spdx?.metrics.recall, g1py?.metrics.recall);
 });
 
-test("check: 해시 불일치, 회차 불일치, SPDX 와 취약점 축, 마감 지남을 오류로 잡는다", async () => {
+test("check: 해시 불일치, 회차 불일치, SPDX 와 취약점 평가 항목, 마감 지남을 오류로 잡는다", async () => {
   const bad = path.join(tmp, "sub-bad");
   mkdirSync(bad, { recursive: true });
   for (const f of readdirSync(path.join(subA, "raw"))) { mkdirSync(path.join(bad, "raw"), { recursive: true }); copyFileSync(path.join(subA, "raw", f), path.join(bad, "raw", f)); }

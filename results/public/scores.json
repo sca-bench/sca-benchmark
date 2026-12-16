@@ -388,7 +388,11 @@
     "metrics": {
       "precision": 0.689,
       "recall": 1,
-      "f1": 0.816
+      "f1": 0.816,
+      "negatives": 15,
+      "negativesReported": 14,
+      "fpr": 0.933,
+      "youden": 0.067
     },
     "detail": {
       "truePositives": [
@@ -503,7 +507,11 @@
       "precision": 0.646,
       "recall": 1,
       "f1": 0.785,
-      "scopeMislabeled": 1
+      "scopeMislabeled": 1,
+      "negatives": 15,
+      "negativesReported": 14,
+      "fpr": 0.933,
+      "youden": 0.067
     },
     "detail": {
       "truePositives": [
@@ -623,56 +631,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/androidx.appcompat/appcompat@1.6.1",
-        "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",
-        "pkg:maven/com.google.code.gson/gson@2.10.1",
-        "pkg:maven/androidx.activity/activity@1.6.0",
-        "pkg:maven/androidx.annotation/annotation@1.3.0",
-        "pkg:maven/androidx.appcompat/appcompat-resources@1.6.1",
-        "pkg:maven/androidx.arch.core/core-common@2.1.0",
-        "pkg:maven/androidx.arch.core/core-runtime@2.1.0",
-        "pkg:maven/androidx.collection/collection@1.1.0",
-        "pkg:maven/androidx.core/core@1.9.0",
-        "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0",
-        "pkg:maven/androidx.customview/customview@1.0.0",
-        "pkg:maven/androidx.emoji2/emoji2-views-helper@1.2.0",
-        "pkg:maven/androidx.emoji2/emoji2@1.2.0",
-        "pkg:maven/androidx.fragment/fragment@1.3.6",
-        "pkg:maven/androidx.lifecycle/lifecycle-common@2.5.1",
-        "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.5.1",
-        "pkg:maven/androidx.lifecycle/lifecycle-process@2.4.1",
-        "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.5.1",
-        "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.5.1",
-        "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.5.1",
-        "pkg:maven/androidx.loader/loader@1.0.0",
-        "pkg:maven/androidx.savedstate/savedstate@1.2.0",
-        "pkg:maven/androidx.startup/startup-runtime@1.1.1",
-        "pkg:maven/androidx.tracing/tracing@1.0.0",
-        "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0",
-        "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1",
-        "pkg:maven/com.squareup.okio/okio-jvm@3.6.0",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@1.9.10",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.6.1",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.6.1"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "android-app",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 15,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -721,7 +684,11 @@
     "metrics": {
       "precision": 0.252,
       "recall": 1,
-      "f1": 0.403
+      "f1": 0.403,
+      "negatives": 15,
+      "negativesReported": 14,
+      "fpr": 0.933,
+      "youden": 0.067
     },
     "detail": {
       "truePositives": [
@@ -913,7 +880,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 15,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -964,7 +935,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 15,
+      "negativesReported": 1,
+      "fpr": 0.067,
+      "youden": -0.067
     },
     "detail": {
       "truePositives": [],
@@ -1032,7 +1007,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 15,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -1098,7 +1077,11 @@
     "metrics": {
       "precision": 0.5,
       "recall": 1,
-      "f1": 0.667
+      "f1": 0.667,
+      "negatives": 6,
+      "negativesReported": 4,
+      "fpr": 0.667,
+      "youden": 0.333
     },
     "detail": {
       "truePositives": [
@@ -1148,7 +1131,11 @@
     "metrics": {
       "precision": 0.4,
       "recall": 1,
-      "f1": 0.571
+      "f1": 0.571,
+      "negatives": 6,
+      "negativesReported": 5,
+      "fpr": 0.833,
+      "youden": 0.167
     },
     "detail": {
       "truePositives": [
@@ -1200,29 +1187,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",
-        "pkg:maven/com.google.code.gson/gson@2.10.1",
-        "pkg:maven/com.squareup.okio/okio-jvm@3.6.0",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@1.9.10"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "android-flavor",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 6,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -1244,7 +1213,11 @@
     "metrics": {
       "precision": 0.047,
       "recall": 1,
-      "f1": 0.09
+      "f1": 0.09,
+      "negatives": 6,
+      "negativesReported": 5,
+      "fpr": 0.833,
+      "youden": 0.167
     },
     "detail": {
       "truePositives": [
@@ -1371,7 +1344,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 6,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -1395,7 +1372,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 6,
+      "negativesReported": 1,
+      "fpr": 0.167,
+      "youden": -0.167
     },
     "detail": {
       "truePositives": [],
@@ -1436,7 +1417,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 6,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -1549,7 +1534,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -1590,7 +1579,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -1633,27 +1626,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/debug@4.3.4",
-        "pkg:npm/ms@2.1.2"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "bun-lock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -1673,7 +1650,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -1716,7 +1697,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -1738,7 +1723,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -1760,7 +1749,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -1801,7 +1794,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -1902,40 +1899,6 @@
         "pkg:apk/alpine/pax-utils@1.3.7-r1?arch=x86_64&distro=alpine-3.18.12&distro_name=alpine-3.18"
       ],
       "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "container-image",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.4,
-      "f1": 0.571
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:apk/alpine/busybox@1.36.1-r7",
-        "pkg:apk/alpine/busybox-binsh@1.36.1-r7",
-        "pkg:apk/alpine/musl@1.2.4-r3",
-        "pkg:apk/alpine/musl-utils@1.2.4-r3",
-        "pkg:apk/alpine/ssl_client@1.36.1-r7",
-        "pkg:apk/alpine/zlib@1.2.13-r1"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:apk/alpine/alpine-baselayout@3.4.3-r1",
-        "pkg:apk/alpine/alpine-baselayout-data@3.4.3-r1",
-        "pkg:apk/alpine/alpine-keys@2.4-r1",
-        "pkg:apk/alpine/apk-tools@2.14.4-r0",
-        "pkg:apk/alpine/ca-certificates-bundle@20241121-r1",
-        "pkg:apk/alpine/libc-utils@0.7.2-r5",
-        "pkg:apk/alpine/libcrypto3@3.1.8-r0",
-        "pkg:apk/alpine/libssl3@3.1.8-r0",
-        "pkg:apk/alpine/scanelf@1.3.7-r1"
-      ]
     }
   },
   {
@@ -2085,7 +2048,11 @@
     "metrics": {
       "precision": 0.429,
       "recall": 0.75,
-      "f1": 0.545
+      "f1": 0.545,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": -0.25
     },
     "detail": {
       "truePositives": [
@@ -2136,7 +2103,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -2144,29 +2115,6 @@
       "falseNegatives": [
         "pkg:conan/fmt@11.2.0",
         "pkg:conan/libpng@1.6.55",
-        "pkg:conan/bzip2@1.0.8",
-        "pkg:conan/zlib"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "cpp-conan",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.25,
-      "f1": 0.4
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:conan/libpng@1.6.55"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:conan/fmt@11.2.0",
         "pkg:conan/bzip2@1.0.8",
         "pkg:conan/zlib"
       ]
@@ -2181,7 +2129,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -2850,10 +2802,14 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.958,
+      "precision": 0.901,
       "recall": 1,
-      "f1": 0.978,
-      "scopeMislabeled": 39
+      "f1": 0.948,
+      "scopeMislabeled": 35,
+      "negatives": 27,
+      "negativesReported": 7,
+      "fpr": 0.259,
+      "youden": 0.741
     },
     "detail": {
       "truePositives": [
@@ -2874,17 +2830,14 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
@@ -2920,15 +2873,18 @@
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
         "pkg:golang/golang.org/x/image@v0.45.0",
         "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/golang.org/x/sys@v0.47.0",
         "pkg:golang/golang.org/x/term@v0.44.0",
         "pkg:golang/golang.org/x/text@v0.41.0",
         "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
       ],
       "falsePositives": [
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
         "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c"
       ],
       "falseNegatives": [],
@@ -2940,15 +2896,12 @@
         "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
         "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
@@ -2970,8 +2923,7 @@
         "pkg:golang/github.com/yuin/goldmark@v1.8.5",
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
         "pkg:golang/golang.org/x/image@v0.45.0",
-        "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0"
+        "pkg:golang/golang.org/x/net@v0.56.0"
       ]
     }
   },
@@ -2982,8 +2934,8 @@
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 68,
-      "expected": 68,
+      "evaluated": 64,
+      "expected": 64,
       "licenseMissing": 0,
       "licenseMatchRate": 1
     },
@@ -3006,17 +2958,14 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10 [MIT]",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15 [MIT]",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf [MIT]",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2 [MIT]",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2 [MIT]",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0 [MIT]",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0 [MIT]",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0 [MIT]",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0 [MIT]",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0 [BSD-3-Clause]",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0 [MIT]",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0 [MIT]",
         "pkg:golang/github.com/gorilla/css@v1.0.1 [BSD-3-Clause]",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1 [MIT]",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20 [MIT]",
@@ -3052,7 +3001,6 @@
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4 [MIT AND Apache-2.0]",
         "pkg:golang/golang.org/x/image@v0.45.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/net@v0.56.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/sync@v0.22.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/sys@v0.47.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/term@v0.44.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/text@v0.41.0 [BSD-3-Clause]",
@@ -3069,9 +3017,13 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.68,
+      "precision": 0.64,
       "recall": 1,
-      "f1": 0.81
+      "f1": 0.78,
+      "negatives": 27,
+      "negativesReported": 27,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -3092,17 +3044,14 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
@@ -3138,7 +3087,6 @@
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
         "pkg:golang/golang.org/x/image@v0.45.0",
         "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/golang.org/x/sys@v0.47.0",
         "pkg:golang/golang.org/x/term@v0.44.0",
         "pkg:golang/golang.org/x/text@v0.41.0",
@@ -3151,12 +3099,15 @@
         "pkg:golang/github.com/aymanbagabas/go-udiff@0.4.1",
         "pkg:golang/github.com/charmbracelet/harmonica@0.2.0",
         "pkg:golang/github.com/charmbracelet/x/exp/golden@0.1.0",
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/windows@0.2.2",
         "pkg:golang/github.com/clipperhouse/stringish@0.1.1",
         "pkg:golang/github.com/cpuguy83/go-md2man/v2@2.0.6",
         "pkg:golang/github.com/creack/pty@1.1.24",
         "pkg:golang/github.com/davecgh/go-spew@1.1.1",
         "pkg:golang/github.com/frankban/quicktest@1.14.6",
         "pkg:golang/github.com/go-quicktest/qt@1.101.0",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@2.4.0",
         "pkg:golang/github.com/google/go-cmp@0.7.0",
         "pkg:golang/github.com/google/renameio/v2@2.0.2",
         "pkg:golang/github.com/hexops/gotextdiff@1.0.3",
@@ -3173,6 +3124,7 @@
         "pkg:golang/golang.org/x/crypto@0.53.0",
         "pkg:golang/golang.org/x/exp@0.0.0-20240604190554-fc45aab8b7f8",
         "pkg:golang/golang.org/x/mod@0.38.0",
+        "pkg:golang/golang.org/x/sync@0.22.0",
         "pkg:golang/golang.org/x/tools@0.48.0",
         "pkg:golang/gopkg.in/check.v1@1.0.0-20201130134442-10cb98267c6c",
         "pkg:golang/gopkg.in/yaml.v3@3.0.1",
@@ -3182,102 +3134,19 @@
     }
   },
   {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "go-midsize",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.015,
-      "f1": 0.029
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:golang/golang.org/x/net@v0.56.0"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:golang/charm.land/bubbles/v2@v2.2.2",
-        "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
-        "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
-        "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
-        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
-        "pkg:golang/github.com/atotto/clipboard@v0.1.4",
-        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
-        "pkg:golang/github.com/aymerick/douceur@v0.2.0",
-        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
-        "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
-        "pkg:golang/github.com/charmbracelet/log@v0.4.2",
-        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
-        "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
-        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
-        "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
-        "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
-        "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
-        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
-        "pkg:golang/github.com/gorilla/css@v1.0.1",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
-        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
-        "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
-        "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
-        "pkg:golang/github.com/muesli/gitcha@v0.3.0",
-        "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
-        "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
-        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
-        "pkg:golang/github.com/muesli/mango@v0.2.0",
-        "pkg:golang/github.com/muesli/reflow@v0.3.0",
-        "pkg:golang/github.com/muesli/roff@v0.1.0",
-        "pkg:golang/github.com/muesli/termenv@v0.16.0",
-        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
-        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
-        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
-        "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
-        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
-        "pkg:golang/github.com/spf13/afero@v1.15.0",
-        "pkg:golang/github.com/spf13/cast@v1.10.0",
-        "pkg:golang/github.com/spf13/cobra@v1.10.2",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10",
-        "pkg:golang/github.com/spf13/viper@v1.21.0",
-        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
-        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
-        "pkg:golang/github.com/subosito/gotenv@v1.6.0",
-        "pkg:golang/github.com/xo/terminfo@v1.0.0",
-        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
-        "pkg:golang/github.com/yuin/goldmark@v1.8.5",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
-        "pkg:golang/golang.org/x/image@v0.45.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
-        "pkg:golang/golang.org/x/sys@v0.47.0",
-        "pkg:golang/golang.org/x/term@v0.44.0",
-        "pkg:golang/golang.org/x/text@v0.41.0",
-        "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
-      ]
-    }
-  },
-  {
     "tool": "osv-scanner",
     "toolVersion": "2.7.1",
     "fixture": "go-midsize",
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.958,
+      "precision": 0.901,
       "recall": 1,
-      "f1": 0.978
+      "f1": 0.948,
+      "negatives": 27,
+      "negativesReported": 7,
+      "fpr": 0.259,
+      "youden": 0.741
     },
     "detail": {
       "truePositives": [
@@ -3298,17 +3167,14 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
@@ -3344,15 +3210,18 @@
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
         "pkg:golang/golang.org/x/image@v0.45.0",
         "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/golang.org/x/sys@v0.47.0",
         "pkg:golang/golang.org/x/term@v0.44.0",
         "pkg:golang/golang.org/x/text@v0.41.0",
         "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
       ],
       "falsePositives": [
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/windows@0.2.2",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@2.4.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@1.1.0",
         "pkg:golang/golang.org/x/exp@0.0.0-20240604190554-fc45aab8b7f8",
+        "pkg:golang/golang.org/x/sync@0.22.0",
         "pkg:golang/gopkg.in/check.v1@1.0.0-20201130134442-10cb98267c6c"
       ],
       "falseNegatives": []
@@ -3365,9 +3234,13 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.958,
+      "precision": 0.901,
       "recall": 1,
-      "f1": 0.978
+      "f1": 0.948,
+      "negatives": 27,
+      "negativesReported": 7,
+      "fpr": 0.259,
+      "youden": 0.741
     },
     "detail": {
       "truePositives": [
@@ -3388,17 +3261,14 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
         "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
@@ -3434,15 +3304,18 @@
         "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
         "pkg:golang/golang.org/x/image@v0.45.0",
         "pkg:golang/golang.org/x/net@v0.56.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/golang.org/x/sys@v0.47.0",
         "pkg:golang/golang.org/x/term@v0.44.0",
         "pkg:golang/golang.org/x/text@v0.41.0",
         "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
       ],
       "falsePositives": [
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
         "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c"
       ],
       "falseNegatives": []
@@ -3455,10 +3328,10 @@
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 68,
-      "expected": 68,
-      "licenseMissing": 59,
-      "licenseMatchRate": 0.132
+      "evaluated": 64,
+      "expected": 64,
+      "licenseMissing": 56,
+      "licenseMatchRate": 0.125
     },
     "detail": {
       "truePositives": [
@@ -3468,7 +3341,6 @@
         "pkg:golang/github.com/mattn/go-isatty@v0.0.20 [MIT]",
         "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27 [BSD-3-Clause]",
         "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0 [MIT]",
-        "pkg:golang/golang.org/x/sync@v0.22.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/sys@v0.47.0 [BSD-3-Clause]",
         "pkg:golang/golang.org/x/text@v0.41.0 [BSD-3-Clause]"
       ],
@@ -3490,16 +3362,13 @@
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0 기대[MIT] 실제[없음]",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/charmbracelet/x/term@v0.2.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1 기대[MIT] 실제[없음]",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/dlclark/regexp2@v1.11.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0 기대[MIT] 실제[없음]",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/mattn/go-runewidth@v0.0.31 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/muesli/cancelreader@v0.2.2 기대[MIT] 실제[없음]",
@@ -3545,7 +3414,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 9,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -3587,7 +3460,11 @@
       "precision": 1,
       "recall": 1,
       "f1": 1,
-      "scopeMislabeled": 1
+      "scopeMislabeled": 1,
+      "negatives": 9,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -3631,7 +3508,11 @@
     "metrics": {
       "precision": 0.286,
       "recall": 1,
-      "f1": 0.444
+      "f1": 0.444,
+      "negatives": 9,
+      "negativesReported": 5,
+      "fpr": 0.556,
+      "youden": 0.444
     },
     "detail": {
       "truePositives": [
@@ -3649,26 +3530,6 @@
     }
   },
   {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "go-mod",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:golang/github.com/spf13/cobra@v1.8.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.5"
-      ]
-    }
-  },
-  {
     "tool": "ort",
     "toolVersion": "101.0.0",
     "fixture": "go-mod",
@@ -3677,7 +3538,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 9,
+      "negativesReported": 1,
+      "fpr": 0.111,
+      "youden": 0.889
     },
     "detail": {
       "truePositives": [
@@ -3720,7 +3585,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 9,
+      "negativesReported": 1,
+      "fpr": 0.111,
+      "youden": 0.889
     },
     "detail": {
       "truePositives": [
@@ -3742,7 +3611,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 9,
+      "negativesReported": 1,
+      "fpr": 0.111,
+      "youden": 0.889
     },
     "detail": {
       "truePositives": [
@@ -3764,7 +3637,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 9,
+      "negativesReported": 1,
+      "fpr": 0.111,
+      "youden": 0.889
     },
     "detail": {
       "truePositives": [
@@ -3807,7 +3684,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 9,
+      "negativesReported": 1,
+      "fpr": 0.111,
+      "youden": 0.889
     },
     "detail": {
       "truePositives": [
@@ -4126,7 +4007,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4221,7 +4106,11 @@
       "precision": 1,
       "recall": 1,
       "f1": 1,
-      "scopeMislabeled": 4
+      "scopeMislabeled": 4,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4274,7 +4163,11 @@
     "metrics": {
       "precision": 0.263,
       "recall": 1,
-      "f1": 0.417
+      "f1": 0.417,
+      "negatives": 14,
+      "negativesReported": 14,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -4356,30 +4249,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "go-vuln-subpackage",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.2,
-      "f1": 0.333
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:golang/github.com/jackc/pgx/v5@v5.5.1"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
-        "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a",
-        "pkg:golang/golang.org/x/crypto@v0.59.0",
-        "pkg:golang/golang.org/x/text@v0.44.0"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "go-vuln-subpackage",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -4432,7 +4301,11 @@
     "metrics": {
       "precision": 0.833,
       "recall": 1,
-      "f1": 0.909
+      "f1": 0.909,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4481,7 +4354,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4504,7 +4381,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4573,7 +4454,11 @@
     "metrics": {
       "precision": 0.556,
       "recall": 1,
-      "f1": 0.714
+      "f1": 0.714,
+      "negatives": 14,
+      "negativesReported": 4,
+      "fpr": 0.286,
+      "youden": 0.714
     },
     "detail": {
       "truePositives": [
@@ -4625,7 +4510,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 14,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4719,7 +4608,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -4763,7 +4656,11 @@
     "metrics": {
       "precision": 0.857,
       "recall": 1,
-      "f1": 0.923
+      "f1": 0.923,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -4809,31 +4706,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.google.guava/guava@33.0.0-jre",
-        "pkg:maven/com.google.guava/failureaccess",
-        "pkg:maven/com.google.guava/listenablefuture",
-        "pkg:maven/com.google.code.findbugs/jsr305",
-        "pkg:maven/org.checkerframework/checker-qual",
-        "pkg:maven/com.google.errorprone/error_prone_annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-distinct-subproject",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -4857,7 +4734,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -4904,7 +4785,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -4930,7 +4815,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.5
     },
     "detail": {
       "truePositives": [],
@@ -4973,7 +4862,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5014,7 +4907,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -5073,7 +4970,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -5114,7 +5015,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5148,28 +5053,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "gradle-lock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.667,
-      "f1": 0.8
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.0",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-core"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-lock",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -5193,7 +5076,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5236,7 +5123,11 @@
     "metrics": {
       "precision": 0.6,
       "recall": 1,
-      "f1": 0.75
+      "f1": 0.75,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5260,7 +5151,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5301,7 +5196,11 @@
     "metrics": {
       "precision": 0.6,
       "recall": 1,
-      "f1": 0.75
+      "f1": 0.75,
+      "negatives": 2,
+      "negativesReported": 2,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -5345,7 +5244,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5406,7 +5309,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -5465,7 +5372,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -5506,7 +5417,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5540,27 +5455,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "gradle-nolock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.0",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-core",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-nolock",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -5584,7 +5478,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5627,7 +5525,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5650,7 +5552,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.5
     },
     "detail": {
       "truePositives": [],
@@ -5690,7 +5596,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5746,7 +5656,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -5790,7 +5704,11 @@
     "metrics": {
       "precision": 0.857,
       "recall": 1,
-      "f1": 0.923
+      "f1": 0.923,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": 0.5
     },
     "detail": {
       "truePositives": [
@@ -5836,31 +5754,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.google.guava/guava@33.0.0-jre",
-        "pkg:maven/com.google.guava/failureaccess",
-        "pkg:maven/com.google.guava/listenablefuture",
-        "pkg:maven/com.google.code.findbugs/jsr305",
-        "pkg:maven/org.checkerframework/checker-qual",
-        "pkg:maven/com.google.errorprone/error_prone_annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-samename-subproject",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5884,7 +5782,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5925,7 +5827,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -5951,7 +5857,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.5
     },
     "detail": {
       "truePositives": [],
@@ -5994,7 +5904,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6035,7 +5949,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -6081,7 +5999,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6123,32 +6045,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/org.apache.commons/commons-lang3@3.18.0",
-        "pkg:maven/com.google.guava/guava@33.4.8-jre",
-        "pkg:maven/com.google.guava/failureaccess",
-        "pkg:maven/com.google.guava/listenablefuture",
-        "pkg:maven/org.jspecify/jspecify",
-        "pkg:maven/com.google.errorprone/error_prone_annotations",
-        "pkg:maven/com.google.j2objc/j2objc-annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-toolchain25",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6173,7 +6074,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -6219,7 +6124,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6246,7 +6155,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": -1
     },
     "detail": {
       "truePositives": [],
@@ -6290,7 +6203,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6332,7 +6249,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -6381,7 +6302,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6426,35 +6351,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",
-        "pkg:maven/org.apache.commons/commons-csv@1.12.0",
-        "pkg:maven/com.squareup.okio/okio-jvm",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7",
-        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8",
-        "pkg:maven/org.jetbrains/annotations",
-        "pkg:maven/commons-io/commons-io",
-        "pkg:maven/commons-codec/commons-codec"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "gradle-wrapper-legacy",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6482,7 +6383,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6527,7 +6432,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6557,7 +6466,11 @@
     "metrics": {
       "precision": 0,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6604,7 +6517,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -6792,31 +6709,6 @@
         "pkg:deb/debian/openssl@3.0.17-1~deb12u3?arch=source&distro=debian-12&distro_name=bookworm"
       ],
       "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "image-debian-backport",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.333,
-      "f1": 0.5
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:deb/debian/libc6@2.36-9+deb12u13",
-        "pkg:deb/debian/libssl3@3.0.17-1~deb12u3"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:deb/debian/base-files@12.4+deb12u12",
-        "pkg:deb/debian/media-types@10.0.0",
-        "pkg:deb/debian/netbase@6.4",
-        "pkg:deb/debian/tzdata@2025b-0+deb12u2"
-      ]
     }
   },
   {
@@ -7242,15 +7134,17 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 1,
+      "precision": 0.5,
       "recall": 1,
-      "f1": 1
+      "f1": 0.667
     },
     "detail": {
       "truePositives": [
         "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
       ],
-      "falsePositives": [],
+      "falsePositives": [
+        "pkg:oci/scab-log4shell@sha256%3A46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1?arch=arm64&repository_url=ghcr.io/haksungjang/scab-log4shell&tag=1.0"
+      ],
       "falseNegatives": []
     }
   },
@@ -7285,25 +7179,6 @@
   {
     "tool": "cdxgen",
     "toolVersion": "13.9.0",
-    "fixture": "image-log4shell",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 1,
-      "f1": 1
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
-      ],
-      "falsePositives": [],
-      "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
     "fixture": "image-log4shell",
     "axis": "component",
     "grade": 1,
@@ -7489,7 +7364,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 9,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -7570,7 +7449,11 @@
     "metrics": {
       "precision": 0.619,
       "recall": 1,
-      "f1": 0.765
+      "f1": 0.765,
+      "negatives": 9,
+      "negativesReported": 8,
+      "fpr": 0.889,
+      "youden": 0.111
     },
     "detail": {
       "truePositives": [
@@ -7641,8 +7524,12 @@
     "grade": 1,
     "metrics": {
       "precision": 1,
-      "recall": 0.923,
-      "f1": 0.96
+      "recall": 1,
+      "f1": 1,
+      "negatives": 9,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -7652,6 +7539,7 @@
         "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
         "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.2",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.18.2",
         "pkg:maven/com.google.guava/failureaccess@1.0.2",
         "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
         "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
@@ -7660,9 +7548,7 @@
         "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0"
       ],
       "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.18.2"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -7681,38 +7567,6 @@
       ],
       "falsePositives": [],
       "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "java-maven",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.308,
-      "f1": 0.471
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
-        "pkg:maven/com.google.guava/guava@33.3.1-jre",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.2",
-        "pkg:maven/org.apache.commons/commons-lang3@3.17.0"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.2",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.18.2",
-        "pkg:maven/com.google.guava/failureaccess@1.0.2",
-        "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
-        "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
-        "pkg:maven/org.checkerframework/checker-qual@3.43.0",
-        "pkg:maven/com.google.errorprone/error_prone_annotations@2.28.0",
-        "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0"
-      ]
     }
   },
   {
@@ -7742,7 +7596,11 @@
     "metrics": {
       "precision": 0.591,
       "recall": 1,
-      "f1": 0.743
+      "f1": 0.743,
+      "negatives": 9,
+      "negativesReported": 9,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -7815,7 +7673,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 0.308,
-      "f1": 0.421
+      "f1": 0.421,
+      "negatives": 9,
+      "negativesReported": 2,
+      "fpr": 0.222,
+      "youden": 0.086
     },
     "detail": {
       "truePositives": [
@@ -7850,7 +7712,11 @@
     "metrics": {
       "precision": 0.591,
       "recall": 1,
-      "f1": 0.743
+      "f1": 0.743,
+      "negatives": 9,
+      "negativesReported": 9,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -7909,7 +7775,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 0.308,
-      "f1": 0.421
+      "f1": 0.421,
+      "negatives": 9,
+      "negativesReported": 2,
+      "fpr": 0.222,
+      "youden": 0.086
     },
     "detail": {
       "truePositives": [
@@ -7967,7 +7837,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 9,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8151,7 +8025,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8195,7 +8073,11 @@
     "metrics": {
       "precision": 0.333,
       "recall": 0.167,
-      "f1": 0.222
+      "f1": 0.222,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.333
     },
     "detail": {
       "truePositives": [
@@ -8243,40 +8125,17 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
       "falsePositives": [],
       "falseNegatives": [
         "pkg:maven/com.google.guava/guava@33.4.8-jre",
-        "pkg:maven/com.google.guava/failureaccess",
-        "pkg:maven/com.google.guava/listenablefuture",
-        "pkg:maven/org.jspecify/jspecify",
-        "pkg:maven/com.google.errorprone/error_prone_annotations",
-        "pkg:maven/com.google.j2objc/j2objc-annotations"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "maven-duplicate-dependency",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 0.5,
-      "recall": 0.167,
-      "f1": 0.25
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:maven/com.google.guava/guava@33.4.8-jre"
-      ],
-      "falsePositives": [
-        "pkg:maven/junit/junit@4.12"
-      ],
-      "falseNegatives": [
         "pkg:maven/com.google.guava/failureaccess",
         "pkg:maven/com.google.guava/listenablefuture",
         "pkg:maven/org.jspecify/jspecify",
@@ -8294,7 +8153,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 2,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -8341,7 +8204,11 @@
     "metrics": {
       "precision": 0.5,
       "recall": 0.167,
-      "f1": 0.25
+      "f1": 0.25,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.333
     },
     "detail": {
       "truePositives": [
@@ -8368,7 +8235,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 2,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -8395,7 +8266,11 @@
     "metrics": {
       "precision": 0.333,
       "recall": 0.167,
-      "f1": 0.222
+      "f1": 0.222,
+      "negatives": 2,
+      "negativesReported": 1,
+      "fpr": 0.5,
+      "youden": -0.333
     },
     "detail": {
       "truePositives": [
@@ -8443,7 +8318,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8487,7 +8366,11 @@
     "metrics": {
       "precision": 0.833,
       "recall": 1,
-      "f1": 0.909
+      "f1": 0.909,
+      "negatives": 16,
+      "negativesReported": 1,
+      "fpr": 0.063,
+      "youden": 0.937
     },
     "detail": {
       "truePositives": [
@@ -8536,7 +8419,11 @@
     "metrics": {
       "precision": 0.357,
       "recall": 1,
-      "f1": 0.526
+      "f1": 0.526,
+      "negatives": 16,
+      "negativesReported": 9,
+      "fpr": 0.563,
+      "youden": 0.437
     },
     "detail": {
       "truePositives": [
@@ -8591,12 +8478,17 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.8,
-      "recall": 0.8,
-      "f1": 0.8
+      "precision": 0.833,
+      "recall": 1,
+      "f1": 0.909,
+      "negatives": 16,
+      "negativesReported": 1,
+      "fpr": 0.063,
+      "youden": 0.937
     },
     "detail": {
       "truePositives": [
+        "pkg:maven/ch.qos.logback/logback-classic@1.5.12",
         "pkg:maven/com.google.code.gson/gson@2.11.0",
         "pkg:maven/ch.qos.logback/logback-core@1.5.12",
         "pkg:maven/org.slf4j/slf4j-api@2.0.15",
@@ -8605,32 +8497,7 @@
       "falsePositives": [
         "pkg:maven/org.tukaani/xz@1.10"
       ],
-      "falseNegatives": [
-        "pkg:maven/ch.qos.logback/logback-classic@1.5.12"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "maven-scope-mix",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:maven/ch.qos.logback/logback-classic@1.5.12",
-        "pkg:maven/com.google.code.gson/gson@2.11.0",
-        "pkg:maven/ch.qos.logback/logback-core@1.5.12",
-        "pkg:maven/org.slf4j/slf4j-api@2.0.15",
-        "pkg:maven/com.google.errorprone/error_prone_annotations@2.27.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -8642,7 +8509,11 @@
     "metrics": {
       "precision": 0.333,
       "recall": 1,
-      "f1": 0.5
+      "f1": 0.5,
+      "negatives": 16,
+      "negativesReported": 10,
+      "fpr": 0.625,
+      "youden": 0.375
     },
     "detail": {
       "truePositives": [
@@ -8700,7 +8571,11 @@
     "metrics": {
       "precision": 0.286,
       "recall": 0.4,
-      "f1": 0.333
+      "f1": 0.333,
+      "negatives": 16,
+      "negativesReported": 4,
+      "fpr": 0.25,
+      "youden": 0.15
     },
     "detail": {
       "truePositives": [
@@ -8730,7 +8605,11 @@
     "metrics": {
       "precision": 0.333,
       "recall": 0.4,
-      "f1": 0.364
+      "f1": 0.364,
+      "negatives": 16,
+      "negativesReported": 4,
+      "fpr": 0.25,
+      "youden": 0.15
     },
     "detail": {
       "truePositives": [
@@ -8759,7 +8638,11 @@
     "metrics": {
       "precision": 0.286,
       "recall": 0.4,
-      "f1": 0.333
+      "f1": 0.333,
+      "negatives": 16,
+      "negativesReported": 4,
+      "fpr": 0.25,
+      "youden": 0.15
     },
     "detail": {
       "truePositives": [
@@ -8810,7 +8693,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 16,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8857,7 +8744,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8930,7 +8821,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -8973,33 +8868,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "maven-vuln-pinned",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 0.667,
-      "recall": 0.333,
-      "f1": 0.444
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:maven/commons-fileupload/commons-fileupload@1.4",
-        "pkg:maven/org.apache.httpcomponents/httpclient@4.5.12"
-      ],
-      "falsePositives": [
-        "pkg:maven/junit/junit@4.12"
-      ],
-      "falseNegatives": [
-        "pkg:maven/commons-io/commons-io@2.2",
-        "pkg:maven/org.apache.httpcomponents/httpcore@4.4.13",
-        "pkg:maven/commons-logging/commons-logging@1.2",
-        "pkg:maven/commons-codec/commons-codec@1.11"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "maven-vuln-pinned",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -9032,7 +8900,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 2,
+      "negativesReported": 2,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -9085,7 +8957,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 2,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -9291,28 +9167,6 @@
       ],
       "falsePositives": [],
       "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "node-lock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.333,
-      "f1": 0.5
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:npm/minimist@1.2.5"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/debug@4.3.1",
-        "pkg:npm/ms@2.1.2"
-      ]
     }
   },
   {
@@ -9689,27 +9543,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "npm-nolock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/minimist@1.2.5",
-        "pkg:npm/debug@4.3.1",
-        "pkg:npm/ms@2.1.2"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "npm-nolock",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -9893,7 +9726,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -9934,7 +9771,11 @@
     "metrics": {
       "precision": 0.4,
       "recall": 1,
-      "f1": 0.571
+      "f1": 0.571,
+      "negatives": 3,
+      "negativesReported": 3,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -9979,27 +9820,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/debug@4.3.4",
-        "pkg:npm/ms@2.1.2"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "npm-nonshipped",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 3,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -10019,7 +9844,11 @@
     "metrics": {
       "precision": 0.4,
       "recall": 1,
-      "f1": 0.571
+      "f1": 0.571,
+      "negatives": 3,
+      "negativesReported": 3,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10064,7 +9893,11 @@
     "metrics": {
       "precision": 0.4,
       "recall": 1,
-      "f1": 0.571
+      "f1": 0.571,
+      "negatives": 3,
+      "negativesReported": 3,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10088,7 +9921,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 3,
+      "negativesReported": 1,
+      "fpr": 0.333,
+      "youden": 0.667
     },
     "detail": {
       "truePositives": [
@@ -10110,7 +9947,11 @@
     "metrics": {
       "precision": 0.5,
       "recall": 1,
-      "f1": 0.667
+      "f1": 0.667,
+      "negatives": 3,
+      "negativesReported": 2,
+      "fpr": 0.667,
+      "youden": 0.333
     },
     "detail": {
       "truePositives": [
@@ -10154,7 +9995,11 @@
     "metrics": {
       "precision": 0.5,
       "recall": 1,
-      "f1": 0.667
+      "f1": 0.667,
+      "negatives": 3,
+      "negativesReported": 2,
+      "fpr": 0.667,
+      "youden": 0.333
     },
     "detail": {
       "truePositives": [
@@ -10286,25 +10131,6 @@
     "detail": {
       "truePositives": [
         "pkg:npm/lodash@4.17.15 [MIT]"
-      ],
-      "falsePositives": [],
-      "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "npm-vuln-pinned",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 1,
-      "f1": 1
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:npm/lodash@4.17.15"
       ],
       "falsePositives": [],
       "falseNegatives": []
@@ -10546,7 +10372,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -10619,34 +10449,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "npm-vuln-transitive",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.444,
-      "f1": 0.615
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:npm/json5@1.0.1",
-        "pkg:npm/minimist@1.2.5",
-        "pkg:npm/minimist@0.0.8",
-        "pkg:npm/semver@6.3.0"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/loader-utils@1.4.2",
-        "pkg:npm/make-dir@3.1.0",
-        "pkg:npm/mkdirp@0.5.1",
-        "pkg:npm/big.js@5.2.2",
-        "pkg:npm/emojis-list@3.0.0"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "npm-vuln-transitive",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -10675,7 +10477,11 @@
     "metrics": {
       "precision": 0.9,
       "recall": 1,
-      "f1": 0.947
+      "f1": 0.947,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10732,7 +10538,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -10810,7 +10620,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -10851,7 +10665,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10894,27 +10712,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:composer/monolog/monolog@3.5.0",
-        "pkg:composer/psr/log@3.0.2"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "php-nolock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -10934,7 +10736,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10977,7 +10783,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -10997,7 +10807,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -11034,7 +10848,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -11071,7 +10889,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -11114,7 +10936,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11159,28 +10985,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:npm/debug@4.3.4",
-        "pkg:npm/ms@2.1.2",
-        "pkg:npm/kind-of@6.0.3"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "pnpm-workspace",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -11201,7 +11010,11 @@
     "metrics": {
       "precision": 0.5,
       "recall": 1,
-      "f1": 0.667
+      "f1": 0.667,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11248,7 +11061,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11271,7 +11088,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11294,7 +11115,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11339,7 +11164,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -11547,36 +11376,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "py-pinned",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.364,
-      "f1": 0.533
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:pypi/flask@2.0.1",
-        "pkg:pypi/requests@2.25.1",
-        "pkg:pypi/urllib3@1.26.4",
-        "pkg:pypi/jinja2@3.0.1"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:pypi/werkzeug",
-        "pkg:pypi/click",
-        "pkg:pypi/itsdangerous",
-        "pkg:pypi/markupsafe",
-        "pkg:pypi/certifi",
-        "pkg:pypi/chardet",
-        "pkg:pypi/idna"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "py-pinned",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -11948,26 +11747,6 @@
       ],
       "falsePositives": [],
       "falseNegatives": []
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "py-range",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "recall": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:pypi/flask",
-        "pkg:pypi/requests",
-        "pkg:pypi/urllib3",
-        "pkg:pypi/jinja2"
-      ]
     }
   },
   {
@@ -12262,32 +12041,6 @@
     "tool": "grype",
     "toolVersion": "0.122.1",
     "fixture": "py-vuln-pinned",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0.286,
-      "f1": 0.444
-    },
-    "detail": {
-      "truePositives": [
-        "pkg:pypi/requests@2.31.0",
-        "pkg:pypi/jinja2@3.1.2"
-      ],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:pypi/urllib3@2.8.0",
-        "pkg:pypi/idna@3.22",
-        "pkg:pypi/certifi@2026.11.20",
-        "pkg:pypi/charset-normalizer@3.5.3",
-        "pkg:pypi/markupsafe@3.0.4"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "py-vuln-pinned",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
@@ -12450,7 +12203,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -12494,7 +12251,11 @@
     "metrics": {
       "precision": 0.6,
       "recall": 1,
-      "f1": 0.75
+      "f1": 0.75,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -12539,28 +12300,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:gem/rack@3.0.8",
-        "pkg:gem/mustermann@3.0.0",
-        "pkg:gem/ruby2_keywords@0.0.5"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "ruby-nolock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -12581,7 +12325,11 @@
     "metrics": {
       "precision": 0.75,
       "recall": 1,
-      "f1": 0.857
+      "f1": 0.857,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -12625,7 +12373,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -12646,7 +12398,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -12684,7 +12440,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -12750,23 +12510,6 @@
   {
     "tool": "dependency-check",
     "toolVersion": "13.0.0",
-    "fixture": "rust-cargo",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "recall": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:cargo/serde"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
     "fixture": "rust-cargo",
     "axis": "component",
     "grade": 1,
@@ -12898,7 +12641,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [
@@ -12938,7 +12685,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -12980,27 +12731,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
-    },
-    "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
-        "pkg:pypi/python-dateutil@2.8.2",
-        "pkg:pypi/six@1.16.0"
-      ]
-    }
-  },
-  {
-    "tool": "grype",
-    "toolVersion": "0.122.1",
-    "fixture": "uv-lock",
-    "axis": "component",
-    "grade": 1,
-    "metrics": {
-      "precision": 1,
-      "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -13020,7 +12755,11 @@
     "metrics": {
       "precision": 1,
       "recall": 0,
-      "f1": 0
+      "f1": 0,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 0
     },
     "detail": {
       "truePositives": [],
@@ -13057,7 +12796,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -13079,7 +12822,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -13101,7 +12848,11 @@
     "metrics": {
       "precision": 0.667,
       "recall": 1,
-      "f1": 0.8
+      "f1": 0.8,
+      "negatives": 1,
+      "negativesReported": 1,
+      "fpr": 1,
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -13143,7 +12894,11 @@
     "metrics": {
       "precision": 1,
       "recall": 1,
-      "f1": 1
+      "f1": 1,
+      "negatives": 1,
+      "negativesReported": 0,
+      "fpr": 0,
+      "youden": 1
     },
     "detail": {
       "truePositives": [

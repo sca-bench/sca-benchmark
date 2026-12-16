@@ -37,7 +37,7 @@ export interface ToolOutput {
   tool: string;
   toolVersion: string;
   fixture: string;
-  axis: Axis; // 이 실행이 겨냥한 축(생성/매칭/라이선스 등 의미부여는 채점에서)
+  axis: Axis; // 이 실행이 겨냥한 평가 항목(생성/매칭/라이선스 등 의미부여는 채점에서)
   grade: Grade;
   components: NormalizedComponent[];
   vulnerabilities: NormalizedVuln[];
@@ -45,6 +45,9 @@ export interface ToolOutput {
   durationMs: number;
   rawPath?: string; // 원시 출력 파일 경로(투명성 공개용)
   error?: string;
+  // 오류 전문(요약 error 는 표시용으로 짧게 자른다). 러너가 원시 출력 옆 <fixture>__<tool>.error.log 로 남기고
+  // 점수나 outputs.json 에는 넣지 않는다. 원인을 나중에 확인하기 위한 것이다.
+  errorDetail?: string;
   // 실행 프로필(SCAB_PROFILE, default 또는 recommended). 러너가 채운다. 두 프로필의 결과를 섞지 않기 위한 표시.
   profile?: "default" | "recommended";
   // 결과에 영향을 주는 실행 조건(켠 권장 설정, 호스트 툴체인 유무 등). 값은 사람이 읽는 짧은 문자열.
@@ -69,6 +72,10 @@ export interface GitSource {
   commit: string; // 40자리 커밋 해시(태그나 브랜치 이름은 움직이므로 쓰지 않는다)
   archiveSha256: string; // codeload.github.com/<owner>/<repo>/tar.gz/<commit> 의 sha256
   subdir?: string; // 저장소 안에서 스캔할 하위 디렉토리(모노레포의 애플리케이션 경로). 없으면 저장소 루트
+  // Software Heritage 식별자(SWHID). GitHub 저장소가 사라져도 같은 소스를 받을 수 있게 고정 커밋의 보관 상태를 적는다.
+  // rev 는 swh:1:rev:<커밋 해시>(git 커밋 해시와 같은 값), dir 은 그 커밋의 최상위 트리(swh:1:dir:<git 트리 해시>).
+  // archived 는 checked 날짜에 Software Heritage API 로 그 커밋이 보관돼 있었는가. 채점에는 영향이 없다.
+  swh?: { rev: string; dir: string; archived: boolean; checked: string };
 }
 
 /** 정답 데이터(실제 빌드 결과에서 도출). expected/<fixture>.json */
@@ -86,7 +93,7 @@ export interface Expected {
   // 이 fixture 에 적용할 도구를 한정한다(예: 파일 단위 라이선스 fixture 는 scancode 등 특정 도구만).
   // 없으면 모든 도구가 적용된다.
   tools?: string[];
-  // 이 fixture 에서 채점할 축을 한정한다(예: 라이선스 검출 fixture 는 license 만).
+  // 이 fixture 에서 채점할 평가 항목을 한정한다(예: 라이선스 검출 fixture 는 license 만).
   axes?: Axis[];
   // holdout 전용: 이 비공개 검증 fixture(holdout) 가 대응하는 공개 fixture 이름. 과적합 대조를 같은 유형의
   // 쌍끼리 하기 위한 것(전체 평균 비교는 표본 구성 차이가 신호로 오검출된다).
@@ -101,19 +108,24 @@ export interface Expected {
   // 제외한다(TP 도 FP 도 아님). 버전은 무시하고 이름 단위로 거른다.
   rootPurls?: string[];
   // 자주 나오는 과탐(FP)/미탐(FN)의 근거(정답 작성 시 기록). id 는 컴포넌트 purl(버전 무시 매칭)
-  // 또는 취약점 식별자. axis 를 주면 그 축의 항목에만 적용된다(같은 purl 이라도 컴포넌트 미탐과
+  // 또는 취약점 식별자. axis 를 주면 그 평가 항목의 항목에만 적용된다(같은 purl 이라도 컴포넌트 미탐과
   // 라이선스 미탐은 원인이 다르다). 채점에는 영향이 없고, 리더보드 드릴다운이 항목 옆에
   // "왜 정답에서 제외됐는가"(과탐), "왜 놓쳤다고 보는가"(미탐)를 보여주는 데 쓴다.
   fpReasons?: { id: string; reason: string; axis?: Axis }[];
   fnReasons?: { id: string; reason: string; axis?: Axis }[];
+  // 정의된 음성(negative): 입력에 선언되거나 해석되지만 배포물에는 없어 도구가 내면 안 되는 컴포넌트의 purl.
+  // fpReasons 의 컴포넌트 항목 중 정답 컴포넌트와 이름이 겹치지 않는 것만 담는다(docs/methodology.md 의 규칙).
+  // 매칭은 이름 단위(버전 무시)다. 있으면 컴포넌트 평가 항목에 fpr(음성 중 보고한 비율)과 youden(재현율 - fpr)을
+  // 덧붙인다. precision, recall, f1 은 바꾸지 않는다.
+  negatives?: string[];
   components: { purl: string; version: string; licenses: string[]; scope: Scope }[];
   // aliases: 같은 취약점의 다른 식별자(GHSA 등, 정답 작성 시 기록). 도구가 별칭으로 보고해도
   // 같은 취약점을 찾은 것이므로 TP 로 인정한다(식별자 체계 차이를 이중 벌점하지 않는다).
   // reachability: 도달성 정답. affected 는 취약 코드가 실제로 호출되는 것, not_affected 는 취약 패키지는
   // 들어 있지만 취약 함수가 호출되지 않거나(소스) 취약 패키지가 바이너리에 링크되지 않은 것(바이너리).
-  // VEX 의 status 와 같은 이름을 쓴다. 하나라도 있으면 reachability 축을 채점한다.
+  // VEX 의 status 와 같은 이름을 쓴다. 하나라도 있으면 reachability 평가 항목을 채점한다.
   vulnerabilities: { cve: string; affectedPurl: string; fixedVersion?: string; aliases?: string[]; reachability?: "affected" | "not_affected" }[];
-  // AI 모델 파일 정답(aibom 축). 파일마다 형식과, 로드할 때 코드가 실행되는가(dangerous)를 둔다.
+  // AI 모델 파일 정답(aibom 평가 항목). 파일마다 형식과, 로드할 때 코드가 실행되는가(dangerous)를 둔다.
   // names: 도구가 모델 이름으로 쓸 수 있는 값(파일 이름에서 확장자를 뺀 것, 메타데이터의 모델 이름).
   models?: { file: string; names: string[]; format: string; dangerous: boolean }[];
   notes?: string;
@@ -130,7 +142,7 @@ export interface Expected {
   review?: { method: "human" | "independent-agent"; by: string; date: string; notes?: string };
 }
 
-/** 한 (도구, fixture, 축) 채점 결과. */
+/** 한 (도구, fixture, 평가 항목) 채점 결과. */
 export interface Score {
   tool: string;
   toolVersion: string;
@@ -142,7 +154,7 @@ export interface Score {
     truePositives: string[];
     falsePositives: string[];
     falseNegatives: string[];
-    // 컴포넌트 축: 정답(배포물)에 있는데 도구가 scope: optional 로 표시한 구성요소(정답 purl).
+    // 컴포넌트 평가 항목: 정답(배포물)에 있는데 도구가 scope: optional 로 표시한 구성요소(정답 purl).
     scopeMislabeled?: string[];
   };
 }

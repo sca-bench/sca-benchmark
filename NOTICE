@@ -1,7 +1,19 @@
-SCA Benchmark
-Copyright 2026 Haksung Jang and SCA Benchmark contributors
+SCA Bench
+Copyright 2026 Haksung Jang and SCA Bench contributors
 
-This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+The code of this project is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+The ground truth data in expected/ and the scoring results in results/public/
+(scores.json, outputs.json, quality.json, run-info.json) are licensed under
+the Creative Commons Attribution 4.0 International License (CC-BY-4.0),
+https://creativecommons.org/licenses/by/4.0/legalcode. Credit them as
+"SCA Bench (sca-bench), https://github.com/sca-bench/sca-benchmark".
+
+results/public/raw/ (original tool outputs) and results/public/submissions/
+(vendor-submitted files) are published as they were produced so that scores
+can be checked. They are not covered by the project licenses and keep the
+terms of the tools, their data sources, and the submitting vendors.
 
 The fixtures directory contains third-party software that is used only as
 benchmark input. These files are not covered by the project license. Each one

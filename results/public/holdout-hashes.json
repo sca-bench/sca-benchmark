@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "algorithm": "sha256",
+  "round": "2026-12",
+  "bundleRule": "sha256 of the lines '<sha256>  <path>\\n' sorted by path. path is expected.json (sha256 of the ground truth as canonical JSON: keys sorted, no whitespace, without the location fields fixture and a local input.ref) or fixture/<path relative to the fixture directory> (raw bytes; a symbolic link hashes its target text)",
+  "fixtures": [
+    {
+      "fixture": "go-vuln-subpackage-h",
+      "files": 4,
+      "bundle": "e60e38c035b6af61bd718f89f40823e320c93efcfab310ccf1fc683c5c265cd2"
+    },
+    {
+      "fixture": "gradle-samename-subproject-h",
+      "files": 8,
+      "bundle": "5608f1bdbf8e2add107918c779a5ee5810c5b78988f4d35309d2c11355b26d8e"
+    },
+    {
+      "fixture": "gradle-toolchain25-h",
+      "files": 7,
+      "bundle": "3bb2ce978193ad0acc306ebf48c0d3e7c5cca93f298e0df2c8317df2c4c31cc9"
+    },
+    {
+      "fixture": "gradle-wrapper-legacy-h",
+      "files": 8,
+      "bundle": "776bbc78d888ce8fe54ea1853908cf02f9fb3cad3634750c8db49587d85b290e"
+    },
+    {
+      "fixture": "image-os-h",
+      "files": 1,
+      "bundle": "fb4aaa4294954a947d3aae1bca80e98d95869de560f803a14076edf69f4c80d3"
+    },
+    {
+      "fixture": "license-files-h",
+      "files": 5,
+      "bundle": "f3323e769874d22819c654051fd5f54b25469555e63d780a2b7017812374e8b6"
+    },
+    {
+      "fixture": "maven-scope-mix-h",
+      "files": 4,
+      "bundle": "42c42e2a79d2090edb5733234e9219ea0d566047ac2f936c7f3e363e98f23da3"
+    },
+    {
+      "fixture": "npm-nolock-h",
+      "files": 2,
+      "bundle": "30720ce02bdb3d8c17bfa62bc294899cb83799cb327253dd5c5e401daee49d9c"
+    },
+    {
+      "fixture": "py-pinned-h",
+      "files": 2,
+      "bundle": "995e621d87a3cf4df008aca8a0594ffcfb06c68bf61a1d0c80ca1a85d21cf3be"
+    }
+  ]
+}

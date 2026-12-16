@@ -84,7 +84,9 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
 export const grypeAdapter: Adapter = {
   tool: "grype",
   grade: 1,
-  produces: ["component", "vulnerability"],
+  // 컴포넌트 평가 항목은 채점하지 않는다. grype 출력은 취약점이 매칭된 패키지만 담아 전체 구성 목록이 아니다
+  // (2026-12-14 결정, 다음 회차부터). 컴포넌트는 취약점의 affectedPurl 과 도달성 판정을 위해 계속 파싱한다.
+  produces: ["vulnerability"],
   supports: (kind: InputKind) => true,
   available: () => which("grype"),
   parseRaw,

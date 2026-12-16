@@ -1,5 +1,5 @@
 // 리더보드 산출물 invariant — 공개 사이트를 임시 디렉토리에 실제로 빌드해 깨짐(죽은 앵커,
-// 비공개 등급 배지, colspan 어긋남)을 잡는다. 축 게이팅(measured)과 채점(scoreAll)의 일치도
+// 비공개 등급 배지, colspan 어긋남)을 잡는다. 평가 항목 게이팅(measured)과 채점(scoreAll)의 일치도
 // 속성 테스트로 고정한다(둘이 어긋나면 표가 조용히 깨진다).
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import path from "node:path";
 import os from "node:os";
 import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
-import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, type OutputRow } from "../runner/site.js";
+import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
 import { publicSubmissionKeys } from "../runner/submission.js";
 import type { Score, Expected } from "../core/schema.js";
@@ -105,6 +105,8 @@ test("실행 오류 셀: 점수 없는 오류는 0% 가 아니라 ⚠ 로 렌더
   const errOnly = outputs.filter((o) => o.error && !scored.has(`${o.tool}|${o.fixture}`));
   if (errOnly.length > 0) {
     assert.ok(index.includes('class="na err"'), "점수 없는 오류가 있는데 ⚠ 셀이 렌더되지 않았다");
+    // 모든 도구가 오류로 끝난 fixture 도 블록이 있어야 ⚠ 행이 보인다.
+    for (const f of new Set(errOnly.map((o) => o.fixture))) assert.ok(index.includes(`id="fx-${f}"`), `${f}: 점수 없는 오류만 있는 fixture 의 블록이 없다`);
   }
 });
 
@@ -132,19 +134,19 @@ test("데이터 날짜: run-info 의 toolDataDates 가 머리말과 취약점 �
   }
 });
 
-test("속성: measured(site)와 scoreAll(채점)의 축 게이팅이 모든 expected 에서 일치한다", () => {
+test("속성: measured(site)와 scoreAll(채점)의 평가 항목 게이팅이 모든 expected 에서 일치한다", () => {
   const axes: Axis[] = ["component", "license", "vulnerability"];
   const allProduces: Axis[] = ["component", "license", "vulnerability", "binary-firmware"];
   for (const f of readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"))) {
     const e = validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), path.join(EXPECTED_DIR, f));
-    // 전 축을 내는 가상 도구가 채점되는 축(exp.axes 한정 포함 — cli/rescore 와 같은 필터).
+    // 전 평가 항목을 내는 가상 도구가 채점되는 평가 항목(exp.axes 한정 포함 — cli/rescore 와 같은 필터).
     const scoredAxes = new Set(
       scoreAll(e, mkOut({ fixture: e.fixture }), allProduces)
         .map((s) => s.axis)
         .filter((a) => !e.axes || e.axes.includes(a)),
     );
     for (const a of axes) {
-      assert.equal(measured(e, a), scoredAxes.has(a), `${e.fixture}: 축 ${a} 에서 measured 와 scoreAll 이 어긋난다`);
+      assert.equal(measured(e, a), scoredAxes.has(a), `${e.fixture}: 평가 항목 ${a} 에서 measured 와 scoreAll 이 어긋난다`);
     }
   }
 });
@@ -159,7 +161,7 @@ test("개요 값: 실행 대상이 아니거나 정답이 없는 칸은 평균�
   for (const col of [COL_REACH_KEPT, COL_REACH_FILTER]) {
     for (const tool of new Set(scores.filter((s) => s.axis === "reachability").map((s) => s.tool))) {
       const vals = reach.map((e) => overviewCell(tool, e, col, { scores, outputs })).filter((v): v is number => typeof v === "number");
-      // 개요는 분류별로 묶는다. 다른 분류의 fixture 가 도달성 축을 함께 재도(예: go-vuln-subpackage) 그 점수는 이 평균에 들지 않는다.
+      // 개요는 분류별로 묶는다. 다른 분류의 fixture 가 도달성 평가 항목을 함께 재도(예: go-vuln-subpackage) 그 점수는 이 평균에 들지 않는다.
       const reachNames = new Set(reach.map((e) => e.fixture));
       const direct = scores.filter((s) => s.tool === tool && s.axis === "reachability" && reachNames.has(s.fixture)).map((s) => col.get(s.metrics)).filter((v): v is number => v !== undefined);
       assert.equal(vals.length, direct.length, `${tool} ${col.h}: 평균에 든 칸 수가 정답이 있는 fixture 수와 다르다`);
@@ -282,4 +284,77 @@ test("마이크로 평균: 매크로와 같은 fixture 를 쓰고, 합산 개수
       if (st.interval.lo === st.interval.hi) assert.equal(st.interval.lo, st.macro);
     }
   }
+});
+
+// ── 대응 부트스트랩(인접 순위 쌍) ─────────────────────────────
+test("대응 부트스트랩: 같은 점수면 구간이 0 을 담고, 큰 차이면 담지 않으며, 시드가 같으면 같다", () => {
+  const xs = [0, 0.5, 1, 1, 0.25, 0.75, 1, 0];
+  const same = pairedBootstrapDiff(xs, xs)!;
+  assert.deepEqual(same, { diff: 0, lo: 0, hi: 0, n: xs.length });
+  assert.ok(!pairSettled(same), "같은 점수가 구분됨으로 나왔다");
+  // 도구 a 가 모든 fixture 에서 0.4 이상 높다.
+  const hi = xs.map((x) => Math.min(1, x + 0.4) );
+  const lo = xs.map((x) => Math.max(0, x - 0.4) );
+  const big = pairedBootstrapDiff(hi, lo)!;
+  assert.ok(big.lo > 0 && big.diff > 0, `큰 차이의 구간이 0 을 담는다: ${JSON.stringify(big)}`);
+  assert.ok(pairSettled(big));
+  // 순서를 바꾸면 부호가 바뀐다.
+  const rev = pairedBootstrapDiff(lo, hi)!;
+  assert.ok(rev.hi < 0 && pairSettled(rev));
+  // 시드 결정성: 같은 입력과 시드면 같은 값, 다른 시드면 구간이 달라질 수 있다.
+  const noisy = [0.9, 0.2, 0.7, 0.4, 1, 0.3, 0.6, 0.8];
+  assert.deepEqual(pairedBootstrapDiff(noisy, xs), pairedBootstrapDiff(noisy, xs));
+  assert.deepEqual(pairedBootstrapDiff(noisy, xs, { seed: 7 }), pairedBootstrapDiff(noisy, xs, { seed: 7 }));
+  assert.notDeepEqual(pairedBootstrapDiff(noisy, xs, { seed: 7 }), pairedBootstrapDiff(noisy, xs, { seed: 8 }));
+  // 공통 fixture 가 하나뿐이면 구간이 점이라 구분됨으로 치지 않는다. 비면 null, 길이가 다르면 오류.
+  const one = pairedBootstrapDiff([1], [0])!;
+  assert.deepEqual(one, { diff: 1, lo: 1, hi: 1, n: 1 });
+  assert.ok(!pairSettled(one));
+  assert.equal(pairedBootstrapDiff([], []), null);
+  assert.throws(() => pairedBootstrapDiff([1], [1, 0]));
+});
+
+test("대응 비교: 공통 fixture 는 두 도구 모두 overviewCell 이 숫자인 칸이고, 묶음은 인접 쌍 판정과 맞는다", () => {
+  const { scores, outputs, deps } = loadPublic();
+  const ctx = { scores, outputs };
+  const tools = [...new Set(scores.map((s) => s.tool))];
+  for (const col of [COL_COMP, COL_LIC, COL_VULN]) {
+    const order = tools.map((t) => ({ t, st: columnStats(t, deps, col, ctx) })).filter((x) => x.st).sort((a, b) => b.st!.macro - a.st!.macro).map((x) => x.t);
+    for (let i = 0; i + 1 < order.length; i++) {
+      const [a, b] = [order[i]!, order[i + 1]!];
+      const common = deps.filter((e) => typeof overviewCell(a, e, col, ctx) === "number" && typeof overviewCell(b, e, col, ctx) === "number");
+      const p = pairedColumnDiff(a, b, deps, col, ctx);
+      if (!common.length) { assert.equal(p, null); continue; }
+      assert.equal(p!.n, common.length, `${a}-${b} ${col.axis}: 공통 fixture 수가 다르다`);
+      const d = common.reduce((s, e) => s + (overviewCell(a, e, col, ctx) as number) - (overviewCell(b, e, col, ctx) as number), 0) / common.length;
+      assert.ok(Math.abs(p!.diff - d) < 1e-12 && p!.lo <= p!.diff + 1e-12 && p!.diff <= p!.hi + 1e-12, `${a}-${b} ${col.axis}: 차이나 구간이 맞지 않다`);
+    }
+    const groups = adjacentGroups(order, deps, col, ctx);
+    groups.forEach((g, i) => {
+      if (i === 0) { assert.equal(g.group, 1); return; }
+      const prev = groups[i - 1]!;
+      assert.equal(g.group, prev.group + (pairSettled(prev.next) ? 1 : 0), `${col.axis}: ${g.tool} 의 묶음 번호가 인접 판정과 맞지 않다`);
+    });
+  }
+});
+
+test("인접 순위 비교 표: 개요 표의 카테고리마다 있고, 형식에 맞으며 두 언어에 제목이 있다", () => {
+  for (const html of [index, indexKo]) {
+    const tables = [...html.matchAll(/<table class="pairs">[\s\S]*?<\/table>/g)].map((m) => m[0]);
+    assert.ok(tables.length > 0, "인접 순위 비교 표가 없다");
+    for (const t of tables) {
+      const rows = [...t.matchAll(/<tr data-tool="[^"]+" data-group="(\d+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+      assert.ok(rows.length >= 2, "비교 표에 도구가 둘 미만이다");
+      assert.equal(Number(rows[0]![1]), 1, "첫 묶음 번호가 1 이 아니다");
+      rows.forEach((r, i) => {
+        if (i > 0) assert.ok([0, 1].includes(Number(r[1]) - Number(rows[i - 1]![1])), "묶음 번호가 1 보다 크게 뛴다");
+        for (const m of r[2]!.matchAll(/data-diff="([^"]+)" data-lo="([^"]+)" data-hi="([^"]+)" data-n="(\d+)"/g)) {
+          const [d, lo, hi, n] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+          assert.ok(lo <= d + 1e-4 && d <= hi + 1e-4 && lo >= -1 && hi <= 1 && n >= 1, `차이 구간 형식이 맞지 않다: ${m[0]}`);
+        }
+      });
+    }
+  }
+  assert.ok(index.includes("Adjacent tools compared on common fixtures") && indexKo.includes("인접 순위 도구의 공통 검증 대상 비교"), "비교 표 제목이 없다");
+  assert.ok(index.includes("<dt>Group</dt>") && indexKo.includes("<dt>묶음</dt>"), "표 읽는 법에 묶음 설명이 없다");
 });

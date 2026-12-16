@@ -41,6 +41,8 @@ Only tools that do not output CycloneDX or that need special build preparation u
 
 The operator separately maintains private fixtures of the same types as the public fixtures (`fixtures/holdout/`, with ground truth in `expected/holdout/`, both gitignored). `npx tsx runner/cli.ts run --holdout` runs the same tools and scores the same axes, and the results are kept only in `results/private/holdout-scores.json` (not published on the public leaderboard). The private leaderboard shows, per tool, the public fixture average next to the private validation average, and marks a possible overfitting signal when the public average is clearly higher than the private validation average (by 0.2 or more). The inputs, ground truth, and individual scores of the private validation fixtures are not published, because publishing them would remove their effect against overfitting.
 
+So that anyone can confirm later that their contents did not change, the file count and a bundle hash of each private validation fixture are published in `results/public/holdout-hashes.json` before a round is measured, and `run-info.json` records the sha256 of that file. Each fixture is used for two rounds and then becomes a public fixture; at that point `npx tsx runner/cli.ts holdout-hashes verify` checks that it matches the first published hashes (see the section on checking fixtures each round in the methodology).
+
 ## Commercial tools
 
 Their licenses make it difficult to publish and reproduce results. There are two paths.
@@ -53,7 +55,7 @@ Their licenses make it difficult to publish and reproduce results. There are two
 If you believe the ground truth data (expected) is wrong, raise it with evidence using the "Ground truth dispute" issue template.
 
 - Criteria: the ground truth is the actual build result (the contents of the shipped artifact), and vulnerabilities are as of the dbSnapshot date. Decisions are based only on reproducible evidence (build reproduction logs, distribution security trackers, NVD/OSV, original file header text). The ground truth derivation procedure recorded in the notes of each expected file is the starting point for verification.
-- Decision makers: the benchmark operators (repository maintainers of the sca-bench organization). Vendors raise disputes through the same path and under the same criteria.
+- Decision makers: the benchmark operators (repository maintainers of the sca-bench organization), with external reviewers approving disputes that involve the operator's interests ([GOVERNANCE.md](GOVERNANCE.md)). Vendors raise disputes through the same path and under the same criteria.
 - If accepted: the expected file is corrected and rescored (`score`), and the reason for the change is recorded in the notes and the PR. If rejected: the issue is answered with the reasons.
 
 ## Neutrality principles

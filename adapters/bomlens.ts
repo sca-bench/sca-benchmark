@@ -9,7 +9,7 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { normalizeLicense } from "../core/normalize.js";
-import { run, which, saveRaw } from "./util.js";
+import { run, which, saveRaw, errorSummary, errorDetail } from "./util.js";
 import { bomlensFreezeEnv } from "./vulndb.js";
 import { runProfile, type Profile } from "./profile.js";
 
@@ -352,7 +352,8 @@ export const bomlensAdapter: Adapter = {
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
     } catch (e) {
-      base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+      base.error = errorSummary(e);
+      base.errorDetail = errorDetail(e);
     } finally {
       await rm(work, { recursive: true, force: true });
     }

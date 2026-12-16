@@ -8,7 +8,7 @@ export interface FixtureInput {
   kind: InputKind;
   path: string; // 소스 디렉토리, SBOM 파일, 바이너리/펌웨어 파일, 또는 이미지 참조
   category?: "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom"; // 파일 라이선스(source) 모드 분기 등에 쓴다
-  axes?: Axis[]; // fixture 가 한정한 채점 축. 도달성 fixture 에서 호출 분석을 켜는 데 쓴다
+  axes?: Axis[]; // fixture 가 한정한 평가 항목. 도달성 fixture 에서 호출 분석을 켜는 데 쓴다
 }
 
 export interface AdapterCtx {
@@ -18,7 +18,7 @@ export interface AdapterCtx {
 export interface Adapter {
   tool: string;
   grade: Grade; // 1 자동재현, 2 인증, 3 벤더제출
-  produces: Axis[]; // 이 도구가 채점에 기여하는 축
+  produces: Axis[]; // 이 도구가 채점에 기여하는 평가 항목
   // 특정 fixture 에서만 의미가 있는 전문 도구(예: 파일 단위 라이선스). true 면 fixture 가
   // tools 로 명시해 부른 경우에만 실행한다(매니페스트 fixture 에 끼어 0점으로 오염시키지 않도록).
   optIn?: boolean;

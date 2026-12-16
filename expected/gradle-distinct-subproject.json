@@ -57,6 +57,7 @@
       "axis": "license"
     }
   ],
+  "negatives": ["pkg:maven/org.gradle.wrapper.GradleWrapperMain/gradle-wrapper", "pkg:maven/com.google.j2objc/j2objc-annotations"],
   "components": [
     {
       "purl": "pkg:maven/com.google.guava/guava@33.0.0-jre",

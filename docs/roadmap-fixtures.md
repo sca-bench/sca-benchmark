@@ -2,7 +2,7 @@
 
 현재 fixture 목록과 각 fixture 의 의의는 `docs/fixtures.md`, 추가 순서와 선행 조건, 수용 기준은 `docs/fixture-quality-plan.md` 를 본다. 이 문서는 추가할 후보와 각 후보의 설계만 다룬다.
 
-방침은 그대로다. 축마다 변수를 하나씩 고정하고, 도구가 갈리는 입력을 고르되 현실에서 흔한 경우를 참고한다. 새 유형을 추가할 때는 같은 유형의 비공개 검증 fixture 를 하나 함께 만든다.
+방침은 그대로다. 평가 항목마다 변수를 하나씩 고정하고, 도구가 갈리는 입력을 고르되 현실에서 흔한 경우를 참고한다. 새 유형을 추가할 때는 같은 유형의 비공개 검증 fixture 를 하나 함께 만든다.
 
 ## 후보
 
@@ -10,9 +10,9 @@
 
 ### 1. 취약점 정답이 완전한 소스 fixture
 
-겨냥 축은 취약점 precision 이다. 지금 정답이 완전한 fixture 는 4종(npm-vuln-pinned, go-vuln-subpackage, image-log4shell, image-debian-backport)이고, 소스 입력은 npm 과 Go 뿐이다. 나머지 취약점 fixture 는 CVE 1개로 recall 만 보며, java-maven 과 node-lock 은 모든 도구가 1.00 이라 변별하지 못한다.
+측정하는 평가 항목은 취약점 precision 이다. 지금 정답이 완전한 fixture 는 4종(npm-vuln-pinned, go-vuln-subpackage, image-log4shell, image-debian-backport)이고, 소스 입력은 npm 과 Go 뿐이다. 나머지 취약점 fixture 는 CVE 1개로 recall 만 보며, java-maven 과 node-lock 은 모든 도구가 1.00 이라 변별하지 못한다.
 
-생태계마다 하나씩, 오탐을 유도하는 사례를 넣는다. 컴포넌트 축과 섞이지 않도록 lockfile 이나 고정 버전으로 컴포넌트를 고정하고 취약점만 변수로 둔다.
+생태계마다 하나씩, 오탐을 유도하는 사례를 넣는다. 컴포넌트 평가 항목과 섞이지 않도록 lockfile 이나 고정 버전으로 컴포넌트를 고정하고 취약점만 변수로 둔다.
 
 - Maven: 취약 버전 의존성 하나와, 다른 권고의 수정 버전과 정확히 같은 버전을 쓰는 의존성 하나를 함께 둔다. 수정 버전을 취약하다고 보고하는 도구를 가려낸다.
 - npm: 권고의 영향 범위 경계 바로 바깥 버전과, 철회된(withdrawn) 권고가 걸린 버전을 둔다. 철회된 권고를 보고하면 오탐으로 채점한다.
@@ -22,7 +22,7 @@
 
 ### 2. 라이선스 난제 fixture
 
-겨냥 축은 라이선스 정확성이다. 지금 라이선스 점수는 대부분 1.00 아니면 0.00 이고, 0.00 은 주로 라이선스를 출력하지 않는 도구다. 컴포넌트는 lockfile 로 고정하고 라이선스만 변수로 둔다.
+측정하는 평가 항목은 라이선스 정확성이다. 지금 라이선스 점수는 대부분 1.00 아니면 0.00 이고, 0.00 은 주로 라이선스를 출력하지 않는 도구다. 컴포넌트는 lockfile 로 고정하고 라이선스만 변수로 둔다.
 
 - 이중 라이선스(예: MIT OR Apache-2.0)를 선언한 패키지
 - 버전 사이에 라이선스가 바뀐 패키지의, 바뀌기 전 버전
@@ -33,7 +33,7 @@
 
 ### 3. 중간 규모 실제 프로젝트
 
-겨냥 축은 실제 규모에서의 컴포넌트 recall, precision 이다. 지금 정답 컴포넌트가 3개 이하인 fixture 가 23종이고, 가장 큰 android-app 도 31개다.
+측정하는 평가 항목은 실제 규모에서의 컴포넌트 recall, precision 이다. 지금 정답 컴포넌트가 3개 이하인 fixture 가 23종이고, 가장 큰 android-app 도 31개다.
 
 주요 생태계(npm, Python, Maven 또는 Gradle, Go)마다 실제 오픈소스 프로젝트 하나를 특정 커밋으로 고정한다. 프로젝트 선정 기준은 다음과 같다.
 
@@ -71,7 +71,7 @@
 
 ### 4. 복사해 포함한 오픈소스 코드와 C/C++
 
-겨냥 축은 매니페스트 없이 들어온 컴포넌트의 검출이다. 방법론이 "도구가 갈리는 입력"으로 꼽은 항목인데 해당 fixture 가 없다.
+측정하는 평가 항목은 매니페스트 없이 들어온 컴포넌트의 검출이다. 방법론이 "도구가 갈리는 입력"으로 꼽은 항목인데 해당 fixture 가 없다.
 
 - 복사해 포함한 코드: 오픈소스 라이브러리의 소스 파일을 프로젝트 트리(예: `third_party/`)에 복사해 둔다. 파일 전체를 복사한 경우와 일부 함수만 옮긴 경우를 나눈다. 정답은 원본 프로젝트와 버전이다.
 - C/C++: CMake 프로젝트에 vcpkg 또는 Conan 매니페스트로 의존성을 선언한 경우와, 패키지 관리자 없이 라이브러리 소스를 함께 빌드하는 경우를 대조로 둔다. 정답은 빌드에 실제로 링크된 라이브러리다.
@@ -80,7 +80,7 @@
 
 ### 5. OpenWrt 펌웨어
 
-겨냥 축은 펌웨어 unpacking 과 그 안의 패키지 검출이다. 지금 펌웨어 fixture 는 busybox 하나를 담은 squashfs 뿐이다.
+측정하는 평가 항목은 펌웨어 unpacking 과 그 안의 패키지 검출이다. 지금 펌웨어 fixture 는 busybox 하나를 담은 squashfs 뿐이다.
 
 OpenWrt 공식 릴리스 이미지 하나를 체크섬으로 고정한다. OpenWrt 릴리스는 이미지마다 포함 패키지와 버전을 적은 manifest 파일을 함께 내므로, 이를 정답 초안으로 쓰고 이미지를 풀어 실제 포함 여부를 대조한다. 도구 후보인 cve-bin-tool 과 같은 회차에 추가한다.
 
@@ -88,7 +88,7 @@ OpenWrt 공식 릴리스 이미지 하나를 체크섬으로 고정한다. OpenW
 
 ### 6. 수정된 Java 의존성(Achilles 검토, 2026-12-14)
 
-겨냥 축은 식별 정보가 바뀐 채 배포물에 들어간 컴포넌트와 그 취약점의 검출이다. Achilles(Dann 외, IEEE TSE 2021, 요약은 `docs/related-work.ko.md`)를 읽고 우리 fixture 에 무엇이 빠졌는지 정리했다.
+측정하는 평가 항목은 식별 정보가 바뀐 채 배포물에 들어간 컴포넌트와 그 취약점의 검출이다. Achilles(Dann 외, IEEE TSE 2021, 요약은 `docs/related-work.ko.md`)를 읽고 우리 fixture 에 무엇이 빠졌는지 정리했다.
 
 #### Achilles 가 하는 일
 
@@ -106,7 +106,7 @@ fixtures 와 expected 를 shade, uber, relocation, repackage, jar-with-dependenc
 | 메타데이터를 지운 uber JAR | 없음 | 중간. 오래된 빌드와 일부 배포물에 있고, 이름 기반 도구가 모두 놓치는 경우다 |
 | 재패키징(relocation) | 없음 | 높음. 널리 쓰는 라이브러리가 의존성을 relocation 해 내장하는 일이 흔해, 소스 스캔으로도 안 보이는 컴포넌트가 배포된다 |
 | 다시 컴파일한 포크(버전 접미사) | 없음 | 중간. 정답 식별자를 어떻게 적을지 방법론 결정이 먼저 필요하다 |
-| 취약 클래스를 뺀 JAR | 없음 | 낮음에서 중간. 컴포넌트는 있지만 취약 코드는 없으므로 도달성(VEX) 축에 속한다 |
+| 취약 클래스를 뺀 JAR | 없음 | 낮음에서 중간. 컴포넌트는 있지만 취약 코드는 없으므로 도달성(VEX) 평가 항목에 속한다 |
 | 소스를 복사한 클래스 | 없음(Java) | 4번 후보(복사해 포함한 코드)에서 다룬다 |
 
 #### 제안 fixture(우선순위 순)
@@ -119,7 +119,7 @@ fixtures 와 expected 를 shade, uber, relocation, repackage, jar-with-dependenc
 
 진행 상황(2026-12-14): 1번 maven-uber-jar 와 2번 maven-uber-jar-bare 를 추가했다. 런타임 라이브러리 6개(직접 commons-text 1.9, snakeyaml 1.33, gson 2.10.1, slf4j-simple 2.0.16, 전이 commons-lang3 3.11, slf4j-api 2.0.16), 적용 CVE 3건 전수(vulnComplete), provided, test scope 의존성 각 하나를 두었다. 두 JAR 은 같은 pom 의 shade 실행 두 개로 재현 가능하게 빌드하고(truth/maven-uber-jar/build.sh), 2번은 META-INF/maven/** 와 MANIFEST.MF 만 뺀 것이라 나머지 항목이 CRC-32 까지 같다. 정답 재도출은 1번이 dependency:list 와 JAR 안 pom.properties 대조, 2번이 클래스 파일 SHA-1 을 Maven Central 원본과 대조하는 방식이다. 도구 결과는 다음 회차에 공개한다. 남은 일: 지금 어댑터에서 바이너리 입력을 받는 공개 도구는 syft, trivy, grype, bomlens, osv-scalibr 다. dependency-check(Achilles 와 Schott 외에서 uber JAR 과 재패키징에 무엇이라도 보고한 도구)는 어댑터가 소스 입력만 받으므로, JAR 파일 입력을 받도록 할지 다음 회차 전에 정한다. 2026-12-15 에 3번 maven-shade-relocated 를 추가했다. 1번과 같은 앱과 의존성을 org.apache.commons, org.yaml.snakeyaml, com.google.gson, org.slf4j 네 패턴으로 scab.shaded 아래에 relocation 했고(slf4j 로그 구현은 ServicesResourceTransformer 로 유지), pom.properties 는 shade 기본 동작대로 남겼다. 정답은 1번과 같고, 도출은 빌드 로그의 shade 포함 목록, dependency:list, JAR 안 pom.properties 세 목록 대조, 독립 확인은 접두사를 되돌린 클래스마다 정규화한 javap 출력을 Maven Central 원본과 대조하는 방식이다(클래스 978개 모두 일치). 공개 도구 시험 실행에서는 pom.properties 가 남아 있어 syft, trivy, bomlens, osv-scalibr 가 컴포넌트 6개를 모두 찾았으므로, relocation 만의 영향을 보려면 메타데이터까지 지운 변형이 필요한지 다음 회차 결과를 보고 정한다. 2026-12-15 에 4번 maven-shaded-dependency 를 추가했다. grpc-netty-shaded 1.70.0 하나에 의존하는 소스 입력이고, 정답은 런타임 컴포넌트 16개에 그 JAR 이 relocation 해 내장한 원본 17개(grpc-netty 1.70.0, Netty 4.1.110.Final 모듈 12개와 epoll 네이티브, netty-tcnative 2.0.65.Final, netty-common 이 다시 내장한 jctools-core 3.1.0)를 원래 좌표로 더한 33개와 적용 CVE 39건 전수(vulnComplete, 38건이 내장 Netty)다. 내장 판은 JAR 안 근거(MANIFEST.MF, io.netty.versions.properties, 네이티브 라이브러리 이름)로 가설을 세우고, 클래스 2,772개를 접두사를 되돌린 javap 출력으로, 네이티브 라이브러리 7개를 sha256 으로 Maven Central 원본과 대조해 확정했다(truth/maven-shaded-dependency/derive.sh, 앞뒤 판은 어긋남을 함께 확인). 몇몇 모듈은 앞뒤 판과 클래스가 같아 내용만으로는 판을 가를 수 없고, 같은 출시 묶음의 다른 모듈과 네이티브 라이브러리로 정했다. 2026-12-15 에 5번 maven-patched-fork 를 추가했다. 1번과 같은 앱을 같은 방식으로 합치되, commons-text 1.9 를 공식 태그 소스에 CVE-2022-42889 수정(1.10.0 의 커밋 b9b40b90, TEXT-225 가운데 기본 보간기에서 dns, script, url 조회를 빼는 부분)을 백포트해 Temurin 17 로 다시 빌드했고, 좌표와 버전(1.9)과 pom.properties 는 그대로 두었다. 정답은 1번과 같은 컴포넌트 6개와 적용 CVE 2건 전수이고, CVE-2022-42889 는 수정이 들어 있어 과탐으로 기록했다. 근거는 패치 없는 대조판과의 클래스 대조(바이트가 다른 클래스는 StringLookupFactory 하나, javap 출력은 addDefaultStringLookups 만 다름)와 createInterpolator 실행 확인이다. 다시 컴파일해 commons-text 클래스 135개 모두 Central 원본과 SHA-1 이 다르다. 공개 도구 시험 실행에서는 pom.properties 가 남아 있어 syft, trivy, bomlens, osv-scalibr 가 컴포넌트 6개를 모두 찾았고(grype 는 취약한 3개만 낸다), 취약점을 내는 trivy, grype, bomlens 는 모두 CVE-2022-42889 를 과탐했다. 클래스 해시만으로 식별할 때의 영향을 보려면 메타데이터까지 지운 변형이 필요한지 다음 회차 결과를 보고 정한다.
 
-취약 클래스를 뺀 변형은 도달성 축의 Java 확장(보류 항목)과 함께 검토한다. 다른 생태계의 같은 문제(npm 묶음, Python wheel 에 들어 있는 라이브러리, Go vendor 디렉토리)는 4번 후보와 실제 애플리케이션 트랙에서 다룬다.
+취약 클래스를 뺀 변형은 도달성 평가 항목의 Java 확장(보류 항목)과 함께 검토한다. 다른 생태계의 같은 문제(npm 묶음, Python wheel 에 들어 있는 라이브러리, Go vendor 디렉토리)는 4번 후보와 실제 애플리케이션 트랙에서 다룬다.
 
 #### Achilles 데이터를 그대로 쓸 수 있나
 

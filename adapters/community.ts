@@ -15,7 +15,7 @@ export interface CyclonedxToolConfig {
   tool: string;
   binary?: string; // 실행 파일 이름(기본 tool). available=which(binary).
   grade?: Grade; // 기본 1(자동 재현)
-  produces?: Axis[]; // 기본 ["component","license"] — 생성 도구는 취약점 축에서 채점하지 않는다.
+  produces?: Axis[]; // 기본 ["component","license"] — 생성 도구는 취약점 평가 항목에서 채점하지 않는다.
   supportedKinds: InputKind[];
   // 실행 인자(실행 파일 제외). output=file 이면 outFile(임시 출력 경로)이 넘어온다.
   args: (input: FixtureInput, outFile?: string) => string[];

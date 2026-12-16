@@ -1,4 +1,4 @@
-// AI 모델 파일(aibom 축) — 도구별 속성 이름의 정규화와 세 지표를 고정한다.
+// AI 모델 파일(aibom 평가 항목) — 도구별 속성 이름의 정규화와 세 지표를 고정한다.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Expected, ToolOutput } from "../core/schema.js";
@@ -51,6 +51,6 @@ test("위험하지 않은 pickle 을 위험으로 표시하면 정밀이 떨어�
   assert.equal(s.detail.falsePositives.length, 1);
 });
 
-test("정답에 models 가 있으면 aibom 축이 생긴다", () => {
+test("정답에 models 가 있으면 aibom 평가 항목이 생긴다", () => {
   assert.ok(expectedAxes(exp).includes("aibom"));
 });

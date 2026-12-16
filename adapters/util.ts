@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const pexec = promisify(execFile);
 
@@ -93,4 +93,39 @@ export function toolsBin(): string | undefined {
   const home = process.env.SCAB_TOOLS_HOME ?? path.join(os.homedir(), ".local", "share", "sca-benchmark", "tools");
   const bin = path.join(home, "bin");
   return existsSync(bin) ? bin : undefined;
+}
+
+/** 오류 요약(마지막 세 줄, 200자). 리더보드와 outputs.json 에 쓰는 짧은 문구. */
+export function errorSummary(e: unknown): string {
+  return (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+}
+
+/** 오류 전문. 명령 실패면 stderr 까지 붙이고, 너무 길면 앞뒤만 남긴다(원인은 대개 끝에 있다). */
+export function errorDetail(e: unknown, max = 64 * 1024): string {
+  const err = e as Error & { stderr?: string; stdout?: string };
+  const parts = [err.message ?? String(e)];
+  if (err.stderr && !parts[0]!.includes(err.stderr.slice(0, 200))) parts.push(`--- stderr ---\n${err.stderr}`);
+  // 오류를 표준 출력으로 내는 도구(예: BomLens 의 scan-sbom.sh)도 원인이 보이도록 표준 출력의 끝부분을 붙인다.
+  if (err.stdout) parts.push(`--- stdout(끝 8KB) ---\n${err.stdout.slice(-8 * 1024)}`);
+  const text = parts.join("\n");
+  return text.length <= max ? text : `${text.slice(0, max / 4)}\n... (${text.length - max} 자 생략) ...\n${text.slice(-(max * 3) / 4)}`;
+}
+
+/** Java 아카이브(JAR, WAR, EAR) 파일인지. 바이너리 입력을 Java 아카이브로만 받는 어댑터가 쓴다. */
+export function isJavaArchive(p: string): boolean {
+  return /\.(jar|war|ear)$/i.test(p);
+}
+
+/** 바이너리 입력이 Java 아카이브가 아니면 미지원 입력 오류를 던진다(러너가 미지원으로 분류해 0점으로 채점). */
+export function requireJavaArchive(tool: string, p: string): void {
+  if (!isJavaArchive(p)) throw new Error(`unsupported input: ${tool} 는 바이너리 입력 가운데 Java 아카이브(JAR, WAR, EAR)만 스캔한다 (${path.basename(p)})`);
+}
+
+/** Go 로 빌드한 실행 파일인지. Go 링커가 넣는 buildinfo 표식("\xff Go buildinf:")으로 판정한다(ELF, Mach-O, PE 공통). */
+export function isGoBinary(p: string): boolean {
+  try {
+    return readFileSync(p).includes(Buffer.from("\xff Go buildinf:", "latin1"));
+  } catch {
+    return false;
+  }
 }

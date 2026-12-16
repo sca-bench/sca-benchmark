@@ -12,6 +12,7 @@
   "componentsComplete": true,
   "buildTarget": "linux/amd64",
   "notes": "Go 소스(go.mod + go.sum). 정답은 빌드 타깃 linux/amd64 의 실제 빌드 결과다: `GOOS=linux GOARCH=amd64 go list -deps` 로 검증한 실제 링크는 cobra·pflag 뿐이다. mousetrap 은 cobra 가 windows 에서만 import 하는 windows 전용 전이라 linux 빌드에 링크되지 않아 정답에서 제외한다(windows 빌드에는 포함됨, 대조 확인). go.sum 선언에는 mousetrap 이 있으므로 매니페스트만 읽는 도구(syft go.mod·trivy)는 mousetrap 을 과포함해 precision 이 낮아지고, 빌드를 이해하는 도구(bomlens·cdxgen build)는 실제 링크만 내 정확하다. 이것이 '배포물 구성' 목적 기준의 변별이다. purl 은 pkg:golang/<host>/<path>@v<ver>, golang v 접두는 normalize 가 흡수. rootPurls: 루트 모듈 scab-go-mod 를 컴포넌트로 내는 도구(trivy, dependency-check)가 있어 매칭에서 제외한다(자기 자신은 제3자 컴포넌트가 아니다).",
+  "negatives": ["pkg:golang/github.com/inconshreveable/mousetrap", "pkg:golang/github.com/cpuguy83/go-md2man/v2", "pkg:golang/github.com/cpuguy83/go-md2man", "pkg:golang/github.com/russross/blackfriday/v2", "pkg:golang/github.com/russross/blackfriday", "pkg:golang/gopkg.in/check.v1", "pkg:golang/github.com/go-check/check", "pkg:golang/gopkg.in/yaml.v3", "pkg:golang/github.com/go-yaml/yaml"],
   "components": [
     {
       "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0",

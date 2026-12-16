@@ -56,6 +56,7 @@
       "axis": "license"
     }
   ],
+  "negatives": ["pkg:maven/junit/junit", "pkg:maven/org.hamcrest/hamcrest-core"],
   "components": [
     {
       "purl": "pkg:maven/com.google.guava/guava@33.4.8-jre",

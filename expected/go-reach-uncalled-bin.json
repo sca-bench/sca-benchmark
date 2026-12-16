@@ -24,7 +24,7 @@
   "rootPurls": [
     "pkg:golang/example.com/scab-go-reach-uncalled"
   ],
-  "notes": "Go 프로그램이 golang.org/x/text v0.3.7 의 language 패키지를 쓰지만 영향 함수(ParseAcceptLanguage, MatchStrings)는 호출하지 않는다(language.English.String 만). 정답: 세 취약점 모두 not_affected. CVE-2022-32149 는 language 패키지가 링크되지만 영향 함수가 바이너리 심볼 표에 없다(go tool nm). 나머지 둘은 패키지 자체가 빌드에 들어가지 않는다(go list -deps). 다른 x/text 와 Go 표준 라이브러리 취약점은 이 축에서 보지 않는다. 바이너리 판은 같은 소스를 빌드한 것이다. 빌드 재현: fixtures/go-reach-uncalled 에서 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags=-buildid= -o ../go-reach-uncalled-bin/app . (go1.25.5) 5회차 동결(2026-12-13) 재검증: 정답 CVE 3건 모두 유효(OSV 조회, 철회 없음, v0.3.7 이 영향 범위에 들고 고침 버전과 별칭이 그대로다. CVE-2026-56852, CVE-2026-56851 은 OSV 에 CVE 단독 레코드가 없고 GO 레코드의 별칭으로 확인).",
+  "notes": "Go 프로그램이 golang.org/x/text v0.3.7 의 language 패키지를 쓰지만 영향 함수(ParseAcceptLanguage, MatchStrings)는 호출하지 않는다(language.English.String 만). 정답: 세 취약점 모두 not_affected. CVE-2022-32149 는 language 패키지가 링크되지만 영향 함수가 바이너리 심볼 표에 없다(go tool nm). 나머지 둘은 패키지 자체가 빌드에 들어가지 않는다(go list -deps). 다른 x/text 와 Go 표준 라이브러리 취약점은 이 평가 항목에서 보지 않는다. 바이너리 판은 같은 소스를 빌드한 것이다. 빌드 재현: fixtures/go-reach-uncalled 에서 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags=-buildid= -o ../go-reach-uncalled-bin/app . (go1.25.5) 5회차 동결(2026-12-13) 재검증: 정답 CVE 3건 모두 유효(OSV 조회, 철회 없음, v0.3.7 이 영향 범위에 들고 고침 버전과 별칭이 그대로다. CVE-2026-56852, CVE-2026-56851 은 OSV 에 CVE 단독 레코드가 없고 GO 레코드의 별칭으로 확인).",
   "components": [
     {
       "purl": "pkg:golang/golang.org/x/text@v0.3.7",

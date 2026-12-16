@@ -27,19 +27,21 @@ AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderbo
 |---|---|
 | `tool` | 도구 이름(소문자, `[a-z0-9._-]`) — 리더보드 표기와 raw 파일명에 쓴다 |
 | `kinds` | 지원 입력 종류: `source`, `image`, `binary`, `firmware`, `sbom` |
-| `produces` | 채점 축(생략 시 `component`, `license`). 생성 도구는 취약점 축에서 채점되지 않는다 |
+| `produces` | 평가 항목(생략 시 `component`, `license`). 생성 도구는 취약점 평가 항목에서 채점되지 않는다 |
 | `install` | 도구 설치 명령 — PR 미리보기 CI 가 ubuntu 러너에 설치할 때만 쓴다 |
 | `cmd` | 실행 명령. 첫 토큰이 실행 파일, `{src}` 는 스캔 대상 경로, `{out}` 은 출력 파일 경로 |
 | `cmdByKind` | (선택) 입력 종류별 명령. 없으면 `cmd` 를 쓴다 |
 | `output` | `stdout`(기본) 또는 `file`(`{out}` 경로에 CycloneDX 를 쓰는 도구) |
 
-흐름: ① manifest 항목 PR → ② CI 가 도구를 설치해 전체 fixture 에 실행하고 점수를 PR 체크의 잡 요약에 표로 보여준다(참고치 — 취약점 축은 동결 DB 미적용) → ③ 머지 후 운영자가 공식 전체 실행으로 리더보드에 반영한다. CLI 로 누구나 같은 버전으로 재현되면 grade 1(재현 가능)이다.
+흐름: ① manifest 항목 PR → ② CI 가 도구를 설치해 전체 fixture 에 실행하고 점수를 PR 체크의 잡 요약에 표로 보여준다(참고치 — 취약점 평가 항목은 동결 DB 미적용) → ③ 머지 후 운영자가 공식 전체 실행으로 리더보드에 반영한다. CLI 로 누구나 같은 버전으로 재현되면 grade 1(재현 가능)이다.
 
 CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 전용 어댑터를 쓴다: `adapters/<tool>.ts` 에 `Adapter` 를 구현하고(`run` 이 `ToolOutput` 반환, `.claude/skills/add-adapter` 스킬 참조) `runner/registry.ts` 에 등록해 PR 을 보낸다.
 
 ### 비공개 검증 fixture (과적합 방지)
 
-공개 fixture 와 같은 유형의 비공개 fixture(`fixtures/holdout/`, 정답은 `expected/holdout/` — 둘 다 gitignore)를 운영자가 별도로 유지한다. `npx tsx runner/cli.ts run --holdout` 으로 같은 도구들을 실행해 같은 축을 채점하고, 결과는 `results/private/holdout-scores.json` 에만 남는다(공개 리더보드에 올리지 않음). 비공개 리더보드가 도구별로 공개 fixture 평균과 비공개 검증 평균을 나란히 보여, 공개 평균이 비공개 검증보다 뚜렷이 높으면(0.2 이상) 과적합 신호로 표시한다. 비공개 검증 fixture 의 입력과 정답, 개별 점수는 공개하지 않는다 — 공개하면 과적합 방지 효과가 사라진다.
+공개 fixture 와 같은 유형의 비공개 fixture(`fixtures/holdout/`, 정답은 `expected/holdout/` — 둘 다 gitignore)를 운영자가 별도로 유지한다. `npx tsx runner/cli.ts run --holdout` 으로 같은 도구들을 실행해 같은 평가 항목을 채점하고, 결과는 `results/private/holdout-scores.json` 에만 남는다(공개 리더보드에 올리지 않음). 비공개 리더보드가 도구별로 공개 fixture 평균과 비공개 검증 평균을 나란히 보여, 공개 평균이 비공개 검증보다 뚜렷이 높으면(0.2 이상) 과적합 신호로 표시한다. 비공개 검증 fixture 의 입력과 정답, 개별 점수는 공개하지 않는다 — 공개하면 과적합 방지 효과가 사라진다.
+
+나중에 내용이 바뀌지 않았음을 확인할 수 있도록, 회차 측정 전에 비공개 검증 fixture 마다 파일 수와 묶음 해시를 `results/public/holdout-hashes.json` 으로 공개하고 `run-info.json` 에 그 파일의 sha256 을 남긴다. 각 fixture 는 2회차 동안 쓴 뒤 공개 fixture 로 전환하며, 이때 `npx tsx runner/cli.ts holdout-hashes verify` 로 처음 공개한 해시와 같은지 확인한다(방법론의 회차마다 fixture 점검 절 참조).
 
 ## 상용 도구
 
@@ -53,7 +55,7 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 �
 정답 데이터(expected)가 틀렸다고 판단되면 이슈 템플릿 "정답 이의 제기"로 근거와 함께 제기한다.
 
 - 판정 기준: 정답 기준은 실제 빌드 결과(배포물 구성)이고 취약점은 dbSnapshot 날짜 시점 기준이다. 판정은 재현 가능한 근거(빌드 재현 로그, 배포판 보안 트래커, NVD/OSV, 파일 헤더 원문)로만 한다. 각 expected 의 notes 에 기록된 정답 도출 절차가 검증의 출발점이다.
-- 판정 주체: 벤치마크 운영진(sca-bench 조직의 저장소 메인테이너). 벤더도 같은 경로와 기준으로 제기한다.
+- 판정 주체: 벤치마크 운영진(sca-bench 조직의 저장소 메인테이너). 운영자의 이해관계에 걸린 이의는 외부 검토자가 승인한다([GOVERNANCE.ko.md](GOVERNANCE.ko.md)). 벤더도 같은 경로와 기준으로 제기한다.
 - 인정 시: expected 수정과 재채점(`score`), 변경 근거를 notes 와 PR 에 기록. 기각 시: 근거와 함께 이슈에 답한다.
 
 ## 중립성 원칙
@@ -65,7 +67,7 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 �
 
 ## 새 fixture 기여
 
-도구 어댑터와 별개로 fixture 기여도 환영한다. `fixtures/<name>/` 에 프로젝트를 두고 `expected/<name>.json` 에 정답을 작성한다(어떤 축을 겨냥하는지에 따라 lockfile 노출 여부를 정한다). `.claude/skills/add-fixture` 스킬 참조.
+도구 어댑터와 별개로 fixture 기여도 환영한다. `fixtures/<name>/` 에 프로젝트를 두고 `expected/<name>.json` 에 정답을 작성한다(어떤 평가 항목을 재는지에 따라 lockfile 노출 여부를 정한다). `.claude/skills/add-fixture` 스킬 참조.
 
 ## 채점 코드·정답 변경 시 점수 재생성
 

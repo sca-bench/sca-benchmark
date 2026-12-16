@@ -191,7 +191,7 @@ test("scoreLicenses: 찾지 못한 컴포넌트는 분모에서 빼고, 정답 �
   const exp = mkExpected({
     components: [
       { purl: "pkg:pypi/requests", version: "", licenses: ["Apache-2.0"], scope: "direct" },
-      { purl: "pkg:pypi/missed", version: "", licenses: ["MIT"], scope: "direct" }, // 미탐: 컴포넌트 축에서만 감점
+      { purl: "pkg:pypi/missed", version: "", licenses: ["MIT"], scope: "direct" }, // 미탐: 컴포넌트 평가 항목에서만 감점
     ],
   });
   const s = scoreLicenses(exp, mkOut({ components: [comp("pkg:pypi/requests@2.32.0", { licenses: ["Apache-2.0"] })] }));
@@ -282,20 +282,20 @@ test("scoreVulns: fixable 이 없으면 remediationRate=1 (대응할 것이 없�
   assert.equal(scoreVulns(exp, mkOut()).metrics.remediationRate, 1);
 });
 
-test("scoreAll: produces 와 정답 보유 축의 교집합만 채점한다", () => {
+test("scoreAll: produces 와 정답 보유 평가 항목의 교집합만 채점한다", () => {
   const exp = mkExpected({
     components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: ["MIT"], scope: "direct" }],
     vulnerabilities: [{ cve: "CVE-2021-0001", affectedPurl: "pkg:npm/lodash" }],
   });
-  // 생성 도구(component+license)는 취약점 축에서 채점되지 않는다.
+  // 생성 도구(component+license)는 취약점 평가 항목에서 채점되지 않는다.
   const gen = scoreAll(exp, mkOut(), ["component", "license"]);
   assert.deepEqual(gen.map((s) => s.axis).sort(), ["component", "license"]);
-  // 취약점 도구는 취약점 축만.
+  // 취약점 도구는 취약점 평가 항목만.
   const vuln = scoreAll(exp, mkOut(), ["vulnerability"]);
   assert.deepEqual(vuln.map((s) => s.axis), ["vulnerability"]);
 });
 
-test("scoreAll: 라이선스 축은 정답에 라이선스가 있을 때만 열린다", () => {
+test("scoreAll: 라이선스 평가 항목은 정답에 라이선스가 있을 때만 열린다", () => {
   const exp = mkExpected({
     components: [{ purl: "pkg:npm/lodash", version: "4.17.21", licenses: [], scope: "direct" }],
   });
@@ -303,7 +303,7 @@ test("scoreAll: 라이선스 축은 정답에 라이선스가 있을 때만 열�
   assert.deepEqual(scores.map((s) => s.axis), ["component"]);
 });
 
-test("scoreAll: binary-firmware produces 도 컴포넌트 축을 채점한다", () => {
+test("scoreAll: binary-firmware produces 도 컴포넌트 평가 항목을 채점한다", () => {
   const exp = mkExpected({
     category: "firmware",
     components: [{ purl: "pkg:generic/busybox", version: "1.35.0", licenses: [], scope: "unknown" }],

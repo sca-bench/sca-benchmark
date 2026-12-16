@@ -14,18 +14,18 @@
 
 ## 다음 배치
 
-- bomber (DKFM): 기존 SBOM 을 OSS Index·OSV·GHSA 에 대조하는 매처. 우리 SBOM 을 입력으로 받아 "SBOM 입력으로 취약점 탐지" 축에 적합. Go.
-- cve-bin-tool (Intel): 바이너리에서 알려진 취약점 검출. 바이너리·펌웨어 축용. `pip`.
-- FOSSology: 서버형 라이선스 스캐너. OpenChain 커리큘럼이 ScanCode와 함께 드는 표준 라이선스 스캐너. DB·웹 구성이라 무겁다. 라이선스 축 권위 보강.
+- bomber (DKFM): 기존 SBOM 을 OSS Index·OSV·GHSA 에 대조하는 매처. 우리 SBOM 을 입력으로 받아 "SBOM 입력으로 취약점 탐지" 평가 항목에 적합. Go.
+- cve-bin-tool (Intel): 바이너리에서 알려진 취약점 검출. 바이너리·펌웨어 평가 항목용. `pip`.
+- FOSSology: 서버형 라이선스 스캐너. OpenChain 커리큘럼이 ScanCode와 함께 드는 표준 라이선스 스캐너. DB·웹 구성이라 무겁다. 라이선스 평가 항목 권위 보강.
 
 ### 2026-10 회차 검토 결과
 
-이번 회차에는 새 도구를 붙이지 않았다. 새 축(도달성, AIBOM, SBOM 품질)은 기존 도구로 비교 대상이 둘 이상 확보됐고, 후보 도구는 아래 이유로 다음 회차로 넘긴다.
+이번 회차에는 새 도구를 붙이지 않았다. 새 평가 항목(도달성, AIBOM, SBOM 품질)은 기존 도구로 비교 대상이 둘 이상 확보됐고, 후보 도구는 아래 이유로 다음 회차로 넘긴다.
 
 - cve-bin-tool: 취약점 데이터를 NVD 에서 받아야 하는데 NVD API 키가 없어 동결 스냅샷을 만들 수 없다(dependency-check 와 같은 제약). 펌웨어 fixture 확장(OpenWrt)과 함께 amd64 호스트와 키를 갖춘 뒤 붙인다.
-- bomber: SBOM 입력 매처라 `sbom-ingest` 축의 fixture 가 먼저 필요하다. 마지막 릴리스가 2024-09 라 유지 상태도 함께 본다.
+- bomber: SBOM 입력 매처라 `sbom-ingest` 평가 항목의 fixture 가 먼저 필요하다. 마지막 릴리스가 2024-09 라 유지 상태도 함께 본다.
 - OWASP AIBOM Generator: Hugging Face 모델 ID 만 받는다. 이번 AIBOM fixture 는 로컬 모델 파일이라 적용할 수 없다. Hugging Face 모델 카드와 데이터셋 계보 fixture(네트워크와 시점 의존이라 스냅샷 방식이 필요)를 만들 때 붙인다.
-- Kubernetes bom, SafeDep vet: 출력이 SPDX 중심이거나 새 축에서 변별할 결과가 없어 보류.
+- Kubernetes bom, SafeDep vet: 출력이 SPDX 중심이거나 새 평가 항목에서 변별할 결과가 없어 보류.
 
 ### 2026-12 회차 검토 결과
 
@@ -38,4 +38,4 @@
 ## 보류 (상용·차기)
 
 - Snyk, Mend, FOSSA, Endor Labs: 상용. 라이선스·계정 확보 후 벤더 자체 보고 등급으로만.
-- 도달성(reachability)·VEX 축: 2026-10 회차에 Go 로 개시(osv-scanner 호출 분석, grype 링크 분석). 다른 생태계는 후속.
+- 도달성(reachability)·VEX 평가 항목: 2026-10 회차에 Go 로 개시(osv-scanner 호출 분석, grype 링크 분석). 다른 생태계는 후속.

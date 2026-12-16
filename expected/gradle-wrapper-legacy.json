@@ -85,6 +85,7 @@
       "axis": "license"
     }
   ],
+  "negatives": ["pkg:maven/org.gradle.wrapper.GradleWrapperMain/gradle-wrapper", "pkg:maven/junit/junit", "pkg:maven/org.hamcrest/hamcrest-core"],
   "components": [
     {
       "purl": "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",

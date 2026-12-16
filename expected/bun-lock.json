@@ -14,6 +14,7 @@
     "pkg:npm/scab-bun-lock"
   ],
   "notes": "Bun 의 텍스트 lockfile(bun.lock, lockfileVersion 1). 운영 의존성 debug 4.3.4 와 전이 ms 2.1.2 가 정답. devDependencies 의 is-number 는 배포되지 않는다. lockfile 은 레지스트리 메타데이터로 직접 작성했다.",
+  "negatives": ["pkg:npm/is-number"],
   "components": [
     {
       "purl": "pkg:npm/debug@4.3.4",

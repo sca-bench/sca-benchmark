@@ -66,6 +66,16 @@ export function validateExpected(data: unknown, source: string): Expected {
         if (g.subdir !== undefined && (!isStr(g.subdir) || path.isAbsolute(g.subdir) || g.subdir.split(/[\\/]/).includes(".."))) {
           ctx.fail("input.git.subdir", "저장소 안의 상대 경로여야 합니다(절대 경로, .. 금지)");
         }
+        if (g.swh !== undefined) {
+          const w = g.swh as Record<string, unknown> | null;
+          if (typeof w !== "object" || w === null) ctx.fail("input.git.swh", "객체여야 합니다");
+          else {
+            if (w.rev !== `swh:1:rev:${g.commit}`) ctx.fail("input.git.swh.rev", "swh:1:rev:<input.git.commit> 이어야 합니다(git 커밋 해시와 같은 값)");
+            if (!isStr(w.dir) || !/^swh:1:dir:[0-9a-f]{40}$/.test(w.dir)) ctx.fail("input.git.swh.dir", "swh:1:dir:<40자리 소문자 해시> 형식이어야 합니다");
+            if (typeof w.archived !== "boolean") ctx.fail("input.git.swh.archived", "true 또는 false 여야 합니다");
+            if (!isStr(w.checked) || !/^\d{4}-\d{2}-\d{2}$/.test(w.checked)) ctx.fail("input.git.swh.checked", "YYYY-MM-DD 형식이어야 합니다");
+          }
+        }
         if (isStr(e.fixture) && input.ref !== `fixtures/${e.fixture}`) ctx.fail("input.ref", `git 입력이면 출처 README 를 두는 fixtures/${e.fixture} 여야 합니다`);
       }
     }
@@ -86,7 +96,7 @@ export function validateExpected(data: unknown, source: string): Expected {
   }
   if (e.axes !== undefined) {
     if (!isStrArr(e.axes)) ctx.fail("axes", "문자열 배열이어야 합니다");
-    else e.axes.forEach((a, i) => { if (!AXES.has(a as Axis)) ctx.fail(`axes[${i}]`, `알 수 없는 축 "${a}"`); });
+    else e.axes.forEach((a, i) => { if (!AXES.has(a as Axis)) ctx.fail(`axes[${i}]`, `알 수 없는 평가 항목 "${a}"`); });
   }
   if (e.rootPurls !== undefined) {
     if (!isStrArr(e.rootPurls)) ctx.fail("rootPurls", "문자열 배열이어야 합니다");
@@ -99,7 +109,7 @@ export function validateExpected(data: unknown, source: string): Expected {
     rs.forEach((r: Record<string, unknown>, i: number) => {
       if (!isStr(r?.id)) ctx.fail(`${k}[${i}].id`, "비어 있지 않은 문자열이어야 합니다");
       if (!isStr(r?.reason)) ctx.fail(`${k}[${i}].reason`, "비어 있지 않은 문자열이어야 합니다");
-      if (r?.axis !== undefined && !AXES.has(r.axis as Axis)) ctx.fail(`${k}[${i}].axis`, `알 수 없는 축 "${r.axis}"`);
+      if (r?.axis !== undefined && !AXES.has(r.axis as Axis)) ctx.fail(`${k}[${i}].axis`, `알 수 없는 평가 항목 "${r.axis}"`);
     });
   }
 
@@ -118,6 +128,24 @@ export function validateExpected(data: unknown, source: string): Expected {
       if (seen.has(key)) ctx.fail(`${at}.purl`, `중복입니다("${c.purl}") — 정답의 중복은 채점 분모를 부풀립니다`);
       seen.add(key);
     });
+  }
+
+  // 정의된 음성: purl 이어야 하고, 정답 컴포넌트나 rootPurls 와 이름이 겹치면 안 된다(이름 단위 매칭이라
+  // 겹치면 같은 이름을 맞힌 도구가 음성을 낸 것으로도 세진다). 중복도 막는다(fpr 분모 부풀림).
+  if (e.negatives !== undefined) {
+    if (!isStrArr(e.negatives)) ctx.fail("negatives", "문자열 배열이어야 합니다");
+    else {
+      const nameOf = (p: string): string | null => componentKey(p, { ignoreVersion: true });
+      const positives = new Set([...(Array.isArray(e.components) ? e.components : []).map((c: Record<string, unknown>) => (isStr(c?.purl) ? nameOf(c.purl) : null)), ...(isStrArr(e.rootPurls) ? e.rootPurls.map(nameOf) : [])].filter((k): k is string => !!k));
+      const seenNeg = new Set<string>();
+      e.negatives.forEach((p, i) => {
+        const k = parsePurl(p) ? nameOf(p) : null;
+        if (!k) { ctx.fail(`negatives[${i}]`, `purl 로 파싱할 수 없습니다("${p}")`); return; }
+        if (positives.has(k)) ctx.fail(`negatives[${i}]`, `정답 컴포넌트나 rootPurls 와 이름이 겹칩니다("${p}")`);
+        if (seenNeg.has(k)) ctx.fail(`negatives[${i}]`, `중복입니다("${p}")`);
+        seenNeg.add(k);
+      });
+    }
   }
 
   if (!Array.isArray(e.vulnerabilities)) ctx.fail("vulnerabilities", "배열이어야 합니다(비어 있어도 됨)");

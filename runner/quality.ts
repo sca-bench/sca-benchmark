@@ -44,7 +44,7 @@ export async function collectQuality(rawDirs: string[], fixtures: Set<string>): 
       seen.add(`${tool}|${fixture}`);
       const q = assessQuality(bom);
       // 잴 구성요소가 없는 SBOM(파일 단위 라이선스 fixture 등)은 품질 비교에서 뺀다. 구성요소 필드를 0 으로
-      // 두면 채우지 않은 것과 구분되지 않는다. 구성요소를 내지 못한 것은 정확도 축이 따로 잡는다.
+      // 두면 채우지 않은 것과 구분되지 않는다. 구성요소를 내지 못한 것은 정확도 평가 항목이 따로 잡는다.
       if (q.componentCount === 0) continue;
       rows.push({ tool, fixture, ...q });
     }

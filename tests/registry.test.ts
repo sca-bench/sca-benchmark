@@ -43,10 +43,10 @@ test("adapters/*.ts 의 모든 어댑터가 registry 에 등록돼 있다(누락
   }
 });
 
-test("어댑터 계약: produces 는 유효한 축 1개 이상, supports 는 유효한 kind 를 판정한다", () => {
+test("어댑터 계약: produces 는 유효한 평가 항목 1개 이상, supports 는 유효한 kind 를 판정한다", () => {
   for (const a of OSS_ADAPTERS) {
-    assert.ok(a.produces.length > 0, `${a.tool}: produces 가 비어 있다(채점 축 없음)`);
-    for (const x of a.produces) assert.ok(AXES.has(x), `${a.tool}: 알 수 없는 축 "${x}"`);
+    assert.ok(a.produces.length > 0, `${a.tool}: produces 가 비어 있다(평가 항목 없음)`);
+    for (const x of a.produces) assert.ok(AXES.has(x), `${a.tool}: 알 수 없는 평가 항목 "${x}"`);
     const supported = [...KINDS].filter((k) => a.supports(k as never));
     assert.ok(supported.length > 0, `${a.tool}: 지원하는 입력 종류가 하나도 없다`);
     assert.equal(typeof a.parseRaw, "function", `${a.tool}: parseRaw 가 없다(score 재채점 불가)`);

@@ -57,6 +57,7 @@
       "axis": "license"
     }
   ],
+  "negatives": ["pkg:maven/org.gradle.wrapper.GradleWrapperMain/gradle-wrapper"],
   "components": [
     {
       "purl": "pkg:maven/org.apache.commons/commons-lang3@3.18.0",

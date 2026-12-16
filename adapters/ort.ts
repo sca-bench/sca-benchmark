@@ -18,7 +18,7 @@ import { constants as FS } from "node:fs";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
-import { run, runTolerant, saveRaw, toolsBin, which } from "./util.js";
+import { run, runTolerant, saveRaw, toolsBin, which, errorDetail } from "./util.js";
 import { runProfile, requiredJdk, ortRepositoryConfig, type Profile } from "./profile.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -48,7 +48,7 @@ const GO_MODCACHE = process.env.SCAB_ORT_GOMODCACHE ?? path.join(os.homedir(), "
  * go.dev/ref/mod "Module proxies", "Checksum database"). 정답 도출(truth/_lib/go.sh)도 같은 프록시를 쓴다. 결과에는 영향이
  * 없다. ORT 가 내는 모듈과 버전은 go mod graph, go mod why, go list 가 go.mod 와 go.sum 만으로 정하고, 받은 내용은 어느
  * 경로로 받든 go.sum 해시로 검증된다. 달라질 수 있는 것은 패키지의 VCS 정보(.info 의 Origin)뿐이고 채점은 이를 쓰지 않는다.
- * Go 모듈은 선언 라이선스를 내지 않아(GoMod.kt declaredLicenses = emptySet) 라이선스 축도 같다.
+ * Go 모듈은 선언 라이선스를 내지 않아(GoMod.kt declaredLicenses = emptySet) 라이선스 평가 항목도 같다.
  * 모듈 캐시(GOMODCACHE)는 이 어댑터 전용 경로에 두고 실행 사이에 유지한다. 캐시 내용도 go.sum 으로 검증되므로 결과에
  * 영향이 없고, -modcacherw 로 쓰기 가능하게 둬 rm -rf 로 지울 수 있다.
  * TLS: macOS 의 go 는 시스템 키체인을 신뢰하고, 그 밖의 OS 에서는 SSL_CERT_FILE(측정 환경의 CA 묶음)을 읽는다. 따로 넘길 것은 없다.
@@ -183,6 +183,7 @@ export const ortAdapter: Adapter = {
       base.vulnerabilities = parsed.vulnerabilities;
     } catch (e) {
       base.error = ortErrorMessage(e);
+      base.errorDetail = errorDetail(e);
     } finally {
       await rm(work, { recursive: true, force: true });
     }

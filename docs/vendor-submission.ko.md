@@ -8,7 +8,7 @@
 
 제출은 측정 회차 하나(예: `2026-12`)를 대상으로 한다. 회차의 fixture 집합은 그 회차에 측정한 공개 fixture 이고, 회차마다 취약점 DB 를 한 날짜로 동결한다(DB 동결일, 리더보드의 취약점 데이터베이스 스냅샷).
 
-- `npx tsx runner/cli.ts submission inputs --out inputs.json` 은 현재 회차의 입력 목록을 낸다. fixture, 입력 종류, 빌드 타깃, 채점 축, 그리고 입력을 고정한 방법(저장소 경로와 파일 전체의 sha256, 원격 저장소의 커밋과 압축 파일 sha256, 컨테이너 이미지 참조와 sha256 해시)을 담는다.
+- `npx tsx runner/cli.ts submission inputs --out inputs.json` 은 현재 회차의 입력 목록을 낸다. fixture, 입력 종류, 빌드 타깃, 평가 항목, 그리고 입력을 고정한 방법(저장소 경로와 파일 전체의 sha256, 원격 저장소의 커밋과 압축 파일 sha256, 컨테이너 이미지 참조와 sha256 해시)을 담는다.
 - `npx tsx runner/cli.ts submission prepare <dir>` 은 모든 입력을 `<dir>/<fixture>/` 에 준비한다. 저장소 안 fixture 는 추적 파일만, 원격 소스는 받아서 sha256 을 대조한 사본, 바이너리와 펌웨어는 파일, 이미지는 `image-ref.txt` 로 둔다. 옆에 `inputs.json` 도 쓴다.
 - 마감은 회차 DB 동결일로부터 30일이다. `runDate` 는 동결일과 같거나 그 뒤여야 한다. 마감이 지난 제출은 다음 회차로 넘긴다.
 
@@ -19,7 +19,7 @@
 - 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이다. SPDX 는 `purl` 외부 참조가 있는 패키지를 컴포넌트로 보고, 라이선스는 `licenseConcluded` 를, 비었거나 NOASSERTION 이면 `licenseDeclared` 를 쓴다. 취약점은 CycloneDX 에서만 읽으므로 `axes` 에 `vulnerability` 가 있으면 모든 fixture 를 CycloneDX 로 낸다(VEX `analysis.state` 가 `not_affected` 면 도달성 판정으로 본다).
 - 모든 fixture 에 설정 하나만 쓴다. `settings` 에 적고 `singleConfiguration: true` 로 확인한다. fixture 마다 설정을 바꾼 결과는 받지 않는다.
 - `inputKinds` 에는 도구가 지원하는 입력 종류를 적는다. 적은 종류의 fixture 에 raw 가 없으면 0 점이다(우리가 돌리는 도구와 같은 규칙). 전문 도구용 fixture(파일 단위 라이선스, 도달성, AI 모델 파일)는 raw 를 낸 경우에만 채점한다.
-- 취약점 축을 내면 `vulnDbDate` 가 필요하다. 리더보드는 이 날짜와 각 fixture 스냅샷의 차이를 함께 보인다.
+- 취약점 평가 항목을 내면 `vulnDbDate` 가 필요하다. 리더보드는 이 날짜와 각 fixture 스냅샷의 차이를 함께 보인다.
 - 매니페스트에 raw 마다 sha256 을 적는다. `submission hash <dir>` 이 채운다(매니페스트가 없으면 `raw/<fixture>.<임의>.json` 목록으로 틀을 만든다).
 
 제출 전에 `npx tsx runner/cli.ts submission check <dir>` 를 돌린다. 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 낸다. 아무것도 쓰지 않는다. 그다음 "도구 등재 요청" 이슈를 열어 디렉토리(또는 링크)와 check 출력을 첨부한다.

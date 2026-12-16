@@ -1975,10 +1975,10 @@
     "fixture": "java-maven",
     "grade": 1,
     "durationMs": 4191,
-    "components": 12,
+    "components": 13,
     "direct": 0,
     "transitive": 0,
-    "unknownScope": 12,
+    "unknownScope": 13,
     "vulnerabilities": 17
   },
   {
@@ -2275,10 +2275,10 @@
     "fixture": "maven-scope-mix",
     "grade": 1,
     "durationMs": 3449,
-    "components": 5,
+    "components": 6,
     "direct": 0,
     "transitive": 0,
-    "unknownScope": 5,
+    "unknownScope": 6,
     "vulnerabilities": 0
   },
   {

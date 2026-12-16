@@ -252,7 +252,7 @@ export const TOOL_TRAITS_EN: Record<string, string> = {
   trivy: "SBOM generator and vulnerability matcher: reads files. For images, takes backports into account through the distro security database",
   bomlens: "SBOM generator and vulnerability matcher: resolves installation and build (source uses the internal cdxgen result post-processed with cdxgen's scope markings, images use the internal syft, vulnerabilities use the Trivy database). Supports a firmware unpacking mode",
   "osv-scanner": "Vulnerability matcher (OSV.dev): lockfile based, with some static range resolution. Decomposes container images on its own",
-  grype: "Vulnerability matcher: reports as components only the packages that have vulnerabilities (extracted with the built-in syft). Its component axis score reflects this",
+  grype: "Vulnerability matcher: reports as components only the packages that have vulnerabilities (extracted with the built-in syft), so it is not scored on the component axis",
   "dependency-check": "Vulnerability matcher (NVD/CPE): identification based on file evidence. Reports npm with GHSA identifiers",
   scancode: "File-level license and copyright scanner: does not handle package dependencies",
 };
@@ -384,6 +384,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     points: [
       ["Cause", "Its output has no full artifacts list, only matches (vulnerabilities), so the adapter takes only vulnerability-matched packages as components"],
       ["Result", "On container-image, syft and trivy report 15/15 but grype reports 6/15"],
+      ["Scoring", "Because this is not a full inventory, grype is scored on the vulnerability axis only, not the component axis"],
     ],
   },
   "distro-vs-upstream": {

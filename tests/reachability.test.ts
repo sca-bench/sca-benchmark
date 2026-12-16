@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Expected, ToolOutput } from "../core/schema.js";
-import { scoreReachability, scoreAll, expectedAxes } from "../core/score.js";
+import { scoreReachability, scoreAll, expectedAxes, scoredAxes } from "../core/score.js";
 import { osvAdapter } from "../adapters/osv.js";
 
 const P = "pkg:golang/golang.org/x/text@v0.3.7";
@@ -53,7 +53,7 @@ test("실제로 호출되는 취약점을 숨기면 유지가 떨어지고 과�
   assert.equal(s.detail.falsePositives.length, 1);
 });
 
-test("정답에 reachability 가 있으면 축이 생기고, 취약점을 내는 도구만 채점한다", () => {
+test("정답에 reachability 가 있으면 평가 항목이 생기고, 취약점을 내는 도구만 채점한다", () => {
   assert.ok(expectedAxes(exp).includes("reachability"));
   const o = out([{ cve: "CVE-2022-32149" }]);
   assert.ok(scoreAll(exp, o, ["vulnerability"]).some((s) => s.axis === "reachability"));
@@ -99,4 +99,15 @@ test("BomLens 보안 리포트의 bomlens:reachability 판정을 reachable 로 �
   assert.equal(vs.find((v) => v.cve === "CVE-2022-32149")?.reachable, true);
   assert.equal(vs.find((v) => v.cve === "CVE-2026-56852")?.reachable, false);
   assert.equal(vs.find((v) => v.cve === "CVE-2026-56851")?.reachable, undefined);
+});
+
+test("어댑터에 넘기는 평가 항목: axes 를 적지 않은 fixture 도 정답에 도달성 판정이 있으면 reachability 를 포함한다", () => {
+  const noAxes: Expected = { ...exp, axes: undefined };
+  assert.ok(scoredAxes(noAxes).includes("reachability"));
+  assert.ok(scoredAxes(noAxes).includes("vulnerability"));
+  // axes 를 적었으면 그 평가 항목으로 한정한다(채점 필터와 같은 규칙).
+  assert.deepEqual(scoredAxes(exp), ["reachability"]);
+  // 판정이 없는 정답에는 reachability 가 없다.
+  const plain: Expected = { ...noAxes, vulnerabilities: exp.vulnerabilities.map(({ reachability: _r, ...v }) => v) };
+  assert.ok(!scoredAxes(plain).includes("reachability"));
 });

@@ -6,7 +6,7 @@ import { readFile, rm, cp, mkdir } from "node:fs/promises";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
-import { run, which, saveRaw, parseCdxgenVersion } from "./util.js";
+import { run, which, saveRaw, parseCdxgenVersion, errorSummary, errorDetail, requireJavaArchive } from "./util.js";
 import { runProfile, requiredJdk, CDXGEN_JDK_IMAGES, type Profile } from "./profile.js";
 
 // 사본 작업 디렉토리(원본 보존). bomlens 와 동일 방침.
@@ -60,7 +60,7 @@ export const cdxgenAdapter: Adapter = {
   tool: "cdxgen",
   grade: 1,
   produces: ["component", "license", "aibom"],
-  supports: (kind: InputKind) => kind === "source" || kind === "image",
+  supports: (kind: InputKind) => kind === "source" || kind === "image" || kind === "binary",
   available: () => which("cdxgen"),
   parseRaw,
 
@@ -86,6 +86,11 @@ export const cdxgenAdapter: Adapter = {
       if (input.kind === "image") {
         // 컨테이너 이미지: cdxgen -t oci <image>. 사본 불필요(이미지 참조를 그대로 스캔).
         scanArgs = ["-t", "oci", "--spec-version", "1.6", "-o", outFile, input.path];
+      } else if (input.kind === "binary") {
+        // Java 아카이브: cdxgen 의 jar 유형(-t jar, PROJECT_TYPES 의 "JAR" 행: jar, war, ear)으로 파일 하나를 스캔한다.
+        // 빌드를 부르지 않으므로 사본이 필요 없다. 그 밖의 바이너리는 cdxgen 이 다루는 유형이 없어 미지원으로 돌린다.
+        requireJavaArchive("cdxgen", input.path);
+        scanArgs = ["-t", "jar", "--spec-version", "1.6", "-o", outFile, input.path];
       } else {
         // 소스: 빌드 산출물이 원본을 더럽히지 않게 사본에서 스캔한다.
         await mkdir(work, { recursive: true });
@@ -114,7 +119,8 @@ export const cdxgenAdapter: Adapter = {
       base.components = parsedRaw.components;
       base.models = parsedRaw.models;
     } catch (e) {
-      base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
+      base.error = errorSummary(e);
+      base.errorDetail = errorDetail(e);
     } finally {
       await rm(outFile, { force: true });
       await rm(work, { recursive: true, force: true });

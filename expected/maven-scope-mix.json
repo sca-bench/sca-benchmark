@@ -97,6 +97,7 @@
       "axis": "component"
     }
   ],
+  "negatives": ["pkg:maven/org.tukaani/xz", "pkg:maven/jakarta.servlet/jakarta.servlet-api", "pkg:maven/com.example.legacy/legacy-codec", "pkg:maven/org.junit.jupiter/junit-jupiter", "pkg:maven/org.junit.jupiter/junit-jupiter-api", "pkg:maven/org.junit.jupiter/junit-jupiter-params", "pkg:maven/org.junit.jupiter/junit-jupiter-engine", "pkg:maven/org.junit.platform/junit-platform-commons", "pkg:maven/org.junit.platform/junit-platform-engine", "pkg:maven/org.opentest4j/opentest4j", "pkg:maven/org.apiguardian/apiguardian-api", "pkg:maven/jakarta.mail/jakarta.mail-api", "pkg:maven/jakarta.activation/jakarta.activation-api", "pkg:maven/org.codehaus.janino/janino", "pkg:maven/org.codehaus.janino/commons-compiler", "pkg:maven/org.fusesource.jansi/jansi"],
   "components": [
     {
       "purl": "pkg:maven/ch.qos.logback/logback-classic@1.5.12",

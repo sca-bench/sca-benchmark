@@ -1,8 +1,8 @@
-# SCA Benchmark
+# SCA Bench
 
 [English](README.md) | 한국어
 
-다양한 개발 환경에서 SCA(Software Composition Analysis) 도구가 얼마나 정확한지 정답 데이터(ground truth)로 측정하고 공개 리더보드로 게시하는 중립 벤치마크다. 독립 조직 [sca-bench](https://github.com/sca-bench) 가 운영한다. 리더보드는 https://sca-bench.github.io/leaderboard/ 에 있다.
+SCA Bench 는 다양한 개발 환경에서 SCA(Software Composition Analysis) 도구가 얼마나 정확한지 정답 데이터(ground truth)로 측정하고 공개 리더보드로 게시하는 중립 벤치마크다. 독립 조직 [sca-bench](https://github.com/sca-bench) 가 운영한다. 리더보드는 https://sca-bench.github.io/leaderboard/ 에 있다.
 
 ## 왜
 
@@ -10,7 +10,7 @@ SCA, SBOM 도구에 관한 기존 연구는 대부분 한 번 측정한 결과�
 
 ## 방법론 핵심
 
-축마다 변수를 하나씩 고정한다. lockfile이 있으면 대부분 도구가 같은 컴포넌트 목록을 내 비교가 무의미하므로, 측정하려는 축에 따라 fixture를 다르게 만든다.
+평가 항목마다 변수를 하나씩 고정한다. lockfile이 있으면 대부분 도구가 같은 컴포넌트 목록을 내 비교가 무의미하므로, 측정하려는 평가 항목에 따라 fixture를 다르게 만든다.
 - 컴포넌트 완전성과 과탐: lockfile 없는 소스, 벤더링, 바이너리, 펌웨어에서 측정(도구가 갈리는 입력).
 - 라이선스 정확성: 컴포넌트를 고정하고 라이선스로 비교.
 - 취약점 정확성과 대응: 취약 버전을 고정하고 DB 스냅샷을 고정해 비교.
@@ -22,7 +22,7 @@ SCA, SBOM 도구에 관한 기존 연구는 대부분 한 번 측정한 결과�
 ## 구조
 
 ```
-fixtures/   검증 대상 프로젝트(축별 전략으로 구성)
+fixtures/   검증 대상 프로젝트(평가 항목별 전략으로 구성)
 expected/   정답 데이터 JSON(fixture별, 실제 빌드 결과에서 도출)
 adapters/   도구별 어댑터(공통 출력으로 정규화)
 core/       공통 스키마, 식별자 정규화·매칭, 채점 엔진
@@ -57,9 +57,9 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <이름>  # 
 
 ## 운영자의 이해관계
 
-현재 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 측정 결과가 운영자의 도구에 유리하게 기울지 않도록 다음을 지킨다.
+현재 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 측정 결과가 운영자의 도구에 유리하게 기울지 않도록 다음을 지킨다. BomLens 점수를 바꾸는 결정은 외부 검토자의 승인을 받는다([GOVERNANCE.ko.md](GOVERNANCE.ko.md)).
 
-- 채점 축은 특정 도구의 기능 목록이 아니라 공개 표준(CISA, G7 AI SBOM 최소 요소 등)과 이 저장소의 로드맵에서 고른다. 운영자의 도구가 지는 축도 같은 회차에 넣는다.
+- 평가 항목은 특정 도구의 기능 목록이 아니라 공개 표준(CISA, G7 AI SBOM 최소 요소 등)과 이 저장소의 로드맵에서 고른다. 운영자의 도구가 불리한 평가 항목도 같은 회차에 넣는다.
 - 회차 측정은 각 도구의 공개 릴리스를 그대로 쓴다. 측정 결과를 보고 고친 개선분은 다음 회차에 반영하며, 회차 안에서 한 도구만 다시 재지 않는다.
 - 정답은 도구 출력이 아니라 실제 빌드, 설치 결과로 정하고 각 정답 파일에 도출 절차를 남긴다. 점수를 만든 원시 출력을 모두 공개한다.
 - 정답이나 채점에 대한 이의는 이슈 템플릿으로 누구나 제기할 수 있고, 근거가 재현되면 받아들인다(CONTRIBUTING.ko.md).
@@ -73,7 +73,15 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <이름>  # 
 
 ## 라이선스
 
-[Apache License 2.0](LICENSE). `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.
+코드는 [Apache License 2.0](LICENSE)(`Apache-2.0`)을 따른다.
+
+`expected/` 의 정답 데이터와 `results/public/` 의 채점 결과(`scores.json`, `outputs.json`, `quality.json`, `run-info.json`)는 [크리에이티브 커먼즈 저작자표시 4.0 국제](https://creativecommons.org/licenses/by/4.0/deed.ko)(`CC-BY-4.0`)를 따른다. 다시 쓰거나 인용할 때는 "SCA Bench (sca-bench)" 와 https://github.com/sca-bench/sca-benchmark 링크, 라이선스 이름을 밝히고, 회차와 도구 버전을 함께 적는다. 자세한 내용은 [expected/README.md](expected/README.md)와 [results/public/README.md](results/public/README.md)에 있다.
+
+다음은 두 라이선스 어느 쪽에도 해당하지 않는다.
+
+- `results/public/raw/` 는 점수를 검증할 수 있도록 각 도구가 낸 출력을 그대로 공개한 것이다. 도구가 데이터 출처에서 옮겨 온 취약점 권고문, 패키지 메타데이터 같은 글이 들어 있어 각 도구와 출처의 조건을 따른다.
+- `results/public/submissions/` 는 벤더가 제출한 파일이며 벤더의 조건을 따른다.
+- `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.
 
 ## 상태
 

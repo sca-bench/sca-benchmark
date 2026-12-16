@@ -3,7 +3,7 @@
 # 모든 jar 의 META-INF/maven/*/*/pom.properties(groupId, artifactId, version)를 직접 읽어 maven purl 로 낸다.
 # jar 읽기는 고정한 python 이미지의 zipfile 로 한다. SCA 도구를 쓰지 않는다.
 set -eu
-IMG='ghcr.io/haksungjang/scab-log4shell:1.0@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1'
+IMG='ghcr.io/sca-bench/scab-log4shell:1.1@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e'
 PY='python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016'
 PY_PLATFORM='linux/amd64'
 

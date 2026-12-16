@@ -3,6 +3,8 @@
 # 실제로 빌드되는지 go build 로 확인하고, 빌드 정보(go version -m)의 모듈 목록이 go list -deps 와 같은지 대조한다.
 # 대조용으로 windows/amd64 에만 링크되는 모듈과, 모듈 그래프(go list -m all)에 있으나 linux 빌드에
 # 링크되지 않는 모듈을 stderr 에 남긴다.
+# 마지막으로 실행 파일의 심볼 표(go tool nm)를 보고, 링커가 코드를 모두 지워 심볼이 하나도 없는 모듈은 뺀다
+# (truth/_lib/go.sh 의 scab_go_shipped).
 # 이미지와 모듈 내려받기 방식은 truth/_lib/go.sh 머리말을 본다. 이 fixture 는 모듈이 많아 컨테이너 메모리를
 # 2 GB 로 제한한다(scab_go_run 과 같은 설정에 --memory 2g 만 더한다).
 # 참고: 2026-12-13 사내 프록시 환경에서 proxy.golang.org 의 github.com/microcosm-cc/bluemonday v1.0.27 zip 이
@@ -23,7 +25,7 @@ midsize_run() {
 }
 
 OUT=$(midsize_run "go version >&2; $GO_LIST_DEPS_PURLS")
-midsize_run 'go build -trimpath -o /w/glow . && go version -m /w/glow' > "$WORK/buildinfo.txt"
+midsize_run 'go build -trimpath -o /w/glow . && go version -m /w/glow && go tool nm /w/glow > /w/nm.txt' > "$WORK/buildinfo.txt"
 BIN=$(scab_go_buildinfo_purls < "$WORK/buildinfo.txt")
 if [ "$BIN" != "$OUT" ]; then
   log "빌드 정보와 go list -deps 가 다르다"
@@ -38,4 +40,4 @@ ALL=$(midsize_run 'go list -m -f "{{if not .Main}}pkg:golang/{{.Path}}@{{.Versio
 printf '%s\n' "$OUT" > "$WORK/linux.txt"
 log "windows/amd64 에만 링크되는 모듈(대조): $(printf '%s\n' "$WIN" | grep -vxF -f "$WORK/linux.txt" | tr '\n' ' ')"
 log "모듈 그래프에 있으나 linux/amd64 빌드에 링크되지 않는 모듈: $(printf '%s\n' "$ALL" | grep -vxF -f "$WORK/linux.txt" | tr '\n' ' ')"
-echo "$OUT"
+echo "$OUT" | scab_go_shipped

@@ -1,5 +1,5 @@
 #!/usr/bin/env -S npx tsx
-// scab — SCA 벤치마크 러너. fixture x 도구 실행, 정답 대비 채점, 결과 JSON.
+// scab — SCA Bench 러너. fixture x 도구 실행, 정답 대비 채점, 결과 JSON.
 // 결과는 공개/비공개로 분리한다. 재현 가능(grade 1) 결과만 results/public 에(공개 repo·사이트),
 // 전체 결과는 results/private 에(gitignore, 비공개 오버레이 도구 포함). 공개물에 비공개 도구 흔적이 남지 않게 한다.
 import { readFile, readdir, writeFile, mkdir, rm } from "node:fs/promises";
@@ -8,19 +8,22 @@ import { fileURLToPath } from "node:url";
 import os from "node:os";
 import type { Expected, Score, ToolOutput } from "../core/schema.js";
 import type { FixtureInput, InputKind } from "../adapters/types.js";
-import { scoreAll } from "../core/score.js";
+import { scoreAll, scoredAxes } from "../core/score.js";
 import { withPrivateTools } from "./expected-overlay.js";
 import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { buildSite, deploySite } from "./site.js";
 import { loadAdapters } from "./registry.js";
-import { rescoreRawDirs, toOutRow, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, type OutRow } from "./rescore.js";
+import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, type OutRow } from "./rescore.js";
 import { run, runTolerant, which, toolsBin } from "../adapters/util.js";
 import { vulnDbRoot, vulnDbDate } from "../adapters/vulndb.js";
 import { collectQuality, writeQuality } from "./quality.js";
 import { ensureGitSource, ArchiveHashMismatch } from "./fetch-source.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
+import { buildHoldoutHashes, verifyTransition, type PublicList } from "./holdout-hashes.js";
+import { createHash } from "node:crypto";
 import { scoreStoredSubmissions, replaceSubmissionRows, roundExpecteds, loadSubmission, scoreSubmission, reportCheck, importSubmission, refreshSubmissionResults, hashSubmission, fixtureInputs, prepareInputs, activeSubmissions, MANIFEST_FILE } from "./submission.js";
+import { compareRuns, type DeterminismRecord } from "./determinism.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_DIR = path.join(ROOT, "expected");
@@ -33,6 +36,19 @@ const PRIVATE_DIR = path.join(ROOT, "results", resultsDirName("private", PROFILE
 // 비공개 검증(holdout): 비공개 fixture 와 정답(gitignore). 공개 fixture 에 과적합한 도구를 걸러내는 용도로,
 // 입력·정답·원시 출력·점수 전부 비공개 경로로만 흐른다(results/private 의 holdout-*.json).
 const HOLDOUT_EXPECTED_DIR = path.join(EXPECTED_DIR, "holdout");
+// 비공개 검증 fixture 의 공개 해시 목록(fixture 별 묶음 해시, 회차 시작 때 생성해 커밋)과 파일별 상세 목록(비공개).
+const HOLDOUT_HASHES_FILE = "holdout-hashes.json";
+const HOLDOUT_HASH_DETAIL_FILE = "holdout-hashes-files.json";
+
+/** 공개 해시 목록 파일의 sha256. 없으면 null. run-info 에 남겨 그 회차가 어느 목록을 전제로 측정했는지 고정한다. */
+async function holdoutHashesDigest(): Promise<{ file: string; sha256: string } | null> {
+  try {
+    const buf = await readFile(path.join(PUBLIC_DIR, HOLDOUT_HASHES_FILE));
+    return { file: HOLDOUT_HASHES_FILE, sha256: createHash("sha256").update(buf).digest("hex") };
+  } catch {
+    return null;
+  }
+}
 
 // 고정 버전 도구(scripts/install-tools.sh, tools.lock)를 전역 설치보다 앞에 둔다. 어댑터는 실행 시점에
 // PATH 를 해석하므로 여기서 한 번 바꾸면 된다. 설치 경로가 없으면 전역 도구를 그대로 쓴다.
@@ -97,7 +113,8 @@ async function inputOf(exp: Expected): Promise<FixtureInput> {
     kind: exp.input.kind as InputKind,
     path: await inputPath(exp),
     category: exp.category,
-    axes: exp.axes,
+    // 채점하는 평가 항목 전부(정답 데이터 기준, exp.axes 로 한정). exp.axes 를 적지 않은 도달성 fixture 에서도 판정 옵션이 켜진다.
+    axes: scoredAxes(exp),
   };
 }
 
@@ -180,14 +197,26 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
       // 원시 출력도 등급별로 분리: 재현 가능(1)은 public, 등급 2/3 과 private 도구는 private.
       // 비공개 검증은 등급과 무관하게 전부 private(원시 출력에 holdout 입력 내용이 드러나므로).
       const rawDir = holdout || ad.grade !== 1 || ad.private ? path.join(PRIVATE_DIR, "raw") : path.join(PUBLIC_DIR, "raw");
-      const out = await ad.run(input, { rawDir });
+      let out = await ad.run(input, { rawDir });
+      // 실행 오류 규칙: 입력 미지원이 아닌 오류는 한 번 다시 실행한다. 다시 실행해도 오류면 입력 미지원처럼
+      // 0 으로 채점해 평균에 넣는다(오류 칸이 평균에서 빠져 도구가 유리해지는 것을 막는다).
+      let persistent = false;
+      if (out.error && !isUnsupportedInputError(out.error)) {
+        logger.info(`  ↻ ${exp.fixture} / ${ad.tool}: 오류로 한 번 다시 실행한다(${stripAnsi(out.error).slice(0, 120)})`);
+        out = await ad.run(input, { rawDir });
+        persistent = out.error !== undefined && !isUnsupportedInputError(out.error);
+      }
       out.profile = PROFILE;
-      allOutputs.push(toOutRow(out));
+      // 오류 전문은 원시 출력 옆에 따로 남긴다(outputs.json 의 error 는 짧은 요약). 홈 경로는 ~ 로 바꾼다.
+      const errLog = path.join(rawDir, `${exp.fixture}__${ad.tool}.error.log`);
+      if (out.error && out.errorDetail) await writeFile(errLog, redactHome(stripAnsi(out.errorDetail)) + "\n");
+      else await rm(errLog, { force: true });
+      allOutputs.push({ ...toOutRow(out), ...(persistent ? { errorPersistent: true } : {}) });
       if (out.error) {
-        logger.info(`  ✗ ${exp.fixture} / ${ad.tool}: ${stripAnsi(out.error)}`);
-        // 입력 형식을 다루지 못해 스캔이 성립하지 않은 경우(미지원)는 0점으로 채점해 종합 점수에 반영한다.
-        // 그 외 일시 에러(네트워크 등)는 점수를 남기지 않는다(기존 동작 유지).
-        if (isUnsupportedInputError(out.error)) {
+        logger.info(`  ✗ ${exp.fixture} / ${ad.tool}: ${stripAnsi(out.error)}${persistent ? " (재실행에서도 오류, 0 으로 채점)" : ""}`);
+        // 입력 형식을 다루지 못해 스캔이 성립하지 않은 경우(미지원)와 재실행에서도 오류가 난 경우는 0점으로
+        // 채점해 종합 점수에 반영한다.
+        if (isUnsupportedInputError(out.error) || persistent) {
           allScores.push(...scoreAll(exp, out, ad.produces).filter((s) => !exp.axes || exp.axes.includes(s.axis)));
           // 이전 실행이 남긴 raw 가 있으면 지운다 — 게시 점수는 0인데 raw 는 옛 결과라, 남겨두면
           // score 재채점이 유령 점수를 되살리고 공개 raw 링크가 점수와 모순된다(npm-nolock/osv-scanner 실측).
@@ -256,6 +285,8 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
     // 공개 결과에서 점수 없이 빠진 일시 오류 셀 수(투명성). 0 이 아니면 해당 셀은 미측정이다.
     // 이번 실행분만 세면 부분 실행(run <fixture>, --merge)이 공개 결과와 다른 값으로 덮어쓰므로 병합 결과에서 센다.
     transientErrors: countTransientErrors(pubScores, pubOutputs),
+    // 회차 시작 때 공개한 비공개 검증 fixture 해시 목록(results/public/holdout-hashes.json)의 sha256. 없으면 null.
+    holdoutHashes: await holdoutHashesDigest(),
   }, null, 2));
   if (transientErrors > 0) {
     logger.warn(`주의: 일시 오류 ${transientErrors}건 — 해당 (도구, fixture) 셀은 점수 없이 빠졌다(리더보드에 ⚠ 표시). 재실행으로 채우는 것을 권장.`);
@@ -264,6 +295,74 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   const pub = pubScores.length;
   const priv = mergedScores.length - pub;
   logger.info(`공개(results/public): ${pub}건 · 비공개(results/private): 전체 ${mergedScores.length}건(비공개 도구 ${priv}건 제외)`);
+}
+
+/**
+ * 결정성 검사(determinism): 고른 fixture 와 도구를 repeat 번씩 돌려 정규화한 컴포넌트, 라이선스, 취약점 집합이
+ * 첫 실행과 같은지 기록한다. 점수(scores.json)와 공개 raw 는 건드리지 않는다. 원시 출력은 실행마다
+ * results/private/determinism-raw/run-<n>/ 에 따로 둔다(colima 가 $HOME 만 공유하므로 저장소 안에 둔다).
+ * 결과는 results/private/determinism.json(전체)과 results/public/determinism.json(재현 가능 등급만)에 쓰고,
+ * 이번에 돌린 (도구, fixture) 만 교체한다.
+ */
+async function runDeterminism(fixtureArg: string | undefined, only: Set<string> | undefined, repeat: number): Promise<void> {
+  const wanted = fixtureArg ? new Set(fixtureArg.split(",").map((s) => s.trim()).filter(Boolean)) : undefined;
+  const expecteds = (await loadExpected()).filter((e) => !wanted || wanted.has(e.fixture));
+  if (expecteds.length === 0) {
+    logger.error(`정답 데이터가 없습니다(expected/${fixtureArg ?? "*"}.json).`);
+    process.exit(1);
+  }
+  const allAdapters = await loadAdapters();
+  const privTools = new Set(allAdapters.filter((a) => a.private).map((a) => a.tool));
+  const adapters = allAdapters.filter((a) => !only || only.has(a.tool));
+  const records: DeterminismRecord[] = [];
+  for (const exp of expecteds) {
+    let input: FixtureInput;
+    try {
+      input = await inputOf(exp);
+    } catch (e) {
+      logger.error(`  ✗ ${exp.fixture}: 입력을 준비하지 못했다(${(e as Error).message})`);
+      continue;
+    }
+    for (const ad of adapters) {
+      if (!ad.supports(input.kind)) continue;
+      if (exp.tools && !exp.tools.includes(ad.tool)) continue;
+      if (ad.optIn && !exp.tools?.includes(ad.tool)) continue;
+      if (!(await ad.available())) {
+        logger.info(`  - ${exp.fixture} / ${ad.tool}: 미설치(건너뜀)`);
+        continue;
+      }
+      const outs: ToolOutput[] = [];
+      for (let i = 1; i <= repeat; i++) {
+        const rawDir = path.join(PRIVATE_DIR, "determinism-raw", `run-${i}`);
+        await mkdir(rawDir, { recursive: true });
+        outs.push(await ad.run(input, { rawDir }));
+      }
+      const rec = compareRuns(outs);
+      records.push(rec);
+      const summary = rec.comparisons.map((c) => `run ${c.run}: ${(["components", "licenses", "vulnerabilities"] as const).map((a) => `${a} ${c[a].identical ? "=" : `-${c[a].onlyFirstCount}/+${c[a].onlyThisCount}`}`).join(", ")}`).join("; ");
+      const verdict = rec.identical === null ? "오류" : rec.identical ? "같음" : "다름";
+      logger.info(`  ${rec.identical ? "✓" : "✗"} ${exp.fixture} / ${ad.tool}: ${verdict} (${summary})${rec.errors ? ` ${rec.errors.map(stripAnsi).join(" ")}` : ""}`);
+    }
+  }
+  const generatedAt = new Date().toISOString();
+  const write = async (dir: string, rows: DeterminismRecord[]): Promise<void> => {
+    const file = path.join(dir, "determinism.json");
+    let prev: DeterminismRecord[] = [];
+    try {
+      prev = (JSON.parse(await readFile(file, "utf8")) as { records?: DeterminismRecord[] }).records ?? [];
+    } catch {
+      /* 처음 실행 */
+    }
+    const ran = new Set(rows.map((r) => `${r.tool}|${r.fixture}`));
+    const merged = [...prev.filter((r) => !ran.has(`${r.tool}|${r.fixture}`)), ...rows];
+    await mkdir(dir, { recursive: true });
+    await writeFile(file, JSON.stringify({ generatedAt, profile: PROFILE, repeat, records: merged }, null, 2));
+  };
+  await write(PRIVATE_DIR, records);
+  await write(PUBLIC_DIR, records.filter((r) => isPub(r.grade, r.tool, privTools)));
+  const diff = records.filter((r) => r.identical === false).length;
+  const err = records.filter((r) => r.identical === null).length;
+  logger.info(`\n결정성 검사: ${records.length}건, 다름 ${diff}건, 오류 ${err}건 (${path.relative(ROOT, path.join(PRIVATE_DIR, "determinism.json"))}, 공개분 ${path.relative(ROOT, path.join(PUBLIC_DIR, "determinism.json"))})`);
 }
 
 /**
@@ -277,7 +376,7 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
   const holdoutSet = holdout ? new Set<string>() : await holdoutNames();
   const adapters = await loadAdapters();
   const privTools = new Set(adapters.filter((a) => a.private).map((a) => a.tool));
-  // 이전 결과(전체=private)에서 toolVersion 과 durationMs, 그리고 raw 로 복원 불가능한 축의 점수를 가져온다.
+  // 이전 결과(전체=private)에서 toolVersion 과 durationMs, 그리고 raw 로 복원 불가능한 평가 항목의 점수를 가져온다.
   const prev = holdout ? await loadPrevResults("holdout-scores.json", "holdout-outputs.json") : await loadPrevResults();
 
   // 비공개 검증 raw 는 전부 private 에 있다(공개 raw 디렉토리는 볼 필요 없음).
@@ -625,6 +724,90 @@ async function submissionCommand(args: string[]): Promise<void> {
   }
 }
 
+/**
+ * 게시 전 점검(runner/gate.ts). 공개 결과에서 의심 칸을 찾아 gate-decisions.json 의 판정을 붙이고
+ * gate-report.json 을 쓴다. 판정하지 않은 칸이 있으면 종료 코드 1(site --deploy 도 막힌다).
+ * 기준 결과는 --baseline-ref <git ref>(그 시점의 공개 outputs.json) 또는 --baseline <파일>로 준다.
+ */
+async function gateCommand(args: string[]): Promise<void> {
+  const { findSuspects, applyDecisions } = await import("./gate.js");
+  const { execFileSync } = await import("node:child_process");
+  const arg = (flag: string): string | undefined => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+  const outputsPath = path.join(PUBLIC_DIR, "outputs.json");
+  const outputsText = await readFile(outputsPath, "utf8");
+  let baseline: OutRow[] | undefined;
+  let baselineLabel: string | null = null;
+  const ref = arg("--baseline-ref");
+  const file = arg("--baseline");
+  if (ref) {
+    const rel = path.relative(ROOT, outputsPath);
+    baseline = JSON.parse(execFileSync("git", ["show", `${ref}:${rel}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })) as OutRow[];
+    baselineLabel = `git:${ref}`;
+  } else if (file) {
+    baseline = JSON.parse(await readFile(file, "utf8")) as OutRow[];
+    baselineLabel = path.basename(file);
+  }
+  const decisionsPath = path.join(PUBLIC_DIR, "gate-decisions.json");
+  let decisions: import("./gate.js").GateDecision[] = [];
+  try { decisions = JSON.parse(await readFile(decisionsPath, "utf8")); } catch { /* 판정 파일이 아직 없다 */ }
+  const report = applyDecisions(findSuspects(await loadExpected(), JSON.parse(outputsText) as OutRow[], baseline), decisions, outputsText, baselineLabel);
+  await writeFile(path.join(PUBLIC_DIR, "gate-report.json"), JSON.stringify(report, null, 2) + "\n");
+  for (const s of report.suspects) {
+    const d = "decision" in s && s.decision ? `판정 ${s.decision.verdict}: ${s.decision.note}` : "판정 없음";
+    logger.info(`  ${s.reason.padEnd(10)} ${s.fixture} / ${s.tool} ${s.toolVersion}: ${s.detail} (${d})`);
+  }
+  logger.info(`gate: 의심 칸 ${report.suspects.length}, 판정 없음 ${report.undecided} (기준 ${baselineLabel ?? "없음"})`);
+  if (report.undecided > 0) process.exit(1);
+}
+
+/**
+ * 비공개 검증 fixture 해시 목록.
+ * holdout-hashes [--out <file>] [--round YYYY-MM]: 공개 목록(fixture 이름, 파일 수, 묶음 해시)을 --out(기본 results/public/holdout-hashes.json)에,
+ *   파일별 상세 목록을 results/private/holdout-hashes-files.json 에 쓴다.
+ * holdout-hashes verify <holdout-fixture> <public-fixture> [--list <file>]: 공개 fixture 로 옮긴 뒤의 파일이 목록과 같은지 확인한다.
+ *   --list 는 공개 목록이나 상세 목록(기본은 상세 목록이 있으면 그것, 없으면 공개 목록). 다르면 종료 코드 1.
+ */
+async function holdoutHashesCommand(args: string[]): Promise<void> {
+  const arg = (flag: string): string | undefined => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+  const detailPath = path.join(PRIVATE_DIR, HOLDOUT_HASH_DETAIL_FILE);
+  if (args[0] === "verify") {
+    const [holdoutName, publicName] = args.slice(1).filter((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--list");
+    if (!holdoutName || !publicName) {
+      logger.error("usage: scab holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]");
+      process.exit(1);
+    }
+    const listFile = arg("--list") ?? (await readFile(detailPath).then(() => detailPath, () => path.join(PUBLIC_DIR, HOLDOUT_HASHES_FILE)));
+    const list = JSON.parse(await readFile(listFile, "utf8")) as PublicList;
+    const res = await verifyTransition(list, holdoutName, ROOT, path.join(EXPECTED_DIR, `${publicName}.json`)).catch((e: Error) => {
+      logger.error(e.message);
+      process.exit(1);
+    });
+    if (res.ok) {
+      logger.info(`${holdoutName} -> ${publicName}: 일치(파일 ${res.actual.files}개, 묶음 해시 ${res.actual.bundle})`);
+    } else {
+      logger.error(`${holdoutName} -> ${publicName}: 불일치. 목록 파일 ${res.expected.files}개 ${res.expected.bundle}, 현재 파일 ${res.actual.files}개 ${res.actual.bundle}`);
+      for (const p of res.changed ?? []) logger.error(`  달라진 경로: ${p}`);
+      process.exit(1);
+    }
+    return;
+  }
+  const out = path.resolve(arg("--out") ?? path.join(PUBLIC_DIR, HOLDOUT_HASHES_FILE));
+  const { pub, detail } = await buildHoldoutHashes(ROOT, HOLDOUT_EXPECTED_DIR, arg("--round")).catch((e: Error) => {
+    logger.error(e.message);
+    process.exit(1);
+  });
+  if (!pub.fixtures.length) {
+    logger.error("비공개 검증 정답이 없습니다(expected/holdout/*.json, 보유자만 생성 가능).");
+    process.exit(1);
+  }
+  await mkdir(path.dirname(out), { recursive: true });
+  await writeFile(out, JSON.stringify(pub, null, 2) + "\n");
+  await mkdir(PRIVATE_DIR, { recursive: true });
+  await writeFile(detailPath, JSON.stringify(detail, null, 2) + "\n");
+  const digest = createHash("sha256").update(await readFile(out)).digest("hex");
+  logger.info(`비공개 검증 fixture ${pub.fixtures.length}개: 공개 목록 ${path.relative(ROOT, out) || out}(sha256 ${digest}), 상세 목록 ${path.relative(ROOT, detailPath)}`);
+}
+
 const cmd = process.argv[2];
 const rest = process.argv.slice(3);
 const usePrivate = rest.includes("--private");
@@ -641,6 +824,12 @@ const merge = rest.includes("--merge") || ((fixture !== undefined || only !== un
 if (cmd === "run") {
   await runAll(fixture, only, merge, holdoutFlag);
   if (!holdoutFlag) await buildSite(usePrivate);
+} else if (cmd === "determinism") {
+  const repIdx = rest.indexOf("--repeat");
+  const repeat = repIdx >= 0 ? Number(rest[repIdx + 1]) : 2;
+  if (!Number.isInteger(repeat) || repeat < 2) { logger.error("--repeat 는 2 이상의 정수여야 합니다"); process.exit(1); }
+  const fx = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--only" && rest[i - 1] !== "--repeat");
+  await runDeterminism(fx, only, repeat);
 } else if (cmd === "score") {
   await scoreFromRaw(fixture, holdoutFlag, rest.includes("--strict"));
   if (!holdoutFlag) await buildSite(usePrivate);
@@ -664,6 +853,8 @@ if (cmd === "run") {
   });
 } else if (cmd === "site") {
   await buildSite(usePrivate);
+} else if (cmd === "gate") {
+  await gateCommand(rest);
 } else if (cmd === "truth-check") {
   // 정답 재도출 대조. 불일치나 스크립트 실패가 하나라도 있으면 종료 코드 1.
   const { truthCheck } = await import("./truth.js");
@@ -683,6 +874,8 @@ if (cmd === "run") {
     logger.error((e as Error).message);
     process.exit(1);
   }
+} else if (cmd === "holdout-hashes") {
+  await holdoutHashesCommand(rest);
 } else if (cmd === "submission") {
   await submissionCommand(rest);
 } else if (cmd === "vuln-db" && rest[0] === "refresh") {
@@ -690,6 +883,6 @@ if (cmd === "run") {
   const target = rest.slice(1).find((a) => !a.startsWith("--"));
   await refreshVulnDb(target);
 } else {
-  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|truth-check [fixture]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
+  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|determinism [fixture,fixture] [--only tool,tool] [--repeat N]|gate [--baseline-ref <ref>|--baseline <file>]|truth-check [fixture]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|holdout-hashes [--out file] [--round YYYY-MM]|holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
   process.exit(1);
 }

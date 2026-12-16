@@ -2,7 +2,7 @@
 import path from "node:path";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
-import { runTolerant, which, saveRaw } from "./util.js";
+import { runTolerant, which, saveRaw, isJavaArchive, isGoBinary } from "./util.js";
 import { osvFreezeEnv, osvFreezeArgs } from "./vulndb.js";
 
 // OSV 생태계명을 purl 타입으로.
@@ -119,7 +119,7 @@ export const osvAdapter: Adapter = {
   grade: 1,
   // OSV-SCALIBR 엔진이 lockfile/매니페스트를 읽어 패키지를 추출하므로 컴포넌트도 낸다(--all-packages).
   produces: ["component", "vulnerability"],
-  supports: (kind: InputKind) => kind === "source" || kind === "sbom" || kind === "image",
+  supports: (kind: InputKind) => kind === "source" || kind === "sbom" || kind === "image" || kind === "binary",
   available: () => which("osv-scanner"),
   parseRaw,
 
@@ -135,7 +135,7 @@ export const osvAdapter: Adapter = {
       vulnerabilities: [],
       durationMs: 0,
     };
-    // --all-packages: 취약점 없는 패키지까지 전부 출력(컴포넌트 축 평가용).
+    // --all-packages: 취약점 없는 패키지까지 전부 출력(컴포넌트 평가 항목 평가용).
     // 동결 설정 시 --offline-vulnerabilities 로 취약점 DB 조회만 오프라인으로 고정한다(전이 해석 네트워크는 허용).
     const freeze = osvFreezeArgs();
     // 비공개 검증 fixture 는 저장소 .gitignore(fixtures/holdout/)에 걸려 있는데, osv-scanner 는
@@ -148,12 +148,21 @@ export const osvAdapter: Adapter = {
     // 실행 호스트의 go 유무와 버전을 settings.hostGo 에 남긴다.
     const reachArgs = input.axes?.includes("reachability") ? ["--call-analysis=go", "--all-vulns"] : [];
     const noIgnore = input.path.includes(`${path.sep}holdout${path.sep}`) ? ["--no-ignore"] : [];
+    // 바이너리(uber JAR 같은 배포물): scan source 의 기본 플러그인(lockfile, sbom, directory)은 JAR 를 읽지 않는다
+    // ("No package sources found"). 이미지 스캔의 기본 프리셋인 artifact 를 --x-plugins 로 더해 파일 하나를 스캔한다
+    // (docs/manual-plugin-selection.md 의 프리셋 표, docs/supported_languages_and_lockfiles.md 의 Supported Artifacts:
+    // Java uber jar, Go 바이너리 등). x 접두 옵션은 실험 기능이라 판이 바뀌면 다시 확인한다.
+    // 바이너리 입력은 문서의 Supported Artifacts 가운데 Java 아카이브와 Go 바이너리만 받는다. 그 밖의 바이너리는 미지원이다.
+    const artifactArgs = input.kind === "binary" ? ["--x-plugins", "artifact"] : [];
     const args = input.kind === "sbom"
       ? ["scan", "--sbom", input.path, "--all-packages", "--format", "json", ...freeze]
       : input.kind === "image"
         ? ["scan", "image", "--all-packages", "--format", "json", ...freeze, input.path]
-        : ["scan", "source", "--all-packages", "--format", "json", ...freeze, ...noIgnore, ...reachArgs, input.path];
+        : ["scan", "source", "--all-packages", "--format", "json", ...freeze, ...noIgnore, ...artifactArgs, ...reachArgs, input.path];
     try {
+      if (input.kind === "binary" && !isJavaArchive(input.path) && !isGoBinary(input.path)) {
+        throw new Error(`unsupported input: osv-scanner 는 바이너리 입력 가운데 Java 아카이브(JAR, WAR, EAR)와 Go 바이너리만 스캔한다 (${path.basename(input.path)})`);
+      }
       // 취약점 발견 시 osv-scanner 는 exit 1 — runTolerant 로 stdout 을 받는다.
       // 동결 설정 시 OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY 를 동결 캐시로 돌린다(미설정이면 env 그대로).
       if (input.kind === "source") base.settings = { hostGo: await hostGoVersion() };

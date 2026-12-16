@@ -1,7 +1,7 @@
 #!/usr/bin/env -S npx tsx
 // 두 머신(예: macOS, Windows)에서 bomlens 로 만든 raw SBOM 을 결정적으로 대조한다.
 // 벤치마크가 채점에 쓰는 것과 같은 ToolOutput 을 bomlensAdapter.parseRaw 로 복원해
-// 컴포넌트·라이선스·취약점 3축을 대칭 diff(A=기준, B=대상) 한다. 차이는 비결정 요소별로 태그해
+// 컴포넌트·라이선스·취약점 3평가 항목을 대칭 diff(A=기준, B=대상) 한다. 차이는 비결정 요소별로 태그해
 // "OS 종속 진짜 차이(os-real)"와 "알려진 비결정(license-fetch·vuln-db-time·platform-arch·version-drift)"을 가른다.
 //
 // 사용법: tsx runner/compare-machines.ts <rawDirA> <rawDirB> [--fixture <name>] [--json] [--only-diffs]
@@ -108,7 +108,7 @@ function diffComponents(a: ToolOutput, b: ToolOutput, category?: string): AxisRe
   return res;
 }
 
-// 라이선스 대칭 diff. 공통 컴포넌트 키의 라이선스 패밀리 집합 차이만 본다(패키지 자체 유무는 컴포넌트 축에서 잡힘).
+// 라이선스 대칭 diff. 공통 컴포넌트 키의 라이선스 패밀리 집합 차이만 본다(패키지 자체 유무는 컴포넌트 평가 항목에서 잡힘).
 // FETCH_LICENSE 네트워크 조회 탓에 라이선스 차이는 전부 license-fetch 버킷으로 태그한다.
 function diffLicenses(a: ToolOutput, b: ToolOutput): AxisResult {
   const res = emptyAxis();

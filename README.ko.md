@@ -6,6 +6,18 @@
 
 SCA Bench 는 다양한 개발 환경에서 SCA(Software Composition Analysis) 도구가 얼마나 정확한지 정답 데이터(ground truth)로 측정하고 공개 리더보드로 게시하는 중립 벤치마크다. 독립 조직 [sca-bench](https://github.com/sca-bench) 가 운영한다. 리더보드는 https://sca-bench.github.io/leaderboard/ 에 있다.
 
+## 내 도구 평가하기
+
+지금 쓰는 SCA 도구를 상용이든 오픈소스든 내 컴퓨터에서 채점해 공개 도구와 비교할 수 있다. 벤치마크는 결과를 외부로 보내지 않는다. Node.js 20 이상이 필요하다.
+
+```bash
+npm install
+npm run try -- "my-tool scan {src} --format cyclonedx-json -o {out}"   # 명령줄로 실행하는 도구
+npm run try                                                            # 웹 화면만 있는 도구: 출력되는 안내를 따른다
+```
+
+결과 파일 형식과 리더보드에 올리는 방법: https://sca-bench.github.io/ko/docs/evaluate
+
 ## 왜
 
 SCA, SBOM 도구에 관한 기존 연구는 대부분 한 번 측정한 결과다. 회차마다 갱신하고, 정답 데이터를 쓰며, 컴포넌트, 라이선스, 취약점, 대응, 펌웨어, AIBOM 을 함께 다루는 공개 SCA 리더보드는 찾지 못했다(놓친 것이 있을 수 있다). 이 프로젝트는 그런 리더보드를 목표로 한다. [docs/related-work.ko.md](docs/related-work.ko.md) 참조.

@@ -6,6 +6,18 @@ English | [한국어](README.ko.md)
 
 SCA Bench is a neutral benchmark that measures how accurate SCA (Software Composition Analysis) tools are across various development environments, using ground truth data, and publishes the results on a public leaderboard. It is run by the independent organization [sca-bench](https://github.com/sca-bench). The leaderboard is at https://sca-bench.github.io/leaderboard/.
 
+## Evaluate your own tool
+
+Score the SCA tool you use, commercial or open source, on your own computer and compare it with the published tools. The benchmark sends nothing out. You need Node.js 20 or later.
+
+```bash
+npm install
+npm run try -- "my-tool scan {src} --format cyclonedx-json -o {out}"   # a tool with a command line
+npm run try                                                            # a tool with only a web page: follow the printed steps
+```
+
+Result formats and how to get a tool listed: https://sca-bench.github.io/docs/evaluate
+
 ## Why
 
 Published studies of SCA and SBOM tools are mostly one-time measurements, and we did not find a public SCA leaderboard that is updated in rounds, uses ground truth data, and covers components, licenses, vulnerabilities, remediation, firmware and AIBOM together; we may have missed some. This project aims to provide one. See [docs/related-work.md](docs/related-work.md).

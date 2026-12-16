@@ -35,7 +35,9 @@ If the tool outputs CycloneDX (JSON), it can be listed without code. Add one ent
 
 Flow: 1. PR with the manifest entry. 2. CI installs the tool, runs it on all fixtures, and shows the scores as a table in the job summary of the PR check (for reference only: the frozen DB is not applied to the vulnerability axis). 3. After merge, the operator reflects it in the leaderboard through an official full run. If anyone can reproduce the result with the same version through the CLI, the tool is grade 1 (reproducible).
 
-Only tools that do not output CycloneDX or that need special build preparation use a dedicated adapter: implement an `Adapter` in `adapters/<tool>.ts` (`run` returns a `ToolOutput`; see the `.claude/skills/add-adapter` skill), register it in `runner/registry.ts`, and send a PR.
+To try the entry on your computer, run `npx tsx runner/cli.ts run --only <tool>`. It also rewrites files under `results/` and `site/`. Do not commit those: restore them with `git restore results site && git clean -fd results`, and send only the manifest entry.
+
+Only tools that do not output CycloneDX or that need special build preparation use a dedicated adapter: implement an `Adapter` in `adapters/<tool>.ts` (`run` returns a `ToolOutput`; `adapters/syft.ts` is a short example), register it in `runner/registry.ts`, and send a PR.
 
 ### Private validation fixtures (preventing overfitting)
 
@@ -67,7 +69,7 @@ If you believe the ground truth data (expected) is wrong, raise it with evidence
 
 ## Contributing new fixtures
 
-Apart from tool adapters, fixture contributions are welcome. Put the project in `fixtures/<name>/` and write the ground truth in `expected/<name>.json` (decide whether to expose a lockfile based on the axis the fixture targets). See the `.claude/skills/add-fixture` skill.
+Apart from tool adapters, fixture contributions are welcome. Put the project in `fixtures/<name>/` and write the ground truth in `expected/<name>.json` (decide whether to expose a lockfile based on the axis the fixture targets). [docs/fixtures.md](docs/fixtures.md) describes how the existing fixtures are designed.
 
 ## Regenerating scores when scoring code or ground truth changes
 

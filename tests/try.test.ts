@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { STARTER, compareRows, evaluate, fixtureOf, headline, parseCsv, parseResult, questions } from "../runner/try.js";
+import { STARTER, compareRows, evaluate, fixtureOf, headline, parseCsv, parseResult, questions, readAnswer } from "../runner/try.js";
 import type { Expected, Score } from "../core/schema.js";
 
 const json = <T>(p: string): T => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8")) as T;
@@ -70,6 +70,18 @@ test("try: 파일 이름은 가장 긴 fixture 이름에 맞춘다", () => {
   assert.equal(fixtureOf("go-module.json", n), undefined);
 });
 
-test("try: 제출 파일은 공개 동의를 포함해 빠진 항목만 묻는다", () => {
-  assert.deepEqual(questions({ tool: "a", version: "1", settings: "x", contact: "c", singleConfiguration: true, publicationConsent: false }, true).map((x) => x.key), ["vulnDbDate", "publicationConsent"]);
+test("try: 제출할 때는 비었거나 잘못된 항목만 묻고, 잘못된 답은 받지 않는다", () => {
+  const good = { tool: "a", version: "1", settings: "x", vulnDbDate: "2026-12-16", contact: "c", singleConfiguration: true, publicationConsent: true };
+  const keys = (m: Record<string, unknown>, vuln = true): string[] => questions({ ...good, ...m }, vuln, "2026-12-17").map((x) => x.key);
+  assert.deepEqual(keys({}), []);
+  assert.deepEqual(keys({ vulnDbDate: "", publicationConsent: false }), ["vulnDbDate", "publicationConsent"]);
+  assert.deepEqual(keys({ tool: "My Tool", version: "latest", vulnDbDate: "2026/12/17" }), ["tool", "version", "vulnDbDate"]);
+  assert.deepEqual(keys({ vulnDbDate: "2026-02-30" }), ["vulnDbDate"]);
+  assert.deepEqual(keys({ vulnDbDate: "2027-01-01" }), ["vulnDbDate"]);
+  assert.deepEqual(keys({ vulnDbDate: "" }, false), []);
+  const [tool] = questions({ ...good, tool: "" }, false), [consent] = questions({ ...good, publicationConsent: false }, false);
+  assert.ok("error" in readAnswer(tool!, "My Tool"));
+  assert.deepEqual(readAnswer(tool!, "", "my-tool"), { value: "my-tool" });
+  assert.deepEqual(readAnswer(consent!, "no"), { value: false });
+  assert.ok("error" in readAnswer(consent!, "maybe"));
 });

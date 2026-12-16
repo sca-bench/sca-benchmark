@@ -12,6 +12,8 @@ A submission targets one measurement round (for example `2026-12`). The fixture 
 - `npx tsx runner/cli.ts submission prepare <dir>` puts every input in `<dir>/<fixture>/` (repository fixtures as tracked files only, remote sources downloaded and checked against their sha256, binaries and firmware as files, images as `image-ref.txt`) and writes `inputs.json` next to them.
 - Deadline: 30 days after the round's DB freeze. `runDate` must be on or after the freeze. Late submissions wait for the next round.
 
+The short way is `npm run try -- "<command>" --all` and then `npm run try -- --submit`: it fills in the manifest, runs the check and builds one zip. The rest of this page describes what is in it and how to build it by hand, which you need for container images.
+
 ## What to submit
 
 A directory with `submission.json` (the manifest) and one raw output file per fixture.
@@ -40,12 +42,12 @@ A directory with `submission.json` (the manifest) and one raw output file per fi
 ```
 
 - Formats: CycloneDX JSON or SPDX 2.x JSON. SPDX packages count when they carry a `purl` external reference; licenses come from `licenseConcluded`, or `licenseDeclared` when the former is empty or NOASSERTION. Vulnerabilities are read only from CycloneDX, so submit CycloneDX for every fixture when `axes` includes `vulnerability` (a VEX `analysis.state` of `not_affected` counts as a reachability verdict).
-- One configuration for all fixtures, stated in `settings` and confirmed by `singleConfiguration: true`. Per-fixture tuning is not accepted.
+- One configuration for all fixtures of an input kind, stated in `settings` and confirmed by `singleConfiguration: true`. The command may differ between input kinds (for example source folders and JAR files), the same as for the tools we run. Per-fixture tuning is not accepted.
 - `inputKinds` declares the input kinds the tool supports. A fixture of a declared kind without a raw scores 0, the same rule we apply to the tools we run. Fixtures restricted to specialist tools (file licenses, reachability, AI model files) are scored only when you submit a raw for them.
 - `vulnDbDate` is required for the vulnerability axis. The leaderboard shows its difference from each fixture's snapshot.
 - `sha256` of every raw is in the manifest. `submission hash <dir>` fills it in (and writes a manifest template when none exists, listing `raw/<fixture>.<anything>.json`).
 
-Before submitting, run `npx tsx runner/cli.ts submission check <dir>`. It validates the manifest and every raw, reports missing fixtures and unparseable files, and prints a preview score table. It writes nothing. Then open a "Tool listing request" issue and attach the directory (or a link to it) with the check output.
+Before submitting, run `npx tsx runner/cli.ts submission check <dir>`. It validates the manifest and every raw, reports missing fixtures and unparseable files, and prints a preview score table. It writes nothing. Then open a "Tool listing request" issue and attach the directory as a zip (or a link to it). The operators run the same check.
 
 ## Verification and publication
 

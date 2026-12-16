@@ -172,7 +172,8 @@ jobs:
         timeout-minutes: 280
         run: |
           start=$(date +%s)
-          npx tsx runner/cli.ts run --only "$TOOL" 2>&1 | tee /tmp/run.log
+          # 커밋된 이전 회차 행이 섞이지 않게 이번 실행분만 쓴다.
+          npx tsx runner/cli.ts run --only "$TOOL" --no-merge 2>&1 | tee /tmp/run.log
           if [ "$TOOL" = bomlens ]; then
             # 파일 단위 라이선스 fixture 는 --deep-license 로 잰다(기존 측정과 같은 조건).
             for f in license-mix src-licenses; do

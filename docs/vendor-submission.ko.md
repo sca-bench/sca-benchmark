@@ -12,17 +12,19 @@
 - `npx tsx runner/cli.ts submission prepare <dir>` 은 모든 입력을 `<dir>/<fixture>/` 에 준비한다. 저장소 안 fixture 는 추적 파일만, 원격 소스는 받아서 sha256 을 대조한 사본, 바이너리와 펌웨어는 파일, 이미지는 `image-ref.txt` 로 둔다. 옆에 `inputs.json` 도 쓴다.
 - 마감은 회차 DB 동결일로부터 30일이다. `runDate` 는 동결일과 같거나 그 뒤여야 한다. 마감이 지난 제출은 다음 회차로 넘긴다.
 
+간단한 방법은 `npm run try -- "<명령>" --all` 을 실행한 뒤 `npm run try -- --submit` 을 실행하는 것이다. 매니페스트를 채우고 검사까지 해서 zip 하나를 만든다. 아래는 그 안에 무엇이 들어가는지와 직접 만드는 방법이며, 컨테이너 이미지 결과를 낼 때 필요하다.
+
 ## 제출물
 
 `submission.json`(매니페스트)과 fixture 마다 원시 출력 파일 하나를 담은 디렉토리다. 매니페스트 예시와 필드는 [영문 문서](vendor-submission.md#what-to-submit)와 같다.
 
 - 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이다. SPDX 는 `purl` 외부 참조가 있는 패키지를 컴포넌트로 보고, 라이선스는 `licenseConcluded` 를, 비었거나 NOASSERTION 이면 `licenseDeclared` 를 쓴다. 취약점은 CycloneDX 에서만 읽으므로 `axes` 에 `vulnerability` 가 있으면 모든 fixture 를 CycloneDX 로 낸다(VEX `analysis.state` 가 `not_affected` 면 도달성 판정으로 본다).
-- 모든 fixture 에 설정 하나만 쓴다. `settings` 에 적고 `singleConfiguration: true` 로 확인한다. fixture 마다 설정을 바꾼 결과는 받지 않는다.
+- 입력 종류가 같은 fixture 에는 모두 같은 설정을 쓴다. `settings` 에 적고 `singleConfiguration: true` 로 확인한다. 소스 폴더와 JAR 처럼 입력 종류가 다르면 명령이 달라도 된다(우리가 돌리는 도구와 같은 규칙). fixture 마다 설정을 바꾼 결과는 받지 않는다.
 - `inputKinds` 에는 도구가 지원하는 입력 종류를 적는다. 적은 종류의 fixture 에 raw 가 없으면 0 점이다(우리가 돌리는 도구와 같은 규칙). 전문 도구용 fixture(파일 단위 라이선스, 도달성, AI 모델 파일)는 raw 를 낸 경우에만 채점한다.
 - 취약점 평가 항목을 내면 `vulnDbDate` 가 필요하다. 리더보드는 이 날짜와 각 fixture 스냅샷의 차이를 함께 보인다.
 - 매니페스트에 raw 마다 sha256 을 적는다. `submission hash <dir>` 이 채운다(매니페스트가 없으면 `raw/<fixture>.<임의>.json` 목록으로 틀을 만든다).
 
-제출 전에 `npx tsx runner/cli.ts submission check <dir>` 를 돌린다. 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 낸다. 아무것도 쓰지 않는다. 그다음 "도구 등재 요청" 이슈를 열어 디렉토리(또는 링크)와 check 출력을 첨부한다.
+제출 전에 `npx tsx runner/cli.ts submission check <dir>` 를 돌린다. 매니페스트와 raw 를 검사하고, 빠진 fixture 와 읽지 못한 파일을 알리고, 점수 미리보기 표를 낸다. 아무것도 쓰지 않는다. 그다음 "도구 등재 요청" 이슈를 열어 디렉토리를 zip 으로 묶어(또는 링크로) 첨부한다. 같은 검사를 운영진이 다시 돌린다.
 
 ## 검증과 게시
 

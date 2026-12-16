@@ -4,6 +4,7 @@
 // 전체 결과는 results/private 에(gitignore, 비공개 오버레이 도구 포함). 공개물에 비공개 도구 흔적이 남지 않게 한다.
 import { readFile, readdir, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
 import type { Expected, Score, ToolOutput } from "../core/schema.js";
@@ -126,9 +127,12 @@ async function writeResults(dir: string, scores: Score[], outputs: OutRow[]): Pr
 
 /** 기존 결과(전체=private)를 읽는다. 없으면 빈 결과. */
 async function loadPrevResults(scoresFile = "scores.json", outputsFile = "outputs.json"): Promise<{ scores: Score[]; outputs: OutRow[] }> {
+  // 전체 결과(비공개)가 없는 공개 클론에서는 공개 결과에 병합한다. 빈 목록에서 시작하면 부분 실행이 다른 도구의 점수를 지운다.
+  // 비공개 검증 결과는 공개 쪽에 없으므로 대신 읽을 것이 없다.
+  const dir = !existsSync(path.join(PRIVATE_DIR, scoresFile)) && scoresFile === "scores.json" ? PUBLIC_DIR : PRIVATE_DIR;
   try {
-    const scores = JSON.parse(await readFile(path.join(PRIVATE_DIR, scoresFile), "utf8")) as Score[];
-    const outputs = JSON.parse(await readFile(path.join(PRIVATE_DIR, outputsFile), "utf8")) as OutRow[];
+    const scores = JSON.parse(await readFile(path.join(dir, scoresFile), "utf8")) as Score[];
+    const outputs = JSON.parse(await readFile(path.join(dir, outputsFile), "utf8")) as OutRow[];
     return { scores, outputs };
   } catch {
     return { scores: [], outputs: [] };

@@ -10,7 +10,7 @@ import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
 import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
-import { publicSubmissionKeys } from "../runner/submission.js";
+import { isSubmissionKey, publicSubmissionKeys } from "../runner/submission.js";
 import type { Score, Expected } from "../core/schema.js";
 import { validateExpected } from "../core/validate.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, mkOut } from "./helpers.js";
@@ -117,7 +117,8 @@ test("입력 미지원: 0 은 평균에 남고, 표시는 탐지 실패와 구�
   const ok = outputs.find((o) => !o.error);
   if (ok) assert.equal(inputUnsupported(ok.tool, ok.fixture, outputs), false);
   // 입력 미지원 오류가 있으면 검증 대상 표에 그 수만큼 태그가 나온다.
-  const n = outputs.filter((o) => o.error && isUnsupportedInputError(o.error)).length;
+  // 자체 보고 제출은 본 표에 섞지 않으므로 세지 않는다.
+  const n = outputs.filter((o) => !isSubmissionKey(o.tool) && o.error && isUnsupportedInputError(o.error)).length;
   assert.equal((index.match(/class="tag noin"/g) ?? []).length, n, "입력 미지원 태그 수가 오류 수와 다르다");
   assert.equal((indexKo.match(/class="tag noin"/g) ?? []).length, n, "한국어판 입력 미지원 태그 수가 오류 수와 다르다");
   assert.ok(index.includes("input unsupported n: fixtures counted as 0 in the average"), "입력 미지원 범례가 없다");
@@ -198,7 +199,8 @@ const loadPublic = (): { scores: Score[]; outputs: OutputRow[]; deps: Expected[]
 
 test("마이크로와 구간 표: 개요 표마다 하나씩 있고, 값이 형식에 맞으며 구간이 평균을 담는다", () => {
   for (const html of [index, indexKo]) {
-    const glances = html.match(/<table class="glance">/g)?.length ?? 0;
+    // 자체 보고 구간의 표에는 구간 표를 두지 않는다(순위 비교 대상이 아니다).
+    const glances = html.replace(/<section id="self-reported">[\s\S]*?<\/section>/, "").match(/<table class="glance">/g)?.length ?? 0;
     const tables = statsTables(html);
     assert.ok(glances > 0 && tables.length === glances, `개요 표 ${glances}개에 구간 표가 ${tables.length}개다`);
     let micro = 0;

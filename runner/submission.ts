@@ -99,12 +99,16 @@ export interface SubmissionContext {
   today?: string;
 }
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TOOL_NAME = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+export const DATE = /^\d{4}-\d{2}-\d{2}$/;
+export const TOOL_NAME = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const sha256 = (b: Buffer | string): string => createHash("sha256").update(b).digest("hex");
 const days = (a: string, b: string): number => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86_400_000);
+export const VAGUE_VERSION = /^(latest|unknown|dev)$/i;
 const addDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 const str = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/** 회차 제출 마감일(DB 동결일 + DEADLINE_DAYS). */
+export const submissionDeadline = (dbSnapshot: string): string => addDays(dbSnapshot, DEADLINE_DAYS);
 
 /** 매니페스트 필드를 검사한다. 고칠 수 있게 무엇이 왜 틀렸는지 적는다. */
 export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] {
@@ -115,7 +119,7 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
   const x = m as Record<string, unknown>;
   if (x.schema !== 1) err("schema must be 1");
   if (!str(x.tool) || !TOOL_NAME.test(x.tool)) err("tool must be a lowercase name (a-z, 0-9, '.', '_', '-'), for example \"example-scanner\"");
-  if (!str(x.version) || /^(latest|unknown|dev)$/i.test(x.version.trim())) err("version must be the exact tool version (not latest, unknown or dev)");
+  if (!str(x.version) || VAGUE_VERSION.test(x.version.trim())) err("version must be the exact tool version (not latest, unknown or dev)");
   if (!str(x.round) || !/^\d{4}-\d{2}$/.test(x.round)) err("round must be YYYY-MM");
   else if (ctx.round && x.round !== ctx.round) err(`round ${x.round} is not the current round ${ctx.round}. Run the current round's inputs (submission inputs) and set round to ${ctx.round}`);
   if (!str(x.runDate) || !DATE.test(x.runDate)) err("runDate must be YYYY-MM-DD");
@@ -124,13 +128,13 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
     if (x.runDate > today) err(`runDate ${x.runDate} is in the future`);
     if (ctx.dbSnapshot) {
       if (x.runDate < ctx.dbSnapshot) err(`runDate ${x.runDate} is before the round's vulnerability database freeze ${ctx.dbSnapshot}. Run on the round's inputs after the freeze`);
-      const deadline = addDays(ctx.dbSnapshot, DEADLINE_DAYS);
+      const deadline = submissionDeadline(ctx.dbSnapshot);
       if (today > deadline) (ctx.allowLate ? warn : err)(`the submission deadline for round ${String(x.round)} was ${deadline} (${DEADLINE_DAYS} days after the freeze ${ctx.dbSnapshot})`);
     }
   }
   if (!str(x.environment)) err("environment must summarize the run environment (OS, architecture, runtimes the tool needs)");
-  if (!str(x.settings)) err("settings must give the exact command line or configuration used for every fixture");
-  if (x.singleConfiguration !== true) err("singleConfiguration must be true: one configuration for all fixtures (per-fixture tuning is not accepted)");
+  if (!str(x.settings)) err("settings must give the exact command line or configuration used (one per input kind)");
+  if (x.singleConfiguration !== true) err("singleConfiguration must be true: one configuration for all fixtures of an input kind (per-fixture tuning is not accepted)");
   if (!Array.isArray(x.axes) || x.axes.length === 0 || !x.axes.every((a) => (SUBMISSION_AXES as readonly unknown[]).includes(a))) {
     err(`axes must be a non-empty subset of ${SUBMISSION_AXES.join(", ")}`);
   }

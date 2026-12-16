@@ -153,7 +153,7 @@ test("import: grade 3 행이 들어가고, 같은 이름의 grade 1 행은 바�
   const pub = readJson<Score[]>(path.join(pubDir, "scores.json"));
   const all = readJson<Score[]>(path.join(privDir, "scores.json"));
   assert.deepEqual(pub.filter((s) => s.tool === "syft" || s.tool === "trivy"), g1Before, "grade 1 행이 바뀌었다");
-  assert.equal(pub.filter((s) => s.grade === 1).length, before0.length, "grade 1 행 수가 바뀌었다");
+  assert.equal(pub.filter((s) => s.grade === 1).length, before0.filter((s) => s.grade === 1).length, "grade 1 행 수가 바뀌었다");
   const a = pub.filter((s) => s.tool === "syft@self-reported");
   assert.ok(a.length > 0 && a.every((s) => s.grade === 3));
   assert.ok(!pub.some((s) => s.tool === "trivy@self-reported"), "비공개로 가져온 제출이 공개 결과에 있다");

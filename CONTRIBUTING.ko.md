@@ -35,7 +35,9 @@ AI 모델 리더보드의 중앙 자동 평가형(Hugging Face Open LLM Leaderbo
 
 흐름: ① manifest 항목 PR → ② CI 가 도구를 설치해 전체 fixture 에 실행하고 점수를 PR 체크의 잡 요약에 표로 보여준다(참고치 — 취약점 평가 항목은 동결 DB 미적용) → ③ 머지 후 운영자가 공식 전체 실행으로 리더보드에 반영한다. CLI 로 누구나 같은 버전으로 재현되면 grade 1(재현 가능)이다.
 
-CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 전용 어댑터를 쓴다: `adapters/<tool>.ts` 에 `Adapter` 를 구현하고(`run` 이 `ToolOutput` 반환, `.claude/skills/add-adapter` 스킬 참조) `runner/registry.ts` 에 등록해 PR 을 보낸다.
+추가한 항목을 내 컴퓨터에서 시험하려면 `npx tsx runner/cli.ts run --only <도구>` 를 실행한다. 이 명령은 `results/` 와 `site/` 의 파일도 바꾼다. 이 파일들은 커밋하지 않고 `git restore results site && git clean -fd results` 로 되돌린 뒤, 추가한 항목만 PR 로 보낸다.
+
+CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 전용 어댑터를 쓴다: `adapters/<tool>.ts` 에 `Adapter` 를 구현하고(`run` 이 `ToolOutput` 반환, 짧은 예는 `adapters/syft.ts`) `runner/registry.ts` 에 등록해 PR 을 보낸다.
 
 ### 비공개 검증 fixture (과적합 방지)
 
@@ -67,7 +69,7 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 �
 
 ## 새 fixture 기여
 
-도구 어댑터와 별개로 fixture 기여도 환영한다. `fixtures/<name>/` 에 프로젝트를 두고 `expected/<name>.json` 에 정답을 작성한다(어떤 평가 항목을 재는지에 따라 lockfile 노출 여부를 정한다). `.claude/skills/add-fixture` 스킬 참조.
+도구 어댑터와 별개로 fixture 기여도 환영한다. `fixtures/<name>/` 에 프로젝트를 두고 `expected/<name>.json` 에 정답을 작성한다(어떤 평가 항목을 재는지에 따라 lockfile 노출 여부를 정한다). 기존 fixture 의 설계는 [docs/fixtures.ko.md](docs/fixtures.ko.md)에 있다.
 
 ## 채점 코드·정답 변경 시 점수 재생성
 

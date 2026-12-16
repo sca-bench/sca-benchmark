@@ -15,7 +15,7 @@ import type { ParsedSbom } from "../core/cyclonedx.js";
 import { scoreAll } from "../core/score.js";
 import { componentKey, normalizeLicense } from "../core/normalize.js";
 import { logger } from "../core/log.js";
-import { MANIFEST_FILE, fixtureInputs, hashSubmission, loadSubmission, parseSubmissionRaw, prepareInputs, roundExpecteds } from "./submission.js";
+import { DATE, MANIFEST_FILE, TOOL_NAME, VAGUE_VERSION, fixtureInputs, hashSubmission, loadSubmission, parseSubmissionRaw, prepareInputs, roundExpecteds, submissionDeadline } from "./submission.js";
 import type { OutRow } from "./rescore.js";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -120,7 +120,7 @@ export function evaluate(results: { file: string; text: string }[], expecteds: E
   const failed: Evaluation["failed"] = [];
   for (const r of results) {
     const f = fixtureOf(r.file, [...byName.keys()]);
-    if (!f) { failed.push({ file: r.file, error: L("the file name does not start with a fixture name", "파일 이름이 fixture 이름으로 시작하지 않습니다") }); continue; }
+    if (!f) { failed.push({ file: r.file, error: L("the file name does not start with the name of a fixture in this round", "파일 이름이 이번 회차의 fixture 이름으로 시작하지 않습니다") }); continue; }
     if (parsed.has(f)) { failed.push({ file: r.file, error: L(`${f} has more than one result file`, `${f} 의 결과 파일이 둘 이상입니다`) }); continue; }
     try { parsed.set(f, parseResult(r.file, r.text)); } catch (e) { failed.push({ file: r.file, error: (e as Error).message }); }
   }
@@ -252,42 +252,78 @@ const USAGE = (): string => L(
   npm run try                                  prepare the inputs; run it again to score your result files
   npm run try -- "my-tool {src} -o {out}"      run a command-line tool on every input, then score
                                                ({src} = project folder, {out} = result file; without {out}, standard output is read)
+  npm run try -- "my-tool fs {src}" --all --jar "my-tool jar {src}"
+                                               the same, with a different command for JAR files
   npm run try -- --submit                      (tool vendors and maintainers) build a submission file for the leaderboard; nothing is sent
 Options
   --name <name>     name shown in the report
   --only a,b        these fixtures only
   --all             every source and JAR fixture instead of the ${STARTER.length} starter fixtures
-  --dir <folder>    work folder (default my-eval)
+  --jar <command>   command for the JAR fixtures (default: the same command)
+  --dir <folder>    work folder (default my-eval); use one folder per tool
   --lang en|ko      language`,
   `내가 쓰는 SCA 도구를 평가합니다. 모든 파일은 내 컴퓨터에만 남습니다.
 
   npm run try                                  입력을 준비합니다. 결과 파일을 넣고 다시 실행하면 채점합니다
   npm run try -- "my-tool {src} -o {out}"      명령줄 도구를 모든 입력에 실행하고 채점합니다
                                                ({src} 는 프로젝트 폴더, {out} 은 결과 파일. {out} 이 없으면 표준 출력을 읽습니다)
+  npm run try -- "my-tool fs {src}" --all --jar "my-tool jar {src}"
+                                               JAR 파일에 쓰는 명령이 다른 도구
   npm run try -- --submit                      (개발사, 메인테이너) 리더보드에 낼 제출 파일을 만듭니다. 전송하지는 않습니다
 옵션
   --name <이름>     보고서에 표시할 도구 이름
   --only a,b        이 fixture 만
   --all             기본 ${STARTER.length}종 대신 소스와 JAR fixture 전부
-  --dir <폴더>      작업 폴더(기본 my-eval)
+  --jar <명령>      JAR fixture 에 쓸 명령(기본은 같은 명령)
+  --dir <폴더>      작업 폴더(기본 my-eval). 도구마다 다른 폴더를 쓰세요
   --lang en|ko      언어`);
 
-/** 제출 파일 만들기에서 사용자에게 물어볼 항목. 이미 답한 값은 submission.json 에서 다시 쓴다. */
-export function questions(m: Record<string, unknown>, vuln: boolean): { key: string; ask: string; yes?: boolean }[] {
-  const all: { key: string; ask: string; yes?: boolean }[] = [
-    { key: "tool", ask: L("Tool name (lowercase letters, digits, . _ -)", "도구 이름(영문 소문자, 숫자, . _ -)") },
-    { key: "version", ask: L("Exact tool version", "정확한 도구 버전") },
-    { key: "settings", ask: L("Command or settings used for every fixture", "모든 fixture 에 쓴 명령이나 설정") },
-    ...(vuln ? [{ key: "vulnDbDate", ask: L("Date of the tool's vulnerability data (YYYY-MM-DD)", "도구가 쓴 취약점 데이터의 날짜(YYYY-MM-DD)") }] : []),
-    { key: "contact", ask: L("Contact, published with the result (GitHub account or team e-mail)", "연락처. 결과와 함께 공개됩니다(GitHub 계정이나 팀 이메일)") },
-    { key: "singleConfiguration", yes: true, ask: L("Did you use the same settings for every fixture? (yes/no)", "모든 fixture 에 같은 설정을 썼습니까? (yes/no)") },
+export interface Question { key: string; ask: string; yes?: boolean; bad?: (v: string) => string | undefined }
+
+/** 도구를 실행한 명령에서 가져온 제안값. 제출할 때 다시 입력하지 않게 한다. */
+export interface LastRun { tool?: string; settings?: string }
+
+/** 제출 파일 만들기에서 사용자에게 물어볼 항목. 올바르게 답한 값은 submission.json 에서 다시 쓰고, 비었거나 잘못된 것만 묻는다. */
+export function questions(m: Record<string, unknown>, vuln: boolean, today = new Date().toISOString().slice(0, 10)): Question[] {
+  const empty = (v: string): string | undefined => (v ? undefined : L("this is required", "필수 항목입니다"));
+  const all: Question[] = [
+    { key: "tool", ask: L("Tool name (lowercase letters, digits, . _ -)", "도구 이름(영문 소문자, 숫자, . _ -)"), bad: (v) => (TOOL_NAME.test(v) ? undefined : L("use lowercase letters, digits, . _ - only, for example my-tool", "영문 소문자, 숫자, . _ - 만 쓸 수 있습니다(예: my-tool)")) },
+    { key: "version", ask: L("Exact tool version", "정확한 도구 버전"), bad: (v) => empty(v) ?? (VAGUE_VERSION.test(v) ? L("give the exact version, not latest", "latest 대신 정확한 버전을 적으세요") : undefined) },
+    { key: "settings", ask: L("Command or settings used", "실행에 쓴 명령이나 설정"), bad: empty },
+    ...(vuln ? [{ key: "vulnDbDate", ask: L("Date of the tool's vulnerability data (YYYY-MM-DD)", "도구가 쓴 취약점 데이터의 날짜(YYYY-MM-DD)"), bad: (v: string): string | undefined => {
+      const t = Date.parse(`${v}T00:00:00Z`);
+      // 사용자의 지역 날짜가 UTC 보다 하루 빠를 수 있어 하루는 봐준다.
+      return DATE.test(v) && !Number.isNaN(t) && new Date(t).toISOString().startsWith(v) && t <= Date.parse(`${today}T00:00:00Z`) + 86_400_000 ? undefined : L("use a real past date such as 2026-12-17", "2026-12-17 처럼 지난 날짜를 적으세요");
+    } }] : []),
+    { key: "contact", ask: L("Contact, published with the result (GitHub account or team e-mail)", "연락처. 결과와 함께 공개됩니다(GitHub 계정이나 팀 이메일)"), bad: empty },
+    { key: "singleConfiguration", yes: true, ask: L("Did you use the same settings for every fixture of the same input type? (yes/no)", "입력 종류가 같은 fixture 에는 모두 같은 설정을 썼습니까? (yes/no)") },
     { key: "publicationConsent", yes: true, ask: L("May the scores and raw outputs be published, and do you have the right to allow it? (yes/no)", "점수와 원시 출력의 공개에 동의하며, 동의할 권한이 있습니까? (yes/no)") },
   ];
-  return all.filter((x) => (x.yes ? m[x.key] !== true : !m[x.key]));
+  return all.filter((x) => (x.yes ? m[x.key] !== true : x.bad!(typeof m[x.key] === "string" ? (m[x.key] as string).trim() : "") !== undefined));
+}
+
+/** 답 하나를 해석한다. 잘못된 답이면 이유를 돌려주고, 부르는 쪽이 다시 묻는다. */
+export function readAnswer(x: Question, answer: string, suggestion?: string): { value: string | boolean } | { error: string } {
+  const a = answer.trim() || suggestion || "";
+  if (x.yes) {
+    if (/^(y|yes|예|네)$/i.test(a)) return { value: true };
+    if (/^(n|no|아니오|아니요)$/i.test(a)) return { value: false };
+    return { error: L("answer yes or no", "yes 나 no 로 답하세요") };
+  }
+  const error = x.bad?.(a);
+  return error ? { error } : { value: a };
 }
 
 /** 제출 폴더와 zip 을 만든다. 보내는 것은 사용자가 이슈에 첨부할 때다. */
-async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; rel: (p: string) => string }): Promise<number> {
+async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; last: LastRun; rel: (p: string) => string }): Promise<number> {
+  if (meta.dbSnapshot) {
+    const deadline = submissionDeadline(meta.dbSnapshot);
+    if (new Date().toISOString().slice(0, 10) > deadline) {
+      logger.error(L(`Submissions for round ${meta.round} closed on ${deadline}. Update the repository when the next round is published, and run your tool again.`, `${meta.round} 회차의 제출은 ${deadline} 에 마감했습니다. 다음 회차가 게시되면 저장소를 갱신해 도구를 다시 실행하세요.`));
+      return 1;
+    }
+    logger.info(L(`Round ${meta.round}. Submissions close on ${deadline}.`, `${meta.round} 회차에 제출합니다. 마감은 ${deadline} 입니다.`));
+  }
   const csv = files.filter((f) => !/\.json$/i.test(f));
   if (csv.length) { logger.error(`${L("A submission needs CycloneDX JSON or SPDX JSON, not", "제출에는 CycloneDX JSON 이나 SPDX JSON 이 필요합니다. 쓸 수 없는 파일")}: ${csv.join(", ")}`); return 1; }
   if (ev.failed.length) { logger.error(L("Fix the files above first.", "위 파일을 먼저 고치세요.")); return 1; }
@@ -311,7 +347,15 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
   const ask = questions(m, ev.axes.includes("vulnerability"));
   if (ask.length && process.stdin.isTTY) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
-    for (const x of ask) { const a = (await rl.question(`${x.ask}: `)).trim(); m[x.key] = x.yes ? /^(y|yes|예|네)$/i.test(a) : a; }
+    for (const x of ask) {
+      const hint = x.key === "tool" ? meta.last.tool : x.key === "settings" ? meta.last.settings : undefined;
+      const suggestion = hint && !x.bad?.(hint) ? hint : undefined;
+      for (;;) {
+        const r = readAnswer(x, await rl.question(`${x.ask}${suggestion ? ` [${suggestion}]` : ""}: `), suggestion);
+        if ("value" in r) { m[x.key] = r.value; break; }
+        logger.error(`  ${r.error}`);
+      }
+    }
     rl.close();
   }
   await writeFile(mf, JSON.stringify(m, null, 2) + "\n");
@@ -321,7 +365,7 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
   const errors = sub.problems.filter((p) => p.level === "error"), missing = sub.problems.filter((p) => p.level === "warning" && p.fixture).map((p) => p.fixture!);
   if (missing.length) logger.warn(`\n${L(`${missing.length} fixtures have no result and would score 0 (npm run try -- --all prepares source and JAR inputs)`, `결과가 없어 0 점이 되는 fixture 가 ${missing.length}종 있습니다(npm run try -- --all 로 소스와 JAR 입력을 준비할 수 있습니다)`)}: ${missing.join(", ")}`);
   if (errors.length) {
-    logger.error(`\n${L(`Not ready. Edit ${meta.rel(mf)} and run this again:`, `아직 제출할 수 없습니다. ${meta.rel(mf)} 를 고치고 다시 실행하세요.`)}`);
+    logger.error(`\n${L(`Not ready yet. Run this again after fixing the following (your answers are kept in ${meta.rel(mf)}):`, `아직 제출할 수 없습니다. 다음을 고치고 다시 실행하세요(답한 내용은 ${meta.rel(mf)} 에 있습니다).`)}`);
     for (const e of errors) logger.error(`  - ${e.message}`);
     return 1;
   }
@@ -332,7 +376,7 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
 }
 
 export async function main(argv: string[]): Promise<number> {
-  const VALUE = ["--name", "--only", "--dir", "--lang"], FLAG = ["--all", "--submit", "--help", "-h"];
+  const VALUE = ["--name", "--only", "--dir", "--lang", "--jar"], FLAG = ["--all", "--submit", "--help", "-h"];
   const opt: Record<string, string> = {};
   const pos: string[] = [];
   let bad: string | undefined;
@@ -349,8 +393,9 @@ export async function main(argv: string[]): Promise<number> {
     logger.error(`${bad ? L(`Unknown or incomplete option: ${bad}`, `알 수 없거나 값이 빠진 옵션입니다: ${bad}`) : L("Put the whole command in one pair of quotes.", "명령 전체를 따옴표 하나로 묶으세요.")}\n\n${USAGE()}`);
     return 1;
   }
-  const cmd = pos[0];
-  if (cmd && !cmd.includes("{src}")) { logger.error(`${L("The command needs {src} where the project folder goes.", "명령에서 프로젝트 폴더가 들어갈 자리에 {src} 를 적으세요.")}\n\n${USAGE()}`); return 1; }
+  const cmd = pos[0], jarCmd = opt["--jar"];
+  if (jarCmd && !cmd) { logger.error(`${L("--jar needs the main command too.", "--jar 는 기본 명령과 함께 쓰세요.")}\n\n${USAGE()}`); return 1; }
+  if ([cmd, jarCmd].some((c) => c && !c.includes("{src}"))) { logger.error(`${L("The command needs {src} where the project folder goes.", "명령에서 프로젝트 폴더가 들어갈 자리에 {src} 를 적으세요.")}\n\n${USAGE()}`); return 1; }
 
   const dir = path.resolve(ROOT, opt["--dir"] ?? "my-eval");
   const inputs = path.join(dir, "inputs"), results = path.join(dir, "results");
@@ -358,11 +403,14 @@ export async function main(argv: string[]): Promise<number> {
   const readJson = async <T>(p: string, d: T): Promise<T> => JSON.parse(await readFile(path.join(ROOT, p), "utf8").catch(() => JSON.stringify(d))) as T;
   const names = (await readdir(path.join(ROOT, "expected"))).filter((f) => f.endsWith(".json"));
   const everything = await Promise.all(names.map((f) => readJson<Expected>(`expected/${f}`, {} as Expected)));
-  // 파일 단위 라이선스, 도달성, AI 모델처럼 특정 도구만 재는 fixture 는 뺀다.
-  const expecteds = everything.filter((e) => e.components.length > 0 && !["source", "reachability", "aibom"].includes(e.category ?? "dependency"));
+  // 정답만 추가하고 아직 측정하지 않은 fixture 는 비교할 공개 점수가 없고 제출 대상도 아니라 뺀다.
+  // 파일 단위 라이선스, 도달성, AI 모델처럼 특정 도구만 재는 fixture 도 뺀다.
+  const expecteds = roundExpecteds(everything, await readJson<OutRow[]>("results/public/outputs.json", [])).filter((e) => e.components.length > 0 && !["source", "reachability", "aibom"].includes(e.category ?? "dependency"));
   const known = new Set(expecteds.map((e) => e.fixture));
   const round = (await readJson<{ round?: string }>("reports/highlights.json", {})).round ?? "?";
   const dbSnapshot = (await readJson<{ dbSnapshot?: string }>("results/public/run-info.json", {})).dbSnapshot;
+  const lastFile = path.join(dir, "last-run.json");
+  const isJar = (f: string): boolean => expecteds.find((e) => e.fixture === f)?.input.ref.endsWith(".jar") ?? false;
   const rel = (p: string): string => path.relative(process.cwd(), p) || ".";
 
   const picked = opt["--only"] ? opt["--only"].split(",").map((s) => s.trim()).filter(Boolean)
@@ -392,12 +440,13 @@ export async function main(argv: string[]): Promise<number> {
       for (const old of (await has(results)).filter((x) => fixtureOf(x, [...known]) === f)) await rm(path.join(results, old));
       const t = Date.now();
       try {
-        await scanOne(cmd, path.join(inputs, f), path.join(results, `${f}.json`));
+        await scanOne(isJar(f) ? jarCmd ?? cmd : cmd, path.join(inputs, f), path.join(results, `${f}.json`));
         okCount++;
         logger.info(`  ok ${f} (${((Date.now() - t) / 1000).toFixed(1)}s)`);
       } catch (e) { logger.error(`  x  ${f}: ${(e as Error).message}`); }
     }
     if (!okCount) { logger.error(L("The command produced no result. Try it by hand on one folder first: ", "명령이 결과를 하나도 내지 못했습니다. 폴더 하나에 직접 실행해 보세요: ") + rel(path.join(inputs, runs[0] ?? ""))); return 1; }
+    await writeFile(lastFile, JSON.stringify({ tool, settings: jarCmd ? `${cmd} (JAR: ${jarCmd})` : cmd } satisfies LastRun, null, 2) + "\n");
   }
 
   // 3. 결과가 있으면 채점, 없으면 다음에 할 일 안내
@@ -411,7 +460,7 @@ export async function main(argv: string[]): Promise<number> {
   const ev = evaluate(await Promise.all(files.map(async (f) => ({ file: f, text: await readFile(path.join(results, f), "utf8").catch(() => "") }))), expecteds, tool);
   for (const x of ev.failed) logger.error(`  x  ${x.file}: ${x.error}`);
   if (!ev.fixtures.length) { logger.error(L("No result file could be scored.", "채점할 수 있는 결과 파일이 없습니다.")); return 1; }
-  if (opt["--submit"]) return buildSubmission(dir, files, ev, [...known], everything, { round, dbSnapshot, rel });
+  if (opt["--submit"]) return buildSubmission(dir, files, ev, [...known], everything, { round, dbSnapshot, rel, last: JSON.parse(await readFile(lastFile, "utf8").catch(() => "{}")) as LastRun });
   const published = await readJson<Score[]>("results/public/scores.json", []);
   // 공개 도구와 이름이 같으면 어느 줄이 내 결과인지 구별되게 적는다.
   const shown = published.some((s) => s.tool === tool) ? `${tool} (${L("mine", "내 결과")})` : tool;
@@ -423,6 +472,9 @@ export async function main(argv: string[]): Promise<number> {
   logger.info(`\n${L(`${ev.fixtures.length} fixtures scored, compared on the same fixtures`, `fixture ${ev.fixtures.length}종 채점, 같은 fixture 로 비교`)}\n`);
   logger.info(`  ${pad(L("Tool", "도구"), w)}${AXES.map((a) => pad(axisName(a), 17)).join("")}`.trimEnd());
   for (const r of rows) logger.info(`${r.mine ? "> " : "  "}${pad(r.tool, w)}${AXES.map((a) => pad(pct(r.avg[a]), 17)).join("")}`.trimEnd());
+  // 소스와 JAR 의 명령이 다른 도구가 많다. 같은 명령으로 JAR 에서 아무것도 찾지 못했으면 알려 준다.
+  const emptyJars = ev.scores.filter((s) => s.axis === "component" && isJar(s.fixture) && !headline(s)).map((s) => s.fixture);
+  if (cmd && !jarCmd && emptyJars.length) logger.warn(`\n${L("Nothing matched in these JAR files. If your tool scans a JAR with a different command, add it with --jar", "다음 JAR 에서는 맞게 찾은 것이 없습니다. JAR 을 스캔하는 명령이 다르면 --jar 로 적으세요")}: ${emptyJars.join(", ")}`);
   if (pending.length) logger.info(`\n${L("No result yet", "아직 결과 없음")}: ${pending.join(", ")}`);
   logger.info(`\n${L("What was missed or wrong, by fixture", "놓친 것과 틀린 것은 여기에서 보세요")}: ${rel(html)}`);
   return 0;

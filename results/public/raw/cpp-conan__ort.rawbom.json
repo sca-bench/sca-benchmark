@@ -1,0 +1,285 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.7",
+  "serialNumber" : "urn:uuid:377fb70c-60ae-4314-87f2-814efef064dc",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-16T11:33:07Z",
+    "tools" : {
+      "components" : [
+        {
+          "type" : "application",
+          "name" : "OSS Review Toolkit",
+          "version" : "101.0.0"
+        }
+      ]
+    },
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
+      "group" : "",
+      "name" : "conanfile.txt",
+      "version" : "",
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "NONE"
+        }
+      ]
+    },
+    "licenses" : [
+      {
+        "expression" : "CC0-1.0"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "library",
+      "bom-ref" : "Conan::conanfile.txt:",
+      "group" : "",
+      "name" : "conanfile.txt",
+      "version" : "",
+      "description" : "",
+      "scope" : "required",
+      "purl" : "pkg:conan/conanfile.txt",
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "NONE"
+        },
+        {
+          "name" : "ort:dependencyType",
+          "value" : "transitive"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "Conan::bzip2:1.0.8",
+      "group" : "",
+      "name" : "bzip2",
+      "version" : "1.0.8",
+      "description" : "bzip2 is a free and open-source file compression program that uses the Burrows Wheeler algorithm.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "SHA-256",
+          "content" : "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "bzip2-1.0.6",
+            "text" : {
+              "contentType" : "plain/text",
+              "content" : "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required. 3. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software. 4. The name of the author may not be used to endorse or promote products derived from this software without specific prior written permission. THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+            },
+            "properties" : [
+              {
+                "name" : "ort:origin",
+                "value" : "declared license"
+              }
+            ]
+          }
+        }
+      ],
+      "purl" : "pkg:conan/bzip2@1.0.8?classifier=sources",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://sourceware.org/bzip2"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "bzip2-1.0.6"
+        },
+        {
+          "name" : "ort:dependencyType",
+          "value" : "direct"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "Conan::fmt:11.2.0",
+      "group" : "",
+      "name" : "fmt",
+      "version" : "11.2.0",
+      "description" : "A safe and fast alternative to printf and IOStreams.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "SHA-256",
+          "content" : "203eb4e8aa0d746c62d8f903df58e0419e3751591bb53ff971096eaa0ebd4ec3"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "MIT",
+            "text" : {
+              "contentType" : "plain/text",
+              "content" : "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+            },
+            "properties" : [
+              {
+                "name" : "ort:origin",
+                "value" : "declared license"
+              }
+            ]
+          }
+        }
+      ],
+      "purl" : "pkg:conan/fmt@11.2.0?classifier=sources",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/fmtlib/fmt"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "MIT"
+        },
+        {
+          "name" : "ort:dependencyType",
+          "value" : "direct"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "Conan::libpng:1.6.55",
+      "group" : "",
+      "name" : "libpng",
+      "version" : "1.6.55",
+      "description" : "libpng is the official PNG file format reference library.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "SHA-256",
+          "content" : "d925722864837ad5ae2a82070d4b2e0603dc72af44bd457c3962298258b8e82d"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "libpng-2.0",
+            "text" : {
+              "contentType" : "plain/text",
+              "content" : "COPYRIGHT NOTICE, DISCLAIMER, and LICENSE ========================================= PNG Reference Library License version 2 --------------------------------------- * Copyright (c) 1995-2018 The PNG Reference Library Authors. * Copyright (c) 2018 Cosmin Truta. * Copyright (c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson. * Copyright (c) 1996-1997 Andreas Dilger. * Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc. The software is supplied \"as is\", without warranty of any kind, express or implied, including, without limitation, the warranties of merchantability, fitness for a particular purpose, title, and non-infringement. In no even shall the Copyright owners, or anyone distributing the software, be liable for any damages or other liability, whether in contract, tort or otherwise, arising from, out of, or in connection with the software, or the use or other dealings in the software, even if advised of the possibility of such damage. Permission is hereby granted to use, copy, modify, and distribute this software, or portions hereof, for any purpose, without fee, subject to the following restrictions: 1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated, but is not required. 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software. 3. This Copyright notice may not be removed or altered from any source or altered source distribution."
+            },
+            "properties" : [
+              {
+                "name" : "ort:origin",
+                "value" : "declared license"
+              }
+            ]
+          }
+        }
+      ],
+      "purl" : "pkg:conan/libpng@1.6.55?classifier=sources",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "http://www.libpng.org"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "libpng-2.0"
+        },
+        {
+          "name" : "ort:dependencyType",
+          "value" : "direct"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "Conan::zlib:1.4",
+      "group" : "",
+      "name" : "zlib",
+      "version" : "1.4",
+      "description" : "A Massively Spiffy Yet Delicately Unobtrusive Compression Library (Also Free, Not to Mention Unencumbered by Patents)",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "SHA-256",
+          "content" : "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Zlib",
+            "text" : {
+              "contentType" : "plain/text",
+              "content" : "This software is provided 'as-is', without any express or implied warranty. In no event will the authors be held liable for any damages arising from the use of this software. Permission is granted to anyone to use this software for any purpose, including commercial applications, and to alter it and redistribute it freely, subject to the following restrictions: 1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required. 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software. 3. This notice may not be removed or altered from any source distribution."
+            },
+            "properties" : [
+              {
+                "name" : "ort:origin",
+                "value" : "declared license"
+              }
+            ]
+          }
+        }
+      ],
+      "purl" : "pkg:conan/zlib@1.4?classifier=sources",
+      "pedigree" : {
+        "notes" : "This component's sources have been modified compared to its upstream original."
+      },
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://zlib.net"
+        }
+      ],
+      "properties" : [
+        {
+          "name" : "ort:effectiveLicense",
+          "value" : "Zlib"
+        },
+        {
+          "name" : "ort:dependencyType",
+          "value" : "transitive"
+        },
+        {
+          "name" : "ort:modified",
+          "value" : "true"
+        }
+      ]
+    }
+  ],
+  "externalReferences" : [
+    {
+      "type" : "vcs",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
+      "comment" : "URL to the Git repository of the projects"
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
+      "dependsOn" : [
+        "Conan::ninja:1.12.1",
+        "Conan::bzip2:1.0.8",
+        "Conan::fmt:11.2.0",
+        "Conan::libpng:1.6.55"
+      ]
+    },
+    {
+      "ref" : "Conan::libpng:1.6.55",
+      "dependsOn" : [
+        "Conan::zlib:1.4"
+      ]
+    }
+  ]
+}

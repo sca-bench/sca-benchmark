@@ -1,15 +1,15 @@
 {
     "reportSchema": "1.1",
     "scanInfo": {
-        "engineVersion": "13.0.0",
+        "engineVersion": "13.1.0",
         "dataSource": [
 {
                 "name": "NVD API Last Checked",
-                "timestamp": "2026-12-13T09:56:43+09"
+                "timestamp": "2026-12-16T08:43:38Z"
             }
 ,{
                 "name": "NVD API Last Modified",
-                "timestamp": "2026-12-12T19:19:49Z"
+                "timestamp": "2026-12-16T08:19:26Z"
             }
         ]
 
@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "go-vuln-subpackage",
-        "reportDate": "2026-12-13T01:20:17.442819Z",
+        "reportDate": "2026-12-16T11:43:30.317542239Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -30,7 +30,7 @@
 {
             "isVirtual": true,
             "fileName": "example.com\/scab-go-vuln-subpackage:null",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -61,8 +61,8 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/davecgh\/go-spew:1.1.1",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/davecgh\/go-spew@v1.1.1"
-,"license": "ISC License\n\nCopyright (c) 2012-2016 Dave Collins <dave@davec.name>\n\nPermission to use, copy, modify, and\/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/davecgh\/go-spew\/1.1.1"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -119,13 +119,13 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:go:go:1.1.1:*:*:*:*:*:*:*"
-,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ago%3Ago%3A1.1.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ago%3Ago%3A1.1.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
         },{
             "isVirtual": true,
             "fileName": "github.com\/jackc\/pgpassfile:1.0.0",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/jackc\/pgpassfile@v1.0.0"
-,"license": "Copyright (c) 2019 Jack Christensen\n\nMIT License\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and\/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/jackc\/pgpassfile\/1.0.0"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -183,8 +183,8 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/jackc\/pgservicefile:0.0.0-20221227161230-091c0ba34f0a",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/jackc\/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a"
-,"license": "Copyright (c) 2020 Jack Christensen\n\nMIT License\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and\/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/jackc\/pgservicefile\/0.0.0-20221227161230-091c0ba34f0a"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -242,8 +242,8 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/jackc\/pgx\/v5:5.5.1",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/jackc\/pgx\/v5@v5.5.1"
-,"license": "Copyright (c) 2013-2021 Jack Christensen\n\nMIT License\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and\/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/jackc\/pgx\/v5\/5.5.1"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -532,7 +532,8 @@
                         ,"baseSeverity": "CRITICAL"
 ,"exploitabilityScore": "3.9","impactScore": "5.9","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:P\/PR:L\/UI:N\/VC:N\/VI:L\/VA:N\/SC:N\/SI:N\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 2.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:P\/PR:L\/UI:N\/VC:N\/VI:L\/VA:N\/SC:N\/SI:N\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security-advisories@github.com"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -568,7 +569,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 2.3
                         ,"baseSeverity": "LOW"
                     },
                     "cwes": [
@@ -592,7 +592,7 @@
                 }            ]        },{
             "isVirtual": true,
             "fileName": "github.com\/jackc\/puddle\/v2:2.2.1",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/jackc\/puddle\/v2\/2.2.1"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/jackc\/puddle\/v2\/2.2.1"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -651,7 +651,7 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/kr\/pretty:0.3.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/kr\/pretty\/0.3.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/kr\/pretty\/0.3.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -710,8 +710,8 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/pmezard\/go-difflib:1.0.0",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/pmezard\/go-difflib@v1.0.0"
-,"license": "Copyright (c) 2013, Patrick Mezard\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n    Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n    Redistributions in binary form must reproduce the above copyright\nnotice, this list of conditions and the following disclaimer in the\ndocumentation and\/or other materials provided with the distribution.\n    The names of its contributors may not be used to endorse or promote\nproducts derived from this software without specific prior written\npermission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS\nIS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED\nTO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A\nPARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED\nTO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR\nPROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\nLIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/pmezard\/go-difflib\/1.0.0"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -768,12 +768,12 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:go:go:1.0.0:*:*:*:*:*:*:*"
-,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ago%3Ago%3A1.0.0%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ago%3Ago%3A1.0.0%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
         },{
             "isVirtual": true,
             "fileName": "github.com\/stretchr\/objx:0.1.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/stretchr\/objx\/0.1.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/stretchr\/objx\/0.1.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -832,8 +832,8 @@
         },{
             "isVirtual": true,
             "fileName": "github.com\/stretchr\/testify:1.8.1",
-            "filePath": "~\/go\/pkg\/mod\/github.com\/stretchr\/testify@v1.8.1"
-,"license": "MIT License\n\nCopyright (c) 2012-2020 Mat Ryer, Tyler Bunnell and contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and\/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:github.com\/stretchr\/testify\/1.8.1"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -891,7 +891,7 @@
         },{
             "isVirtual": false,
             "fileName": "go.mod",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod"
 ,"md5": "f95e0f2af790015e55b72963b1cd6a17",
             "sha1": "87a247faba51618502b856d8650e9eaea3523ea9",
             "sha256": "aeb4310a6119c8d6a59eca7a26d7e6c904e04a30b6113511c3e9cd30ce768700"            ,"evidenceCollected": {
@@ -920,8 +920,8 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/crypto:0.59.0",
-            "filePath": "~\/go\/pkg\/mod\/golang.org\/x\/crypto@v0.59.0"
-,"license": "Copyright 2009 The Go Authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and\/or other materials provided with the\ndistribution.\n   * Neither the name of Google LLC nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/crypto\/0.59.0"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -972,7 +972,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/mod:0.42.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/mod\/0.42.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/mod\/0.42.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1024,7 +1024,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/net:0.62.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/net\/0.62.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/net\/0.62.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1076,7 +1076,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/sync:0.25.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/sync\/0.25.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/sync\/0.25.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1128,7 +1128,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/sys:0.50.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/sys\/0.50.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/sys\/0.50.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1180,7 +1180,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/term:0.48.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/term\/0.48.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/term\/0.48.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1232,8 +1232,8 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/text:0.44.0",
-            "filePath": "~\/go\/pkg\/mod\/golang.org\/x\/text@v0.44.0"
-,"license": "Copyright 2009 The Go Authors.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n   * Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following disclaimer\nin the documentation and\/or other materials provided with the\ndistribution.\n   * Neither the name of Google LLC nor the names of its\ncontributors may be used to endorse or promote products derived from\nthis software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/text\/0.44.0"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -1284,7 +1284,7 @@
         },{
             "isVirtual": true,
             "fileName": "golang.org\/x\/tools:0.52.0",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/tools\/0.52.0"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:golang.org\/x\/tools\/0.52.0"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1336,7 +1336,7 @@
         },{
             "isVirtual": true,
             "fileName": "gopkg.in\/check.v1:1.0.0-20201130134442-10cb98267c6c",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/go-vuln-subpackage\/go.mod:gopkg.in\/check.v1\/1.0.0-20201130134442-10cb98267c6c"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:gopkg.in\/check.v1\/1.0.0-20201130134442-10cb98267c6c"
             ,"evidenceCollected": {
                 "vendorEvidence": [
 {
@@ -1374,8 +1374,8 @@
         },{
             "isVirtual": true,
             "fileName": "gopkg.in\/yaml.v3:3.0.1",
-            "filePath": "~\/go\/pkg\/mod\/gopkg.in\/yaml.v3@v3.0.1"
-,"license": "\nThis project is covered by two different licenses: MIT and Apache.\n\n#### MIT License ####\n\nThe following files were ported to Go from C files of libyaml, and thus\nare still covered by their original MIT license, with the additional\ncopyright staring in 2011 when the project was ported over:\n\n    apic.go emitterc.go parserc.go readerc.go scannerc.go\n    writerc.go yamlh.go yamlprivateh.go\n\nCopyright (c) 2006-2010 Kirill Simonov\nCopyright (c) 2006-2011 Kirill Simonov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and\/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n### Apache License ###\n\nAll the remaining project files are covered by the Apache license:\n\nCopyright (c) 2011-2019 Canonical Ltd\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http:\/\/www.apache.org\/licenses\/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n"            ,"evidenceCollected": {
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/go-vuln-subpackage\/go.mod:gopkg.in\/yaml.v3\/3.0.1"
+            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -1411,7 +1411,7 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:yaml_project:yaml:3.0.1:*:*:*:*:*:*:*"
-,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ayaml_project%3Ayaml%3A3.0.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGH","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Ayaml_project%3Ayaml%3A3.0.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
         }    ]
 }

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:63910d41-cc79-44e9-8374-98bf843c0b49",
+  "serialNumber": "urn:uuid:3d55eb01-7ad1-4946-9ea2-b81195a11741",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:23:09+00:00",
+    "timestamp": "2026-12-16T10:40:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "598ee46e-0f47-45a4-9d7a-c0acefe3b14f",
+      "bom-ref": "a9a41a57-c9b8-4d5b-80be-6b48cb219df7",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/java-maven",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/java-maven",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "73050f6c-6dac-4fc1-8b95-b61239de52c7",
+      "bom-ref": "fc899b17-0b16-4e8c-a0ea-623acd122e94",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -57,7 +57,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.example:java-maven:1.0.0::f404bbf9"
+          "value": "com.example:java-maven:1.0.0::ff77e108"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -82,7 +82,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.fasterxml.jackson.core:jackson-annotations:2.18.2::33f91b70"
+          "value": "com.fasterxml.jackson.core:jackson-annotations:2.18.2::f30088f0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -107,7 +107,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.fasterxml.jackson.core:jackson-core:2.18.2::7e4f1e81"
+          "value": "com.fasterxml.jackson.core:jackson-core:2.18.2::a07ab7ae"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -132,7 +132,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.fasterxml.jackson.core:jackson-databind:2.18.2::c70d97e1"
+          "value": "com.fasterxml.jackson.core:jackson-databind:2.18.2::c4d0097f"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -157,7 +157,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.code.findbugs:jsr305:3.0.2::22016626"
+          "value": "com.google.code.findbugs:jsr305:3.0.2::39695d4a"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -182,7 +182,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.errorprone:error_prone_annotations:2.28.0::ebff5dab"
+          "value": "com.google.errorprone:error_prone_annotations:2.28.0::ebde8f33"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -207,7 +207,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:failureaccess:1.0.2::eecf7e3b"
+          "value": "com.google.guava:failureaccess:1.0.2::d87688cd"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -232,7 +232,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:guava:33.3.1-jre::e78153d8"
+          "value": "com.google.guava:guava:33.3.1-jre::e222c5d4"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -257,7 +257,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava::5840f7f6"
+          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava::9c6338b9"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -282,7 +282,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.j2objc:j2objc-annotations:3.0.0::9e7a9933"
+          "value": "com.google.j2objc:j2objc-annotations:3.0.0::3b5acd2e"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -307,7 +307,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.apache.commons:commons-lang3:3.17.0::ce8e5f11"
+          "value": "org.apache.commons:commons-lang3:3.17.0::c8639d42"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -332,7 +332,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.apache.logging.log4j:log4j-api:2.14.1::5e5c9ba9"
+          "value": "org.apache.logging.log4j:log4j-api:2.14.1::631e3f37"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -357,7 +357,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.apache.logging.log4j:log4j-core:2.14.1::7cc46434"
+          "value": "org.apache.logging.log4j:log4j-core:2.14.1::3f049742"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -382,7 +382,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.checkerframework:checker-qual:3.43.0::2c4a9fcb"
+          "value": "org.checkerframework:checker-qual:3.43.0::13774c26"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -393,13 +393,13 @@
   ],
   "dependencies": [
     {
-      "ref": "598ee46e-0f47-45a4-9d7a-c0acefe3b14f",
+      "ref": "a9a41a57-c9b8-4d5b-80be-6b48cb219df7",
       "dependsOn": [
-        "73050f6c-6dac-4fc1-8b95-b61239de52c7"
+        "fc899b17-0b16-4e8c-a0ea-623acd122e94"
       ]
     },
     {
-      "ref": "73050f6c-6dac-4fc1-8b95-b61239de52c7",
+      "ref": "fc899b17-0b16-4e8c-a0ea-623acd122e94",
       "dependsOn": [
         "pkg:maven/com.example/java-maven@1.0.0"
       ]

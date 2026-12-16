@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/pnpm-workspace/pnpm-lock.yaml",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/pnpm-workspace/pnpm-lock.yaml",
         "type": "lockfile"
       },
       "packages": [

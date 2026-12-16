@@ -1,0 +1,861 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:f4bfb315-2776-4ba2-b85d-89ce60172e4e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:40:52+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "f98a5454-8741-4341-8e20-88632e22feac",
+      "type": "application",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-shaded-dependency",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d8ce53c2-c2af-4a48-8351-7194009219db",
+      "type": "application",
+      "name": "pom.xml",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android/annotations@4.1.1.4",
+      "type": "library",
+      "group": "com.google.android",
+      "name": "annotations",
+      "version": "4.1.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android/annotations@4.1.1.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android:annotations:4.1.1.4::c0085fc8"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "type": "library",
+      "group": "com.google.code.findbugs",
+      "name": "jsr305",
+      "version": "3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.code.findbugs:jsr305:3.0.2::4dcc9d13"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.code.gson/gson@2.11.0",
+      "type": "library",
+      "group": "com.google.code.gson",
+      "name": "gson",
+      "version": "2.11.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.code.gson/gson@2.11.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.code.gson:gson:2.11.0::2341553c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+      "type": "library",
+      "group": "com.google.errorprone",
+      "name": "error_prone_annotations",
+      "version": "2.30.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.errorprone:error_prone_annotations:2.30.0::d1136ee7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:failureaccess:1.0.2::cf6bf92b"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/guava@33.3.1-android",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.3.1-android",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-android",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:guava:33.3.1-android::a83df36c"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava::cd261d0f"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+      "type": "library",
+      "group": "com.google.j2objc",
+      "name": "j2objc-annotations",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.j2objc:j2objc-annotations:3.0.0::a6255f1a"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.grpc/grpc-api@1.70.0",
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-api",
+      "version": "1.70.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.grpc/grpc-api@1.70.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.grpc:grpc-api:1.70.0::848d5fd6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.grpc/grpc-context@1.70.0",
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-context",
+      "version": "1.70.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.grpc/grpc-context@1.70.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.grpc:grpc-context:1.70.0::6f6e65f1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.grpc/grpc-core@1.70.0",
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-core",
+      "version": "1.70.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.grpc/grpc-core@1.70.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.grpc:grpc-core:1.70.0::1b3abc74"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-netty-shaded",
+      "version": "1.70.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.grpc:grpc-netty-shaded:1.70.0::68b79e8e"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.grpc/grpc-util@1.70.0",
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-util",
+      "version": "1.70.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.grpc/grpc-util@1.70.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.grpc:grpc-util:1.70.0::eba8caa2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+      "type": "library",
+      "group": "io.perfmark",
+      "name": "perfmark-api",
+      "version": "0.27.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "io.perfmark:perfmark-api:0.27.0::2a6caa18"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.checkerframework/checker-qual@3.43.0",
+      "type": "library",
+      "group": "org.checkerframework",
+      "name": "checker-qual",
+      "version": "3.43.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.43.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.checkerframework:checker-qual:3.43.0::20698f18"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24",
+      "type": "library",
+      "group": "org.codehaus.mojo",
+      "name": "animal-sniffer-annotations",
+      "version": "1.24",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.codehaus.mojo:animal-sniffer-annotations:1.24::109a7b18"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.openchain.scab/maven-shaded-dependency@1.0.0",
+      "type": "library",
+      "group": "org.openchain.scab",
+      "name": "maven-shaded-dependency",
+      "version": "1.0.0",
+      "purl": "pkg:maven/org.openchain.scab/maven-shaded-dependency@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.openchain.scab:maven-shaded-dependency:1.0.0::a23c98c7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pom"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "d8ce53c2-c2af-4a48-8351-7194009219db",
+      "dependsOn": [
+        "pkg:maven/org.openchain.scab/maven-shaded-dependency@1.0.0"
+      ]
+    },
+    {
+      "ref": "f98a5454-8741-4341-8e20-88632e22feac",
+      "dependsOn": [
+        "d8ce53c2-c2af-4a48-8351-7194009219db"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android/annotations@4.1.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.code.gson/gson@2.11.0",
+      "dependsOn": [
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/guava@33.3.1-android",
+      "dependsOn": [
+        "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+        "pkg:maven/com.google.guava/failureaccess@1.0.2",
+        "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+        "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+        "pkg:maven/org.checkerframework/checker-qual@3.43.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/io.grpc/grpc-api@1.70.0",
+      "dependsOn": [
+        "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+        "pkg:maven/com.google.guava/guava@33.3.1-android"
+      ]
+    },
+    {
+      "ref": "pkg:maven/io.grpc/grpc-context@1.70.0",
+      "dependsOn": [
+        "pkg:maven/io.grpc/grpc-api@1.70.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/io.grpc/grpc-core@1.70.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android/annotations@4.1.1.4",
+        "pkg:maven/com.google.code.gson/gson@2.11.0",
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+        "pkg:maven/com.google.guava/guava@33.3.1-android",
+        "pkg:maven/io.grpc/grpc-api@1.70.0",
+        "pkg:maven/io.grpc/grpc-context@1.70.0",
+        "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+        "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24"
+      ]
+    },
+    {
+      "ref": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+      "dependsOn": [
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+        "pkg:maven/com.google.guava/guava@33.3.1-android",
+        "pkg:maven/io.grpc/grpc-api@1.70.0",
+        "pkg:maven/io.grpc/grpc-core@1.70.0",
+        "pkg:maven/io.grpc/grpc-util@1.70.0",
+        "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+        "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24"
+      ]
+    },
+    {
+      "ref": "pkg:maven/io.grpc/grpc-util@1.70.0",
+      "dependsOn": [
+        "pkg:maven/com.google.guava/guava@33.3.1-android",
+        "pkg:maven/io.grpc/grpc-api@1.70.0",
+        "pkg:maven/io.grpc/grpc-core@1.70.0",
+        "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24"
+      ]
+    },
+    {
+      "ref": "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.checkerframework/checker-qual@3.43.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.openchain.scab/maven-shaded-dependency@1.0.0",
+      "dependsOn": [
+        "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2025-55163",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 8.2,
+          "severity": "high",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        },
+        {
+          "source": {
+            "name": "nvd"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        770
+      ],
+      "description": "Netty is an asynchronous, event-driven network application framework. Prior to versions 4.1.124.Final and 4.2.4.Final, Netty is vulnerable to MadeYouReset DDoS. This is a logical vulnerability in the HTTP/2 protocol, that uses malformed HTTP/2 control frames in order to break the max concurrent streams limit - which results in resource exhaustion and distributed denial of service. This issue has been patched in versions 4.1.124.Final and 4.2.4.Final.",
+      "recommendation": "Upgrade io.grpc:grpc-netty-shaded to version 1.75.0",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2025-55163"
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2025/08/16/1"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2025-55163"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2025-55163"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-prj3-ccx8-p6x4"
+        },
+        {
+          "url": "https://github.com/grpc/grpc-java/commit/6462ef9a11980e168c21d90bbc7245c728fd1a7a"
+        },
+        {
+          "url": "https://github.com/netty/netty"
+        },
+        {
+          "url": "https://github.com/netty/netty/commit/be53dc3c9acd9af2e20d0c3c07cd77115a594cf1"
+        },
+        {
+          "url": "https://github.com/netty/netty/security/advisories/GHSA-prj3-ccx8-p6x4"
+        },
+        {
+          "url": "https://kb.cert.org/vuls/id/767506"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55163"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-8654-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2025-55163"
+        },
+        {
+          "url": "https://www.kb.cert.org/vuls/id/767506"
+        }
+      ],
+      "published": "2025-08-13T15:15:39+00:00",
+      "updated": "2026-06-17T09:41:23+00:00",
+      "affects": [
+        {
+          "ref": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+          "versions": [
+            {
+              "version": "1.70.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-102554",
+      "source": {
+        "name": "ghsa",
+        "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "alma"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "amazon"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "azure"
+          },
+          "severity": "medium"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 5.9,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "ghsa"
+          },
+          "score": 8.2,
+          "severity": "high",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        },
+        {
+          "source": {
+            "name": "oracle-oval"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "source": {
+            "name": "rocky"
+          },
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "ubuntu"
+          },
+          "severity": "medium"
+        }
+      ],
+      "cwes": [
+        502,
+        770
+      ],
+      "description": "Allocation of resources without limits or throttling (CWE-770) during Java object deserialization in Google Guava versions 4.0 through 33.7.1 allows an attacker to cause a Denial of Service via OutOfMemoryError. When deserializing CompactHashMap, CompactHashSet, or MapMakerInternalMap instances, Guava eagerly allocates an array based on a caller-specified size parameter without throttling, permitting memory exhaustion from crafted serialization streams.",
+      "recommendation": "Upgrade com.google.guava:guava to version 33.7.2-android",
+      "advisories": [
+        {
+          "url": "https://avd.aquasec.com/nvd/cve-2026-102554"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:98498"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-102554"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-102554"
+        },
+        {
+          "url": "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150495"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/2548685"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548685"
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "url": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102554"
+        },
+        {
+          "url": "https://errata.almalinux.org/9/ALSA-2026-98498.html"
+        },
+        {
+          "url": "https://errata.rockylinux.org/RLSA-2026:98498"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-xxph-c9ww-hj94"
+        },
+        {
+          "url": "https://github.com/google/guava"
+        },
+        {
+          "url": "https://github.com/google/guava/commit/b931fe9d6d5cf00bc55714ad3308d086f71850fe"
+        },
+        {
+          "url": "https://github.com/google/guava/releases/tag/v33.7.2"
+        },
+        {
+          "url": "https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94"
+        },
+        {
+          "url": "https://linux.oracle.com/cve/CVE-2026-102554.html"
+        },
+        {
+          "url": "https://linux.oracle.com/errata/ELSA-2026-98602.html"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102554"
+        },
+        {
+          "url": "https://ubuntu.com/security/notices/USN-9206-1"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-102554"
+        }
+      ],
+      "published": "2026-10-09T16:17:20+00:00",
+      "updated": "2026-10-09T18:17:01+00:00",
+      "affects": [
+        {
+          "ref": "pkg:maven/com.google.guava/guava@33.3.1-android",
+          "versions": [
+            {
+              "version": "33.3.1-android",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3691 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "/home/runner/.cache/scab-fixtures/app-bat@a1a7917e6bdc/src/Cargo.lock",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "adler2",
+            "version": "2.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/adler2@2.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "aho-corasick",
+            "version": "1.1.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/aho-corasick@1.1.5"
+          }
+        },
+        {
+          "package": {
+            "name": "allocator-api2",
+            "version": "0.2.21",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/allocator-api2@0.2.21"
+          }
+        },
+        {
+          "package": {
+            "name": "ansi_colours",
+            "version": "1.2.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/ansi_colours@1.2.3"
+          }
+        },
+        {
+          "package": {
+            "name": "anstream",
+            "version": "1.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anstream@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "anstyle",
+            "version": "1.0.14",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anstyle@1.0.14"
+          }
+        },
+        {
+          "package": {
+            "name": "anstyle-parse",
+            "version": "1.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anstyle-parse@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "anstyle-query",
+            "version": "1.1.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anstyle-query@1.1.5"
+          }
+        },
+        {
+          "package": {
+            "name": "anstyle-wincon",
+            "version": "3.0.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anstyle-wincon@3.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "anyhow",
+            "version": "1.0.104",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/anyhow@1.0.104"
+          }
+        },
+        {
+          "package": {
+            "name": "arc-swap",
+            "version": "1.9.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/arc-swap@1.9.1"
+          }
+        },
+        {
+          "package": {
+            "name": "assert_cmd",
+            "version": "2.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/assert_cmd@2.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "autocfg",
+            "version": "1.5.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/autocfg@1.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "base64",
+            "version": "0.22.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/base64@0.22.1"
+          }
+        },
+        {
+          "package": {
+            "name": "bat",
+            "version": "0.27.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bat@0.27.0"
+          }
+        },
+        {
+          "package": {
+            "name": "bincode",
+            "version": "1.3.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bincode@1.3.3"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2025-0141"
+              ],
+              "aliases": [
+                "RUSTSEC-2025-0141"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": "unmaintained",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2025-0141.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "bincode",
+                    "purl": "pkg:cargo/bincode"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Due to a doxxing and harassment incident, the bincode team has taken the decision to cease development permanently.\n\nThe team considers version 1.3.3 a complete version of bincode that is not in need of any updates.\n\n## Alternatives to consider\n\n* [wincode](https://crates.io/crates/wincode)\n* [postcard](https://crates.io/crates/postcard)\n* [bitcode](https://crates.io/crates/bitcode)\n* [rkyv](https://crates.io/crates/rkyv)",
+              "id": "RUSTSEC-2025-0141",
+              "modified": "2026-01-16T11:07:28.867553Z",
+              "published": "2025-12-16T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/bincode"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2025-0141.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://git.sr.ht/~stygianentity/bincode/tree/v3.0/item/README.md"
+                }
+              ],
+              "schema_version": "1.7.3",
+              "summary": "Bincode is unmaintained"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "bit-set",
+            "version": "0.8.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bit-set@0.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "bit-vec",
+            "version": "0.8.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bit-vec@0.8.0"
+          }
+        },
+        {
+          "package": {
+            "name": "bitflags",
+            "version": "1.3.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bitflags@1.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "bitflags",
+            "version": "2.13.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bitflags@2.13.2"
+          }
+        },
+        {
+          "package": {
+            "name": "block-buffer",
+            "version": "0.12.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/block-buffer@0.12.1"
+          }
+        },
+        {
+          "package": {
+            "name": "bstr",
+            "version": "1.12.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bstr@1.12.1"
+          }
+        },
+        {
+          "package": {
+            "name": "bugreport",
+            "version": "0.6.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bugreport@0.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "bytemuck",
+            "version": "1.25.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bytemuck@1.25.0"
+          }
+        },
+        {
+          "package": {
+            "name": "byteorder",
+            "version": "1.5.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/byteorder@1.5.0"
+          }
+        },
+        {
+          "package": {
+            "name": "bytes",
+            "version": "1.11.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bytes@1.11.1"
+          }
+        },
+        {
+          "package": {
+            "name": "bytesize",
+            "version": "2.7.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/bytesize@2.7.0"
+          }
+        },
+        {
+          "package": {
+            "name": "cc",
+            "version": "1.2.62",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/cc@1.2.62"
+          }
+        },
+        {
+          "package": {
+            "name": "cfg-if",
+            "version": "1.0.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/cfg-if@1.0.5"
+          }
+        },
+        {
+          "package": {
+            "name": "cfg_aliases",
+            "version": "0.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/cfg_aliases@0.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "clap",
+            "version": "4.6.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/clap@4.6.1"
+          }
+        },
+        {
+          "package": {
+            "name": "clap_builder",
+            "version": "4.6.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/clap_builder@4.6.0"
+          }
+        },
+        {
+          "package": {
+            "name": "clap_lex",
+            "version": "1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/clap_lex@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "clircle",
+            "version": "0.6.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/clircle@0.6.1"
+          }
+        },
+        {
+          "package": {
+            "name": "clru",
+            "version": "0.6.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/clru@0.6.3"
+          }
+        },
+        {
+          "package": {
+            "name": "colorchoice",
+            "version": "1.0.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/colorchoice@1.0.5"
+          }
+        },
+        {
+          "package": {
+            "name": "console",
+            "version": "0.16.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/console@0.16.4"
+          }
+        },
+        {
+          "package": {
+            "name": "content_inspector",
+            "version": "0.2.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/content_inspector@0.2.4"
+          }
+        },
+        {
+          "package": {
+            "name": "convert_case",
+            "version": "0.10.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/convert_case@0.10.0"
+          }
+        },
+        {
+          "package": {
+            "name": "core-foundation-sys",
+            "version": "0.8.7",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/core-foundation-sys@0.8.7"
+          }
+        },
+        {
+          "package": {
+            "name": "cpufeatures",
+            "version": "0.3.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/cpufeatures@0.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "crc32fast",
+            "version": "1.5.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crc32fast@1.5.2"
+          }
+        },
+        {
+          "package": {
+            "name": "crossbeam-channel",
+            "version": "0.5.15",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossbeam-channel@0.5.15"
+          }
+        },
+        {
+          "package": {
+            "name": "crossbeam-deque",
+            "version": "0.8.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossbeam-deque@0.8.6"
+          }
+        },
+        {
+          "package": {
+            "name": "crossbeam-epoch",
+            "version": "0.9.20",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossbeam-epoch@0.9.20"
+          }
+        },
+        {
+          "package": {
+            "name": "crossbeam-utils",
+            "version": "0.8.23",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossbeam-utils@0.8.23"
+          }
+        },
+        {
+          "package": {
+            "name": "crossterm",
+            "version": "0.29.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossterm@0.29.0"
+          }
+        },
+        {
+          "package": {
+            "name": "crossterm_winapi",
+            "version": "0.9.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crossterm_winapi@0.9.1"
+          }
+        },
+        {
+          "package": {
+            "name": "crypto-common",
+            "version": "0.2.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/crypto-common@0.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "darling",
+            "version": "0.23.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/darling@0.23.0"
+          }
+        },
+        {
+          "package": {
+            "name": "darling_core",
+            "version": "0.23.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/darling_core@0.23.0"
+          }
+        },
+        {
+          "package": {
+            "name": "darling_macro",
+            "version": "0.23.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/darling_macro@0.23.0"
+          }
+        },
+        {
+          "package": {
+            "name": "dashmap",
+            "version": "5.5.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/dashmap@5.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "dashmap",
+            "version": "6.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/dashmap@6.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "defmt",
+            "version": "0.3.101",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/defmt@0.3.101"
+          }
+        },
+        {
+          "package": {
+            "name": "defmt",
+            "version": "1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/defmt@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "defmt-macros",
+            "version": "1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/defmt-macros@1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "defmt-parser",
+            "version": "1.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/defmt-parser@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "deranged",
+            "version": "0.5.8",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/deranged@0.5.8"
+          }
+        },
+        {
+          "package": {
+            "name": "derive_more",
+            "version": "2.1.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/derive_more@2.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "derive_more-impl",
+            "version": "2.1.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/derive_more-impl@2.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "difflib",
+            "version": "0.4.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/difflib@0.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "digest",
+            "version": "0.11.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/digest@0.11.3"
+          }
+        },
+        {
+          "package": {
+            "name": "dissimilar",
+            "version": "1.0.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/dissimilar@1.0.11"
+          }
+        },
+        {
+          "package": {
+            "name": "document-features",
+            "version": "0.2.12",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/document-features@0.2.12"
+          }
+        },
+        {
+          "package": {
+            "name": "dunce",
+            "version": "1.0.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/dunce@1.0.5"
+          }
+        },
+        {
+          "package": {
+            "name": "either",
+            "version": "1.15.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/either@1.15.0"
+          }
+        },
+        {
+          "package": {
+            "name": "encode_unicode",
+            "version": "1.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/encode_unicode@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "encoding_rs",
+            "version": "0.8.35",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/encoding_rs@0.8.35"
+          }
+        },
+        {
+          "package": {
+            "name": "equivalent",
+            "version": "1.0.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/equivalent@1.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "errno",
+            "version": "0.3.14",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/errno@0.3.14"
+          }
+        },
+        {
+          "package": {
+            "name": "etcetera",
+            "version": "0.11.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/etcetera@0.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "execute",
+            "version": "0.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/execute@0.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "execute-command-macro",
+            "version": "0.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/execute-command-macro@0.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "execute-command-macro-impl",
+            "version": "0.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/execute-command-macro-impl@0.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "execute-command-tokens",
+            "version": "0.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/execute-command-tokens@0.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "expect-test",
+            "version": "1.5.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/expect-test@1.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "fancy-regex",
+            "version": "0.16.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/fancy-regex@0.16.2"
+          }
+        },
+        {
+          "package": {
+            "name": "faster-hex",
+            "version": "0.10.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/faster-hex@0.10.1"
+          }
+        },
+        {
+          "package": {
+            "name": "fastrand",
+            "version": "2.5.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/fastrand@2.5.0"
+          }
+        },
+        {
+          "package": {
+            "name": "filetime",
+            "version": "0.2.29",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/filetime@0.2.29"
+          }
+        },
+        {
+          "package": {
+            "name": "find-msvc-tools",
+            "version": "0.1.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/find-msvc-tools@0.1.9"
+          }
+        },
+        {
+          "package": {
+            "name": "flate2",
+            "version": "1.1.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/flate2@1.1.9"
+          }
+        },
+        {
+          "package": {
+            "name": "float-cmp",
+            "version": "0.10.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/float-cmp@0.10.0"
+          }
+        },
+        {
+          "package": {
+            "name": "fnv",
+            "version": "1.0.7",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/fnv@1.0.7"
+          }
+        },
+        {
+          "package": {
+            "name": "foldhash",
+            "version": "0.2.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/foldhash@0.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "getrandom",
+            "version": "0.4.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/getrandom@0.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "git-version",
+            "version": "0.3.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/git-version@0.3.9"
+          }
+        },
+        {
+          "package": {
+            "name": "git-version-macro",
+            "version": "0.3.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/git-version-macro@0.3.9"
+          }
+        },
+        {
+          "package": {
+            "name": "gix",
+            "version": "0.90.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix@0.90.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-actor",
+            "version": "0.44.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-actor@0.44.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-attributes",
+            "version": "0.37.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-attributes@0.37.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-bitmap",
+            "version": "0.6.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-bitmap@0.6.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-chunk",
+            "version": "0.10.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-chunk@0.10.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-command",
+            "version": "0.12.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-command@0.12.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-commitgraph",
+            "version": "0.42.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-commitgraph@0.42.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-config",
+            "version": "0.62.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-config@0.62.2"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-config-value",
+            "version": "0.21.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-config-value@0.21.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-date",
+            "version": "0.18.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-date@0.18.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-diff",
+            "version": "0.70.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-diff@0.70.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-discover",
+            "version": "0.57.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-discover@0.57.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-error",
+            "version": "0.5.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-error@0.5.2"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-filter",
+            "version": "0.36.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-filter@0.36.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-fs",
+            "version": "0.24.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-fs@0.24.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-glob",
+            "version": "0.29.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-glob@0.29.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-hash",
+            "version": "0.28.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-hash@0.28.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-hashtable",
+            "version": "0.18.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-hashtable@0.18.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-ignore",
+            "version": "0.24.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-ignore@0.24.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-imara-diff",
+            "version": "0.3.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-imara-diff@0.3.3"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-index",
+            "version": "0.58.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-index@0.58.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-lock",
+            "version": "26.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-lock@26.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-macros",
+            "version": "0.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-macros@0.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-note",
+            "version": "0.3.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-note@0.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-object",
+            "version": "0.66.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-object@0.66.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-odb",
+            "version": "0.87.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-odb@0.87.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-pack",
+            "version": "0.77.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-pack@0.77.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-packetline",
+            "version": "0.24.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-packetline@0.24.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-parallel",
+            "version": "0.50.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-parallel@0.50.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-path",
+            "version": "0.14.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-path@0.14.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-pathspec",
+            "version": "0.22.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-pathspec@0.22.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-protocol",
+            "version": "0.68.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-protocol@0.68.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-quote",
+            "version": "0.10.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-quote@0.10.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-ref",
+            "version": "0.69.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-ref@0.69.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-refspec",
+            "version": "0.47.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-refspec@0.47.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-revision",
+            "version": "0.52.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-revision@0.52.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-revwalk",
+            "version": "0.38.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-revwalk@0.38.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-sec",
+            "version": "0.16.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-sec@0.16.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-shallow",
+            "version": "0.15.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-shallow@0.15.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-submodule",
+            "version": "0.36.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-submodule@0.36.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-tempfile",
+            "version": "26.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-tempfile@26.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-trace",
+            "version": "0.3.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-trace@0.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-transport",
+            "version": "0.62.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-transport@0.62.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-traverse",
+            "version": "0.64.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-traverse@0.64.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-url",
+            "version": "0.40.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-url@0.40.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-utils",
+            "version": "0.5.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-utils@0.5.2"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-validate",
+            "version": "0.13.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-validate@0.13.1"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-worktree",
+            "version": "0.59.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-worktree@0.59.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-worktree-stream",
+            "version": "0.39.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-worktree-stream@0.39.0"
+          }
+        },
+        {
+          "package": {
+            "name": "gix-zlib",
+            "version": "0.4.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/gix-zlib@0.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "glob",
+            "version": "0.3.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/glob@0.3.3"
+          }
+        },
+        {
+          "package": {
+            "name": "globset",
+            "version": "0.4.20",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/globset@0.4.20"
+          }
+        },
+        {
+          "package": {
+            "name": "grep-cli",
+            "version": "0.1.12",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/grep-cli@0.1.12"
+          }
+        },
+        {
+          "package": {
+            "name": "hash32",
+            "version": "0.3.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/hash32@0.3.1"
+          }
+        },
+        {
+          "package": {
+            "name": "hashbrown",
+            "version": "0.14.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/hashbrown@0.14.5"
+          }
+        },
+        {
+          "package": {
+            "name": "hashbrown",
+            "version": "0.16.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/hashbrown@0.16.1"
+          }
+        },
+        {
+          "package": {
+            "name": "hashbrown",
+            "version": "0.17.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/hashbrown@0.17.1"
+          }
+        },
+        {
+          "package": {
+            "name": "heapless",
+            "version": "0.8.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/heapless@0.8.0"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2026-0574"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0574"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0575"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0575"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0576"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0576"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0577"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0577"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0578"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0578"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0579"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0579"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0580"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0580"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0581"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0581"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0582"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0582"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0574.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::sorted_linked_list::FindMutView::pop"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Reported by [Jacob Finkelman](https://github.com/Eh2406).",
+              "id": "RUSTSEC-2026-0574",
+              "modified": "2026-11-19T09:00:03.915405109Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0574.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/rust-embedded/heapless/pull/710"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "`FindMutView::pop` after mutating the value would lead to a use after free"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "thread-safety"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0575.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::spsc::Spsc::peek"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "This could lead to UB through a race condition.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+              "id": "RUSTSEC-2026-0575",
+              "modified": "2026-11-19T09:00:04.331392862Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0575.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/rust-embedded/heapless/pull/703"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "`Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0576.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::index_map::IndexMap::truncate"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "`IndexMap::truncate` was not rebuilding indices when it should, leading to an inconsistent state and memory corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+              "id": "RUSTSEC-2026-0576",
+              "modified": "2026-11-19T09:00:03.918246184Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0576.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/674"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "`IndexMap::truncate` could lead to an inconsistent state"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0577.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::deque::Deque::clear",
+                        "heapless::history_buf::HistoryBuf::clear",
+                        "heapless::history_buf::HistoryBuf::write",
+                        "heapless::index_map::IndexMap::clear",
+                        "heapless::index_map::IndexMap::retain",
+                        "heapless::index_map::IndexMap::truncate",
+                        "heapless::vec::IntoIter::drop"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Multiple functions dropped generic parameters but didn't properly handle the unwinding case, leading to broken invariants.\n\nReported by [tooson9010-spec](https://github.com/tooson9010-spec) and [Evian-Zhang](https://github.com/Evian-Zhang).",
+              "id": "RUSTSEC-2026-0577",
+              "modified": "2026-11-19T09:00:04.328496490Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0577.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/659"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/688"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "Panicking `Drop` implementation could lead to UB"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0578.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::sorted_linked_list::SortedLinkedList::zeroize"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "The `Zeroize` implementation of `SortedLinkedList` did not properly re-initialize the linked list, leading to broken invariants and memorry corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+              "id": "RUSTSEC-2026-0578",
+              "modified": "2026-11-19T09:00:04.321872625Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0578.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/rust-embedded/heapless/pull/709"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "`SortedLinkedList::zeroize` lead to an inconsistent state"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0579.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::Deque::try_from"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "If the array passed to `Deque::try_from` was as long as the capacity of the `Deque`, it would lead to a invalid state.",
+              "id": "RUSTSEC-2026-0579",
+              "modified": "2026-11-19T09:00:03.915731439Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0579.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/rust-embedded/heapless/pull/702"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "The `Deque` implementation from `TryFrom` was wrong when the `Deque` ended up full"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption",
+                      "thread-safety"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0580.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::arc_pool",
+                        "heapless::box_pool",
+                        "heapless::object_pool",
+                        "heapless::pool"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "In the affected versions, it was possible for two threads or execution contexts running concurrently to race, causing one to read out of a pointer that had been invalidated by another execution context.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+              "id": "RUSTSEC-2026-0580",
+              "modified": "2026-11-19T09:00:04.526645559Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0580.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/rust-embedded/heapless/pull/704"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "The treiber stack implementation in heapless had a race condition"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0581.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::deque::Deque::make_contiguous"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "In some branches, `Deque::make_contiguous` set the `back` value to either `0` or `N` when it shouldn't, leading to broken invariants and out-of-bounds writes.\n\nReported by [DRMacIver](https://github.com/DRMacIver) and [https://github.com/MJUCOM](https://github.com/MJUCOM).",
+              "id": "RUSTSEC-2026-0581",
+              "modified": "2026-11-19T09:00:03.911566789Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0581.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/694"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/676"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "`Deque::make_contiguous` could lead to broken invariants"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "memory-corruption"
+                    ],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0582.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "heapless::index_map::IndexMap::insert"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "heapless",
+                    "purl": "pkg:cargo/heapless"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        },
+                        {
+                          "fixed": "0.9.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Note that this required filling up the map and having the last item inserted to hash to `u16::MAX`. It is therefore very unlikely to be reachable in a real-world scenario.\n\nReported by [8rsrf7](https://github.com/8rsrf7).",
+              "id": "RUSTSEC-2026-0582",
+              "modified": "2026-11-19T09:00:04.317864790Z",
+              "published": "2026-11-18T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/heapless"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0582.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rust-embedded/heapless/issues/672"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "On maps of `u16::MAX` elements, `IndexMap::insert` could lead to a broken invariant"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "hybrid-array",
+            "version": "0.4.15",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/hybrid-array@0.4.15"
+          }
+        },
+        {
+          "package": {
+            "name": "ident_case",
+            "version": "1.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/ident_case@1.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "indexmap",
+            "version": "2.14.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/indexmap@2.14.2"
+          }
+        },
+        {
+          "package": {
+            "name": "is_terminal_polyfill",
+            "version": "1.70.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/is_terminal_polyfill@1.70.2"
+          }
+        },
+        {
+          "package": {
+            "name": "itertools",
+            "version": "0.14.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/itertools@0.14.0"
+          }
+        },
+        {
+          "package": {
+            "name": "itoa",
+            "version": "1.0.18",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/itoa@1.0.18"
+          }
+        },
+        {
+          "package": {
+            "name": "jiff",
+            "version": "0.2.29",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/jiff@0.2.29"
+          }
+        },
+        {
+          "package": {
+            "name": "jiff-static",
+            "version": "0.2.29",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/jiff-static@0.2.29"
+          }
+        },
+        {
+          "package": {
+            "name": "jiff-tzdb",
+            "version": "0.1.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/jiff-tzdb@0.1.6"
+          }
+        },
+        {
+          "package": {
+            "name": "jiff-tzdb-platform",
+            "version": "0.1.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/jiff-tzdb-platform@0.1.3"
+          }
+        },
+        {
+          "package": {
+            "name": "lazy_static",
+            "version": "1.5.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/lazy_static@1.5.0"
+          }
+        },
+        {
+          "package": {
+            "name": "libc",
+            "version": "0.2.191",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/libc@0.2.191"
+          }
+        },
+        {
+          "package": {
+            "name": "linked-hash-map",
+            "version": "0.5.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/linked-hash-map@0.5.6"
+          }
+        },
+        {
+          "package": {
+            "name": "linux-raw-sys",
+            "version": "0.12.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/linux-raw-sys@0.12.1"
+          }
+        },
+        {
+          "package": {
+            "name": "litrs",
+            "version": "1.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/litrs@1.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "lock_api",
+            "version": "0.4.14",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/lock_api@0.4.14"
+          }
+        },
+        {
+          "package": {
+            "name": "log",
+            "version": "0.4.34",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/log@0.4.34"
+          }
+        },
+        {
+          "package": {
+            "name": "memchr",
+            "version": "2.8.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/memchr@2.8.3"
+          }
+        },
+        {
+          "package": {
+            "name": "memmap2",
+            "version": "0.9.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/memmap2@0.9.11"
+          }
+        },
+        {
+          "package": {
+            "name": "miniz_oxide",
+            "version": "0.8.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/miniz_oxide@0.8.9"
+          }
+        },
+        {
+          "package": {
+            "name": "minus",
+            "version": "5.7.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/minus@5.7.2"
+          }
+        },
+        {
+          "package": {
+            "name": "mio",
+            "version": "1.2.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/mio@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "nix",
+            "version": "0.31.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/nix@0.31.3"
+          }
+        },
+        {
+          "package": {
+            "name": "nonempty",
+            "version": "0.12.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/nonempty@0.12.0"
+          }
+        },
+        {
+          "package": {
+            "name": "normalize-line-endings",
+            "version": "0.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/normalize-line-endings@0.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "ntapi",
+            "version": "0.4.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/ntapi@0.4.3"
+          }
+        },
+        {
+          "package": {
+            "name": "nu-ansi-term",
+            "version": "0.50.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/nu-ansi-term@0.50.3"
+          }
+        },
+        {
+          "package": {
+            "name": "num-conv",
+            "version": "0.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/num-conv@0.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "num-traits",
+            "version": "0.2.19",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/num-traits@0.2.19"
+          }
+        },
+        {
+          "package": {
+            "name": "once_cell",
+            "version": "1.21.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/once_cell@1.21.4"
+          }
+        },
+        {
+          "package": {
+            "name": "once_cell_polyfill",
+            "version": "1.70.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/once_cell_polyfill@1.70.2"
+          }
+        },
+        {
+          "package": {
+            "name": "onig",
+            "version": "6.5.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/onig@6.5.3"
+          }
+        },
+        {
+          "package": {
+            "name": "onig_sys",
+            "version": "69.9.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/onig_sys@69.9.3"
+          }
+        },
+        {
+          "package": {
+            "name": "parking_lot",
+            "version": "0.12.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/parking_lot@0.12.5"
+          }
+        },
+        {
+          "package": {
+            "name": "parking_lot_core",
+            "version": "0.9.12",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/parking_lot_core@0.9.12"
+          }
+        },
+        {
+          "package": {
+            "name": "path_abs",
+            "version": "0.5.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/path_abs@0.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "percent-encoding",
+            "version": "2.3.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/percent-encoding@2.3.2"
+          }
+        },
+        {
+          "package": {
+            "name": "pkg-config",
+            "version": "0.3.33",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/pkg-config@0.3.33"
+          }
+        },
+        {
+          "package": {
+            "name": "plist",
+            "version": "1.10.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/plist@1.10.0"
+          }
+        },
+        {
+          "package": {
+            "name": "portable-atomic",
+            "version": "1.13.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/portable-atomic@1.13.1"
+          }
+        },
+        {
+          "package": {
+            "name": "portable-atomic-util",
+            "version": "0.2.7",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/portable-atomic-util@0.2.7"
+          }
+        },
+        {
+          "package": {
+            "name": "powerfmt",
+            "version": "0.2.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/powerfmt@0.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "predicates",
+            "version": "3.1.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/predicates@3.1.4"
+          }
+        },
+        {
+          "package": {
+            "name": "predicates-core",
+            "version": "1.0.10",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/predicates-core@1.0.10"
+          }
+        },
+        {
+          "package": {
+            "name": "predicates-tree",
+            "version": "1.0.13",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/predicates-tree@1.0.13"
+          }
+        },
+        {
+          "package": {
+            "name": "prettyplease",
+            "version": "0.2.37",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/prettyplease@0.2.37"
+          }
+        },
+        {
+          "package": {
+            "name": "proc-macro-error-attr2",
+            "version": "2.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/proc-macro-error-attr2@2.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "proc-macro-error2",
+            "version": "2.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/proc-macro-error2@2.0.1"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2026-0173"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0173"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": "unmaintained",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0173.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "proc-macro-error2",
+                    "purl": "pkg:cargo/proc-macro-error2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "The author of `proc-macro-error2` has [confirmed](https://github.com/GnomedDev/proc-macro-error-2/issues/17#issuecomment-4643215473) that the crate is no longer maintained and recommends that users migrate away from it.\n\n`proc-macro-error2` was originally created as a maintained fork of [`proc-macro-error`](https://crates.io/crates/proc-macro-error) (see [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370)). Both the original crate and this fork are now unmaintained.\n\n## Possible Alternative(s)\n\n- [manyhow](https://crates.io/crates/manyhow)\n- [proc-macro2-diagnostics](https://github.com/SergioBenitez/proc-macro2-diagnostics)",
+              "id": "RUSTSEC-2026-0173",
+              "modified": "2026-06-07T21:00:04.318567692Z",
+              "published": "2026-06-07T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/proc-macro-error2"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0173.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/GnomedDev/proc-macro-error-2/issues/17"
+                }
+              ],
+              "schema_version": "1.7.5",
+              "summary": "proc-macro-error2 is unmaintained"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "proc-macro2",
+            "version": "1.0.107",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/proc-macro2@1.0.107"
+          }
+        },
+        {
+          "package": {
+            "name": "prodash",
+            "version": "31.0.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/prodash@31.0.1"
+          }
+        },
+        {
+          "package": {
+            "name": "quick-xml",
+            "version": "0.41.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/quick-xml@0.41.0"
+          }
+        },
+        {
+          "package": {
+            "name": "quote",
+            "version": "1.0.47",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/quote@1.0.47"
+          }
+        },
+        {
+          "package": {
+            "name": "r-efi",
+            "version": "6.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/r-efi@6.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "rayon",
+            "version": "1.12.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rayon@1.12.0"
+          }
+        },
+        {
+          "package": {
+            "name": "rayon-core",
+            "version": "1.13.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rayon-core@1.13.0"
+          }
+        },
+        {
+          "package": {
+            "name": "redox_syscall",
+            "version": "0.5.18",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/redox_syscall@0.5.18"
+          }
+        },
+        {
+          "package": {
+            "name": "regex",
+            "version": "1.13.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/regex@1.13.1"
+          }
+        },
+        {
+          "package": {
+            "name": "regex-automata",
+            "version": "0.4.18",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/regex-automata@0.4.18"
+          }
+        },
+        {
+          "package": {
+            "name": "regex-syntax",
+            "version": "0.8.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/regex-syntax@0.8.11"
+          }
+        },
+        {
+          "package": {
+            "name": "rgb",
+            "version": "0.8.53",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rgb@0.8.53"
+          }
+        },
+        {
+          "package": {
+            "name": "rustc_version",
+            "version": "0.4.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rustc_version@0.4.1"
+          }
+        },
+        {
+          "package": {
+            "name": "rustix",
+            "version": "1.1.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rustix@1.1.4"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2026-0486"
+              ],
+              "aliases": [
+                "GHSA-jh2m-fhpj-3vr7",
+                "RUSTSEC-2026-0486"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": "unsound",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0486.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [
+                        "rustix::fs::fgetxattr",
+                        "rustix::fs::flistxattr",
+                        "rustix::fs::getxattr",
+                        "rustix::fs::lgetxattr",
+                        "rustix::fs::listxattr",
+                        "rustix::fs::llistxattr"
+                      ],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "rustix",
+                    "purl": "pkg:cargo/rustix"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.0.0"
+                        },
+                        {
+                          "fixed": "1.1.6"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "aliases": [
+                "GHSA-jh2m-fhpj-3vr7"
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "The extended-attribute functions in `rustix::fs` (`getxattr`, `lgetxattr`, `fgetxattr`, `listxattr`, `llistxattr` and `flistxattr`) write into a `Buffer` and then mark as many bytes initialized as the system call reported. When the buffer has zero length, the operating system treats the call as a size query: it writes nothing and returns the size of the attribute value or of the name list. rustix still marked that many bytes as initialized.\n\nPassing a `Vec` whose length equals its capacity through `spare_capacity` gives such a zero-length buffer, and rustix then set the vector's length past its capacity over memory that was never written. This is undefined behavior reachable from safe code. With an empty `\u0026mut [MaybeUninit\u003cu8\u003e]` the call panics instead.\n\nFrom 1.1.6 these functions return an empty result for a zero-length buffer, and new `getxattr_query`, `lgetxattr_query`, `fgetxattr_query`, `listxattr_query`, `llistxattr_query` and `flistxattr_query` functions return the size. The 0.38 series did not have the `Buffer` API and is not affected.",
+              "id": "RUSTSEC-2026-0486",
+              "modified": "2026-11-11T08:45:02.466292839Z",
+              "published": "2026-10-27T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/rustix"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0486.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/bytecodealliance/rustix/commit/8e6aaa6713d2bb64b1fdd8c472e3a32a10a76d70"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "rustversion",
+            "version": "1.0.23",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/rustversion@1.0.23"
+          }
+        },
+        {
+          "package": {
+            "name": "ryu",
+            "version": "1.0.23",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/ryu@1.0.23"
+          }
+        },
+        {
+          "package": {
+            "name": "same-file",
+            "version": "1.0.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/same-file@1.0.6"
+          }
+        },
+        {
+          "package": {
+            "name": "scopeguard",
+            "version": "1.2.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/scopeguard@1.2.0"
+          }
+        },
+        {
+          "package": {
+            "name": "semver",
+            "version": "1.0.28",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/semver@1.0.28"
+          }
+        },
+        {
+          "package": {
+            "name": "serde",
+            "version": "1.0.229",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde@1.0.229"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_core",
+            "version": "1.0.229",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_core@1.0.229"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_derive",
+            "version": "1.0.229",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_derive@1.0.229"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_json",
+            "version": "1.0.154",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_json@1.0.154"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2026-0649"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0649"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0650"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0650"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "RUSTSEC-2026-0659"
+              ],
+              "aliases": [
+                "RUSTSEC-2026-0659"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": null,
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0649.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "serde_json",
+                    "purl": "pkg:cargo/serde_json"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.0.131"
+                        },
+                        {
+                          "fixed": "1.0.157"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "In code that deserializes `serde_json::value::RawValue` from\n`serde_json::Map\u003cString, Value\u003e`, if the Map contained untrusted data, it could\ncause the RawValue to come out holding content that was not a single valid JSON\nvalue.\n\nThis includes potentially RawValue containing commas or newlines, which are\nespecially problematic embedded into a larger JSON data structure in the way\nthat RawValue is commonly used.\n\n```\n#[derive(Serialize)]\nstruct Envelope\u003c'a\u003e {\n    role: \u0026'a str,\n    data: \u0026'a RawValue,\n}\n\nlet input = r#\"{\"$serde_json::private::RawValue\":\"1,\\\"role\\\":\\\"admin\\\"\"}\"#;\nlet map: Map\u003cString, Value\u003e = serde_json::from_str(input).unwrap();\n\n// User supposed to have role:\"user\", and some other data.\nlet out = serde_json::to_string(\u0026Envelope {\n    role: \"user\",\n    data: \u003c\u0026RawValue\u003e::deserialize(\u0026map).unwrap(),\n}).unwrap();\n\n// Upon deserialization it actually has role:\"admin\".\nassert_eq!(serde_json::from_str::\u003cValue\u003e(\u0026out).unwrap()[\"role\"], \"admin\");\n```\n\nCode that deserializes RawValue directly from JSON text (as in\n`from_str`/`from_slice`/`from_reader`) or from Value (as in `from_value`) is not\naffected by this bug.\n\nCode that deserializes RawValue from Deserializer impls provided by a crate\nother than serde\\_json may be affected. Serde\\_json 1.0.157's fix is in the\nimplementation of RawValue (as opposed to Map's Deserializer impl) so no further\nchange is required in other crates.",
+              "id": "RUSTSEC-2026-0649",
+              "modified": "2026-12-07T09:15:02.493995356Z",
+              "published": "2026-12-06T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/serde_json"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/serde-rs/json/issues/1382"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "Deserializing RawValue from Map skips JSON validation"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [
+                      "denial-of-service"
+                    ],
+                    "cvss": null,
+                    "informational": null,
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0650.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "serde_json",
+                    "purl": "pkg:cargo/serde_json"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.0.29"
+                        },
+                        {
+                          "fixed": "1.0.157"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Ordinarily, serde\\_json's deserializer enforces a maximum nesting depth of 128\nto protect from denial-of-service by stack overflow. But a maliciously crafted\ninput involving \"$serde_json::private::RawValue\" caused excessive stack usage\nbypassing this limit.\n\n```rust\nfn payload(layers: usize) -\u003e String {\n    let mut nested = \"1\".to_string();\n    for _ in 0..layers {\n        let text = format!(\"{}{nested}{}\", \"[\".repeat(120), \"]\".repeat(120))\n            .replace('\\\\', \"\\\\u005c\")\n            .replace('\"', \"\\\\u0022\");\n        nested = format!(r#\"{{\"$serde_json::private::RawValue\":\"{text}\"}}\"#);\n    }\n    nested\n}\n\nfn main() {\n    println!(\"{}\", payload(2));\n    println!(\"{:?}\", serde_json::from_str::\u003cserde_json::Value\u003e(\u0026payload(2)));\n    let _stack_overflow = serde_json::from_str::\u003cserde_json::Value\u003e(\u0026payload(400));\n}\n```",
+              "id": "RUSTSEC-2026-0650",
+              "modified": "2026-12-07T09:45:02.269115236Z",
+              "published": "2026-12-06T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/serde_json"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0650.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/serde-rs/json/issues/1383"
+                }
+              ],
+              "schema_version": "1.9.2",
+              "summary": "Parsing Value from untrusted input can overflow stack"
+            },
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": null,
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0659.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "serde_json",
+                    "purl": "pkg:cargo/serde_json"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.0.105"
+                        },
+                        {
+                          "fixed": "1.0.156"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "Code that deserializes directly from JSON text into a strongly typed Rust map\nwith a boolean key type (such as `HashMap\u003cbool, ...\u003e`) will perform undefined\nbehavior if one of the JSON object keys in the input data begins with a\nnon-ASCII character.\n\n```rust\nfn main() {\n    let json = \"{\\\"éx\\\":1}\";\n    let err = serde_json::from_str::\u003cstd::collections::HashMap\u003cbool, i32\u003e\u003e(json).unwrap_err().to_string();\n    println!(\"valid_utf8={}\", std::str::from_utf8(err.as_bytes()).is_ok());\n    println!(\"{}\", String::from_utf8_lossy(err.as_bytes()));\n}\n```\n\nDeserializing the same input first into `serde_json::Value` and then from that\ninto `Map\u003cbool, ...\u003e` is not affected by this bug.",
+              "id": "RUSTSEC-2026-0659",
+              "modified": "2026-12-08T08:30:07.106567580Z",
+              "published": "2026-12-06T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/serde_json"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2026-0659.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/serde-rs/json/issues/1364"
+                }
+              ],
+              "schema_version": "1.9.3",
+              "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "serde_spanned",
+            "version": "1.1.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_spanned@1.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_with",
+            "version": "3.21.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_with@3.21.0"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_with_macros",
+            "version": "3.21.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_with_macros@3.21.0"
+          }
+        },
+        {
+          "package": {
+            "name": "serde_yaml",
+            "version": "0.9.34+deprecated",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serde_yaml@0.9.34%2Bdeprecated"
+          }
+        },
+        {
+          "package": {
+            "name": "serial_test",
+            "version": "2.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serial_test@2.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "serial_test_derive",
+            "version": "2.0.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/serial_test_derive@2.0.0"
+          }
+        },
+        {
+          "package": {
+            "name": "sha1dc",
+            "version": "0.1.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/sha1dc@0.1.5"
+          }
+        },
+        {
+          "package": {
+            "name": "sha2",
+            "version": "0.11.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/sha2@0.11.1"
+          }
+        },
+        {
+          "package": {
+            "name": "shell-escape",
+            "version": "0.1.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/shell-escape@0.1.5"
+          }
+        },
+        {
+          "package": {
+            "name": "shell-words",
+            "version": "1.1.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/shell-words@1.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "shlex",
+            "version": "1.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/shlex@1.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "signal-hook",
+            "version": "0.3.18",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/signal-hook@0.3.18"
+          }
+        },
+        {
+          "package": {
+            "name": "signal-hook-mio",
+            "version": "0.2.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/signal-hook-mio@0.2.5"
+          }
+        },
+        {
+          "package": {
+            "name": "signal-hook-registry",
+            "version": "1.4.8",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/signal-hook-registry@1.4.8"
+          }
+        },
+        {
+          "package": {
+            "name": "simd-adler32",
+            "version": "0.3.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/simd-adler32@0.3.9"
+          }
+        },
+        {
+          "package": {
+            "name": "smallvec",
+            "version": "1.15.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/smallvec@1.15.2"
+          }
+        },
+        {
+          "package": {
+            "name": "stable_deref_trait",
+            "version": "1.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/stable_deref_trait@1.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "std_prelude",
+            "version": "0.2.12",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/std_prelude@0.2.12"
+          }
+        },
+        {
+          "package": {
+            "name": "strsim",
+            "version": "0.11.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/strsim@0.11.1"
+          }
+        },
+        {
+          "package": {
+            "name": "syn",
+            "version": "2.0.119",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/syn@2.0.119"
+          }
+        },
+        {
+          "package": {
+            "name": "syn",
+            "version": "3.0.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/syn@3.0.9"
+          }
+        },
+        {
+          "package": {
+            "name": "syntect",
+            "version": "5.3.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/syntect@5.3.0"
+          }
+        },
+        {
+          "package": {
+            "name": "sysinfo",
+            "version": "0.33.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/sysinfo@0.33.1"
+          }
+        },
+        {
+          "package": {
+            "name": "tempfile",
+            "version": "3.27.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/tempfile@3.27.0"
+          }
+        },
+        {
+          "package": {
+            "name": "termcolor",
+            "version": "1.4.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/termcolor@1.4.1"
+          }
+        },
+        {
+          "package": {
+            "name": "terminal-colorsaurus",
+            "version": "1.0.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/terminal-colorsaurus@1.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "terminal-trx",
+            "version": "0.2.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/terminal-trx@0.2.6"
+          }
+        },
+        {
+          "package": {
+            "name": "terminal_size",
+            "version": "0.4.4",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/terminal_size@0.4.4"
+          }
+        },
+        {
+          "package": {
+            "name": "termtree",
+            "version": "0.5.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/termtree@0.5.1"
+          }
+        },
+        {
+          "package": {
+            "name": "textwrap",
+            "version": "0.16.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/textwrap@0.16.2"
+          }
+        },
+        {
+          "package": {
+            "name": "thiserror",
+            "version": "2.0.21",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/thiserror@2.0.21"
+          }
+        },
+        {
+          "package": {
+            "name": "thiserror-impl",
+            "version": "2.0.21",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/thiserror-impl@2.0.21"
+          }
+        },
+        {
+          "package": {
+            "name": "time",
+            "version": "0.3.47",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/time@0.3.47"
+          }
+        },
+        {
+          "package": {
+            "name": "time-core",
+            "version": "0.1.8",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/time-core@0.1.8"
+          }
+        },
+        {
+          "package": {
+            "name": "time-macros",
+            "version": "0.2.27",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/time-macros@0.2.27"
+          }
+        },
+        {
+          "package": {
+            "name": "tinyvec",
+            "version": "1.11.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/tinyvec@1.11.0"
+          }
+        },
+        {
+          "package": {
+            "name": "tinyvec_macros",
+            "version": "0.1.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/tinyvec_macros@0.1.1"
+          }
+        },
+        {
+          "package": {
+            "name": "toml",
+            "version": "1.1.2+spec-1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/toml@1.1.2%2Bspec-1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "toml_datetime",
+            "version": "1.1.1+spec-1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/toml_datetime@1.1.1%2Bspec-1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "toml_parser",
+            "version": "1.1.2+spec-1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/toml_parser@1.1.2%2Bspec-1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "toml_writer",
+            "version": "1.1.1+spec-1.1.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/toml_writer@1.1.1%2Bspec-1.1.0"
+          }
+        },
+        {
+          "package": {
+            "name": "typenum",
+            "version": "1.20.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/typenum@1.20.1"
+          }
+        },
+        {
+          "package": {
+            "name": "unicode-bom",
+            "version": "2.0.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unicode-bom@2.0.3"
+          }
+        },
+        {
+          "package": {
+            "name": "unicode-ident",
+            "version": "1.0.27",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unicode-ident@1.0.27"
+          }
+        },
+        {
+          "package": {
+            "name": "unicode-normalization",
+            "version": "0.1.25",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unicode-normalization@0.1.25"
+          }
+        },
+        {
+          "package": {
+            "name": "unicode-segmentation",
+            "version": "1.13.3",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unicode-segmentation@1.13.3"
+          }
+        },
+        {
+          "package": {
+            "name": "unicode-width",
+            "version": "0.2.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unicode-width@0.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "unsafe-libyaml",
+            "version": "0.2.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/unsafe-libyaml@0.2.11"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2024-0449"
+              ],
+              "aliases": [
+                "RUSTSEC-2024-0449"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": "unmaintained",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2024-0449.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "unsafe-libyaml",
+                    "purl": "pkg:cargo/unsafe-libyaml"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "The [repository](https://github.com/dtolnay/unsafe-libyaml) was archived by\nits owner on 2024-03-25 and is read-only. The last release is 0.2.11\n(March 2024).\n\n`unsafe-libyaml` is a machine translation of libyaml's C code into unsafe\nRust (c2rust). Bugs found in it will not be fixed upstream. It is used by\n`serde_yaml` (itself deprecated) and by forks such as `serde_yaml_ng`.\n\n## Alternatives\n\nConsider a YAML parser written in safe Rust, for example:\n\n- [saphyr](https://crates.io/crates/saphyr) ([serde-saphyr](https://crates.io/crates/serde-saphyr) for serde users)\n- [noyalib](https://crates.io/crates/noyalib)",
+              "id": "RUSTSEC-2024-0449",
+              "modified": "2026-10-12T11:45:02.518189315Z",
+              "published": "2024-03-25T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/unsafe-libyaml"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2024-0449.html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/dtolnay/unsafe-libyaml"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "summary": "unsafe-libyaml is unmaintained"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "utf8parse",
+            "version": "0.2.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/utf8parse@0.2.2"
+          }
+        },
+        {
+          "package": {
+            "name": "wait-timeout",
+            "version": "0.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/wait-timeout@0.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "walkdir",
+            "version": "2.5.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/walkdir@2.5.0"
+          }
+        },
+        {
+          "package": {
+            "name": "wasi",
+            "version": "0.11.1+wasi-snapshot-preview1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/wasi@0.11.1%2Bwasi-snapshot-preview1"
+          }
+        },
+        {
+          "package": {
+            "name": "wild",
+            "version": "2.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/wild@2.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "winapi",
+            "version": "0.3.9",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/winapi@0.3.9"
+          }
+        },
+        {
+          "package": {
+            "name": "winapi-i686-pc-windows-gnu",
+            "version": "0.4.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "winapi-util",
+            "version": "0.1.11",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/winapi-util@0.1.11"
+          }
+        },
+        {
+          "package": {
+            "name": "winapi-x86_64-pc-windows-gnu",
+            "version": "0.4.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows",
+            "version": "0.56.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows@0.56.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows",
+            "version": "0.57.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows@0.57.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-core",
+            "version": "0.56.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-core@0.56.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-core",
+            "version": "0.57.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-core@0.57.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-implement",
+            "version": "0.56.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-implement@0.56.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-implement",
+            "version": "0.57.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-implement@0.57.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-interface",
+            "version": "0.56.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-interface@0.56.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-interface",
+            "version": "0.57.0",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-interface@0.57.0"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-link",
+            "version": "0.2.1",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-link@0.2.1"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-result",
+            "version": "0.1.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-result@0.1.2"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-sys",
+            "version": "0.61.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-sys@0.61.2"
+          }
+        },
+        {
+          "package": {
+            "name": "windows-targets",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows-targets@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_aarch64_gnullvm",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_aarch64_gnullvm@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_aarch64_msvc",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_aarch64_msvc@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_i686_gnu",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_i686_gnu@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_i686_gnullvm",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_i686_gnullvm@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_i686_msvc",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_i686_msvc@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_x86_64_gnu",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_x86_64_gnu@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_x86_64_gnullvm",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_x86_64_gnullvm@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "windows_x86_64_msvc",
+            "version": "0.52.6",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/windows_x86_64_msvc@0.52.6"
+          }
+        },
+        {
+          "package": {
+            "name": "winnow",
+            "version": "1.0.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/winnow@1.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "xterm-color",
+            "version": "1.0.2",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/xterm-color@1.0.2"
+          }
+        },
+        {
+          "package": {
+            "name": "yaml-rust",
+            "version": "0.4.5",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/yaml-rust@0.4.5"
+          },
+          "groups": [
+            {
+              "ids": [
+                "RUSTSEC-2024-0320"
+              ],
+              "aliases": [
+                "RUSTSEC-2024-0320"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "categories": [],
+                    "cvss": null,
+                    "informational": "unmaintained",
+                    "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2024-0320.json"
+                  },
+                  "ecosystem_specific": {
+                    "affected_functions": null,
+                    "affects": {
+                      "arch": [],
+                      "functions": [],
+                      "os": []
+                    }
+                  },
+                  "package": {
+                    "ecosystem": "crates.io",
+                    "name": "yaml-rust",
+                    "purl": "pkg:cargo/yaml-rust"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0.0.0-0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "database_specific": {
+                "license": "CC0-1.0"
+              },
+              "details": "The maintainer seems [unreachable](https://github.com/chyh1990/yaml-rust/issues/197).\n\nMany issues and pull requests have been submitted over the years\nwithout any [response](https://github.com/chyh1990/yaml-rust/issues/160).\n\n## Alternatives\n\nConsider switching to the actively maintained `yaml-rust2` fork of the original project:\n\n- [yaml-rust2](https://github.com/Ethiraric/yaml-rust2)\n- [yaml-rust2 @ crates.io](https://crates.io/crates/yaml-rust2)",
+              "id": "RUSTSEC-2024-0320",
+              "modified": "2024-11-01T12:31:51Z",
+              "published": "2024-03-20T12:00:00Z",
+              "references": [
+                {
+                  "type": "PACKAGE",
+                  "url": "https://crates.io/crates/yaml-rust"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://rustsec.org/advisories/RUSTSEC-2024-0320.html"
+                },
+                {
+                  "type": "REPORT",
+                  "url": "https://github.com/rustsec/advisory-db/issues/1921"
+                }
+              ],
+              "schema_version": "1.7.3",
+              "summary": "yaml-rust is unmaintained."
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "zlib-rs",
+            "version": "0.6.8",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/zlib-rs@0.6.8"
+          }
+        },
+        {
+          "package": {
+            "name": "zmij",
+            "version": "1.0.23",
+            "ecosystem": "crates.io",
+            "purl": "pkg:cargo/zmij@1.0.23"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}

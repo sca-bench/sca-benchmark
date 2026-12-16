@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:4888f864-bf4c-423e-bf5b-c8e7aa531a75",
+  "serialNumber" : "urn:uuid:a8c2511c-65aa-4c4e-9d01-4a8732bcff6d",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:26:51Z",
+    "timestamp" : "2026-12-16T11:37:23Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@60414e499e194f533804b03832fc31b9804b0e15",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "node-lock",
       "version" : "1.0.0",
@@ -263,13 +263,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@60414e499e194f533804b03832fc31b9804b0e15",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "NPM::debug:4.3.1",
         "NPM::minimist:1.2.5"

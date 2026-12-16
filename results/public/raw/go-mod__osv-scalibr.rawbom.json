@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:02:21Z",
+    "timestamp": "2026-12-16T10:37:03Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "f13fc194-5b2b-4450-9c35-5fbc6a62bdbd",
+      "bom-ref": "df8bee83-35ef-435a-a8a6-d79002834aee",
       "type": "library",
       "name": "github.com/inconshreveable/mousetrap",
       "version": "1.1.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "5b44cfa2-4244-41a2-81e4-7290d192fe5c",
+      "bom-ref": "ca896ad9-ca3d-4487-bc91-fa66291beb26",
       "type": "library",
       "name": "github.com/spf13/cobra",
       "version": "1.8.0",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "752eaf46-6c96-431e-9224-78af475376f9",
+      "bom-ref": "3be755b7-c667-4dd6-b994-2afca92abca9",
       "type": "library",
       "name": "github.com/spf13/pflag",
       "version": "1.0.5",

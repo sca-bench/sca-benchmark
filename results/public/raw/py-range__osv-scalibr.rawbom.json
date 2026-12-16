@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T00:36:05Z",
+    "timestamp": "2026-12-16T10:37:08Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "85e390b8-eca4-4f38-a51a-eac806224fed",
+      "bom-ref": "f7b91f9c-0d91-4759-a49f-e962fa530ee6",
       "type": "library",
       "name": "flask",
       "version": "2.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "5021d7bd-30f9-42e6-b0c9-bac453901b3c",
+      "bom-ref": "3c786253-bd39-4dd3-959f-758e2ec0f643",
       "type": "library",
       "name": "jinja2",
       "version": "3.0",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "386ea5fa-e8bb-4df7-886f-66d4014b1d94",
+      "bom-ref": "cebebe56-e41d-4500-b2fa-b7829e8947c5",
       "type": "library",
       "name": "requests",
       "version": "2.25",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "2b24ac83-bc73-4f01-b5b2-7f3b46e15adf",
+      "bom-ref": "b8f4e586-32e5-46e3-a8fe-90b906a600f7",
       "type": "library",
       "name": "urllib3",
       "version": "1.26",

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8ccf271c-b158-4d31-bfd4-aa86c15a1086",
+  "serialNumber": "urn:uuid:4b1aa699-20c3-448d-8357-bc61d3eb8ee5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:20:35+00:00",
+    "timestamp": "2026-12-16T10:40:49+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "f18e097f-3507-4009-81a8-bd91ec04697c",
+      "bom-ref": "508016e9-6289-4a96-af7f-d463ffd4d926",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/gradle-wrapper-legacy",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-wrapper-legacy",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "f18e097f-3507-4009-81a8-bd91ec04697c",
+      "ref": "508016e9-6289-4a96-af7f-d463ffd4d926",
       "dependsOn": []
     }
   ],

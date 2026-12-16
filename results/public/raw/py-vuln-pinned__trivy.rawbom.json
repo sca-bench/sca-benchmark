@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:559b0e68-ba09-42a7-a51a-9ff7bb0b8fa3",
+  "serialNumber": "urn:uuid:5393828f-544a-4556-9105-61a1fd7bcac3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:25:17+00:00",
+    "timestamp": "2026-12-16T10:40:54+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "425531d4-69f3-402b-a3c9-a4f7737f65cd",
+      "bom-ref": "6db0fe8e-cb57-4a8a-bc6a-fc85ce8ff6a7",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/py-vuln-pinned",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-vuln-pinned",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "1633d158-1558-4ed4-afbc-32b93ee48fb2",
+      "bom-ref": "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb",
       "type": "application",
       "name": "requirements.txt",
       "properties": [
@@ -141,7 +141,7 @@
   ],
   "dependencies": [
     {
-      "ref": "1633d158-1558-4ed4-afbc-32b93ee48fb2",
+      "ref": "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb",
       "dependsOn": [
         "pkg:pypi/certifi@2026.11.20",
         "pkg:pypi/charset-normalizer@3.5.3",
@@ -153,9 +153,9 @@
       ]
     },
     {
-      "ref": "425531d4-69f3-402b-a3c9-a4f7737f65cd",
+      "ref": "6db0fe8e-cb57-4a8a-bc6a-fc85ce8ff6a7",
       "dependsOn": [
-        "1633d158-1558-4ed4-afbc-32b93ee48fb2"
+        "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb"
       ]
     },
     {

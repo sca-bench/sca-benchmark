@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:1b4ae532-e78a-4198-b63c-f44fcabc3bbb",
+  "serialNumber": "urn:uuid:09f1bed8-e2bb-4e41-898b-e0e8be4c8b97",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:19:15+00:00",
+    "timestamp": "2026-12-16T10:40:39+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "b69e4e2f-30b4-4636-88d0-ca59f413f925",
+      "bom-ref": "1b51cea3-c1f9-46c9-834a-e93116cec78a",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/android-flavor",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/android-flavor",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "b69e4e2f-30b4-4636-88d0-ca59f413f925",
+      "ref": "1b51cea3-c1f9-46c9-834a-e93116cec78a",
       "dependsOn": []
     }
   ],

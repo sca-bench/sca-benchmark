@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/bun-lock/bun.lock",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/bun-lock/bun.lock",
         "type": "lockfile"
       },
       "packages": [

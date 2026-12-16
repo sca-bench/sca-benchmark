@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/go-vuln-subpackage/go.mod",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-vuln-subpackage/go.mod",
         "type": "lockfile"
       },
       "packages": [

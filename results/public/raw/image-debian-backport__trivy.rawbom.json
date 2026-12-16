@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:25680f68-d0fb-4760-a135-1c852d02e791",
+  "serialNumber": "urn:uuid:2b853fbc-46d6-41bd-9b52-bf2471d3d6db",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:22:45+00:00",
+    "timestamp": "2026-12-16T10:40:51+00:00",
     "tools": {
       "components": [
         {
@@ -83,7 +83,7 @@
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9"
+          "value": "sha256:489eaec2303dd1ced42d28e6db8d9a8500395c83b10989161c73987e15c512ab"
         },
         {
           "name": "aquasecurity:trivy:Reference",
@@ -91,10 +91,6 @@
         },
         {
           "name": "aquasecurity:trivy:RepoDigest",
-          "value": "gcr.io/distroless/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9"
-        },
-        {
-          "name": "aquasecurity:trivy:RepoTag",
           "value": "gcr.io/distroless/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9"
         },
         {
@@ -110,7 +106,7 @@
   },
   "components": [
     {
-      "bom-ref": "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5",
+      "bom-ref": "a52580bd-0733-4d4a-8865-ce6fb19412cd",
       "type": "operating-system",
       "name": "debian",
       "version": "12.12",
@@ -442,7 +438,7 @@
   ],
   "dependencies": [
     {
-      "ref": "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5",
+      "ref": "a52580bd-0733-4d4a-8865-ce6fb19412cd",
       "dependsOn": [
         "pkg:deb/debian/base-files@12.4%2Bdeb12u12?arch=amd64&distro=debian-12.12",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
@@ -479,7 +475,7 @@
     {
       "ref": "pkg:oci/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9?arch=amd64&repository_url=gcr.io%2Fdistroless%2Fbase-debian12",
       "dependsOn": [
-        "f6d8de5f-f39e-4c21-8bb7-904fbef6dee5"
+        "a52580bd-0733-4d4a-8865-ce6fb19412cd"
       ]
     }
   ],
@@ -4599,7 +4595,17 @@
         "name": "debian",
         "url": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "ratings": [],
+      "ratings": [
+        {
+          "source": {
+            "name": "redhat"
+          },
+          "score": 6.5,
+          "severity": "medium",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:L"
+        }
+      ],
       "cwes": [
         126
       ],
@@ -4612,14 +4618,23 @@
           "url": "http://www.openwall.com/lists/oss-security/2026/12/12/4"
         },
         {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-148716"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148716"
+        },
+        {
           "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=CVE-2026-148716"
         },
         {
           "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0037;hb=HEAD"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-148716"
         }
       ],
       "published": "2026-12-11T22:18:18+00:00",
-      "updated": "2026-12-12T07:17:42+00:00",
+      "updated": "2026-12-15T16:18:24+00:00",
       "affects": [
         {
           "ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",

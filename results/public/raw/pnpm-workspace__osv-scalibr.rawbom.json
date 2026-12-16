@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T00:30:45Z",
+    "timestamp": "2026-12-16T10:37:08Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "3b316761-e912-46d7-a566-8774b39333f4",
+      "bom-ref": "d278005f-6b96-4410-b29e-f129fb80ea2a",
       "type": "library",
       "name": "@scab/app",
       "version": "1.0.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "a8c7d0e1-31d3-4a6a-9731-c1839ab264fd",
+      "bom-ref": "a269f53b-c9a4-4dd4-bc97-4b157d3d9439",
       "type": "library",
       "name": "@scab/util",
       "version": "1.0.0",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "240d65d4-9cac-473b-bfba-7153014c5903",
+      "bom-ref": "a4fa3354-64f2-4c6b-9657-58963e978d5c",
       "type": "library",
       "name": "debug",
       "version": "4.3.4",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "4975abd0-a0d3-4672-acc4-4a2df9c8a794",
+      "bom-ref": "6d87e70a-5c96-4d00-adc0-6d7b7985fcb4",
       "type": "library",
       "name": "is-number",
       "version": "7.0.0",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "9612b236-6760-4b6e-bce5-1d9c02ec412f",
+      "bom-ref": "4d0934d7-b396-439e-ac41-b4d343a2ab6f",
       "type": "library",
       "name": "kind-of",
       "version": "6.0.3",
@@ -92,7 +92,7 @@
       }
     },
     {
-      "bom-ref": "879e5312-982e-465a-9b3b-2892f30fdb26",
+      "bom-ref": "dfafc73a-e650-4494-9ffd-a3df73ac4b5d",
       "type": "library",
       "name": "ms",
       "version": "2.1.2",
@@ -106,7 +106,7 @@
       }
     },
     {
-      "bom-ref": "a01d1dc5-da25-4974-8cfe-4d1c598ca5dc",
+      "bom-ref": "b63fc712-c2d2-4f5b-b1c3-4fadf3e48052",
       "type": "library",
       "name": "scab-pnpm-workspace",
       "version": "1.0.0",

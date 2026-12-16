@@ -1,0 +1,81 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:02Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "5147b089-4192-4e76-a2b4-baf96320b9d5",
+      "type": "library",
+      "name": "github.com/spf13/cobra",
+      "version": "1.8.0",
+      "purl": "pkg:golang/github.com/spf13/cobra@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "89639085-c274-4b5e-a841-f49120307a73",
+      "type": "library",
+      "name": "github.com/spf13/pflag",
+      "version": "1.0.5",
+      "purl": "pkg:golang/github.com/spf13/pflag@1.0.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "acb4c622-0859-4313-9001-6b35833b1c36",
+      "type": "library",
+      "name": "go",
+      "version": "1.25.5",
+      "purl": "pkg:golang/go@1.25.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "95c0e9ba-9c3d-4e10-a242-55b51fc59f87",
+      "type": "library",
+      "name": "scab-binary-go",
+      "version": "(devel)",
+      "purl": "pkg:golang/scab-binary-go@%28devel%29",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:7c73035e-42ee-437b-8ed7-dca77ac15b97",
+  "serialNumber" : "urn:uuid:4954737e-e715-4366-b5ab-cf873311581b",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-13T00:42:28Z",
+    "timestamp" : "2026-12-16T11:39:39Z",
     "tools" : {
       "components" : [
         {
@@ -16,10 +16,10 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
-      "name" : "sca-benchmark-internal",
-      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "name" : "sca-benchmark",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "Unmanaged::sca-benchmark-internal:deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "bom-ref" : "Unmanaged::sca-benchmark:14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
-      "name" : "sca-benchmark-internal",
-      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "name" : "sca-benchmark",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:unmanaged/sca-benchmark-internal@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "purl" : "pkg:unmanaged/sca-benchmark@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -58,7 +58,7 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ]

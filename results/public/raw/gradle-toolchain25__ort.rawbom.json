@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:a0fa8573-a858-4a56-bf5b-b2ca5d75a32d",
+  "serialNumber" : "urn:uuid:901786b2-3237-4a30-bbbf-f10e1fde25e4",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:13:33Z",
+    "timestamp" : "2026-12-16T11:35:21Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@a4fe8464df4fcea69821b49efbb307525bf761b4",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "toolchain25-demo",
       "version" : "",
@@ -587,13 +587,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@a4fe8464df4fcea69821b49efbb307525bf761b4",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Maven:com.google.guava:guava:33.4.8-jre",
         "Maven:org.apache.commons:commons-lang3:3.18.0"

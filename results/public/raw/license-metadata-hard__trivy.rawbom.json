@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:672f5a19-b2e6-4e20-9f9f-1eb6bc707370",
+  "serialNumber": "urn:uuid:0b2875a6-53d6-4049-87a3-0030f8461141",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:23:24+00:00",
+    "timestamp": "2026-12-16T10:40:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "115fc272-c075-42de-beb3-37ce2f0423ac",
+      "bom-ref": "8c3f676f-ed84-4fe6-8936-c9a1af3f3269",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/license-metadata-hard",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/license-metadata-hard",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "81a2572e-e944-4980-b9d0-44f29bbb9b8d",
+      "bom-ref": "abe47084-ab61-4caf-b7db-1e71d4c1d46f",
       "type": "application",
       "name": "uv.lock",
       "properties": [
@@ -271,13 +271,13 @@
   ],
   "dependencies": [
     {
-      "ref": "115fc272-c075-42de-beb3-37ce2f0423ac",
+      "ref": "8c3f676f-ed84-4fe6-8936-c9a1af3f3269",
       "dependsOn": [
-        "81a2572e-e944-4980-b9d0-44f29bbb9b8d"
+        "abe47084-ab61-4caf-b7db-1e71d4c1d46f"
       ]
     },
     {
-      "ref": "81a2572e-e944-4980-b9d0-44f29bbb9b8d",
+      "ref": "abe47084-ab61-4caf-b7db-1e71d4c1d46f",
       "dependsOn": [
         "pkg:pypi/scab-license-metadata-hard@1.0.0"
       ]
@@ -2546,6 +2546,9 @@
           "url": "https://access.redhat.com/security/cve/CVE-2026-144304"
         },
         {
+          "url": "https://advisory.echohq.com/cve/CVE-2026-144304"
+        },
+        {
           "url": "https://bugzilla.redhat.com/2558237"
         },
         {
@@ -2589,6 +2592,9 @@
         },
         {
           "url": "https://errata.rockylinux.org/RLSA-2026:104711"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2"
         },
         {
           "url": "https://github.com/certifi/python-certifi"

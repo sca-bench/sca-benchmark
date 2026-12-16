@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:173478fe-86b5-4534-9156-8e5572462652",
+  "serialNumber": "urn:uuid:abbe39ee-b819-42f0-bae6-7d135a5bc5c0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:20:12+00:00",
+    "timestamp": "2026-12-16T10:40:49+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "14f6fbaa-7bfb-482a-a44f-392e79a360e0",
+      "bom-ref": "e70b466a-8e30-4ecc-a1aa-f84eb0321285",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/go-vuln-subpackage",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-vuln-subpackage",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "9ded782a-3c1f-4224-9b8c-9d3a50439ec1",
+      "bom-ref": "62b62e1f-69e0-47a0-ab71-0aa64c918a32",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -236,15 +236,15 @@
   ],
   "dependencies": [
     {
-      "ref": "14f6fbaa-7bfb-482a-a44f-392e79a360e0",
+      "ref": "62b62e1f-69e0-47a0-ab71-0aa64c918a32",
       "dependsOn": [
-        "9ded782a-3c1f-4224-9b8c-9d3a50439ec1"
+        "pkg:golang/example.com/scab-go-vuln-subpackage"
       ]
     },
     {
-      "ref": "9ded782a-3c1f-4224-9b8c-9d3a50439ec1",
+      "ref": "e70b466a-8e30-4ecc-a1aa-f84eb0321285",
       "dependsOn": [
-        "pkg:golang/example.com/scab-go-vuln-subpackage"
+        "62b62e1f-69e0-47a0-ab71-0aa64c918a32"
       ]
     },
     {

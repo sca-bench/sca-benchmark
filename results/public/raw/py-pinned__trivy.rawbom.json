@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8089c595-19ce-4a9a-8e9c-c188a6859f00",
+  "serialNumber": "urn:uuid:228acdc1-66b6-43c9-8b9f-a34378d0979b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:25:02+00:00",
+    "timestamp": "2026-12-16T10:40:54+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "b62a9788-f9d5-42f5-a2cf-7e06ead07105",
+      "bom-ref": "1e347bc8-022b-4f62-ad36-dc6b3ce3881f",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/py-pinned",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-pinned",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "afb24f13-dc54-4b78-a84a-e927dd66e233",
+      "bom-ref": "b475c8d1-81b9-4526-b550-31b8c6fbe6d5",
       "type": "application",
       "name": "requirements.txt",
       "properties": [
@@ -102,18 +102,18 @@
   ],
   "dependencies": [
     {
-      "ref": "afb24f13-dc54-4b78-a84a-e927dd66e233",
+      "ref": "1e347bc8-022b-4f62-ad36-dc6b3ce3881f",
+      "dependsOn": [
+        "b475c8d1-81b9-4526-b550-31b8c6fbe6d5"
+      ]
+    },
+    {
+      "ref": "b475c8d1-81b9-4526-b550-31b8c6fbe6d5",
       "dependsOn": [
         "pkg:pypi/flask@2.0.1",
         "pkg:pypi/jinja2@3.0.1",
         "pkg:pypi/requests@2.25.1",
         "pkg:pypi/urllib3@1.26.4"
-      ]
-    },
-    {
-      "ref": "b62a9788-f9d5-42f5-a2cf-7e06ead07105",
-      "dependsOn": [
-        "afb24f13-dc54-4b78-a84a-e927dd66e233"
       ]
     },
     {

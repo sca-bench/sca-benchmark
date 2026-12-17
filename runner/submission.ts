@@ -28,8 +28,6 @@ export const MANIFEST_FILE = "submission.json";
 export const SUBMISSION_AXES: readonly Axis[] = ["component", "license", "vulnerability", "aibom"];
 export const SUBMISSION_KINDS: readonly InputKind[] = ["source", "binary", "firmware", "image"];
 export type SubmissionFormat = "cyclonedx-json" | "spdx-json";
-/** 회차 결과 게시일로부터 제출 마감까지의 일수(docs/vendor-submission.md 와 같은 값). */
-export const DEADLINE_DAYS = 30;
 
 export const submissionKey = (tool: string): string => `${tool}${SELF_REPORTED_SUFFIX}`;
 
@@ -95,7 +93,7 @@ export interface SubmissionContext {
   expecteds: Expected[];
   round?: string; // 지정하면 매니페스트 회차가 같아야 한다
   dbSnapshot?: string; // 회차 DB 동결일. 지정하면 실행일을 점검한다
-  published?: string; // 회차 결과 게시일. 지정하면 마감을 점검한다(게시 전 회차는 마감이 아직 없다)
+  submissionsClosed?: string; // 다음 회차 측정을 시작해 이 회차의 제출을 마감한 날. 없으면 제출을 받는 중이다
   allowLate?: boolean;
   today?: string;
 }
@@ -105,11 +103,7 @@ export const TOOL_NAME = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const sha256 = (b: Buffer | string): string => createHash("sha256").update(b).digest("hex");
 const days = (a: string, b: string): number => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86_400_000);
 export const VAGUE_VERSION = /^(latest|unknown|dev)$/i;
-const addDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 const str = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
-
-/** 회차 제출 마감일(결과 게시일 + DEADLINE_DAYS). */
-export const submissionDeadline = (published: string): string => addDays(published, DEADLINE_DAYS);
 
 /** 매니페스트 필드를 검사한다. 고칠 수 있게 무엇이 왜 틀렸는지 적는다. */
 export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] {
@@ -128,10 +122,7 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
     const today = ctx.today ?? new Date().toISOString().slice(0, 10);
     if (x.runDate > today) err(`runDate ${x.runDate} is in the future`);
     if (ctx.dbSnapshot && x.runDate < ctx.dbSnapshot) err(`runDate ${x.runDate} is before the round's vulnerability database freeze ${ctx.dbSnapshot}. Run on the round's inputs after the freeze`);
-    if (ctx.published) {
-      const deadline = submissionDeadline(ctx.published);
-      if (today > deadline) (ctx.allowLate ? warn : err)(`the submission deadline for round ${String(x.round)} was ${deadline} (${DEADLINE_DAYS} days after the results were published on ${ctx.published})`);
-    }
+    if (ctx.submissionsClosed && today >= ctx.submissionsClosed) (ctx.allowLate ? warn : err)(`submissions for round ${String(x.round)} closed on ${ctx.submissionsClosed}, when the measurement of the next round started. Submit to the next round`);
   }
   if (!str(x.environment)) err("environment must summarize the run environment (OS, architecture, runtimes the tool needs)");
   if (!str(x.settings)) err("settings must give the exact command line or configuration used (one per input kind)");
@@ -497,7 +488,7 @@ export interface InputsManifest {
   round?: string;
   dbSnapshot?: string;
   published?: string;
-  deadline?: string;
+  submissionsClosed?: string;
   benchmarkCommit?: string;
   generatedAt: string;
   treeHash: string;
@@ -534,7 +525,7 @@ export async function treeSha256(dir: string, files: string[]): Promise<string> 
 }
 
 /** 회차의 공개 fixture 입력 목록을 만든다. 저장소 안 입력은 git 추적 파일 기준으로 해시한다. */
-export async function fixtureInputs(root: string, expecteds: Expected[], meta: { round?: string; dbSnapshot?: string; published?: string }): Promise<InputsManifest> {
+export async function fixtureInputs(root: string, expecteds: Expected[], meta: { round?: string; dbSnapshot?: string; published?: string; submissionsClosed?: string }): Promise<InputsManifest> {
   const fixtures: FixtureInputEntry[] = [];
   for (const e of [...expecteds].sort((a, b) => a.fixture.localeCompare(b.fixture))) {
     const axes = expectedAxes(e).filter((a) => !e.axes || e.axes.includes(a));
@@ -561,7 +552,8 @@ export async function fixtureInputs(root: string, expecteds: Expected[], meta: {
   return {
     ...(meta.round ? { round: meta.round } : {}),
     ...(meta.dbSnapshot ? { dbSnapshot: meta.dbSnapshot } : {}),
-    ...(meta.published ? { published: meta.published, deadline: submissionDeadline(meta.published) } : {}),
+    ...(meta.published ? { published: meta.published } : {}),
+    ...(meta.submissionsClosed ? { submissionsClosed: meta.submissionsClosed } : {}),
     ...(benchmarkCommit ? { benchmarkCommit } : {}),
     generatedAt: new Date().toISOString(),
     treeHash: TREE_HASH_NOTE,

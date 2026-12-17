@@ -15,7 +15,7 @@
   "purpose": "실제 애플리케이션 규모(배포물 구성요소 165개: Composer 114, 묶음에 들어간 npm 40, 복사해 포함한 JavaScript 11)에서 composer.lock 의 packages 와 packages-dev, package-lock.json 의 운영 의존성과 개발 의존성을 구분하는지, 빌드된 채 커밋된 public/dist 의 JavaScript 묶음과 패키지 관리자 없이 복사해 둔 TinyMCE, Lexical 을 찾는지 측정한다.",
   "componentsComplete": true,
   "vulnComplete": false,
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "rootPurls": [
     "pkg:composer/bookstackapp/bookstack",
     "pkg:npm/bookstack"

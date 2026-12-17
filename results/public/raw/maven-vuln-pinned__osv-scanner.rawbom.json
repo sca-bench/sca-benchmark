@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/maven-vuln-pinned/pom.xml",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-vuln-pinned/pom.xml",
         "type": "lockfile"
       },
       "packages": [
@@ -1596,7 +1596,7 @@
     },
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/maven-vuln-pinned/pom.xml",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-vuln-pinned/pom.xml",
         "type": "unknown"
       },
       "packages": [

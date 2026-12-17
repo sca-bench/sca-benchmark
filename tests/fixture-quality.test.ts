@@ -50,6 +50,18 @@ function isPinnedRequirements(rel: string): boolean {
 }
 const INSTALL_DIRS = ["node_modules", ".venv", "vendor", ".gradle", "build", "target"];
 
+test("실행 파일과 gradlew 에 실행 권한이 있다", () => {
+  // trivy 와 OSV-SCALIBR 는 실행 권한이 없는 바이너리를 읽지 않는다. 2026-12-16 첫 측정에서 공개 동기화가 권한을
+  // 빠뜨려 Go 바이너리 fixture 3개가 조용히 빈 결과가 됐다.
+  const MAGIC = new Set(["7f454c46", "cffaedfe", "cefaedfe", "cafebabe"]);
+  for (const rel of gitFiles("fixtures")) {
+    const p = path.join(ROOT, rel);
+    if (!existsSync(p) || !statSync(p).isFile() || /\.(class|jar)$/.test(rel)) continue;
+    if (path.basename(rel) !== "gradlew" && !MAGIC.has(readFileSync(p).subarray(0, 4).toString("hex"))) continue;
+    assert.ok(statSync(p).mode & 0o100, `${rel}: 실행 권한이 없다`);
+  }
+});
+
 test("정답과 fixture 디렉토리가 1:1 로 짝을 이룬다", () => {
   const names = new Set(ALL.map((e) => e.fixture));
   for (const e of ALL) {

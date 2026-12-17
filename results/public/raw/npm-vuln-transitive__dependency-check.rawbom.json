@@ -1,0 +1,847 @@
+{
+    "reportSchema": "1.1",
+    "scanInfo": {
+        "engineVersion": "13.1.0",
+        "dataSource": [
+{
+                "name": "NVD API Last Checked",
+                "timestamp": "2026-12-16T08:43:38Z"
+            }
+,{
+                "name": "NVD API Last Modified",
+                "timestamp": "2026-12-16T08:19:26Z"
+            }
+        ]
+
+
+    },
+    "projectInfo": {
+        "name": "npm-vuln-transitive",
+        "reportDate": "2026-12-16T11:47:06.131785873Z",
+        "credits": {
+            "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
+            "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "NPM": "This report may contain data retrieved from the Github Advisory Database (via NPM Audit API): https://github.com/advisories/",
+            "RETIREJS": "This report may contain data retrieved from the RetireJS community: https://retirejs.github.io/retire.js/",
+            "OSSINDEX": "This report may contain data retrieved from the Sonatype Guide OSS Index API: https://www.sonatype.com/products/sonatype-guide/oss-index-users"
+        }
+    },
+    "dependencies": [
+{
+            "isVirtual": true,
+            "fileName": "json5:1.0.1",
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/npm-vuln-transitive\/package-lock.json?json5"
+            ,"projectReferences": [
+                "package-lock.json: transitive"
+            ]
+            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "json5"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGHEST",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "json5"
+                    }
+                ],
+                "versionEvidence": [
+                    {
+                        "type": "version",
+                        "confidence": "HIGHEST",
+                        "source": "package.json",
+                        "name": "version",
+                        "value": "1.0.1"
+                    }
+                ]
+            }
+                ,"packages": [
+                    {
+                        "id": "pkg:npm\/json5@1.0.1"
+,"confidence": "HIGHEST"                    }
+            ]
+            ,"vulnerabilities": [
+ {
+                "source": "NPM",
+                "name": "GHSA-9c47-m6qq-7p4h",
+                    "severity" : "HIGH",
+                    "cvssv3": {
+                        "baseScore": 7.099999904632568
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "HIGH"
+                        ,"privilegesRequired": "LOW"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "HIGH"
+                        ,"integrityImpact": "LOW"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "HIGH"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-1321"                    ],
+                "description": "The `parse` method of the JSON5 library before and including version `2.2.1` does not restrict parsing of keys named `__proto__`, allowing specially crafted strings to pollute the prototype of the resulting object.\n\nThis vulnerability pollutes the prototype of the object returned by `JSON5.parse` and not the global Object prototype, which is the commonly understood definition of Prototype Pollution. However, polluting the prototype of a single object can have significant security impact for an application if the object is later used in trusted operations.\n\n## Impact\nThis vulnerability could allow an attacker to set arbitrary and unexpected keys on the object returned from `JSON5.parse`. The actual impact will depend on how applications utilize the returned object and how they filter unwanted keys, but could include denial of service, cross-site scripting, elevation of privilege, and in extreme cases, remote code execution.\n\n## Mitigation\nThis vulnerability is patched in json5 v2.2.2 and later. A patch has also been backported for json5 v1 in versions v1.0.2 and later.\n\n## Details\n \nSuppose a developer wants to allow users and admins to perform some risky operation, but they want to restrict what non-admins can do. To accomplish this, they accept a JSON blob from the user, parse it using `JSON5.parse`, confirm that the provided data does not set some sensitive keys, and then performs the risky operation using the validated data:\n \n```js\nconst JSON5 = require('json5');\n\nconst doSomethingDangerous = (props) => {\n  if (props.isAdmin) {\n    console.log('Doing dangerous thing as admin.');\n  } else {\n    console.log('Doing dangerous thing as user.');\n  }\n};\n\nconst secCheckKeysSet = (obj, searchKeys) => {\n  let searchKeyFound = false;\n  Object.keys(obj).forEach((key) => {\n    if (searchKeys.indexOf(key) > -1) {\n      searchKeyFound = true;\n    }\n  });\n  return searchKeyFound;\n};\n\nconst props = JSON5.parse('{\"foo\": \"bar\"}');\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\n  doSomethingDangerous(props); \/\/ \"Doing dangerous thing as user.\"\n} else {\n  throw new Error('Forbidden...');\n}\n```\n \nIf the user attempts to set the `isAdmin` key, their request will be rejected:\n \n```js\nconst props = JSON5.parse('{\"foo\": \"bar\", \"isAdmin\": true}');\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\n  doSomethingDangerous(props);\n} else {\n  throw new Error('Forbidden...'); \/\/ Error: Forbidden...\n}\n```\n \nHowever, users can instead set the `__proto__` key to `{\"isAdmin\": true}`. `JSON5` will parse this key and will set the `isAdmin` key on the prototype of the returned object, allowing the user to bypass the security check and run their request as an admin:\n \n```js\nconst props = JSON5.parse('{\"foo\": \"bar\", \"__proto__\": {\"isAdmin\": true}}');\nif (!secCheckKeysSet(props, ['isAdmin', 'isMod'])) {\n  doSomethingDangerous(props); \/\/ \"Doing dangerous thing as admin.\"\n} else {\n  throw new Error('Forbidden...');\n}\n ```",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/lists.fedoraproject.org\/archives\/list\/package-announce@lists.fedoraproject.org\/message\/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE","name": "https:\/\/lists.fedoraproject.org\/archives\/list\/package-announce@lists.fedoraproject.org\/message\/3S26TLPLVFAJTUN3VIXFDEBEXDYO22CE"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/lists.debian.org\/debian-lts-announce\/2023\/11\/msg00021.html","name": "https:\/\/lists.debian.org\/debian-lts-announce\/2023\/11\/msg00021.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/security\/advisories\/GHSA-9c47-m6qq-7p4h","name": "https:\/\/github.com\/json5\/json5\/security\/advisories\/GHSA-9c47-m6qq-7p4h"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/issues\/199","name": "https:\/\/github.com\/json5\/json5\/issues\/199"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/commit\/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8","name": "https:\/\/github.com\/json5\/json5\/commit\/7774c1097993bc3ce9f0ac4b722a32bf7d6871c8"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-9c47-m6qq-7p4h","name": "https:\/\/github.com\/advisories\/GHSA-9c47-m6qq-7p4h"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/issues\/295","name": "https:\/\/github.com\/json5\/json5\/issues\/295"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/pull\/298","name": "https:\/\/github.com\/json5\/json5\/pull\/298"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/json5\/json5\/commit\/62a65408408d40aeea14c7869ed327acead12972","name": "https:\/\/github.com\/json5\/json5\/commit\/62a65408408d40aeea14c7869ed327acead12972"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2022-46175","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2022-46175"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:json5:\\<1.0.2:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }            ]        },{
+            "isVirtual": true,
+            "fileName": "lodash:4.17.20",
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/npm-vuln-transitive\/package-lock.json?lodash"
+            ,"projectReferences": [
+                "package-lock.json: transitive"
+            ]
+            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "lodash"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGHEST",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "lodash"
+                    }
+                ],
+                "versionEvidence": [
+                    {
+                        "type": "version",
+                        "confidence": "HIGHEST",
+                        "source": "package.json",
+                        "name": "version",
+                        "value": "4.17.20"
+                    }
+                ]
+            }
+                ,"packages": [
+                    {
+                        "id": "pkg:npm\/lodash@4.17.20"
+,"confidence": "HIGHEST"                    }
+            ]
+            ,"vulnerabilities": [
+ {
+                "source": "NPM",
+                "name": "GHSA-r5fr-rjxr-66jc",
+                    "severity" : "HIGH",
+                    "cvssv3": {
+                        "baseScore": 8.100000381469727
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "HIGH"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "HIGH"
+                        ,"integrityImpact": "HIGH"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "HIGH"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-94"                    ],
+                "description": "### Impact\n\nThe fix for [CVE-2021-23337](https:\/\/github.com\/advisories\/GHSA-35jh-r3h4-6jhm) added validation for the `variable` option in `_.template` but did not apply the same validation to `options.imports` key names. Both paths flow into the same `Function()` constructor sink.\n\nWhen an application passes untrusted input as `options.imports` key names, an attacker can inject default-parameter expressions that execute arbitrary code at template compilation time.\n\nAdditionally, `_.template` uses `assignInWith` to merge imports, which enumerates inherited properties via `for..in`. If `Object.prototype` has been polluted by any other vector, the polluted keys are copied into the imports object and passed to `Function()`.\n\n### Patches\n\nUsers should upgrade to version 4.18.0.\n\nThe fix applies two changes:\n1. Validate `importsKeys` against the existing `reForbiddenIdentifierChars` regex (same check already used for the `variable` option)\n2. Replace `assignInWith` with `assignWith` when merging imports, so only own properties are enumerated\n\n### Workarounds\n\nDo not pass untrusted input as key names in `options.imports`. Only use developer-controlled, static key names.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2026-4800","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2026-4800"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/cna.openjsf.org\/security-advisories.html","name": "https:\/\/cna.openjsf.org\/security-advisories.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-35jh-r3h4-6jhm","name": "https:\/\/github.com\/advisories\/GHSA-35jh-r3h4-6jhm"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-r5fr-rjxr-66jc","name": "https:\/\/github.com\/advisories\/GHSA-r5fr-rjxr-66jc"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/security\/advisories\/GHSA-r5fr-rjxr-66jc","name": "https:\/\/github.com\/lodash\/lodash\/security\/advisories\/GHSA-r5fr-rjxr-66jc"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/commit\/3469357cff396a26c363f8c1b5a91dde28ba4b1c","name": "https:\/\/github.com\/lodash\/lodash\/commit\/3469357cff396a26c363f8c1b5a91dde28ba4b1c"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:lodash:\\>\\=4.0.0\\<\\=4.17.23:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }, {
+                "source": "NPM",
+                "name": "GHSA-35jh-r3h4-6jhm",
+                    "severity" : "HIGH",
+                    "cvssv3": {
+                        "baseScore": 7.199999809265137
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "HIGH"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "HIGH"
+                        ,"integrityImpact": "HIGH"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "HIGH"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-77",                        "CWE-94"                    ],
+                "description": "`lodash` versions prior to 4.17.21 are vulnerable to Command Injection via the template function.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWER-1074928","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWER-1074928"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-35jh-r3h4-6jhm","name": "https:\/\/github.com\/advisories\/GHSA-35jh-r3h4-6jhm"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JS-LODASH-1040724","name": "https:\/\/snyk.io\/vuln\/SNYK-JS-LODASH-1040724"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpujul2022.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpujul2022.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/rubysec\/ruby-advisory-db\/blob\/master\/gems\/lodash-rails\/CVE-2021-23337.yml","name": "https:\/\/github.com\/rubysec\/ruby-advisory-db\/blob\/master\/gems\/lodash-rails\/CVE-2021-23337.yml"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/\/security-alerts\/cpujul2021.html","name": "https:\/\/www.oracle.com\/\/security-alerts\/cpujul2021.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2021-23337","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2021-23337"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpuoct2021.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpuoct2021.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074931","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074931"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/cert-portal.siemens.com\/productcert\/pdf\/ssa-637483.pdf","name": "https:\/\/cert-portal.siemens.com\/productcert\/pdf\/ssa-637483.pdf"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSNPM-1074929","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSNPM-1074929"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGFUJIONWEBJARS-1074932","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGFUJIONWEBJARS-1074932"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/commit\/3469357cff396a26c363f8c1b5a91dde28ba4b1c","name": "https:\/\/github.com\/lodash\/lodash\/commit\/3469357cff396a26c363f8c1b5a91dde28ba4b1c"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/blob\/ddfd9b11a0126db2302cb70ec9973b66baec0975\/lodash.js#L14851","name": "https:\/\/github.com\/lodash\/lodash\/blob\/ddfd9b11a0126db2302cb70ec9973b66baec0975\/lodash.js#L14851"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpujan2022.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpujan2022.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.netapp.com\/advisory\/ntap-20210312-0006","name": "https:\/\/security.netapp.com\/advisory\/ntap-20210312-0006"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARS-1074930","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARS-1074930"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:lodash:\\<4.17.21:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }, {
+                "source": "NPM",
+                "name": "GHSA-xxjr-mmjv-4gpg",
+                    "severity" : "MEDIUM",
+                    "cvssv3": {
+                        "baseScore": 6.5
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "NONE"
+                        ,"integrityImpact": "LOW"
+                        ,"availabilityImpact": "LOW"
+                        ,"baseSeverity": "MEDIUM"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-1321"                    ],
+                "description": "### Impact\n\nThe `_.unset`, `_.omit`, and `_.pullAt` functions are vulnerable to prototype pollution. An attacker can pass crafted paths which cause Lodash to delete methods from global prototypes.\n\nThe issue permits deletion of properties but does not allow overwriting their original behavior.\n\n### Patches\n\nThe issue is patched from 4.17.23 to 4.18.0 depending on the package: `lodash`, `lodash-es`, and `lodash-amd` in 4.17.23, and the standalone `lodash.unset` and `lodash.omit` packages in 4.18.0.\n\n### Workarounds\n\nNone. Upgrade to the patched version.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:33371","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:33371"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4467","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4467"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4423","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4423"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2675","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2675"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2147","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2147"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2651","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2651"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6567","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6567"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2145","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2145"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41928","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41928"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:8229","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:8229"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:8218","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:8218"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4630","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4630"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:18868","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:18868"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6288","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6288"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:20088","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:20088"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2484","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2484"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2462","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2462"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4782","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4782"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/commit\/edadd452146f7e4bad4ea684e955708931d84d81","name": "https:\/\/github.com\/lodash\/lodash\/commit\/edadd452146f7e4bad4ea684e955708931d84d81"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3884","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3884"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:20042","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:20042"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:9848","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:9848"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-xxjr-mmjv-4gpg","name": "https:\/\/github.com\/advisories\/GHSA-xxjr-mmjv-4gpg"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/security\/advisories\/GHSA-xxjr-mmjv-4gpg","name": "https:\/\/github.com\/lodash\/lodash\/security\/advisories\/GHSA-xxjr-mmjv-4gpg"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40945","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40945"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6497","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6497"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14870","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14870"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2926","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2926"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:11414","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:11414"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2816","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2816"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:5633","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:5633"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2818","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2818"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2990","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2990"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:21658","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:21658"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:17469","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:17469"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3782","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3782"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:1845","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:1845"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13542","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13542"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41944","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41944"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:57487","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:57487"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3958","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3958"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2149","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2149"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:19712","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:19712"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41064","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41064"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3087","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3087"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2984","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2984"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:18480","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:18480"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2465","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2465"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:25089","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:25089"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40984","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40984"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2078","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2078"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4466","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:4466"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2694","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2694"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2672","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2672"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2661","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2661"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3870","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3870"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2452","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2452"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:34100","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:34100"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2900","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2900"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.access.redhat.com\/data\/csaf\/v2\/vex\/2025\/cve-2025-13465.json","name": "https:\/\/security.access.redhat.com\/data\/csaf\/v2\/vex\/2025\/cve-2025-13465.json"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3960","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3960"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:24331","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:24331"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:36882","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:36882"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:5636","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:5636"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:36651","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:36651"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3710","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3710"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13548","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13548"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3874","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3874"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3962","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3962"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2025-13465","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2025-13465"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:34608","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:34608"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/cna.openjsf.org\/security-advisories.html","name": "https:\/\/cna.openjsf.org\/security-advisories.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14871","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14871"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3422","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3422"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2817","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2817"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2119","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2119"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/bugzilla.redhat.com\/show_bug.cgi?id=2431740","name": "https:\/\/bugzilla.redhat.com\/show_bug.cgi?id=2431740"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41941","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:41941"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14774","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:14774"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/cert-portal.siemens.com\/productcert\/html\/ssa-253495.html","name": "https:\/\/cert-portal.siemens.com\/productcert\/html\/ssa-253495.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:15091","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:15091"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40118","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40118"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2819","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2819"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2438","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2438"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6192","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:6192"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3825","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3825"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3869","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:3869"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40138","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:40138"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2469","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2469"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2148","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:2148"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13829","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:13829"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/errata\/RHSA-2026:33154","name": "https:\/\/access.redhat.com\/errata\/RHSA-2026:33154"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/access.redhat.com\/security\/cve\/CVE-2025-13465","name": "https:\/\/access.redhat.com\/security\/cve\/CVE-2025-13465"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:lodash:\\>\\=4.0.0\\<\\=4.17.22:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }, {
+                "source": "NPM",
+                "name": "GHSA-29mw-wpgm-hmr9",
+                    "severity" : "MEDIUM",
+                    "cvssv3": {
+                        "baseScore": 5.300000190734863
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "NONE"
+                        ,"integrityImpact": "NONE"
+                        ,"availabilityImpact": "LOW"
+                        ,"baseSeverity": "MEDIUM"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-400",                        "CWE-1333"                    ],
+                "description": "All versions of package lodash prior to 4.17.21 are vulnerable to Regular Expression Denial of Service (ReDoS) via the `toNumber`, `trim` and `trimEnd` functions. \n\nSteps to reproduce (provided by reporter Liyuan Chen):\n```js\nvar lo = require('lodash');\n\nfunction build_blank(n) {\n    var ret = \"1\"\n    for (var i = 0; i < n; i++) {\n        ret += \" \"\n    }\n    return ret + \"1\";\n}\nvar s = build_blank(50000) var time0 = Date.now();\nlo.trim(s) \nvar time_cost0 = Date.now() - time0;\nconsole.log(\"time_cost0: \" + time_cost0);\nvar time1 = Date.now();\nlo.toNumber(s) var time_cost1 = Date.now() - time1;\nconsole.log(\"time_cost1: \" + time_cost1);\nvar time2 = Date.now();\nlo.trimEnd(s);\nvar time_cost2 = Date.now() - time2;\nconsole.log(\"time_cost2: \" + time_cost2);\n```",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JS-LODASH-1018905","name": "https:\/\/snyk.io\/vuln\/SNYK-JS-LODASH-1018905"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-29mw-wpgm-hmr9","name": "https:\/\/github.com\/advisories\/GHSA-29mw-wpgm-hmr9"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074895","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074895"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/pull\/5065\/commits\/02906b8191d3c100c193fe6f7b27d1c40f200bb7","name": "https:\/\/github.com\/lodash\/lodash\/pull\/5065\/commits\/02906b8191d3c100c193fe6f7b27d1c40f200bb7"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARS-1074894","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARS-1074894"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpujul2022.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpujul2022.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/blob\/npm\/trimEnd.js%23L8","name": "https:\/\/github.com\/lodash\/lodash\/blob\/npm\/trimEnd.js%23L8"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSNPM-1074893","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSNPM-1074893"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/\/security-alerts\/cpujul2021.html","name": "https:\/\/www.oracle.com\/\/security-alerts\/cpujul2021.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpuoct2021.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpuoct2021.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2020-28500","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2020-28500"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/cert-portal.siemens.com\/productcert\/pdf\/ssa-637483.pdf","name": "https:\/\/cert-portal.siemens.com\/productcert\/pdf\/ssa-637483.pdf"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/github\/advisory-database\/pull\/6139","name": "https:\/\/github.com\/github\/advisory-database\/pull\/6139"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGFUJIONWEBJARS-1074896","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGFUJIONWEBJARS-1074896"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/commit\/c4847ebe7d14540bb28a8b932a9ce1b9ecbfee1a","name": "https:\/\/github.com\/lodash\/lodash\/commit\/c4847ebe7d14540bb28a8b932a9ce1b9ecbfee1a"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/lodash\/lodash\/pull\/5065","name": "https:\/\/github.com\/lodash\/lodash\/pull\/5065"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWER-1074892","name": "https:\/\/snyk.io\/vuln\/SNYK-JAVA-ORGWEBJARSBOWER-1074892"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/rubysec\/ruby-advisory-db\/blob\/master\/gems\/lodash-rails\/CVE-2020-28500.yml","name": "https:\/\/github.com\/rubysec\/ruby-advisory-db\/blob\/master\/gems\/lodash-rails\/CVE-2020-28500.yml"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.oracle.com\/security-alerts\/cpujan2022.html","name": "https:\/\/www.oracle.com\/security-alerts\/cpujan2022.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.netapp.com\/advisory\/ntap-20210312-0006","name": "https:\/\/security.netapp.com\/advisory\/ntap-20210312-0006"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:lodash:\\>\\=4.0.0\\<4.17.21:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }            ]        },{
+            "isVirtual": true,
+            "fileName": "minimist:0.0.8",
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/npm-vuln-transitive\/package-lock.json?minimist"
+            ,"projectReferences": [
+                "package-lock.json: transitive"
+            ]
+            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "minimist"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGHEST",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "minimist"
+                    }
+                ],
+                "versionEvidence": [
+                    {
+                        "type": "version",
+                        "confidence": "HIGHEST",
+                        "source": "package.json",
+                        "name": "version",
+                        "value": "0.0.8"
+                    }
+                ]
+            }
+                ,"packages": [
+                    {
+                        "id": "pkg:npm\/minimist@0.0.8"
+,"confidence": "HIGHEST"                    }
+            ]
+            ,"vulnerabilities": [
+ {
+                "source": "NPM",
+                "name": "GHSA-xvch-5gv4-984h",
+                    "severity" : "CRITICAL",
+                    "cvssv3": {
+                        "baseScore": 9.800000190734863
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "HIGH"
+                        ,"integrityImpact": "HIGH"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "CRITICAL"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-1321"                    ],
+                "description": "Minimist prior to 1.2.6 and 0.2.4 is vulnerable to Prototype Pollution via file `index.js`, function `setKey()` (lines 69-95).",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/substack\/minimist\/issues\/164","name": "https:\/\/github.com\/substack\/minimist\/issues\/164"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/bc8ecee43875261f4f17eb20b1243d3ed15e70eb","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/bc8ecee43875261f4f17eb20b1243d3ed15e70eb"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2021-44906","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2021-44906"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/c2b981977fa834b223b408cfb860f933c9811e4d","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/c2b981977fa834b223b408cfb860f933c9811e4d"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JS-MINIMIST-559764","name": "https:\/\/snyk.io\/vuln\/SNYK-JS-MINIMIST-559764"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commits\/v0.2.4","name": "https:\/\/github.com\/minimistjs\/minimist\/commits\/v0.2.4"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.netapp.com\/advisory\/ntap-20240621-0006","name": "https:\/\/security.netapp.com\/advisory\/ntap-20240621-0006"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-xvch-5gv4-984h","name": "https:\/\/github.com\/advisories\/GHSA-xvch-5gv4-984h"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/issues\/11","name": "https:\/\/github.com\/minimistjs\/minimist\/issues\/11"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/substack\/minimist\/blob\/master\/index.js#L69","name": "https:\/\/github.com\/substack\/minimist\/blob\/master\/index.js#L69"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/stackoverflow.com\/questions\/8588563\/adding-custom-properties-to-a-function\/20278068#20278068","name": "https:\/\/stackoverflow.com\/questions\/8588563\/adding-custom-properties-to-a-function\/20278068#20278068"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/Marynk\/JavaScript-vulnerability-detection\/blob\/main\/minimist%20PoC.zip","name": "https:\/\/github.com\/Marynk\/JavaScript-vulnerability-detection\/blob\/main\/minimist%20PoC.zip"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/pull\/24","name": "https:\/\/github.com\/minimistjs\/minimist\/pull\/24"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/ef9153fc52b6cea0744b2239921c5dcae4697f11","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/ef9153fc52b6cea0744b2239921c5dcae4697f11"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/34e20b8461118608703d6485326abbb8e35e1703","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/34e20b8461118608703d6485326abbb8e35e1703"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:minimist:\\<0.2.4:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }, {
+                "source": "NPM",
+                "name": "GHSA-vh95-rmgr-6w4m",
+                    "severity" : "MEDIUM",
+                    "cvssv3": {
+                        "baseScore": 5.599999904632568
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "HIGH"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "LOW"
+                        ,"integrityImpact": "LOW"
+                        ,"availabilityImpact": "LOW"
+                        ,"baseSeverity": "MEDIUM"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-1321"                    ],
+                "description": "Affected versions of `minimist` are vulnerable to prototype pollution. Arguments are not properly sanitized, allowing an attacker to modify the prototype of `Object`, causing the addition or modification of an existing property that will exist on all objects.  \nParsing the argument `--__proto__.y=Polluted` adds a `y` property with value `Polluted` to all objects. The argument `--__proto__=Polluted` raises and uncaught error and crashes the application.  \nThis is exploitable if attackers have control over the arguments being passed to `minimist`.\n\n\n## Recommendation\n\nUpgrade to versions 0.2.1, 1.2.3 or later.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/www.npmjs.com\/advisories\/1179","name": "https:\/\/www.npmjs.com\/advisories\/1179"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/10bd4cdf49d9686d48214be9d579a9cdfda37c68","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/10bd4cdf49d9686d48214be9d579a9cdfda37c68"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-vh95-rmgr-6w4m","name": "https:\/\/github.com\/advisories\/GHSA-vh95-rmgr-6w4m"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/38a4d1caead72ef99e824bb420a2528eec03d9ab","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/38a4d1caead72ef99e824bb420a2528eec03d9ab"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2020-7598","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2020-7598"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/63e7ed05aa4b1889ec2f3b196426db4500cbda94","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/63e7ed05aa4b1889ec2f3b196426db4500cbda94"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/snyk.io\/vuln\/SNYK-JS-MINIMIST-559764","name": "https:\/\/snyk.io\/vuln\/SNYK-JS-MINIMIST-559764"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "http:\/\/lists.opensuse.org\/opensuse-security-announce\/2020-06\/msg00024.html","name": "http:\/\/lists.opensuse.org\/opensuse-security-announce\/2020-06\/msg00024.html"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/minimistjs\/minimist\/commit\/4cf1354839cb972e38496d35e12f806eea92c11f#diff-a1e0ee62c91705696ddb71aa30ad4f95","name": "https:\/\/github.com\/minimistjs\/minimist\/commit\/4cf1354839cb972e38496d35e12f806eea92c11f#diff-a1e0ee62c91705696ddb71aa30ad4f95"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:minimist:\\<0.2.1:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }            ]        },{
+            "isVirtual": true,
+            "fileName": "semver:6.3.0",
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/npm-vuln-transitive\/package-lock.json?semver"
+            ,"projectReferences": [
+                "package-lock.json: transitive"
+            ]
+            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "semver"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGHEST",
+                            "source": "package.json",
+                            "name": "name",
+                            "value": "semver"
+                    }
+                ],
+                "versionEvidence": [
+                    {
+                        "type": "version",
+                        "confidence": "HIGHEST",
+                        "source": "package.json",
+                        "name": "version",
+                        "value": "6.3.0"
+                    }
+                ]
+            }
+                ,"packages": [
+                    {
+                        "id": "pkg:npm\/semver@6.3.0"
+,"confidence": "HIGHEST"                    }
+            ]
+            ,"vulnerabilities": [
+ {
+                "source": "NPM",
+                "name": "GHSA-c2qf-rxjj-qqgw",
+                    "severity" : "HIGH",
+                    "cvssv3": {
+                        "baseScore": 7.5
+                        ,"attackVector": "NETWORK"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "NONE"
+                        ,"integrityImpact": "NONE"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "HIGH"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-1333"                    ],
+                "description": "Versions of the package semver before 7.5.2 on the 7.x branch, before 6.3.1 on the 6.x branch, and all other versions before 5.7.2 are vulnerable to Regular Expression Denial of Service (ReDoS) via the function new Range, when untrusted user data is provided as a range.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/585","name": "https:\/\/github.com\/npm\/node-semver\/pull\/585"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.netapp.com\/advisory\/ntap-20241025-0004","name": "https:\/\/security.netapp.com\/advisory\/ntap-20241025-0004"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js#L138","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js#L138"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/classes\/range.js%23L97-L104","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/classes\/range.js%23L97-L104"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/928e56d21150da0413a3333a3148b20e741a920c","name": "https:\/\/github.com\/npm\/node-semver\/commit\/928e56d21150da0413a3333a3148b20e741a920c"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/564","name": "https:\/\/github.com\/npm\/node-semver\/pull\/564"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js%23L160","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js%23L160"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js#L160","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js#L160"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/717534ee353682f3bcf33e60a8af4292626d4441","name": "https:\/\/github.com\/npm\/node-semver\/commit\/717534ee353682f3bcf33e60a8af4292626d4441"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-c2qf-rxjj-qqgw","name": "https:\/\/github.com\/advisories\/GHSA-c2qf-rxjj-qqgw"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/classes\/range.js#L97-L104","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/classes\/range.js#L97-L104"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2022-25883","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2022-25883"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/security.snyk.io\/vuln\/SNYK-JS-SEMVER-3247795","name": "https:\/\/security.snyk.io\/vuln\/SNYK-JS-SEMVER-3247795"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/2f8fd41487acf380194579ecb6f8b1bbfe116be0","name": "https:\/\/github.com\/npm\/node-semver\/commit\/2f8fd41487acf380194579ecb6f8b1bbfe116be0"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/593","name": "https:\/\/github.com\/npm\/node-semver\/pull\/593"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js%23L138","name": "https:\/\/github.com\/npm\/node-semver\/blob\/main\/internal\/re.js%23L138"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:semver:\\>\\=6.0.0\\<6.3.1:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }, {
+                "source": "NPM",
+                "name": "GHSA-rfgr-cjwv-66j6",
+                    "severity" : "MEDIUM",
+                    "cvssv3": {
+                        "baseScore": 6.199999809265137
+                        ,"attackVector": "LOCAL"
+                        ,"attackComplexity": "LOW"
+                        ,"privilegesRequired": "NONE"
+                        ,"userInteraction": "NONE"
+                        ,"scope": "UNCHANGED"
+                        ,"confidentialityImpact": "NONE"
+                        ,"integrityImpact": "NONE"
+                        ,"availabilityImpact": "HIGH"
+                        ,"baseSeverity": "MEDIUM"
+,"version": "3.1"                    },
+                    "cwes": [
+                        "CWE-400",                        "CWE-770"                    ],
+                "description": "### Summary\n\nParsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process.\n\n### Impact\n\nThe impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process.\n\n### Who is affected?\n\nApplications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions.\n\nThe reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff.\n\nApplications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack.\n\n### Workaround\n\nReject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.\n\n### Fixed versions\n\nUpgrade to a patched release in your major-version line:\n\n| Major version | Fixed version | Fix |\n| --- | --- | --- |\n| 7 | 7.8.6 | [#918](https:\/\/github.com\/npm\/node-semver\/pull\/918) |\n| 6 | 6.3.2 | [#925](https:\/\/github.com\/npm\/node-semver\/pull\/925) |\n| 5 | 5.7.3 | [#927](https:\/\/github.com\/npm\/node-semver\/pull\/927) |\n\nThe fixes replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged.",
+                "notes": "",
+                "references": [
+ {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/925","name": "https:\/\/github.com\/npm\/node-semver\/pull\/925"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/722700169ff904de775fb1b2b09dce700ff050b8","name": "https:\/\/github.com\/npm\/node-semver\/commit\/722700169ff904de775fb1b2b09dce700ff050b8"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v7.8.6","name": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v7.8.6"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2026-137201","name": "https:\/\/nvd.nist.gov\/vuln\/detail\/CVE-2026-137201"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v5.7.3","name": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v5.7.3"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/f4ed953b48d187cf373b14541f4ced5710dc7fc6","name": "https:\/\/github.com\/npm\/node-semver\/commit\/f4ed953b48d187cf373b14541f4ced5710dc7fc6"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/security\/advisories\/GHSA-rfgr-cjwv-66j6","name": "https:\/\/github.com\/npm\/node-semver\/security\/advisories\/GHSA-rfgr-cjwv-66j6"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/918","name": "https:\/\/github.com\/npm\/node-semver\/pull\/918"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/advisories\/GHSA-rfgr-cjwv-66j6","name": "https:\/\/github.com\/advisories\/GHSA-rfgr-cjwv-66j6"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v6.3.2","name": "https:\/\/github.com\/npm\/node-semver\/releases\/tag\/v6.3.2"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/pull\/927","name": "https:\/\/github.com\/npm\/node-semver\/pull\/927"                    }, {
+                        "source": "NPM Advisory reference: "
+,"url": "https:\/\/github.com\/npm\/node-semver\/commit\/69b305d8a243c1ae9e0982dbe67217ab2bb9474b","name": "https:\/\/github.com\/npm\/node-semver\/commit\/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"                    }                ],
+                "vulnerableSoftware": [
+ {
+                        "software": { 
+                            "id":"cpe:2.3:a:*:semver:\\>\\=6.0.0\\<6.3.2:*:*:*:*:*:*:*"
+                        }
+                    }                ]
+                }            ]        }    ]
+}

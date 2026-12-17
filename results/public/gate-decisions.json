@@ -1,0 +1,83 @@
+[
+  {
+    "tool": "grype",
+    "fixture": "app-bookstack",
+    "reason": "empty-new",
+    "toolVersion": "0.122.1",
+    "verdict": "accepted",
+    "note": "grype 출력은 취약점이 있는 패키지만 담는다. composer.lock 에는 적용 취약점이 없어 0건이다(osv-scanner 도 composer.lock 0건).",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "osv-scalibr",
+    "fixture": "cpp-conan",
+    "reason": "empty-new",
+    "toolVersion": "0.5.4",
+    "verdict": "accepted",
+    "note": "OSV-SCALIBR 는 Conan 에서 conan.lock 만 읽는다(supported_inventory_types.md, cpp/conanlock). 이 fixture 에는 lockfile 이 없다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "ort",
+    "fixture": "license-metadata-hard",
+    "reason": "empty-new",
+    "toolVersion": "101.0.0",
+    "verdict": "accepted",
+    "note": "ORT 101.0.0 의 Python 패키지 관리자는 Pip, Pipenv, Poetry 뿐이고 uv.lock 을 읽지 않는다. uv-lock fixture 도 이전 회차부터 0개다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "bomlens",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "1.15.16 (sha256:f92ee1c753d0)",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "cdxgen",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "13.10.0",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "dependency-check",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "13.1.0",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "grype",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "0.122.1",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "syft",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "1.57.2",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  },
+  {
+    "tool": "trivy",
+    "fixture": "maven-uber-jar-bare",
+    "reason": "empty-new",
+    "toolVersion": "0.77.0",
+    "verdict": "accepted",
+    "note": "JAR 에서 META-INF/maven 과 MANIFEST 를 뺀 fixture 라 좌표 단서가 없다. 메타데이터로 식별하는 도구가 0개를 내는 것이 이 fixture 가 재려는 동작이다.",
+    "date": "2026-12-16"
+  }
+]

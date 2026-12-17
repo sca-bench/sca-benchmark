@@ -99,7 +99,7 @@ grype 는 취약점 매처지만 매칭하려면 패키지를 알아야 하므�
 
 단 grype 출력(matches)은 취약점이 있는 패키지만 담는다. 그래서 grype 의 컴포넌트는 전체 인벤토리가 아니라 취약 패키지에 한정되고, 컴포넌트 재현율이 낮게 나온다(예: 컴포넌트 3개 중 취약한 1개). grype 가 컴포넌트 생성 도구가 아니라 매처라서다. 컴포넌트 완전성은 syft 등 생성기로 평가하고, grype 의 컴포넌트 점수는 "취약 패키지 한정"으로 해석한다.
 
-이 때문에 다음 회차부터 grype 는 컴포넌트 평가 항목에서 채점하지 않고 취약점 평가 항목(과 도달성)만 채점한다. 컴포넌트 평가 항목의 grype 칸은 측정 대상 아님으로 비워 둔다. 2026-12 회차까지의 공개 결과에는 grype 의 컴포넌트 점수가 남아 있다.
+이 때문에 2026-12 재측정(2026-12-16)부터 grype 는 컴포넌트 평가 항목에서 채점하지 않고 취약점 평가 항목(과 도달성)만 채점한다. 컴포넌트 평가 항목의 grype 칸은 측정 대상 아님으로 비워 둔다. 그 전(2026-12-14 까지)에 게시한 결과에는 grype 의 컴포넌트 점수가 들어 있다.
 
 ## dependency-check 의 어떤 항목을 컴포넌트로 세는가
 
@@ -162,16 +162,16 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 | 3 | 2026-10-14 | 측정 도구를 tools.lock 고정 버전으로 교체(도구 버전 고정 절 참고). grype DB 빌드 2026-10-13, trivy DB 2026-10-13. dependency-check 는 NVD API 키가 없어 2회차 데이터(마지막 성공 갱신 2026-06-28)를 `SCAB_VULN_DB_REUSE_DC` 로 재사용 — 이 도구만 DB 시점이 약 3.5개월 이르다. vulnComplete 3종 재검증: image-debian-backport 에 Debian 보안 추적기로 확인한 CVE 23건 추가(42건에서 65건), npm-vuln-pinned 와 image-log4shell 은 정답 변화 없음 |
 | 4 | 2026-11-14 | 도구 버전 규칙을 동결일 기준 최신 정식판으로 바꿨다. grype DB 빌드 2026-11-13, trivy DB 2026-11-14. dependency-check 는 NVD API 키로 같은 날 데이터를 받았다(재사용 없음). 사내 프록시가 osv-scanner 의 DB 다운로드를 끊어 OSV 생태계 파일을 직접 받아 넣었고, dependency-check 의 NPM Audit API 응답도 끊겨 npm-vuln-pinned 의 그 칸은 오류로 남겼다. vulnComplete 재검증: npm-vuln-pinned 에서 CVE-2026-2950 을 뺐고(권고 수정으로 lodash 영향 범위가 4.17.23 이상으로 좁아짐), image-debian-backport 에 4건을 보탰다(65건에서 69건). OpenSSL 3.5 이상 전용 4건은 미적용으로 과탐 사유에 적었다. image-log4shell 은 변화 없음. 새 fixture go-vuln-subpackage 는 이 스냅샷으로 정답을 만들었다 |
 | 5 | 2026-12-13 | grype DB 빌드 2026-12-12, trivy DB 2026-12-12. dependency-check 는 NVD API 로 같은 날 전체를 받았다(사내 TLS 가로채기는 사내 CA 를 넣은 Java truststore 로 처리). cve-bin-tool 은 어댑터를 만들었으나 NVD 1.1 JSON 피드 폐기와 NVD 통계 엔드포인트 접근 거부로 DB 를 만들지 못해 측정을 다음 회차로 미뤘다. vulnComplete 재검증: npm-vuln-pinned, image-log4shell, go-vuln-subpackage 는 변화 없음, image-debian-backport 에 glibc 9건과 OpenSSL 4건을 보탰다(69건에서 82건). OpenSSL CVE-2026-121481 은 CVE 레코드의 영향 범위가 4.x 뿐이라 미적용으로 두었으나 Debian 추적기가 bookworm 을 미해결로 두고 있어 다음 회차에 다시 본다. 새 vulnComplete fixture maven-vuln-pinned, py-vuln-pinned, npm-vuln-transitive 는 이 스냅샷으로 정답을 만들었다 |
+| 6 | 2026-12-16 | 2026-12 재측정. 표준 GitHub 러너에서 처음 동결했고, 취약점 DB 5종을 모두 같은 날 받았다. 5회차 결과는 공표 전에 이 측정으로 대체한다. vulnComplete 재검증(패키지 fixture 는 OSV 와 컴포넌트별 대조, 이미지 fixture 는 도구 보고의 변화 확인): npm-vuln-transitive 에 2026-12-15 에 공개된 CVE-2026-137201(semver)을 보탰고, 나머지는 변화 없다 |
 
 ### 회차마다 fixture 를 어떻게 점검하나
 
 정답 점검은 한 번의 감사로 끝내지 않고 회차 절차에 넣는다.
 
-- 회차 시작 전: `npx tsx runner/cli.ts truth-check` 로 모든 fixture 의 정답을 다시 도출하고(비공개 검증 fixture 는 `--holdout`), 결과가 정답과 다른 fixture 는 원인을 밝혀 측정 전에 고친다. lockfile 없는 fixture 는 해석 시점에 따라 결과가 바뀔 수 있으므로 이 단계가 변동을 잡는다.
-- 회차 시작 때: `npx tsx runner/cli.ts holdout-hashes --round <YYYY-MM>` 로 비공개 검증 fixture 의 해시 목록을 만들고, `results/public/holdout-hashes.json` 을 커밋해 시험 계획과 함께 공개한다. 공개 목록에는 fixture 이름, 파일 수, 묶음 해시(파일마다 `<sha256>  <경로>` 한 줄씩 경로 순으로 이은 목록의 sha256)만 둔다. 파일 경로나 짧은 파일의 해시만으로도 입력 내용을 짐작할 수 있어서, 파일별 목록은 `results/private/holdout-hashes-files.json` 에만 남긴다. 이후 실행의 `run-info.json` 은 이 목록 파일의 sha256 을 `holdoutHashes` 에 적는다.
-- 비공개 검증 fixture 를 공개 fixture 로 전환할 때: 2회차 동안 쓴 fixture 를 `fixtures/<이름>/` 과 `expected/<이름>.json` 으로 옮기고 `npx tsx runner/cli.ts holdout-hashes verify <비공개 이름> <공개 이름>` 으로 처음 공개한 목록과 대조한다. 정답의 위치 필드(`fixture`, 로컬 `input.ref`)와 JSON 서식은 대조에서 빼므로 옮기면서 바꿔도 되지만, 그 밖의 내용이 하나라도 다르면 불일치로 나온다. 일치하면 그 fixture 의 파일별 목록도 공개해 누구나 파일 단위로 확인할 수 있게 한다.
+- 회차 시작 전: `npx tsx runner/cli.ts truth-check` 로 모든 fixture 의 정답을 다시 도출하고, 결과가 정답과 다른 fixture 는 원인을 밝혀 측정 전에 고친다. lockfile 없는 fixture 는 해석 시점에 따라 결과가 바뀔 수 있으므로 이 단계가 변동을 잡는다.
+- 회차 시작 때: `tools.lock` 의 도구 버전을 먼저 확정하고, 그다음에 새 fixture 를 시험 계획과 함께 공개한다. 측정하는 판이 새 fixture 를 보고 고친 것이 아니게 하기 위해서다.
 - DB 스냅샷 갱신 시: 위 절차의 2번대로 취약점 정답을 재검증하고 `dbSnapshot` 을 올린다. 테스트가 현재 회차 스냅샷과 다른 `dbSnapshot` 을 실패로 처리한다.
-- 새 fixture 를 넣을 때: 정답 검증 절차(정답의 검증 절차 절)대로 작성자와 분리된 검토를 거치고 `review` 를 남긴다. 새 유형이면 같은 유형의 비공개 검증 fixture 를 함께 만든다.
+- 새 fixture 를 넣을 때: 정답 검증 절차(정답의 검증 절차 절)대로 작성자와 분리된 검토를 거치고 `review` 를 남긴다.
 - 측정 직후, 게시 전: `npx tsx runner/cli.ts gate --baseline-ref <직전 회차 커밋>` 으로 측정 환경 때문에 조용히 빈 결과가 나왔을 수 있는 칸을 찾는다. 직전 회차보다 컴포넌트가 0개로 떨어지거나 절반 아래로 줄어든 칸, 직전 회차에 없던 칸인데 정답이 있는 fixture 에서 0개를 낸 칸, 인증서나 TLS, 네트워크 오류, 재실행 기록이 없는 오류가 대상이다. 직전 회차에서도 0개였던 칸은 도구의 일관된 동작으로 보고 잡지 않는다. 칸마다 원인을 확인해 `results/public/gate-decisions.json` 에 판정을 남기며, 판정은 도구 버전이 바뀌면 다시 내린다. 판정하지 않은 칸이 있거나 점검 뒤 결과가 바뀌면 `site --deploy` 가 멈춘다.
 - 회차 도구를 설치한 뒤(2027 회차부터): 결정성 검사 `npx tsx runner/cli.ts determinism [fixture,fixture] [--only tool,tool] [--repeat N]`(기본 2회)을 돌린다. 고른 도구를 같은 fixture 에 N 번 실행해, 정규화한 컴포넌트, 라이선스, 취약점 집합이 매번 첫 실행과 같은지와 차이의 개수, 차이 항목을 최대 20개까지 `results/private/determinism.json`(전체 도구)과 `results/public/determinism.json`(재현 가능 등급만)에 남긴다. 실행할 때마다 바뀌게 돼 있는 값(시각, 일련번호)은 정규화에서 빠지므로 차이로 세지 않는다. 원시 출력은 `results/private/determinism-raw/` 에 쓰고 `scores.json` 은 건드리지 않는다. 실행마다 결과가 다른 도구는 회차 기록에 적는다. 리더보드 점수는 채점한 한 번의 실행 결과이므로, 차이가 있다는 것은 다시 돌리면 점수 자체가 바뀔 수 있다는 뜻이다.
 - 회차 종료 후: `npx tsx scripts/audit-fixtures.ts` 로 감사표(`docs/fixture-audit.md`)를 다시 만든다. 이 표는 fixture 마다 수용 기준 충족 여부와 도구 간 점수 분포를 보여 준다. 모든 도구의 점수가 같은 fixture 는 "기준선 확인용"으로 표시하고, 다음 회차에 유지할지 정한다.

@@ -1,0 +1,67 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:08Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "15734da6-18cb-45bb-b3ae-c546f6a67777",
+      "type": "library",
+      "name": "commons-fileupload:commons-fileupload",
+      "version": "1.4",
+      "purl": "pkg:maven/commons-fileupload/commons-fileupload@1.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pom.xml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d68b7593-cb71-4357-9425-7665a3ef445a",
+      "type": "library",
+      "name": "junit:junit",
+      "version": "4.12",
+      "purl": "pkg:maven/junit/junit@4.12",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pom.xml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a3aaa8af-3747-4359-835a-f280ad291f01",
+      "type": "library",
+      "name": "org.apache.httpcomponents:httpclient",
+      "version": "4.5.12",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.12",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pom.xml"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,19 +1,24 @@
 {
-  "generatedAt": "2026-12-13T02:11:22.109Z",
-  "dbSnapshot": "2026-12-13",
-  "platform": "darwin-arm64",
-  "nodeVersion": "v26.12.1",
+  "generatedAt": "2026-12-16T11:11:40.740Z",
+  "profile": "default",
+  "dbSnapshot": "2026-12-16",
+  "platform": "linux-x64",
+  "nodeVersion": "v22.23.5",
   "toolsLock": {
     "syft": "1.57.2",
     "grype": "0.122.1",
     "trivy": "0.77.0",
     "osv-scanner": "2.7.1",
     "scalibr": "0.5.4",
-    "cdxgen": "13.9.0",
+    "cdxgen": "13.10.0",
     "ort": "101.0.0",
-    "dependency-check": "13.0.0",
-    "bomlens": "1.15.13"
+    "dependency-check": "13.1.0",
+    "bomlens": "1.15.16"
   },
   "toolDataDates": {},
-  "transientErrors": 2
+  "transientErrors": 0,
+  "holdoutHashes": {
+    "file": "holdout-hashes.json",
+    "sha256": "36322572e4e8c953d8f7a4b8031c11fbfa166274745665a3a1c7f6a76c26d0ae"
+  }
 }

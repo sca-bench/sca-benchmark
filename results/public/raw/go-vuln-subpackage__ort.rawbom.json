@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:3954cde3-3967-4b2b-9d6e-ad8088281e0e",
+  "serialNumber" : "urn:uuid:2286e144-22fd-4a13-b11c-941ea0146b87",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:05:45Z",
+    "timestamp" : "2026-12-16T11:33:35Z",
     "tools" : {
       "components" : [
         {
@@ -16,10 +16,10 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "example.com/scab-go-vuln-subpackage",
-      "version" : "40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "GoMod::example.com/scab-go-vuln-subpackage:40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "bom-ref" : "GoMod::example.com/scab-go-vuln-subpackage:14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "example.com/scab-go-vuln-subpackage",
-      "version" : "40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:gomod/example.com/scab-go-vuln-subpackage@40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "purl" : "pkg:gomod/example.com/scab-go-vuln-subpackage@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -158,13 +158,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Go::github.com/jackc/pgx/v5:5.5.1"
       ]

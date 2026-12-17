@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:83445485-50a1-4352-bf42-65b60c038858",
+  "serialNumber": "urn:uuid:f58f1071-0824-4144-bb3d-d0db6e01841d",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:23:04+00:00",
+    "timestamp": "2026-12-16T10:40:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,30 +20,26 @@
       ]
     },
     "component": {
-      "bom-ref": "pkg:oci/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1?arch=arm64&repository_url=ghcr.io%2Fhaksungjang%2Fscab-log4shell",
+      "bom-ref": "pkg:oci/scab-log4shell@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e?arch=amd64&repository_url=ghcr.io%2Fsca-bench%2Fscab-log4shell",
       "type": "container",
-      "name": "ghcr.io/haksungjang/scab-log4shell:1.0@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1",
-      "purl": "pkg:oci/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1?arch=arm64&repository_url=ghcr.io%2Fhaksungjang%2Fscab-log4shell",
+      "name": "ghcr.io/sca-bench/scab-log4shell:1.1@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e",
+      "purl": "pkg:oci/scab-log4shell@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e?arch=amd64&repository_url=ghcr.io%2Fsca-bench%2Fscab-log4shell",
       "properties": [
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:44c5e1c1219299b12cf8e91dd22d808f7f0b9a00e7d1026cebac7b559c753851"
+          "value": "sha256:21c75c491184481505bb67488d3ab51cf63becd6effad81d906d5b4f0dcdaf2d"
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1"
+          "value": "sha256:8d26338dfe3bf6339d4c2a7032d01aa020461ca38ccb69f60f8ecaee23617d7f"
         },
         {
           "name": "aquasecurity:trivy:Reference",
-          "value": "ghcr.io/haksungjang/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1"
+          "value": "ghcr.io/sca-bench/scab-log4shell@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e"
         },
         {
           "name": "aquasecurity:trivy:RepoDigest",
-          "value": "ghcr.io/haksungjang/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1"
-        },
-        {
-          "name": "aquasecurity:trivy:RepoTag",
-          "value": "ghcr.io/haksungjang/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1"
+          "value": "ghcr.io/sca-bench/scab-log4shell@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e"
         },
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -84,11 +80,11 @@
         },
         {
           "name": "aquasecurity:trivy:LayerDiffID",
-          "value": "sha256:44c5e1c1219299b12cf8e91dd22d808f7f0b9a00e7d1026cebac7b559c753851"
+          "value": "sha256:21c75c491184481505bb67488d3ab51cf63becd6effad81d906d5b4f0dcdaf2d"
         },
         {
           "name": "aquasecurity:trivy:LayerDigest",
-          "value": "sha256:226024684d194b0593686da99cb9827ded889fdae3cb49715a9cb113f053fe7b"
+          "value": "sha256:9b355d703851cb92849fa1cbdc4b7780e3f008e4f7c95c4f41197e28e469a4cc"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -107,7 +103,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:oci/scab-log4shell@sha256:46d9c72ec86b53fe9ad58f2aab7649ffe6aacd78eae31c644982df9600f2f5d1?arch=arm64&repository_url=ghcr.io%2Fhaksungjang%2Fscab-log4shell",
+      "ref": "pkg:oci/scab-log4shell@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e?arch=amd64&repository_url=ghcr.io%2Fsca-bench%2Fscab-log4shell",
       "dependsOn": [
         "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
       ]

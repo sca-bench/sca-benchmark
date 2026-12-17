@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:61d28bb7-82a5-4562-a0a7-69926d8ddd02",
+  "serialNumber": "urn:uuid:b9ba6f1e-c5a3-43d6-be3a-070931e7a83a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:23:35+00:00",
+    "timestamp": "2026-12-16T10:40:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "c778afcf-e750-48ae-b818-23fbdf0172d7",
+      "bom-ref": "159bd675-1ecc-4686-aeab-37713598aedd",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/maven-scope-mix",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-scope-mix",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2",
+      "bom-ref": "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -69,7 +69,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "ch.qos.logback:logback-classic:1.5.12::90d03769"
+          "value": "ch.qos.logback:logback-classic:1.5.12::790c0f51"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -99,7 +99,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "ch.qos.logback:logback-core:1.5.12::7d154eac"
+          "value": "ch.qos.logback:logback-core:1.5.12::8221d93c"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -117,7 +117,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.example.scab:scope-mix-web:1.0.0::c02fcabc"
+          "value": "com.example.scab:scope-mix-web:1.0.0::322961cd"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -142,7 +142,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.code.gson:gson:2.11.0::f3f8784f"
+          "value": "com.google.code.gson:gson:2.11.0::7906ae09"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -167,7 +167,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.errorprone:error_prone_annotations:2.27.0::3954e6c1"
+          "value": "com.google.errorprone:error_prone_annotations:2.27.0::3d3c0a63"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -192,7 +192,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.slf4j:slf4j-api:2.0.15::1a80c91b"
+          "value": "org.slf4j:slf4j-api:2.0.15::cda7a9b0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -203,13 +203,13 @@
   ],
   "dependencies": [
     {
-      "ref": "c778afcf-e750-48ae-b818-23fbdf0172d7",
+      "ref": "159bd675-1ecc-4686-aeab-37713598aedd",
       "dependsOn": [
-        "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2"
+        "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636"
       ]
     },
     {
-      "ref": "e8afd418-7acc-4923-8ce2-9a7ac96a2ca2",
+      "ref": "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636",
       "dependsOn": [
         "pkg:maven/com.example.scab/scope-mix-web@1.0.0"
       ]

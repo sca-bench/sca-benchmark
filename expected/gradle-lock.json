@@ -9,7 +9,7 @@
     "kind": "source",
     "ref": "fixtures/gradle-lock"
   },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": false,
   "notes": "Gradle, dependency locking 사용(gradle.lockfile 로 전이까지 고정). gradle-nolock 의 lockfile 대조쌍 — 같은 의존성(jackson-databind 2.13.0)을 lockfile 유무로만 바꿔, lockfile 이 도구를 수렴시키는지(npm 의 node-lock 처럼) 측정한다. gradle.lockfile 은 jackson-bom(BOM constraint)도 담지만 정답에서는 의존성 관리 메타라 제외한다(도구가 내면 과탐). 직접은 버전까지, 전이는 이름만(하이브리드). 취약점은 jackson-databind 2.13.0 의 CVE-2020-36518 한 건만 담아 recall 만 본다(vulnComplete=false). 정답 도출 절차(2026-07-03 재검증 일치): 임시 사본에서 ./gradlew dependencies --configuration runtimeClasspath — jackson-databind 2.13.0(직접), jackson-annotations 와 jackson-core(전이). jackson-bom 은 트리에 constraint((c) 표기)로만 나타나는 버전 정렬 선언이라 산출물 아티팩트가 아님을 트리에서 직접 확인 — 정답 제외와 과탐 판정의 근거. 5회차 동결(2026-12-13) 재검증: 정답 CVE 1건(CVE-2020-36518) 유효(OSV 조회, 철회 없음, 영향 범위와 고침 버전 2.13.2.1 그대로).",

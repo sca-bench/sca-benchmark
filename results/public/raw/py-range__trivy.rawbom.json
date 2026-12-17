@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5dc9d54d-c005-4c21-a141-e4a3ba0a962b",
+  "serialNumber": "urn:uuid:031d6ee4-7000-43f6-9cff-114f097efaa2",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:25:08+00:00",
+    "timestamp": "2026-12-16T10:40:54+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "070e0001-3da6-426e-b72d-1e2f4e33fa43",
+      "bom-ref": "7a7644e4-4e57-4ccb-887d-872bb704fc87",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/py-range",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-range",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "070e0001-3da6-426e-b72d-1e2f4e33fa43",
+      "ref": "7a7644e4-4e57-4ccb-887d-872bb704fc87",
       "dependsOn": []
     }
   ],

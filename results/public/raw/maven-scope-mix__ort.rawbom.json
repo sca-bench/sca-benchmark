@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:185e7e30-7957-4f99-a710-c22f0a3f460c",
+  "serialNumber" : "urn:uuid:6778551b-b727-47e1-9c6d-12fb5870a03c",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:25:35Z",
+    "timestamp" : "2026-12-16T11:36:50Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "com.example.scab",
       "name" : "scope-mix-web",
       "version" : "1.0.0",
@@ -1316,13 +1316,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@267998ee0eebcd8960b7d0827a13d0fe3647bdd3",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Maven:com.example.legacy:legacy-codec:1.0",
         "Maven:ch.qos.logback:logback-classic:1.5.12",

@@ -1,15 +1,15 @@
 {
     "reportSchema": "1.1",
     "scanInfo": {
-        "engineVersion": "13.0.0",
+        "engineVersion": "13.1.0",
         "dataSource": [
 {
                 "name": "NVD API Last Checked",
-                "timestamp": "2026-12-13T09:56:43+09"
+                "timestamp": "2026-12-16T08:43:38Z"
             }
 ,{
                 "name": "NVD API Last Modified",
-                "timestamp": "2026-12-12T19:19:49Z"
+                "timestamp": "2026-12-16T08:19:26Z"
             }
         ]
 
@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "gradle-lock",
-        "reportDate": "2026-12-13T01:20:25.842533Z",
+        "reportDate": "2026-12-16T11:43:42.099562049Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -30,7 +30,7 @@
 {
             "isVirtual": false,
             "fileName": "gradle-wrapper.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/gradle-lock\/gradle\/wrapper\/gradle-wrapper.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/gradle-lock\/gradle\/wrapper\/gradle-wrapper.jar"
 ,"md5": "e6d91909dc85b85f8be20daed748d7bc",
             "sha1": "acb0e15fdf618e7342f7fcf9306356c8e18b62ce",
             "sha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13","license": "Apache-2.0"            ,"evidenceCollected": {

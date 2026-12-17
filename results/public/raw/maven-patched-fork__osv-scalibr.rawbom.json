@@ -1,0 +1,144 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:07Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "fb1fca1c-0323-4266-9cab-b15a151d27a4",
+      "type": "library",
+      "name": "com.google.code.gson:gson",
+      "version": "2.10.1",
+      "purl": "pkg:maven/com.google.code.gson/gson@2.10.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/com.google.code.gson/gson/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "45337bb3-823f-48f8-a184-60c65ac2f190",
+      "type": "library",
+      "name": "org.apache.commons:commons-lang3",
+      "version": "3.11",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.apache.commons/commons-lang3/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1b6f1a9c-417b-40fb-a4ff-166f56e5d3d1",
+      "type": "library",
+      "name": "org.apache.commons:commons-text",
+      "version": "1.9",
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.apache.commons/commons-text/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "85a3f8d7-f017-450b-8796-a1010ab64361",
+      "type": "library",
+      "name": "org.openchain.scab:maven-patched-fork",
+      "version": "1.0.0",
+      "purl": "pkg:maven/org.openchain.scab/maven-patched-fork@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.openchain.scab/maven-patched-fork/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e3431686-cb04-4927-a287-ca9b92dc4eab",
+      "type": "library",
+      "name": "org.slf4j:slf4j-api",
+      "version": "2.0.16",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.16",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.slf4j/slf4j-api/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c220770f-39f7-42b1-b51f-c106cf570c09",
+      "type": "library",
+      "name": "org.slf4j:slf4j-simple",
+      "version": "2.0.16",
+      "purl": "pkg:maven/org.slf4j/slf4j-simple@2.0.16",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.slf4j/slf4j-simple/pom.properties"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ce048088-9d91-49d2-8170-e88aba3b50de",
+      "type": "library",
+      "name": "org.yaml:snakeyaml",
+      "version": "1.33",
+      "purl": "pkg:maven/org.yaml/snakeyaml@1.33",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app.jar"
+          },
+          {
+            "location": "app.jar/META-INF/maven/org.yaml/snakeyaml/pom.properties"
+          }
+        ]
+      }
+    }
+  ]
+}

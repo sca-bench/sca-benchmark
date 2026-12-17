@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:a0b8a728-d526-4a19-a5da-0990e7c31714",
+  "serialNumber": "urn:uuid:6d62e33e-a7cb-419d-ad49-66e21d96477a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:20:26+00:00",
+    "timestamp": "2026-12-16T10:40:49+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "60dfef49-6801-4b13-9f22-aa544aacc255",
+      "bom-ref": "a4bed35d-bfa7-45f6-9bfc-5d15a736e0d0",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/gradle-nolock",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-nolock",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "60dfef49-6801-4b13-9f22-aa544aacc255",
+      "ref": "a4bed35d-bfa7-45f6-9bfc-5d15a736e0d0",
       "dependsOn": []
     }
   ],

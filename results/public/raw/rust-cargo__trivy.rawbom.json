@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2869eded-daf3-42ad-9567-d45f875de707",
+  "serialNumber": "urn:uuid:293faeed-28c4-42ff-b82d-cb537319c2f0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:25:25+00:00",
+    "timestamp": "2026-12-16T10:40:54+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "a07021e4-c39e-4367-b36d-53fe7187453f",
+      "bom-ref": "dd7e14c8-a2ef-4cfc-81b7-f289fd922152",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/rust-cargo",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/rust-cargo",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "a07021e4-c39e-4367-b36d-53fe7187453f",
+      "ref": "dd7e14c8-a2ef-4cfc-81b7-f289fd922152",
       "dependsOn": []
     }
   ],

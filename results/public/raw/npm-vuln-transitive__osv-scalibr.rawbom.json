@@ -1,0 +1,179 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:08Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "05ece981-db8e-444c-b2f9-b46d9bc5f030",
+      "type": "library",
+      "name": "big.js",
+      "version": "5.2.2",
+      "purl": "pkg:npm/big.js@5.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "45c0f889-2bf8-4f33-9f1a-d16219e74f47",
+      "type": "library",
+      "name": "emojis-list",
+      "version": "3.0.0",
+      "purl": "pkg:npm/emojis-list@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ccebedfa-e1bc-4636-9f0e-9b8d632e8421",
+      "type": "library",
+      "name": "json5",
+      "version": "1.0.1",
+      "purl": "pkg:npm/json5@1.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8317f38c-4d62-432f-9e36-23952102f0fb",
+      "type": "library",
+      "name": "loader-utils",
+      "version": "1.4.2",
+      "purl": "pkg:npm/loader-utils@1.4.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bd089a26-da15-41b9-bbb0-a840cdbabf48",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.20",
+      "purl": "pkg:npm/lodash@4.17.20?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "13fbfd61-db81-469a-bf3d-7b9e9078687f",
+      "type": "library",
+      "name": "make-dir",
+      "version": "3.1.0",
+      "purl": "pkg:npm/make-dir@3.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ede6f94f-6d41-459b-9c41-bc59b5a28bf8",
+      "type": "library",
+      "name": "minimist",
+      "version": "0.0.8",
+      "purl": "pkg:npm/minimist@0.0.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d4d7718e-62ad-4ff0-9bf5-a1b39170c430",
+      "type": "library",
+      "name": "minimist",
+      "version": "1.2.5",
+      "purl": "pkg:npm/minimist@1.2.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "521faba7-ae1b-473b-a4e3-9f841b262d25",
+      "type": "library",
+      "name": "mkdirp",
+      "version": "0.5.1",
+      "purl": "pkg:npm/mkdirp@0.5.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "15263ae4-59cc-4d7f-a60f-f10fcbb92e02",
+      "type": "library",
+      "name": "semver",
+      "version": "6.3.0",
+      "purl": "pkg:npm/semver@6.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "33bb3c6a-8221-43fe-9355-56a1c0ff26a9",
+      "type": "library",
+      "name": "vuln-transitive",
+      "version": "1.0.0",
+      "purl": "pkg:npm/vuln-transitive@1.0.0?source=UNKNOWN",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json"
+          }
+        ]
+      }
+    }
+  ]
+}

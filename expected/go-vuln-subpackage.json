@@ -10,7 +10,7 @@
     "ref": "fixtures/go-vuln-subpackage"
   },
   "buildTarget": "linux/amd64",
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": true,
   "rootPurls": [

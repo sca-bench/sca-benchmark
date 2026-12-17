@@ -1,15 +1,15 @@
 {
     "reportSchema": "1.1",
     "scanInfo": {
-        "engineVersion": "13.0.0",
+        "engineVersion": "13.1.0",
         "dataSource": [
 {
                 "name": "NVD API Last Checked",
-                "timestamp": "2026-12-13T09:56:43+09"
+                "timestamp": "2026-12-16T08:43:38Z"
             }
 ,{
                 "name": "NVD API Last Modified",
-                "timestamp": "2026-12-12T19:19:49Z"
+                "timestamp": "2026-12-16T08:19:26Z"
             }
         ]
 
@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "java-maven",
-        "reportDate": "2026-12-13T01:23:23.803244Z",
+        "reportDate": "2026-12-16T11:44:51.355265126Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -30,10 +30,10 @@
 {
             "isVirtual": false,
             "fileName": "checker-qual-3.43.0.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/checker-qual-3.43.0.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/checker-qual-3.43.0.jar"
 ,"md5": "4f56e65c8f302ca8b4cb384c9b4a53b6",
             "sha1": "9425eee39e56b116d2b998b7c2cebcbd11a3c98b",
-            "sha256": "3fbc2e98f05854c3df16df9abaa955b91b15b3ecac33623208ed6424640ef0f6","description": "checker-qual contains annotations (type qualifiers) that a programmer\nwrites to specify Java code for type-checking by the Checker Framework.\n","license": "The MIT License: http:\/\/opensource.org\/licenses\/MIT"            ,"evidenceCollected": {
+            "sha256": "3fbc2e98f05854c3df16df9abaa955b91b15b3ecac33623208ed6424640ef0f6","license": "The MIT License: http:\/\/opensource.org\/licenses\/MIT"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -58,7 +58,7 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "checker"
@@ -79,7 +79,7 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "qual"
@@ -104,48 +104,6 @@
                             "source": "pom",
                             "name": "artifactid",
                             "value": "checker-qual"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "mernst@cs.washington.edu"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "smillst@cs.washington.edu"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "mernst"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "smillst"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Michael Ernst"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Suzanne Millstein"
                         }
 ,{
                             "type": "vendor",
@@ -200,7 +158,7 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "checker"
@@ -214,14 +172,14 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "checkerframework"
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "qual"
@@ -260,48 +218,6 @@
                             "source": "pom",
                             "name": "artifactid",
                             "value": "checker-qual"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "mernst@cs.washington.edu"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "smillst@cs.washington.edu"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "mernst"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "smillst"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Michael Ernst"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Suzanne Millstein"
                     }
 ,{
                             "type": "product",
@@ -385,10 +301,10 @@
         },{
             "isVirtual": false,
             "fileName": "commons-lang3-3.17.0.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/commons-lang3-3.17.0.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/commons-lang3-3.17.0.jar"
 ,"md5": "7730df72b7fdff4a3a32d89a314f826a",
             "sha1": "b17d2136f0460dcc0d2016ceefca8723bdf4ee70",
-            "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4","description": "\n  Apache Commons Lang, a package of Java utility classes for the\n  classes that are in java.lang's hierarchy, or are considered to be so\n  standard as to justify existence in java.lang.\n\n  The code is tested using the latest revision of the JDK for supported\n  LTS releases: 8, 11, 17 and 21 currently.\n  See https:\/\/github.com\/apache\/commons-lang\/blob\/master\/.github\/workflows\/maven.yml\n  \n  Please ensure your build environment is up-to-date and kindly report any build issues.\n  ","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -406,6 +322,13 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -413,7 +336,28 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "commons"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "commons"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "lang3"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "lang3"
@@ -463,352 +407,9 @@
 ,{
                             "type": "vendor",
                             "confidence": "LOW",
-                            "source": "Manifest",
-                            "name": "specification-vendor",
-                            "value": "The Apache Software Foundation"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
                             "source": "pom",
                             "name": "artifactid",
                             "value": "commons-lang3"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "bayard@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "britter@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "chtompki@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "djones@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "dlr@finemaltcoding.com"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "ggregory at apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "jcarman@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "joerg.schaible@gmx.de"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "lguibert@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "oheger@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "pbenedict@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "rdonkin@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "scolebourne@joda.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "stevencaswell@apache.org"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "bayard"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "britter"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "chtompki"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "djones"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "dlr"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "fredrik"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "ggregory"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "jcarman"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "joehni"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "lguibert"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "mbenson"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "niallp"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "oheger"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "pbenedict"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "rdonkin"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "scaswell"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "scolebourne"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Benedikt Ritter"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Daniel Rall"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Duncan Jones"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Fredrik Westermarck"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Gary Gregory"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Henri Yandell"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "James Carman"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Joerg Schaible"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Loic Guibert"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Matt Benson"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Niall Pemberton"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Oliver Heger"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Paul Benedict"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Rob Tompkins"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Robert Burrell Donkin"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Stephen Colebourne"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Steven Caswell"
                         }
 ,{
                             "type": "vendor",
@@ -891,6 +492,20 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -898,7 +513,28 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "commons"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "commons"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "lang3"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "lang3"
@@ -954,353 +590,10 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "MEDIUM",
-                            "source": "Manifest",
-                            "name": "specification-title",
-                            "value": "Apache Commons Lang"
-                    }
-,{
-                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "pom",
                             "name": "artifactid",
                             "value": "commons-lang3"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "bayard@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "britter@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "chtompki@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "djones@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "dlr@finemaltcoding.com"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "ggregory at apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "jcarman@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "joerg.schaible@gmx.de"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "lguibert@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "oheger@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "pbenedict@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "rdonkin@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "scolebourne@joda.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "stevencaswell@apache.org"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "bayard"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "britter"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "chtompki"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "djones"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "dlr"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "fredrik"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "ggregory"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "jcarman"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "joehni"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "lguibert"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "mbenson"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "niallp"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "oheger"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "pbenedict"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "rdonkin"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "scaswell"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "scolebourne"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Benedikt Ritter"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Daniel Rall"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Duncan Jones"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Fredrik Westermarck"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Gary Gregory"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Henri Yandell"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "James Carman"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Joerg Schaible"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Loic Guibert"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Matt Benson"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Niall Pemberton"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Oliver Heger"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Paul Benedict"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Rob Tompkins"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Robert Burrell Donkin"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Stephen Colebourne"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Steven Caswell"
                     }
 ,{
                             "type": "product",
@@ -1411,7 +704,7 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:apache:commons_lang:3.17.0:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Acommons_lang%3A3.17.0%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Acommons_lang%3A3.17.0%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
             ,"vulnerabilities": [
  {
@@ -1461,10 +754,10 @@
                 }            ]        },{
             "isVirtual": false,
             "fileName": "error_prone_annotations-2.28.0.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/error_prone_annotations-2.28.0.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/error_prone_annotations-2.28.0.jar"
 ,"md5": "9e5d2181ddb6acb58fe08e86198c4232",
             "sha1": "59fc00087ce372de42e394d2c789295dff2d19f0",
-            "sha256": "f3fc8a3a0a4020706a373b00e7f57c2512dd26d1f83d28c7d38768f8682b231e","description": "Error Prone is a static analysis tool for Java that catches common programming mistakes at compile-time.","license": "Apache 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "f3fc8a3a0a4020706a373b00e7f57c2512dd26d1f83d28c7d38768f8682b231e","license": "Apache 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -1482,6 +775,20 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "annotations"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "annotations"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -1489,7 +796,21 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "errorprone"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "google"
@@ -1568,6 +889,20 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "annotations"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "annotations"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -1575,7 +910,28 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "errorprone"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "errorprone"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "google"
@@ -1676,10 +1032,10 @@
         },{
             "isVirtual": false,
             "fileName": "failureaccess-1.0.2.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/failureaccess-1.0.2.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/failureaccess-1.0.2.jar"
 ,"md5": "3f75955b49b6758fd6d1e1bd9bf777b3",
             "sha1": "c4a06a64e650562f30b7bf9aaec1bfed43aca12b",
-            "sha256": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064","description": "\n    Contains\n    com.google.common.util.concurrent.internal.InternalFutureFailureAccess and\n    InternalFutures. Most users will never need to use this artifact. Its\n    classes are conceptually a part of Guava, but they're in this separate\n    artifact so that Android libraries can use them without pulling in all of\n    Guava (just as they can use ListenableFuture by depending on the\n    listenablefuture artifact).\n  ","license": "http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064","license": "http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -1690,14 +1046,14 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "common"
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "concurrent"
@@ -1711,7 +1067,14 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "util"
@@ -1783,14 +1146,14 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "common"
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "concurrent"
@@ -1804,7 +1167,21 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "util"
@@ -1912,10 +1289,10 @@
         },{
             "isVirtual": false,
             "fileName": "guava-33.3.1-jre.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/guava-33.3.1-jre.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/guava-33.3.1-jre.jar"
 ,"md5": "7b7d80d99af4181db55b00dad50a91bb",
             "sha1": "852f8b363da0111e819460021ca693cacca3e8db",
-            "sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90","description": "\n    Guava is a suite of core and expanded libraries that include\n    utility classes, Google's collections, I\/O classes, and\n    much more.\n  ","license": "http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90","license": "http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -1926,7 +1303,7 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "common"
@@ -1934,6 +1311,13 @@
 ,{
                             "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "google"
@@ -2012,7 +1396,7 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "common"
@@ -2020,6 +1404,20 @@
 ,{
                             "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "google"
@@ -2112,15 +1510,15 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:google:guava:33.3.1:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Agoogle%3Aguava%3A33.3.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Agoogle%3Aguava%3A33.3.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
         },{
             "isVirtual": false,
             "fileName": "j2objc-annotations-3.0.0.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/j2objc-annotations-3.0.0.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/j2objc-annotations-3.0.0.jar"
 ,"md5": "f59529b29202a5baf37f491ea5ec8627",
             "sha1": "7399e65dd7e9ff3404f4535b2f017093bdb134c7",
-            "sha256": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64","description": "\n    A set of annotations that provide additional information to the J2ObjC\n    translator to modify the result of translation.\n  ","license": "Apache License, Version 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64","license": "Apache License, Version 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -2138,6 +1536,13 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "annotations"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2145,7 +1550,21 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "j2objc"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "j2objc"
@@ -2170,27 +1589,6 @@
                             "source": "pom",
                             "name": "artifactid",
                             "value": "j2objc-annotations"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "tball@google.com"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "tomball"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "MEDIUM",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Tom Ball"
                         }
 ,{
                             "type": "vendor",
@@ -2252,6 +1650,13 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "google"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2277,27 +1682,6 @@
                             "source": "pom",
                             "name": "artifactid",
                             "value": "j2objc-annotations"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer email",
-                            "value": "tball@google.com"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer id",
-                            "value": "tomball"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "LOW",
-                            "source": "pom",
-                            "name": "developer name",
-                            "value": "Tom Ball"
                     }
 ,{
                             "type": "product",
@@ -2360,20 +1744,20 @@
         },{
             "isVirtual": false,
             "fileName": "jackson-core-2.18.2.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/jackson-core-2.18.2.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/jackson-core-2.18.2.jar"
 ,"md5": "bf935e6eca3a57defa13918661905cb0",
             "sha1": "fb64ccac5c27dca8819418eb4e443a9f496d9ee7",
-            "sha256": "d8054ae7c0d1c2d2f55d28e46026ebe5892881f3fab5f439233184381c3b4a1f","description": "Core Jackson processing abstractions (aka Streaming API), implementation for JSON","license": "The Apache Software License, Version 2.0: https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"relatedDependencies": [
+            "sha256": "d8054ae7c0d1c2d2f55d28e46026ebe5892881f3fab5f439233184381c3b4a1f","license": "The Apache Software License, Version 2.0: https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"relatedDependencies": [
   {
                     "isVirtual": false,
                     "fileName": "jackson-annotations-2.18.2.jar",
-                    "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/jackson-annotations-2.18.2.jar"
+                    "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/jackson-annotations-2.18.2.jar"
 ,"sha256": "581bd61000ef7648943f781ca05689e56d03f6052748365a8e2b3a9b5d3fa32f",
                     "sha1": "985d77751ebc7fce5db115a986bc9aa82f973f4a",
                     "md5": "79d38d3c51068a2bbc40268d02f80763",
                     "packageIds": [
                             {
-                                "id": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.18.2"
+                                "id": "pkg:maven\/com.fasterxml.jackson.core\/jackson-annotations@2.18.2"
                             }
                     ]
                 }
@@ -2389,7 +1773,7 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "base"
@@ -2403,7 +1787,28 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "com"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "core"
@@ -2417,6 +1822,13 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2424,10 +1836,17 @@
                         }
 ,{
                             "type": "vendor",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
-                            "value": "json"
+                            "value": "jackson"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
                         }
 ,{
                             "type": "vendor",
@@ -2470,13 +1889,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "Manifest",
-                            "name": "specification-vendor",
-                            "value": "FasterXML"
                         }
 ,{
                             "type": "vendor",
@@ -2545,7 +1957,7 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "base"
@@ -2559,7 +1971,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "com"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "com"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "core"
@@ -2573,6 +2013,20 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2580,10 +2034,17 @@
                     }
 ,{
                             "type": "product",
-                            "confidence": "HIGHEST",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
-                            "value": "json"
+                            "value": "jackson"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
                     }
 ,{
                             "type": "product",
@@ -2626,13 +2087,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "MEDIUM",
-                            "source": "Manifest",
-                            "name": "specification-title",
-                            "value": "Jackson-core"
                     }
 ,{
                             "type": "product",
@@ -2715,7 +2169,7 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:fasterxml:jackson-core:2.18.2:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-core%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-core%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
 ,                {
                     "id": "cpe:2.3:a:fasterxml:jackson-modules-java8:2.18.2:*:*:*:*:*:*:*"
 ,"confidence": "LOW"                }
@@ -2723,10 +2177,10 @@
         },{
             "isVirtual": false,
             "fileName": "jackson-databind-2.18.2.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/jackson-databind-2.18.2.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/jackson-databind-2.18.2.jar"
 ,"md5": "1b56887bcd3eaea1ff710eb673e610b0",
             "sha1": "deef8697b92141fb6caf7aa86966cff4eec9b04f",
-            "sha256": "4b364e6850dc89172fcf1d4dd26b8ff5488eda44ff4657e22dd265203dd5ab3c","description": "General data-binding functionality for Jackson: works on core streaming API","license": "The Apache Software License, Version 2.0: https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "4b364e6850dc89172fcf1d4dd26b8ff5488eda44ff4657e22dd265203dd5ab3c","license": "The Apache Software License, Version 2.0: https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -2744,6 +2198,20 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "databind"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "databind"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2751,7 +2219,28 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "jackson"
@@ -2797,13 +2286,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
-                            "source": "Manifest",
-                            "name": "specification-vendor",
-                            "value": "FasterXML"
                         }
 ,{
                             "type": "vendor",
@@ -2879,6 +2361,13 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "databind"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -2886,7 +2375,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "fasterxml"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "jackson"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "jackson"
@@ -2932,13 +2449,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "MEDIUM",
-                            "source": "Manifest",
-                            "name": "specification-title",
-                            "value": "jackson-databind"
                     }
 ,{
                             "type": "product",
@@ -3021,10 +2531,10 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:fasterxml:jackson-core:2.18.2:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-core%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-core%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
 ,                {
                     "id": "cpe:2.3:a:fasterxml:jackson-databind:2.18.2:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-databind%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Afasterxml%3Ajackson-databind%3A2.18.2%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
 ,                {
                     "id": "cpe:2.3:a:fasterxml:jackson-modules-java8:2.18.2:*:*:*:*:*:*:*"
 ,"confidence": "LOW"                }
@@ -3267,10 +2777,10 @@
                 }            ]        },{
             "isVirtual": false,
             "fileName": "jsr305-3.0.2.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/jsr305-3.0.2.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/jsr305-3.0.2.jar"
 ,"md5": "dd83accb899363c32b07d7a1b2e4ce40",
             "sha1": "25ea2e8b0c338a877313bd4672d3fe056ea78f0d",
-            "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7","description": "JSR305 Annotations for Findbugs","license": "The Apache Software License, Version 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7","license": "The Apache Software License, Version 2.0: http:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -3398,10 +2908,10 @@
         },{
             "isVirtual": false,
             "fileName": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
 ,"md5": "d094c22570d65e132c19cea5d352e381",
             "sha1": "b421526c5f297295adef1c886e5246c39d4ac629",
-            "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99","description": "\n    An empty artifact that Guava depends on to signal that it is providing\n    ListenableFuture -- but is also available in a second \"version\" that\n    contains com.google.common.util.concurrent.ListenableFuture class, without\n    any other Guava classes. The idea is:\n\n    - If users want only ListenableFuture, they depend on listenablefuture-1.0.\n\n    - If users want all of Guava, they depend on guava, which, as of Guava\n    27.0, depends on\n    listenablefuture-9999.0-empty-to-avoid-conflict-with-guava. The 9999.0-...\n    version number is enough for some build systems (notably, Gradle) to select\n    that empty artifact over the \"real\" listenablefuture-1.0 -- avoiding a\n    conflict with the copy of ListenableFuture in guava itself. If users are\n    using an older version of Guava or a build system other than Gradle, they\n    may see class conflicts. If so, they can solve them by manually excluding\n    the listenablefuture artifact or manually forcing their build systems to\n    use 9999.0-....\n  "            ,"evidenceCollected": {
+            "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -3501,10 +3011,10 @@
         },{
             "isVirtual": false,
             "fileName": "log4j-api-2.14.1.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/log4j-api-2.14.1.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/log4j-api-2.14.1.jar"
 ,"md5": "6f31a3b90c3eb09fb0dc0aef155a001c",
             "sha1": "cd8858fbbde69f46bce8db1152c18a43328aae78",
-            "sha256": "8caf58db006c609949a0068110395a33067a2bad707c3da35e959c0473f9a916","description": "The Apache Log4j API","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "8caf58db006c609949a0068110395a33067a2bad707c3da35e959c0473f9a916","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -3522,7 +3032,28 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "log4j"
@@ -3536,7 +3067,21 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "org"
@@ -3600,13 +3145,6 @@
 ,{
                             "type": "vendor",
                             "confidence": "LOW",
-                            "source": "Manifest",
-                            "name": "specification-vendor",
-                            "value": "The Apache Software Foundation"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
                             "source": "pom",
                             "name": "artifactid",
                             "value": "log4j-api"
@@ -3650,7 +3188,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "log4j"
@@ -3664,7 +3230,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "org"
@@ -3724,13 +3318,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "MEDIUM",
-                            "source": "Manifest",
-                            "name": "specification-title",
-                            "value": "Apache Log4j API"
                     }
 ,{
                             "type": "product",
@@ -3806,7 +3393,7 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Alog4j%3A2.14.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Alog4j%3A2.14.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
             ,"vulnerabilities": [
  {
@@ -3826,7 +3413,8 @@
                         ,"baseSeverity": "HIGH"
 ,"exploitabilityScore": "3.9","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.9
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -3862,7 +3450,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.9
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -3926,7 +3513,8 @@
                         ,"baseSeverity": "MEDIUM"
 ,"exploitabilityScore": "2.2","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -3962,7 +3550,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.3
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -4028,7 +3615,8 @@
                         ,"baseSeverity": "MEDIUM"
 ,"exploitabilityScore": "2.2","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:P\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:P\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -4064,7 +3652,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.3
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -4114,10 +3701,10 @@
                 }            ]        },{
             "isVirtual": false,
             "fileName": "log4j-core-2.14.1.jar",
-            "filePath": "~\/projects\/sca-benchmark-internal\/results\/public\/raw\/java-maven__dc-jars\/log4j-core-2.14.1.jar"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/results\/public\/raw\/java-maven__dc-jars\/log4j-core-2.14.1.jar"
 ,"md5": "948dda787593340a7af1a18e328b7b7f",
             "sha1": "9141212b8507ab50a45525b545b39d224614528b",
-            "sha256": "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0","description": "The Apache Log4j Implementation","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
+            "sha256": "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0","license": "https:\/\/www.apache.org\/licenses\/LICENSE-2.0.txt"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -4135,7 +3722,28 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "core"
@@ -4149,6 +3757,20 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -4156,7 +3778,21 @@
                         }
 ,{
                             "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                        }
+,{
+                            "type": "vendor",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                        }
+,{
+                            "type": "vendor",
+                            "confidence": "HIGH",
                             "source": "jar",
                             "name": "package name",
                             "value": "org"
@@ -4227,13 +3863,6 @@
 ,{
                             "type": "vendor",
                             "confidence": "LOW",
-                            "source": "Manifest",
-                            "name": "specification-vendor",
-                            "value": "The Apache Software Foundation"
-                        }
-,{
-                            "type": "vendor",
-                            "confidence": "LOW",
                             "source": "pom",
                             "name": "artifactid",
                             "value": "log4j-core"
@@ -4277,7 +3906,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "apache"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "core"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "core"
@@ -4291,6 +3948,20 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "log4j"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
                             "source": "jar",
                             "name": "package name",
@@ -4298,7 +3969,35 @@
                     }
 ,{
                             "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "logging"
+                    }
+,{
+                            "type": "product",
                             "confidence": "HIGHEST",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "jar",
+                            "name": "package name",
+                            "value": "org"
+                    }
+,{
+                            "type": "product",
+                            "confidence": "MEDIUM",
                             "source": "jar",
                             "name": "package name",
                             "value": "org"
@@ -4365,13 +4064,6 @@
                             "source": "Manifest",
                             "name": "multi-release",
                             "value": "true"
-                    }
-,{
-                            "type": "product",
-                            "confidence": "MEDIUM",
-                            "source": "Manifest",
-                            "name": "specification-title",
-                            "value": "Apache Log4j Core"
                     }
 ,{
                             "type": "product",
@@ -4447,7 +4139,7 @@
             ]                ,"vulnerabilityIds": [
                 {
                     "id": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
-,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search#\/nvd\/home?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Alog4j%3A2.14.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
+,"confidence": "HIGHEST","url": "https:\/\/nvd.nist.gov\/vuln\/search?sortOrder=3&sortDirection=2&cpeFilterMode=applicability&resultType=records&cpeName=cpe%3A2.3%3Aa%3Aapache%3Alog4j%3A2.14.1%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A"                }
             ]
             ,"vulnerabilities": [
  {
@@ -6571,7 +6263,8 @@
                         ,"baseSeverity": "HIGH"
 ,"exploitabilityScore": "3.9","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.9
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -6607,7 +6300,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.9
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -6671,7 +6363,8 @@
                         ,"baseSeverity": "HIGH"
 ,"exploitabilityScore": "3.9","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.9
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:N\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -6707,7 +6400,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.9
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -7065,7 +6757,8 @@
                         ,"baseSeverity": "MEDIUM"
 ,"exploitabilityScore": "2.2","impactScore": "2.5","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -7101,7 +6794,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.3
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -7169,7 +6861,8 @@
                         ,"baseSeverity": "MEDIUM"
 ,"exploitabilityScore": "2.2","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:H\/AT:N\/PR:N\/UI:N\/VC:L\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -7205,7 +6898,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.3
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [
@@ -7271,7 +6963,8 @@
                         ,"baseSeverity": "MEDIUM"
 ,"exploitabilityScore": "2.2","impactScore": "3.6","version": "3.1"                    },
                     "cvssv4": {
-                        "vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:P\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
+                        "baseScore": 6.3
+                        ,"vectorString": "CVSS:4.0\/AV:N\/AC:L\/AT:P\/PR:N\/UI:N\/VC:N\/VI:N\/VA:N\/SC:N\/SI:L\/SA:N\/E:X\/CR:X\/IR:X\/AR:X\/MAV:X\/MAC:X\/MAT:X\/MPR:X\/MUI:X\/MVC:X\/MVI:X\/MVA:X\/MSC:X\/MSI:X\/MSA:X\/S:X\/AU:X\/R:X\/V:X\/RE:X\/U:X"
                         ,"source": "security@apache.org"
                         ,"type": "Secondary"
                         ,"version": "4.0"
@@ -7307,7 +7000,6 @@
                         ,"valueDensity": "NOT_DEFINED"
                         ,"vulnerabilityResponseEffort": "NOT_DEFINED"
                         ,"providerUrgency": "NOT_DEFINED"
-                        ,"baseScore": 6.3
                         ,"baseSeverity": "MEDIUM"
                     },
                     "cwes": [

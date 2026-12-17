@@ -52,7 +52,7 @@ Before submitting, run `npx tsx runner/cli.ts submission check <dir>`. It valida
 ## Verification and publication
 
 1. The operators run `submission import <dir>`. The benchmark code rescores the raws (the vendor does not calculate scores). Import refuses a submission with any check error.
-2. Published: the scores, the manifest and the raw outputs, labeled with the tool name, version, round, run date, settings, vulnerability database date and the "Vendor self-reported, not independently reproduced" badge. Private validation fixtures are not applied, because their inputs are private.
+2. Published: the scores, the manifest and the raw outputs, labeled with the tool name, version, round, run date, settings, vulnerability database date and the "Vendor self-reported, not independently reproduced" badge.
 3. Scores are stored under the tool name `<tool>@self-reported`, so a submission can never replace the rows of a tool we run ourselves under the same name.
 4. Resubmission: the latest valid submission for a round replaces earlier ones. Earlier submissions stay in `results/public/submissions/<tool>/<round>/` as history.
 

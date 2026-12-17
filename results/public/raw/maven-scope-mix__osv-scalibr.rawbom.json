@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:25:27Z",
+    "timestamp": "2026-12-16T10:37:07Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "016ff221-21c6-46d6-9777-380b16840ac8",
+      "bom-ref": "005e7772-ad6b-47e8-b2ab-bfb71792f09a",
       "type": "library",
       "name": "ch.qos.logback:logback-classic",
       "version": "1.5.12",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "a797fdb3-562b-437f-b111-e8cf3e1b78b0",
+      "bom-ref": "5447a418-d6c8-4b43-b953-32a9455049f2",
       "type": "library",
       "name": "com.example.legacy:legacy-codec",
       "version": "1.0",
@@ -53,7 +53,7 @@
       }
     },
     {
-      "bom-ref": "9e8ae10d-f8f0-4178-9a2a-48c77752adac",
+      "bom-ref": "f080bb52-d965-4c77-9711-a4da21423f84",
       "type": "library",
       "name": "com.example.legacy:legacy-codec",
       "version": "1.0",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "bom-ref": "cf098879-eda1-4648-b945-6a8ce4f3a539",
+      "bom-ref": "df9bbdc1-19a0-4602-b190-4ee8f53be6f7",
       "type": "library",
       "name": "com.google.code.gson:gson",
       "version": "2.11.0",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "bom-ref": "324f722d-0c23-4352-b62f-7b2add77833e",
+      "bom-ref": "fc34257d-376f-46b9-b27f-3dce57f359c7",
       "type": "library",
       "name": "jakarta.servlet:jakarta.servlet-api",
       "version": "6.0.0",
@@ -95,7 +95,7 @@
       }
     },
     {
-      "bom-ref": "dd17ea75-dd6e-4dfe-b3fb-fbf46749a437",
+      "bom-ref": "f6115828-412a-4f4e-a9e5-c67bf8e319ff",
       "type": "library",
       "name": "org.junit.jupiter:junit-jupiter",
       "version": "5.11.3",
@@ -109,7 +109,7 @@
       }
     },
     {
-      "bom-ref": "f7ff6356-2afe-4d79-87cf-2014112d0ff5",
+      "bom-ref": "a1e99168-8ae8-471b-bb21-9d1d4560d609",
       "type": "library",
       "name": "org.tukaani:xz",
       "version": "1.10",

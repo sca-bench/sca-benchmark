@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T00:13:17Z",
+    "timestamp": "2026-12-16T10:37:08Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "d392d284-b2a5-49ab-8476-b26c6f01e70e",
+      "bom-ref": "a4274bef-28b7-49c8-af58-4c65b5b8b735",
       "type": "library",
       "name": "lodash",
       "version": "4.17.15",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "84da477a-de81-4bef-b15c-2ee2381eddfd",
+      "bom-ref": "ebeb7f0b-c8fe-4268-9ac6-d564a50e652d",
       "type": "library",
       "name": "vuln-pinned",
       "version": "1.0.0",

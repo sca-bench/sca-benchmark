@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:96c95f90-83a3-457e-be99-cda05f6c441c",
+  "serialNumber": "urn:uuid:105439b5-b58b-48cf-a193-32efe7fecc1c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:20:09+00:00",
+    "timestamp": "2026-12-16T10:40:48+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "e44e12b5-adb7-4bb3-aa04-aa468a9b033a",
+      "bom-ref": "ec0e67e2-016e-4822-b69f-dc390a07a121",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/go-reach-uncalled",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-reach-uncalled",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "37f4bbbe-0593-4373-8b27-0c890c51794b",
+      "bom-ref": "49ae54ea-2b23-4d29-a87a-9f9988c6f730",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -100,15 +100,15 @@
   ],
   "dependencies": [
     {
-      "ref": "37f4bbbe-0593-4373-8b27-0c890c51794b",
+      "ref": "49ae54ea-2b23-4d29-a87a-9f9988c6f730",
       "dependsOn": [
         "pkg:golang/example.com/scab-go-reach-uncalled"
       ]
     },
     {
-      "ref": "e44e12b5-adb7-4bb3-aa04-aa468a9b033a",
+      "ref": "ec0e67e2-016e-4822-b69f-dc390a07a121",
       "dependsOn": [
-        "37f4bbbe-0593-4373-8b27-0c890c51794b"
+        "49ae54ea-2b23-4d29-a87a-9f9988c6f730"
       ]
     },
     {
@@ -178,6 +178,12 @@
         },
         {
           "url": "https://access.redhat.com/security/cve/CVE-2022-32149"
+        },
+        {
+          "url": "https://advisory.echohq.com/cve/CVE-2022-32149"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-69ch-w2m2-3vjp"
         },
         {
           "url": "https://github.com/golang/text/commit/434eadcdbc3b0256971992e8c70027278364c72c%20%28v0.3.8%29"

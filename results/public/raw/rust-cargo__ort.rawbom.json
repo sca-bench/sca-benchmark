@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:08b88798-161f-473e-a36c-96e577971bb4",
+  "serialNumber" : "urn:uuid:1f8965df-e976-4be5-b11d-c26b0cedf676",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-13T00:40:43Z",
+    "timestamp" : "2026-12-16T11:39:31Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "scab-rust-cargo",
       "version" : "0.1.0",
@@ -605,13 +605,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Crate::serde:1.0.230"
       ]

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:00e8a2eb-3205-45a0-8ca8-07a98bc3afa6",
+  "serialNumber": "urn:uuid:8be343b0-7ac2-4284-beb0-eff8bd229e1e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:24:50+00:00",
+    "timestamp": "2026-12-16T10:40:53+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "2bc52f7f-7811-4008-a2a1-974219db445c",
+      "bom-ref": "ce63e582-5659-4be0-82c5-db55b122de8e",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/php-nolock",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/php-nolock",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "2bc52f7f-7811-4008-a2a1-974219db445c",
+      "ref": "ce63e582-5659-4be0-82c5-db55b122de8e",
       "dependsOn": []
     }
   ],

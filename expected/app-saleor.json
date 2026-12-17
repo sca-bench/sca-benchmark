@@ -16,7 +16,7 @@
   "purpose": "실제 애플리케이션 규모(운영 설치 배포판 151개, uv.lock 236개)의 Python 프로젝트에서, uv.lock 의 개발 그룹(83개)과 Windows 전용 항목, 릴리스 도구용 npm lockfile(228개)을 배포물과 가르는지, 비표준 라이선스 메타데이터를 SPDX 로 바르게 내는지 측정한다.",
   "componentsComplete": true,
   "vulnComplete": false,
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "rootPurls": [
     "pkg:pypi/saleor"
   ],

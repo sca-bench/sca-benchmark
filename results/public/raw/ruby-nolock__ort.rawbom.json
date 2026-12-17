@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:b07bae43-e8b2-47ea-9190-0950190aca8c",
+  "serialNumber" : "urn:uuid:6b2b0992-67f3-444e-9944-f81c27578b06",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-13T02:11:11Z",
+    "timestamp" : "2026-12-16T11:39:22Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3c64d1af4280c8fa5d4cb207d5e6380b011b36a0",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "Gemfile",
       "version" : "",
@@ -335,13 +335,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@3c64d1af4280c8fa5d4cb207d5e6380b011b36a0",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Gem::mustermann:3.0.0",
         "Gem::rack:3.0.8",

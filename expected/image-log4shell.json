@@ -9,7 +9,7 @@
     "kind": "image",
     "ref": "ghcr.io/sca-bench/scab-log4shell:1.1@sha256:de951317bf58bd8650a1a8ac614e4663d4489f505f8824b33de04fb1f7cd769e"
   },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": true,
   "axes": [

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:04:51Z",
+    "timestamp": "2026-12-16T10:37:04Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "d828c786-3946-4202-b1d3-53d3c16fb928",
+      "bom-ref": "5f887c28-26f2-4af0-8381-f8e2ec03b0fa",
       "type": "library",
       "name": "github.com/jackc/pgpassfile",
       "version": "1.0.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "2641cbff-cb8f-4f20-b5b1-55d1c94d0d28",
+      "bom-ref": "6892ee6c-c22d-4fbd-b733-309bb4c387dc",
       "type": "library",
       "name": "github.com/jackc/pgservicefile",
       "version": "0.0.0-20221227161230-091c0ba34f0a",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "204f218b-4d30-4b12-a365-87fbdc3248de",
+      "bom-ref": "6a0bef74-b2a4-49bd-8aee-2f7a288ff0c9",
       "type": "library",
       "name": "github.com/jackc/pgx/v5",
       "version": "5.5.1",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "78ed5f18-888f-4254-97e8-ed12cdaae6db",
+      "bom-ref": "07097a42-3db2-4b24-b785-202e200d892d",
       "type": "library",
       "name": "golang.org/x/crypto",
       "version": "0.59.0",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "023dfaa7-c4ca-48d9-86d9-4697046ee107",
+      "bom-ref": "be485228-14bb-47ee-8ea1-e0cff49c6f02",
       "type": "library",
       "name": "golang.org/x/text",
       "version": "0.44.0",

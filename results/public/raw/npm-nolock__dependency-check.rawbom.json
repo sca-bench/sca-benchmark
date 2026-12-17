@@ -1,15 +1,15 @@
 {
     "reportSchema": "1.1",
     "scanInfo": {
-        "engineVersion": "13.0.0",
+        "engineVersion": "13.1.0",
         "dataSource": [
 {
                 "name": "NVD API Last Checked",
-                "timestamp": "2026-12-13T09:56:43+09"
+                "timestamp": "2026-12-16T08:43:38Z"
             }
 ,{
                 "name": "NVD API Last Modified",
-                "timestamp": "2026-12-12T19:19:49Z"
+                "timestamp": "2026-12-16T08:19:26Z"
             }
         ]
 
@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "npm-nolock",
-        "reportDate": "2026-12-13T01:24:06.183471Z",
+        "reportDate": "2026-12-16T11:46:47.559729756Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -30,7 +30,7 @@
 {
             "isVirtual": false,
             "fileName": "package.json",
-            "filePath": "~\/projects\/sca-benchmark-internal\/fixtures\/npm-nolock\/package.json"
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/npm-nolock\/package.json"
 ,"md5": "cfe5934f905ebad91152e71fac53c8fe",
             "sha1": "ea61063efe97e19128237113f66582bddac0333d",
             "sha256": "b8e4dd03f7e237fa45fc482fb62be76f248a04f156b3b2e6f264a0ee9171d4d1"            ,"evidenceCollected": {

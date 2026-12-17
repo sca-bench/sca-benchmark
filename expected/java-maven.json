@@ -6,7 +6,7 @@
   "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": { "kind": "source", "ref": "fixtures/java-maven" },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": false,
   "notes": "Java Maven 프로젝트(현실적 구성). compile/runtime scope 의존성 13개가 배포물(runtime 클래스패스)에 링크된다 — 직접 4개(log4j-core, guava, jackson-databind, commons-lang3)와 전이 9개(log4j-api, jackson-core, jackson-annotations, guava 의 failureaccess/listenablefuture/jsr305/checker-qual/error_prone_annotations/j2objc-annotations). test scope(junit-jupiter 트리)와 provided scope(lombok)는 배포 JAR 에 안 들어가 정답에서 제외 — Maven scope 인지를 재는 변별점이다. pom.xml 만 읽는 도구는 직접 선언(test/provided 포함)만 내 전이를 놓치고 test/provided 를 과탐하며, mvn 으로 해석하는 도구는 runtime scope 전이까지 정확히 낸다. componentsComplete=true(정답 = 임시 사본에서 mvn dependency:list -DincludeScope=runtime, mvn dependency:tree 로 검증, 2026-07-06). 취약점은 log4j-core 2.14.1 Log4Shell(CVE-2021-44228) recall 전용(vulnComplete=false, 적용 CVE 전수는 image-log4shell 담당). checker-qual 만 MIT, 나머지는 Apache-2.0. 5회차 동결(2026-12-13) 재검증: 정답 CVE 1건(CVE-2021-44228) 유효(OSV 조회, 철회 없음, 영향 범위와 고침 버전 2.15.0 그대로).",

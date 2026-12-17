@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/uv-lock/uv.lock",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/uv-lock/uv.lock",
         "type": "lockfile"
       },
       "packages": [

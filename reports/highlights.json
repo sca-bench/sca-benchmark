@@ -1,5 +1,6 @@
 {
   "round": "2026-12",
+  "published": "2026-12-14",
   "items": [
     "공개 fixture 가 45종이 됐다. 이번 회차에 C/C++(Conan), 중간 규모 Go 앱, OpenWrt 펌웨어, 라이선스 메타데이터가 까다로운 Python 패키지, 취약 버전을 고정한 Maven, Python, npm 입력 7종을 더했다. 새 정답은 모두 작성자와 분리된 재도출로 검증했다.",
     "의존성 fixture 31종 평균에서 컴포넌트 F1 은 BomLens 0.96, cdxgen 0.64, ORT 0.59 순이다. fixture 구성이 바뀌어 지난 회차 평균과 바로 비교하지 않는다.",

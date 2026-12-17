@@ -10,7 +10,7 @@
 
 - `npx tsx runner/cli.ts submission inputs --out inputs.json` 은 현재 회차의 입력 목록을 낸다. fixture, 입력 종류, 빌드 타깃, 평가 항목, 그리고 입력을 고정한 방법(저장소 경로와 파일 전체의 sha256, 원격 저장소의 커밋과 압축 파일 sha256, 컨테이너 이미지 참조와 sha256 해시)을 담는다.
 - `npx tsx runner/cli.ts submission prepare <dir>` 은 모든 입력을 `<dir>/<fixture>/` 에 준비한다. 저장소 안 fixture 는 추적 파일만, 원격 소스는 받아서 sha256 을 대조한 사본, 바이너리와 펌웨어는 파일, 이미지는 `image-ref.txt` 로 둔다. 옆에 `inputs.json` 도 쓴다.
-- 마감은 회차 DB 동결일로부터 30일이다. `runDate` 는 동결일과 같거나 그 뒤여야 한다. 마감이 지난 제출은 다음 회차로 넘긴다.
+- 마감은 회차 결과를 리더보드에 게시한 날(`reports/highlights.json` 의 `published`)로부터 30일이다. `runDate` 는 DB 동결일과 같거나 그 뒤여야 한다. 마감이 지난 제출은 다음 회차로 넘긴다.
 
 간단한 방법은 `npm run try -- "<명령>" --all` 을 실행한 뒤 `npm run try -- --submit` 을 실행하는 것이다. 매니페스트를 채우고 검사까지 해서 zip 하나를 만든다. 아래는 그 안에 무엇이 들어가는지와 직접 만드는 방법이며, 컨테이너 이미지 결과를 낼 때 필요하다.
 

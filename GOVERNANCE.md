@@ -30,7 +30,7 @@ A round is measured once per quarter, in the following order.
 2. Comments open: anyone can comment on the test plan issue. Once individual notices start, every measured tool's maintainers also receive the test plan in the same format.
 3. Measurement: the official measurement runs on a linux/amd64 CI runner. Tools that only license holders can run and self-reported tools are not mixed into these results.
 4. Review before publication: the draft results are posted on a public branch and in the test plan issue, and comments are accepted for 14 days. Once individual notices start, the results are also sent to every maintainer. In the same period, the external reviewers check the ground truth of new fixtures and changes that involve the operator's interests.
-5. Publication: comments received and how they were handled are published with the round record. Composition and scoring do not change within a round, and fixes accepted during the review period go into the next round. The exception is ground truth confirmed to be wrong, which is fixed in the current round and recorded in the corrections log.
+5. Publication: the publication date is written to `published` in `reports/highlights.json`, and self-reported submissions are accepted for 30 days from that date. Comments received and how they were handled are published with the round record. Composition and scoring do not change within a round, and fixes accepted during the review period go into the next round. The exception is ground truth confirmed to be wrong, which is fixed in the current round and recorded in the corrections log.
 
 ## When individual notices start
 

@@ -646,12 +646,12 @@ async function mkdtempSafe(): Promise<string> {
   return mkdtemp(path.join(os.tmpdir(), "scab-vulndb-"));
 }
 
-/** 회차 이름(reports/highlights.json)과 그 회차의 취약점 DB 동결일(results/public/run-info.json). */
-async function roundMeta(): Promise<{ round?: string; dbSnapshot?: string }> {
+/** 회차 이름과 결과 게시일(reports/highlights.json), 그 회차의 취약점 DB 동결일(results/public/run-info.json). */
+async function roundMeta(): Promise<{ round?: string; dbSnapshot?: string; published?: string }> {
   const j = async (f: string): Promise<Record<string, unknown>> => JSON.parse(await readFile(f, "utf8").catch(() => "{}")) as Record<string, unknown>;
   const hl = await j(path.join(ROOT, "reports", "highlights.json"));
   const ri = await j(path.join(PUBLIC_DIR, "run-info.json"));
-  return { round: typeof hl.round === "string" ? hl.round : undefined, dbSnapshot: typeof ri.dbSnapshot === "string" ? ri.dbSnapshot : undefined };
+  return { round: typeof hl.round === "string" ? hl.round : undefined, dbSnapshot: typeof ri.dbSnapshot === "string" ? ri.dbSnapshot : undefined, published: typeof hl.published === "string" ? hl.published : undefined };
 }
 
 /**
@@ -701,7 +701,7 @@ async function submissionCommand(args: string[]): Promise<void> {
     logger.info(`${r.created ? "created" : "updated"} ${path.join(dir, MANIFEST_FILE)} with sha256 of ${(r.manifest.raws as unknown[]).length} raw files. Fill in the remaining fields, then run: submission check ${target}`);
   } else if (sub === "check") {
     const dir = need("submission dir");
-    const loaded = await loadSubmission(dir, { expecteds, round: arg("--round") ?? meta.round, dbSnapshot: meta.dbSnapshot });
+    const loaded = await loadSubmission(dir, { expecteds, round: arg("--round") ?? meta.round, dbSnapshot: meta.dbSnapshot, published: meta.published });
     const ok = !loaded.problems.some((p) => p.level === "error");
     reportCheck(loaded, loaded.parsed.size ? scoreSubmission(loaded, expecteds) : undefined);
     if (!ok) process.exit(1);
@@ -709,7 +709,7 @@ async function submissionCommand(args: string[]): Promise<void> {
     const dir = need("submission dir");
     const isPrivate = args.includes("--private");
     const into = isPrivate ? privDir : pubDir;
-    const { dest } = await importSubmission(dir, { expecteds, round: meta.round, dbSnapshot: meta.dbSnapshot, allowLate: args.includes("--allow-late") }, { resultsDir: into }).catch((e: Error) => {
+    const { dest } = await importSubmission(dir, { expecteds, round: meta.round, dbSnapshot: meta.dbSnapshot, published: meta.published, allowLate: args.includes("--allow-late") }, { resultsDir: into }).catch((e: Error) => {
       logger.error(e.message);
       process.exit(1);
     });

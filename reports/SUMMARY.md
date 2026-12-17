@@ -1,80 +1,154 @@
-# SCA Benchmark 결과 요약 (공개, 2026-11 회차)
+# SCA Bench 결과 요약 (공개, 2026-12 회차)
 
-sca-bench SCA Benchmark 공개 트랙(오픈소스 도구, 누구나 재현 가능)의 결과 요약이다. 점수는 `results/public` 의 JSON 에서 나오고, 리더보드는 `site/index.html`(영어, 한국어판은 `site/ko/index.html`)이고 https://sca-bench.github.io/leaderboard/ 에 게시한다. 표의 값은 카테고리 안 fixture 평균이다.
+공개 트랙(오픈소스 도구, 누구나 재현 가능)의 결과 요약이다. 점수는 `results/public` 의 JSON 에서 나오고, 리더보드는 `site/index.html`(영어)과 `site/ko/index.html`(한국어)이다. 표의 값은 카테고리 안 fixture 평균이며, "-" 는 채점하지 않는 평가 항목이다.
+
+이 결과는 2026-12-14 에 게시한 결과를 대신한다. 2026-12-17 에 검토 기간 없이 게시했으며, 도구 메인테이너와 외부 검토자가 확인한 결과는 아니다(GOVERNANCE 의 "개별 통지 시작 시점", "게시 전 검토 시작 시점").
 
 ## 회차 정보
 
-- 측정일 2026-11-14(BomLens 는 1.15.0 출시를 기다려 2026-11-15 측정), 취약점 DB 스냅샷 2026-11-14. dependency-check 도 이번 회차부터 NVD API 키로 같은 날 받은 데이터를 쓴다(지난 회차까지는 2026-06-28 데이터 재사용).
-- 측정 환경: macOS arm64, Colima(Docker). arm64 이미지가 없는 도구는 에뮬레이션으로 돈다. 호스트에 composer 2.11.2, Ruby 4.0.9, PHP, Java 25 를 새로 갖췄다.
-- 도구 버전(`tools.lock`, 동결일 기준 최신 정식판): syft 1.57.1, grype 0.121.3, trivy 0.76.2, osv-scanner 2.7.1, osv-scalibr 0.5.3, cdxgen 13.7.0, ORT 99.0.0, dependency-check 13.0.0, ScanCode Toolkit 32.5.0, BomLens 1.15.0.
-- 버전 규칙(이번 회차부터): 출시 14일 규칙을 없애고 DB 동결일 기준 최신 정식판을 쓴다. 자세한 근거는 docs/methodology.md.
-- fixture 38종: 의존성 25, 이미지 3, 바이너리와 펌웨어 3, 파일 라이선스 2, 도달성 4, AI 모델 파일 1. 이번 회차에 의존성 fixture 7종을 보탰다(Maven 2, Gradle 4, Go 1).
+- 측정: 2026-12-16, 표준 GitHub 러너(`ubuntu-latest`, linux/amd64), [실행 49776238302](https://github.com/sca-bench/sca-benchmark/actions/runs/49776238302). 이전 회차까지는 운영자의 노트북(macOS arm64)에서 측정했다.
+- 취약점 DB: grype, trivy, OSV, dependency-check(NVD), Go 취약점 DB 를 모두 2026-12-16 에 동결했다.
+- 도구 버전(동결일 기준 최신 정식판): syft 1.57.2, grype 0.122.1, trivy 0.77.0, osv-scanner 2.7.1, osv-scalibr 0.5.4, cdxgen 13.10.0, ORT 101.0.0, dependency-check 13.1.0, BomLens 1.15.16, ScanCode Toolkit 33.0.0.
+- fixture 54종: 의존성 36, 바이너리와 펌웨어 8, 도달성 4, 이미지 3, 파일 라이선스 2, AI 모델 파일 1. 12종은 취약점 정답이 완전하다.
+- 이해관계: BomLens 는 이 벤치마크의 운영자가 관리한다. 1.15.13 이후의 BomLens 수정에는 이 벤치마크의 공개 fixture 에서 발견한 결함이 들어 있다.
 
-## 의존성 (25종)
+## 의존성
 
-| 도구 | 컴포넌트 | 라이선스 | 취약점 재현 | 대응 |
+컴포넌트 평균은 컴포넌트를 채점하는 35종에서 낸다. 라이선스만 재는 license-metadata-hard 는 라이선스 평균에만 들어간다.
+
+| 도구 | 컴포넌트 F1 | 라이선스 일치율 | 취약점 재현율 | 대응 제시율 |
 |---|---|---|---|---|
-| BomLens | 0.96 | 1.00 | 1.00 | 1.00 |
-| cdxgen | 0.76 | 1.00 | - | - |
-| ORT | 0.70 | 0.89 | - | - |
-| osv-scanner | 0.48 | - | 0.75 | 0.75 |
-| trivy | 0.47 | 0.54 | 0.75 | 0.75 |
-| OSV-SCALIBR | 0.39 | - | - | - |
-| syft | 0.36 | 0.31 | - | - |
-| dependency-check | 0.19 | - | 0.40 | 0 |
-| grype | 0.16 | - | 0.75 | 0.75 |
+| BomLens | 0.96 | 1.00 | 0.82 | 0.82 |
+| cdxgen | 0.80 | 0.96 | - | - |
+| ORT | 0.71 | 0.86 | - | - |
+| trivy | 0.57 | 0.52 | 0.68 | 0.68 |
+| osv-scanner | 0.53 | - | 0.69 | 0.69 |
+| syft | 0.47 | 0.33 | - | - |
+| osv-scalibr | 0.42 | - | - | - |
+| dependency-check | 0.34 | - | 0.43 | 0 |
+| grype | - | - | 0.66 | 0.66 |
 
-컴포넌트는 F1(정답이 직접 의존성만 담으면 재현율)이다. 라이선스는 도구가 찾은 컴포넌트 중 정답 라이선스와 맞는 비율이다(찾지 못한 컴포넌트는 컴포넌트 열에서 감점한다). 취약점 매처(grype, dependency-check)의 컴포넌트 값은 취약한 패키지만 내는 출력 특성을 반영한다. 새 fixture 7종이 대부분 Java 라 지난 회차(18종) 평균과 직접 비교하지 않는다.
+grype 는 취약점이 있는 패키지만 출력하므로 이번부터 컴포넌트를 채점하지 않는다. osv-scanner 는 lockfile 이 없는 입력 등 12종을 받지 않으며, 이 칸은 0 으로 평균에 넣었다.
 
-이번 회차에 추가한 fixture 에서 도구가 갈렸다.
+### 실제 애플리케이션 4종 (컴포넌트 F1)
 
-- Maven 범위 혼합(maven-scope-mix, compile, optional, provided, system, test 범위를 섞은 war): trivy 와 BomLens 가 1.00. dependency-check 0.80, cdxgen 0.53, ORT 0.50 이고, 나머지는 war 에 들어가지 않는 범위의 의존성을 담거나 전이 의존성을 놓쳤다.
-- 같은 의존성을 두 번 선언한 POM(maven-duplicate-dependency, Maven 3.10 은 이 POM 을 거부한다): trivy 와 BomLens 가 1.00, ORT 와 osv-scanner 가 0.86. cdxgen 과 syft 는 전이 의존성을 해석하지 못하고, test 범위인 junit 을 두 버전 모두 냈다.
-- 옛 Gradle Wrapper(gradle-wrapper-legacy, Gradle 6.9.4): Gradle 이 요구하는 JDK 로 다시 실행하는 BomLens 만 0.95 이고 다른 도구는 모두 0 이다. Gradle 6.9.4 는 JDK 17 이상에서 빌드 스크립트를 컴파일하지 못한다.
-- Gradle 툴체인 25(gradle-toolchain25): BomLens 와 ORT 가 1.00, 나머지는 해석하지 못했다.
-- Gradle 하위 프로젝트(gradle-distinct-subproject, gradle-samename-subproject): BomLens 1.00, cdxgen 0.92. ORT 는 이름이 다른 경우 0.86, 루트와 이름이 같은 하위 프로젝트에서는 0 이다.
-- Go 하위 패키지 취약점(go-vuln-subpackage): 취약점은 grype, osv-scanner, trivy, BomLens 가 재현율 1.00, dependency-check 0.80 이다.
+| 도구 | bat (Rust) | BookStack (PHP) | Caddy (Go) | Saleor (Python) |
+|---|---|---|---|---|
+| BomLens | 0.54 | 0.95 | 0.94 | 0.78 |
+| cdxgen | 0.53 | 0.32 | 0.90 | 0.47 |
+| ORT | 0.65 | 0.35 | 0.89 | 0 |
+| trivy | 0.67 | 0.95 | 0.91 | 0.99 |
+| osv-scanner | 0.65 | 0.32 | 0.96 | 0.49 |
+| syft | 0.59 | 0.95 | 0.76 | 0.69 |
+| osv-scalibr | 0 | 0.10 | 0.91 | 0.49 |
+| dependency-check | 0 | 0.71 | 0.39 | 0 |
 
-지난 회차 fixture 로 한정해 보면 cdxgen 이 0.70 에서 0.85 로 올랐다. Android(0.41, 0.09 에서 0.79, 0.57)와 Gradle(0.86 에서 1.00)은 cdxgen 13.7.0 에서 좋아졌고, PHP 와 Ruby(0 에서 0.80, 0.75)는 호스트에 composer 와 최신 Ruby 를 갖춘 효과다. 다른 도구는 지난 회차와 같다.
+네 애플리케이션 모두에서 앞선 도구는 없다. bat 에서는 가장 높은 값이 0.67 이다. Saleor 에서 ORT 가 0 인 것은 uv.lock 을 읽지 않기 때문이다.
 
-## 컨테이너 이미지 (3종)
+### 기존 fixture 와 새 fixture (컴포넌트 F1)
 
-syft, trivy, OSV-SCALIBR, BomLens 가 컴포넌트 1.00, cdxgen 0.91 로 지난 회차와 같다.
+컴포넌트를 채점하는 35종을 2026-12-14 이전부터 있던 30종과 새로 넣은 5종(실제 애플리케이션 4종, maven-shaded-dependency)으로 나눈 평균이다.
 
-취약점은 trivy, grype, osv-scanner, BomLens 모두 재현율 1.00 이다. 정답을 2026-11-14 스냅샷으로 다시 검증했다. image-debian-backport 에 glibc 3건과 OpenSSL 1건을 보탰고(65건에서 69건), OpenSSL 3.5 이상에만 있는 4건은 이 이미지(3.0.17)에 해당하지 않아 과탐 사유로 적었다. image-log4shell 은 변화가 없다.
+| 도구 | 기존 30종 | 새 5종 |
+|---|---|---|
+| BomLens | 0.99 | 0.77 |
+| cdxgen | 0.84 | 0.57 |
+| ORT | 0.74 | 0.50 |
+| trivy | 0.53 | 0.84 |
+| osv-scanner | 0.52 | 0.61 |
+| osv-scalibr | 0.44 | 0.31 |
+| syft | 0.44 | 0.61 |
+| dependency-check | 0.34 | 0.35 |
 
-## 바이너리와 펌웨어 (3종)
+BomLens 는 새 fixture 에서 0.22 낮고 trivy 보다도 낮다. 운영자가 기존 공개 fixture 로 BomLens 의 결함을 찾아 고쳐 온 영향일 수 있고, 새 fixture 가 실제 애플리케이션 위주라 더 어려운 영향일 수도 있다. 새 5종에는 모두 lockfile 이나 pom 이 있어, lockfile 이 없는 입력에서 0 을 받는 도구(trivy, syft, osv-scanner)는 오히려 높다. 새 fixture 는 도구 버전을 확정하기 전(2026-12-14)에 공개됐으므로, 이번 회차에서는 도구가 처음 보는 입력이라고 단정할 수 없다.
 
-syft 와 BomLens 가 바이너리 2종을 모두 찾았다. firmware-busybox 는 BomLens 가 펌웨어를 풀어 1.00, syft 는 squashfs 를 풀지 못해 0 이다.
+### 다른 라이브러리를 내장한 의존성
 
-## 도달성, VEX 판정 (Go 4종)
+maven-shaded-dependency 는 Netty 를 패키지 이름을 바꿔 내장한 라이브러리(grpc-netty-shaded)를 쓴다. 적용 CVE 39건 가운데 38건이 내장된 Netty 에 있어, 취약점 재현율은 가장 높은 도구도 0.10 이다.
+
+## 바이너리와 펌웨어
+
+| 도구 | 컴포넌트 |
+|---|---|
+| BomLens | 0.88 |
+| osv-scanner | 0.80 |
+| trivy | 0.80 |
+| cdxgen | 0.75 |
+| dependency-check | 0.75 |
+| osv-scalibr | 0.67 |
+| syft | 0.63 |
+
+도구마다 받는 입력이 달라 평균을 낸 fixture 도 다르다. 순위는 같은 fixture 끼리 비교해 읽어야 한다.
+
+- uber JAR 4종 가운데 메타데이터가 남은 3종(maven-uber-jar, maven-shade-relocated, maven-patched-fork)에서는 측정한 도구가 모두 컴포넌트를 찾았다. 메타데이터를 지운 maven-uber-jar-bare 에서는 모두 0 이다.
+- 펌웨어 2종은 BomLens 만 1.00 이고, 함께 측정한 syft(2종)와 osv-scalibr(firmware-openwrt)는 0 이다.
+
+## 컨테이너 이미지
+
+컴포넌트는 BomLens, osv-scalibr, syft, trivy 가 1.00, cdxgen 0.91, osv-scanner 0.72 이다. 취약점 재현율은 채점한 2종에서 BomLens, grype, osv-scanner, trivy 가 모두 1.00 이다. ORT 와 dependency-check 는 이미지를 받지 않는다.
+
+## 파일 라이선스
+
+BomLens 와 ScanCode Toolkit 이 2종 모두 1.00 이다.
+
+## 도달성 (VEX 판정)
 
 | 도구 | 호출 취약점 유지 | 미호출 취약점 거름 |
 |---|---|---|
-| osv-scanner | 1.00 | 1.00 |
 | BomLens | 1.00 | 1.00 |
+| osv-scanner(소스만) | 1.00 | 1.00 |
 | grype | 1.00 | 0.50 |
-| trivy | 0.50 | 0 |
+| trivy | 1.00 | 0 |
 
-지난 회차와 같다. osv-scanner 는 소스에서 호출 분석으로, grype 는 바이너리에서 링크 분석으로, BomLens 는 `--reachability` 로 소스와 바이너리 모두에서 거른다.
-
-## AI 모델 파일 (1종)
+## AI 모델 파일
 
 | 도구 | 모델 검출 | 형식 식별 | 위험 직렬화 탐지 |
 |---|---|---|---|
 | BomLens | 1.00 | 1.00 | 1.00 |
-| cdxgen | 0.50 | 0.50 | 0 |
+| cdxgen | 1.00 | 0.50 | 1.00 |
 
 ## SBOM 품질 (CISA 2026 최소 요소 충족률)
 
-cdxgen 0.82, BomLens 0.79, ORT 0.68, syft 0.62, trivy 0.62, OSV-SCALIBR 0.44. 구성요소가 없는 출력은 잴 대상이 없어 뺀다. 생산자(supplier, manufacturer)와 해시를 채우는 도구가 드물고, 작성자 서명은 어느 도구도 내지 않는다.
+cdxgen 0.83, BomLens 0.80, ORT 0.69, trivy 0.64, syft 0.63, osv-scalibr 0.44. 값을 채웠는지만 보며, 구성요소가 없는 출력은 뺀다.
 
-## 측정 중 고친 것
+## 2026-12-14 게시본과 달라진 점
 
-- ORT 는 해석하지 못한 의존성이 있으면 종료 코드 2 로 끝나지만 결과 파일은 정상으로 쓴다. 어댑터가 이를 실행 실패로 보고 점수에서 빼던 것을 고쳐, 그 결과를 채점한다(Maven 과 Gradle fixture 3종).
-- dependency-check 는 온라인 분석기가 네트워크 실패로 꺼져도 정상 종료한다. 이 경우를 일시 오류로 기록하도록 고쳤다. 이번 회차 npm-vuln-pinned 의 dependency-check 칸은 측정망의 프록시가 NPM Audit API 응답을 끊어 오류(⚠)로 남았다.
+두 결과에 모두 있는 463칸 가운데 24칸에서 주요 지표가 달라졌다. 측정 장비, 취약점 DB, 일부 도구의 버전이 함께 바뀌었으므로, 원인을 하나로 확인하지 못한 칸은 그렇게 적는다.
+
+| 도구 | fixture | 바뀐 값 | 원인 |
+|---|---|---|---|
+| trivy | go-reach-called-bin | 호출 취약점 유지 0 → 1.00 | 벤치마크의 실행 오류 수정(아래 정정) |
+| trivy, osv-scanner, dependency-check, BomLens | go-midsize | 컴포넌트 F1 0.98 → 0.95, 0.98 → 0.95, 0.81 → 0.78, 0.98 → 0.97 | 정답에서 실행 파일에 코드가 남지 않는 모듈 4개를 뺐다. BomLens 와 dependency-check 는 버전도 바뀌었다 |
+| osv-scanner | npm-vuln-transitive | 취약점 정밀도 0.50 → 0.56 | 정답에 CVE-2026-137201 을 더했다 |
+| trivy | go-midsize | 라이선스 0.13 → 1.00 | 같은 버전이다. 러너에 미리 받아 둔 Go 모듈에서 라이선스를 읽은 것으로 추정한다 |
+| grype | image-debian-backport | 취약점 재현율 0.99 → 1.00 | 같은 버전이다. DB 동결일 차이로 추정한다 |
+| cdxgen | gradle-toolchain25 | 컴포넌트 F1 0 → 1.00, 라이선스 값 없음 → 1.00 | 버전(13.9.0 → 13.10.0)과 측정 환경이 함께 바뀌어 구분하지 못했다 |
+| cdxgen | maven-duplicate-dependency | 컴포넌트 F1 0.22 → 0.86 | 위와 같다 |
+| cdxgen | aibom-model-files | 모델 검출 0.50 → 1.00, 위험 직렬화 탐지 0 → 1.00 | 위와 같다 |
+| dependency-check | maven-duplicate-dependency, maven-scope-mix, java-maven | 컴포넌트 F1 0 → 1.00, 0.80 → 0.91, 0.96 → 1.00 | 버전(13.0.0 → 13.1.0)과 측정 환경이 함께 바뀌어 구분하지 못했다 |
+| BomLens | cpp-conan | 컴포넌트 F1 0.55 → 1.00, 라이선스 0.33 → 1.00 | 버전(1.15.13 → 1.15.16)과 측정 환경이 함께 바뀌었다 |
+| BomLens | firmware-openwrt | 컴포넌트 재현율 0 → 1.00 | 위와 같다 |
+| BomLens | android-app, android-flavor, maven-scope-mix, ruby-nolock | 컴포넌트 F1 0.82 → 0.85, 0.67 → 0.89, 0.91 → 1.00, 0.86 → 1.00 | 위와 같다 |
+| BomLens | license-metadata-hard | 라이선스 0.83 → 1.00 | 위와 같다 |
+| BomLens | go-vuln-subpackage | 미호출 취약점 거름 0 → 1.00 | 위와 같다 |
+
+2026-12-14 게시본에는 다음 칸도 빠져 있었고, 이번에 모두 측정했다.
+
+- cdxgen, ORT, syft, osv-scalibr 의 fixture 6종(cpp-conan, go-midsize, license-metadata-hard, maven-vuln-pinned, npm-vuln-transitive, py-vuln-pinned). 이 도구들의 평균은 다른 도구보다 적은 fixture 로 낸 값이었다.
+- dependency-check 의 npm-vuln-pinned, npm-vuln-transitive. 측정망이 NPM Audit API 응답을 끊어 오류로 남았다.
+
+## 정정
+
+trivy 의 go-reach-called-bin 점수(호출 취약점 유지 0)는 2026-10, 2026-11 회차와 2026-12-14 게시본에서 모두 틀렸다. trivy 는 바이너리 안의 Go 모듈을 `rootfs` 대상에서만 읽는데, 벤치마크가 `fs` 로 실행해 빈 결과가 나왔다. trivy 의 결함이 아니다. 실행 방식은 2026-12-14 에 고쳤고 이번 회차 값은 1.00 이다.
+
+## 측정 중 있었던 일
+
+- 첫 실행(49754780186)은 쓰지 않았다. 공개 저장소로 파일을 옮기는 스크립트가 실행 권한을 빠뜨려, 실행 권한이 없는 바이너리를 건너뛰는 도구가 0 을 받았다. 권한을 되돌리고 전체를 다시 측정했다.
+- 채택한 실행의 첫 시도에서 ORT 와 dependency-check 가 Maven, Gradle fixture 에 빈 결과를 냈다. 같은 커밋과 DB 로 두 작업만 다시 실행했다. Maven Central 이 러너의 요청을 거부한 것으로 추정하지만 응답을 남기지 못해 확인하지는 못했다.
+- 게시 전 점검에서 빈 칸 9개가 걸렸고, 모두 원인을 `results/public/gate-decisions.json` 에 적고 받아들였다.
 
 ## 한계
 
-- 측정 환경이 arm64 라 arm64 이미지가 없는 도구는 에뮬레이션으로 돈다.
-- 저작권은 구성요소 단위로 내는 공개 도구가 하나뿐이라 평가 항목을 만들지 않았다.
+- 외부 검토자가 아직 없다. 운영자의 이해관계에 걸린 변경은 "외부 검토 대기" 상태다.
+- fixture 구성과 도구 버전이 바뀌어 이전 회차의 평균과 바로 비교할 수 없다.
+- 취약점 정답이 완전하지 않은 fixture 에서는 재현율만 본다.

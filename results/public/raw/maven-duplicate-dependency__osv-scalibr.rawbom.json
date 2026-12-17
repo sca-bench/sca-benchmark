@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:23:33Z",
+    "timestamp": "2026-12-16T10:37:07Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "3fa88b0c-ad9e-40d5-857a-81d742bd54fd",
+      "bom-ref": "54f62946-3988-44dc-a173-7f3845986fb0",
       "type": "library",
       "name": "com.google.guava:guava",
       "version": "33.4.8-jre",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "39ad5ffc-7bf3-45af-a96c-bbdf60348176",
+      "bom-ref": "761b25fe-eddb-41f1-9ab3-36606901d4da",
       "type": "library",
       "name": "junit:junit",
       "version": "4.12",

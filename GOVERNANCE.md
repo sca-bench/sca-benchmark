@@ -8,7 +8,7 @@ This document sets out who decides what, how the operator's interests are handle
 
 - Operator: the repository maintainers of the sca-bench organization. Runs each round, writes fixtures and ground truth, maintains the scoring code, and publishes the leaderboard.
 - External reviewers: two people with no interest in any measured tool. They review ground truth, approve decisions that involve the operator's interests, and take part in deciding disputes. Names, affiliations, and terms are listed in the "External reviewers" section below.
-- Tool maintainers: the developers of the measured tools. They can comment on the published test plan and draft results during the review period before publication. They are not notified individually during the startup period (see "When individual notices start" below).
+- Tool maintainers: the developers of the measured tools. They can comment on the published test plan and results. They are not notified individually during the startup period (see "When individual notices start" below).
 
 ## Operator's interests
 
@@ -26,19 +26,25 @@ BomLens defect reports and improvement requests are handled in the BomLens repos
 
 A round is measured once per quarter, in the following order.
 
-1. Test plan published: at the start of the round, the fixture list, tool versions (`tools.lock`), vulnerability DB freeze date, and run settings profile are published as an issue, together with the per-file sha256 hash list of the private validation fixtures.
+1. Test plan published: at the start of the round, the fixture list, tool versions (`tools.lock`), vulnerability DB freeze date, and run settings profile are published as an issue.
 2. Comments open: anyone can comment on the test plan issue. Once individual notices start, every measured tool's maintainers also receive the test plan in the same format.
 3. Measurement: the official measurement runs on a linux/amd64 CI runner. Tools that only license holders can run and self-reported tools are not mixed into these results.
-4. Review before publication: the draft results are posted on a public branch and in the test plan issue, and comments are accepted for 14 days. Once individual notices start, the results are also sent to every maintainer. In the same period, the external reviewers check the ground truth of new fixtures and changes that involve the operator's interests.
+4. Review before publication (not applied during the startup period, see "When the review before publication starts" below): the draft results are posted on a public branch and in the test plan issue, and comments are accepted for 14 days. Once individual notices start, the results are also sent to every maintainer. In the same period, the external reviewers check the ground truth of new fixtures and changes that involve the operator's interests.
 5. Publication: the publication date is written to `published` in `reports/highlights.json`, and self-reported submissions are accepted for 30 days from that date. Comments received and how they were handled are published with the round record. Composition and scoring do not change within a round, and fixes accepted during the review period go into the next round. The exception is ground truth confirmed to be wrong, which is fixed in the current round and recorded in the corrections log.
 
 ## When individual notices start
 
 Individual notices to maintainers are planned to start in the second half of 2027. Until then the benchmark is in a startup period, in which the measurement environment and the ground truth review are being stabilized. Results from this period have not been individually checked by the maintainers, and the round record says so. Disputes are accepted as issues at any time, before or after publication.
 
-## Private validation fixtures
+## When the review before publication starts
 
-To prevent overfitting, some fixtures are not published. Before each round is measured, the per-file sha256 hash list is published so that anyone can later confirm the contents did not change. Each private validation fixture is used for two rounds and then becomes a public fixture, and the same number of new ones are made. When a fixture is published, its file hashes must match the list published earlier.
+During the startup period there is no 14-day review. Results are published once the measurement and the checks are done, because few people know this benchmark yet and a review period would bring few comments. The review starts once the benchmark is better known, and the start will be written here when it is decided. Until then, the notes of each round say that it was published without a review period. Disputes about the ground truth are accepted at any time after publication, and ground truth confirmed to be wrong is fixed and recorded in the corrections log.
+
+This rule change is pending external review.
+
+## Existing and new fixtures
+
+Tools can end up tuned to fixtures whose ground truth is public. To make that visible, each round adds new fixtures, and the leaderboard record shows each tool's average on the existing fixtures next to its average on the new ones. New fixtures are published only after the tool versions for the round are fixed, so no measured release can have been changed in response to them. A lower average on new fixtures is not proof of tuning, because new fixtures can also be harder. The operator sees new fixtures before they are published, and this remains a limit for BomLens.
 
 ## Corrections log
 

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5aed167f-8ede-47c0-b37c-ef7a23e7f81f",
+  "serialNumber": "urn:uuid:f6ae0c40-8421-498e-9f81-30deffce0e46",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:20:22+00:00",
+    "timestamp": "2026-12-16T10:40:49+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "2c6ce6b7-40c6-4995-891f-55cb7ff80bbb",
+      "bom-ref": "9e858fc0-ca5f-49de-b0a4-5f5eefd3915e",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/gradle-lock",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-lock",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "2c8cbd81-5fd2-4b2e-a6c7-cc490dbc1a45",
+      "bom-ref": "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22",
       "type": "application",
       "name": "gradle.lockfile",
       "properties": [
@@ -71,13 +71,6 @@
       "group": "com.fasterxml.jackson.core",
       "name": "jackson-core",
       "version": "2.13.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.0",
       "properties": [
         {
@@ -114,13 +107,6 @@
       "group": "com.fasterxml.jackson",
       "name": "jackson-bom",
       "version": "2.13.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.13.0",
       "properties": [
         {
@@ -136,13 +122,13 @@
   ],
   "dependencies": [
     {
-      "ref": "2c6ce6b7-40c6-4995-891f-55cb7ff80bbb",
+      "ref": "9e858fc0-ca5f-49de-b0a4-5f5eefd3915e",
       "dependsOn": [
-        "2c8cbd81-5fd2-4b2e-a6c7-cc490dbc1a45"
+        "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22"
       ]
     },
     {
-      "ref": "2c8cbd81-5fd2-4b2e-a6c7-cc490dbc1a45",
+      "ref": "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22",
       "dependsOn": [
         "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.13.0",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.0",

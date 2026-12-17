@@ -1,0 +1,6507 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:02Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4f8de452-b26b-4d86-bcb2-c5343c34b867",
+      "type": "library",
+      "name": "@iarna/toml",
+      "version": "3.0.0",
+      "purl": "pkg:npm/%40iarna/toml@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3ddca269-1cae-48e1-941f-cf032f3f7094",
+      "type": "library",
+      "name": "@inquirer/checkbox",
+      "version": "4.2.1",
+      "purl": "pkg:npm/%40inquirer/checkbox@4.2.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cd56ef89-1e98-47c3-8b62-4f256d802436",
+      "type": "library",
+      "name": "@inquirer/confirm",
+      "version": "5.1.15",
+      "purl": "pkg:npm/%40inquirer/confirm@5.1.15?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "33b7010a-8a83-4edf-962d-ab2463cb8228",
+      "type": "library",
+      "name": "@inquirer/core",
+      "version": "10.1.15",
+      "purl": "pkg:npm/%40inquirer/core@10.1.15?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1ea7f88f-bc2f-4bc4-ab60-daa5b2c05c0d",
+      "type": "library",
+      "name": "@inquirer/editor",
+      "version": "4.2.17",
+      "purl": "pkg:npm/%40inquirer/editor@4.2.17?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1741bee4-0bba-48a5-9b9b-c57bb485cafa",
+      "type": "library",
+      "name": "@inquirer/expand",
+      "version": "4.0.17",
+      "purl": "pkg:npm/%40inquirer/expand@4.0.17?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "044ce133-eb69-4858-b0d8-18c8fddddb53",
+      "type": "library",
+      "name": "@inquirer/external-editor",
+      "version": "1.0.1",
+      "purl": "pkg:npm/%40inquirer/external-editor@1.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "46652fb6-1463-4a02-abb6-6c89b24aad07",
+      "type": "library",
+      "name": "@inquirer/figures",
+      "version": "1.0.13",
+      "purl": "pkg:npm/%40inquirer/figures@1.0.13?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "142c7a15-b053-40c0-a776-e922f6ab0323",
+      "type": "library",
+      "name": "@inquirer/input",
+      "version": "4.2.1",
+      "purl": "pkg:npm/%40inquirer/input@4.2.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8811c621-53aa-4bee-a833-23b87a500fa1",
+      "type": "library",
+      "name": "@inquirer/number",
+      "version": "3.0.17",
+      "purl": "pkg:npm/%40inquirer/number@3.0.17?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "30253b6b-2d57-4c96-9941-0133fd894db3",
+      "type": "library",
+      "name": "@inquirer/password",
+      "version": "4.0.17",
+      "purl": "pkg:npm/%40inquirer/password@4.0.17?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9ebb51e8-2229-476d-b1c5-c38dd61dfaf0",
+      "type": "library",
+      "name": "@inquirer/prompts",
+      "version": "7.8.3",
+      "purl": "pkg:npm/%40inquirer/prompts@7.8.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5ebea6cb-4803-45d9-96da-4b31f5605645",
+      "type": "library",
+      "name": "@inquirer/rawlist",
+      "version": "4.1.5",
+      "purl": "pkg:npm/%40inquirer/rawlist@4.1.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b32ee74e-19dc-45ac-a255-ddb2b02a734b",
+      "type": "library",
+      "name": "@inquirer/search",
+      "version": "3.1.0",
+      "purl": "pkg:npm/%40inquirer/search@3.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "70158e49-6c4d-4c6e-a76f-1ec899163969",
+      "type": "library",
+      "name": "@inquirer/select",
+      "version": "4.3.1",
+      "purl": "pkg:npm/%40inquirer/select@4.3.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4a4c21d5-3ed6-4a3f-b575-28636176389d",
+      "type": "library",
+      "name": "@inquirer/type",
+      "version": "3.0.8",
+      "purl": "pkg:npm/%40inquirer/type@3.0.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "483a4b3f-f0a4-4aee-bc22-92d01bab05c2",
+      "type": "library",
+      "name": "@nodelib/fs.scandir",
+      "version": "2.1.5",
+      "purl": "pkg:npm/%40nodelib/fs.scandir@2.1.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a431b845-ba05-403d-8bea-d0cd19948de5",
+      "type": "library",
+      "name": "@nodelib/fs.stat",
+      "version": "2.0.5",
+      "purl": "pkg:npm/%40nodelib/fs.stat@2.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e5419ce9-fd2c-4a95-84ad-631b67c2c45e",
+      "type": "library",
+      "name": "@nodelib/fs.walk",
+      "version": "1.2.8",
+      "purl": "pkg:npm/%40nodelib/fs.walk@1.2.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3637f0b7-2a68-492b-bf8b-4428b25ab565",
+      "type": "library",
+      "name": "@nodeutils/defaults-deep",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40nodeutils/defaults-deep@1.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7a8c6541-6e86-4a7a-b231-c861fafc33f1",
+      "type": "library",
+      "name": "@octokit/auth-token",
+      "version": "5.1.2",
+      "purl": "pkg:npm/%40octokit/auth-token@5.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d1351571-9da1-46ef-a059-a81f3199ba2e",
+      "type": "library",
+      "name": "@octokit/core",
+      "version": "6.1.6",
+      "purl": "pkg:npm/%40octokit/core@6.1.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "12110b8b-80e6-4290-afae-d53975390b61",
+      "type": "library",
+      "name": "@octokit/endpoint",
+      "version": "10.1.4",
+      "purl": "pkg:npm/%40octokit/endpoint@10.1.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0998dda4-50ac-4142-b6b0-ebf48cbe5ce6",
+      "type": "library",
+      "name": "@octokit/graphql",
+      "version": "8.2.2",
+      "purl": "pkg:npm/%40octokit/graphql@8.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "810483a6-e573-4997-af19-d50dd8f79f42",
+      "type": "library",
+      "name": "@octokit/openapi-types",
+      "version": "24.2.0",
+      "purl": "pkg:npm/%40octokit/openapi-types@24.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3b78be04-a671-4d7d-86ec-ef031b7ca88f",
+      "type": "library",
+      "name": "@octokit/openapi-types",
+      "version": "25.1.0",
+      "purl": "pkg:npm/%40octokit/openapi-types@25.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "14ac2d9e-fb7b-4d15-a6ac-f92a3165ec08",
+      "type": "library",
+      "name": "@octokit/plugin-paginate-rest",
+      "version": "11.6.0",
+      "purl": "pkg:npm/%40octokit/plugin-paginate-rest@11.6.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fb4789e0-cf50-4924-92fc-e730baa8179f",
+      "type": "library",
+      "name": "@octokit/plugin-request-log",
+      "version": "5.3.1",
+      "purl": "pkg:npm/%40octokit/plugin-request-log@5.3.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "616b0aef-dcbf-4852-80ab-e5231dff1541",
+      "type": "library",
+      "name": "@octokit/plugin-rest-endpoint-methods",
+      "version": "13.5.0",
+      "purl": "pkg:npm/%40octokit/plugin-rest-endpoint-methods@13.5.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6169767b-cd4c-4ab1-bb45-8d2b6b776b45",
+      "type": "library",
+      "name": "@octokit/request",
+      "version": "9.2.4",
+      "purl": "pkg:npm/%40octokit/request@9.2.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "473fec74-4c73-40fa-93fa-e45b7a0c03f0",
+      "type": "library",
+      "name": "@octokit/request-error",
+      "version": "6.1.8",
+      "purl": "pkg:npm/%40octokit/request-error@6.1.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c1b1f1a3-acf3-4b2b-9a5f-4bdcef45aca6",
+      "type": "library",
+      "name": "@octokit/rest",
+      "version": "21.1.1",
+      "purl": "pkg:npm/%40octokit/rest@21.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c174dd60-6b65-4551-a191-2d400b46b3fd",
+      "type": "library",
+      "name": "@octokit/types",
+      "version": "13.10.0",
+      "purl": "pkg:npm/%40octokit/types@13.10.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "304be65c-dc3a-4e5a-9a17-8ba506524c0d",
+      "type": "library",
+      "name": "@octokit/types",
+      "version": "14.1.0",
+      "purl": "pkg:npm/%40octokit/types@14.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "609b0f39-ff3c-4ba7-8112-5f33a2eac2ff",
+      "type": "library",
+      "name": "@phun-ky/typeof",
+      "version": "1.2.8",
+      "purl": "pkg:npm/%40phun-ky/typeof@1.2.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "20fd3846-39f4-4701-8721-c1c08f894190",
+      "type": "library",
+      "name": "@release-it/bumper",
+      "version": "7.0.5",
+      "purl": "pkg:npm/%40release-it/bumper@7.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ab9f4899-0a13-45bc-af80-ab15297bdd69",
+      "type": "library",
+      "name": "@tootallnate/quickjs-emscripten",
+      "version": "0.23.0",
+      "purl": "pkg:npm/%40tootallnate/quickjs-emscripten@0.23.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c88e6de3-5a2d-485a-852d-2d2ee0b9552b",
+      "type": "library",
+      "name": "@types/parse-path",
+      "version": "7.0.3",
+      "purl": "pkg:npm/%40types/parse-path@7.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9c8ee039-07bf-419c-a35d-a007c87ddee3",
+      "type": "library",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "purl": "pkg:npm/agent-base@7.1.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a27693ee-f66b-481f-af31-fd11bfa525ee",
+      "type": "library",
+      "name": "amqp",
+      "version": "5.3.1",
+      "purl": "pkg:pypi/amqp@5.3.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4b6bda02-bced-4113-90f6-bf8c8f3b4560",
+      "type": "library",
+      "name": "aniso8601",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/aniso8601@7.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a903cbb5-df6a-4e99-90a1-01d0f9ebd2a7",
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/annotated-types@0.7.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3ff34486-d7fa-40e2-9548-4cc78c8ea503",
+      "type": "library",
+      "name": "ansi-escapes",
+      "version": "4.3.2",
+      "purl": "pkg:npm/ansi-escapes@4.3.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d7f527bc-5a70-41d7-980c-dfb8c2fc56bb",
+      "type": "library",
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "purl": "pkg:npm/ansi-regex@5.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fb1a7ce5-b67b-4d16-b697-660818de17df",
+      "type": "library",
+      "name": "ansi-regex",
+      "version": "6.2.0",
+      "purl": "pkg:npm/ansi-regex@6.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "535b8367-0c70-47a3-94bd-db005c5c43aa",
+      "type": "library",
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "purl": "pkg:npm/ansi-styles@4.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f6e16bd2-d664-4359-8f5b-030620a1c08e",
+      "type": "library",
+      "name": "anyio",
+      "version": "4.14.2",
+      "purl": "pkg:pypi/anyio@4.14.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5e7423b2-d935-4da1-ba2d-d232646f386f",
+      "type": "library",
+      "name": "argparse",
+      "version": "2.0.1",
+      "purl": "pkg:npm/argparse@2.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1104cca8-0ea8-4090-b8dd-040a3dd327fc",
+      "type": "library",
+      "name": "asgiref",
+      "version": "3.9.1",
+      "purl": "pkg:pypi/asgiref@3.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dd2d2c01-40bf-453e-8af7-dda8fdda927c",
+      "type": "library",
+      "name": "ast-types",
+      "version": "0.13.4",
+      "purl": "pkg:npm/ast-types@0.13.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "313817ee-5278-42ec-8bb3-dde96ab4c107",
+      "type": "library",
+      "name": "asttokens",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/asttokens@3.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bc721b3d-6a09-4010-9a97-e619ec80bbda",
+      "type": "library",
+      "name": "async-retry",
+      "version": "1.3.3",
+      "purl": "pkg:npm/async-retry@1.3.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a3d33976-9539-4d61-9895-d64c5f4e9b1e",
+      "type": "library",
+      "name": "authlib",
+      "version": "1.9.10",
+      "purl": "pkg:pypi/authlib@1.9.10",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e3c04add-d9c1-4f7b-8b74-51978712a756",
+      "type": "library",
+      "name": "authorizenet",
+      "version": "1.1.6",
+      "purl": "pkg:pypi/authorizenet@1.1.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "87f99026-e438-49c1-a548-38f9a0dc847d",
+      "type": "library",
+      "name": "azure-common",
+      "version": "1.1.28",
+      "purl": "pkg:pypi/azure-common@1.1.28",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9cd6afa3-a3d0-4716-876e-6b8af6ee2301",
+      "type": "library",
+      "name": "azure-core",
+      "version": "1.38.0",
+      "purl": "pkg:pypi/azure-core@1.38.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c79e4baa-04f6-4f6f-bb52-d171ec5d0643",
+      "type": "library",
+      "name": "azure-storage-blob",
+      "version": "12.26.0",
+      "purl": "pkg:pypi/azure-storage-blob@12.26.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3540f733-261e-4d49-9b59-0536b9ec11cb",
+      "type": "library",
+      "name": "azure-storage-common",
+      "version": "2.1.0",
+      "purl": "pkg:pypi/azure-storage-common@2.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3e05080f-b9c8-4921-b545-fb3099f75e83",
+      "type": "library",
+      "name": "babel",
+      "version": "2.17.0",
+      "purl": "pkg:pypi/babel@2.17.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4246f17d-d2c9-4359-b6f3-4ce8cc600386",
+      "type": "library",
+      "name": "basic-ftp",
+      "version": "5.0.5",
+      "purl": "pkg:npm/basic-ftp@5.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "207ab77c-0d36-4980-87d7-3d2dac2aeb99",
+      "type": "library",
+      "name": "bcrypt",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/bcrypt@4.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c40aff27-3e36-430b-8f90-0f61f1d4cba1",
+      "type": "library",
+      "name": "beautifultable",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/beautifultable@0.7.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5a9f0729-8acc-4460-ba9c-cfe8e2d765a2",
+      "type": "library",
+      "name": "before-after-hook",
+      "version": "3.0.2",
+      "purl": "pkg:npm/before-after-hook@3.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2f541810-8bd3-45d0-b88a-ceb1775c5265",
+      "type": "library",
+      "name": "billiard",
+      "version": "4.2.1",
+      "purl": "pkg:pypi/billiard@4.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "93fd99fe-4e0f-44c8-a580-593816b95f77",
+      "type": "library",
+      "name": "boolbase",
+      "version": "1.0.0",
+      "purl": "pkg:npm/boolbase@1.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8669c969-d17d-41ff-ae0a-e89307196887",
+      "type": "library",
+      "name": "boto3",
+      "version": "1.40.30",
+      "purl": "pkg:pypi/boto3@1.40.30",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dfd8d445-1a6c-4015-afa2-d6ceab32b44b",
+      "type": "library",
+      "name": "botocore",
+      "version": "1.40.35",
+      "purl": "pkg:pypi/botocore@1.40.35",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "851cc7d9-93a5-4fbf-9b1a-d36c35519628",
+      "type": "library",
+      "name": "braces",
+      "version": "3.0.3",
+      "purl": "pkg:npm/braces@3.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7e514517-b185-4ce6-9fcd-fc678060adba",
+      "type": "library",
+      "name": "braintree",
+      "version": "4.31.0",
+      "purl": "pkg:pypi/braintree@4.31.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ae36aaa1-d619-4f02-8041-5179277d4b29",
+      "type": "library",
+      "name": "bundle-name",
+      "version": "4.1.0",
+      "purl": "pkg:npm/bundle-name@4.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b7289579-93f4-48bb-a272-010e8bb58fc9",
+      "type": "library",
+      "name": "c12",
+      "version": "3.1.0",
+      "purl": "pkg:npm/c12@3.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cdad94ce-2666-405a-b295-40586c7e7fb8",
+      "type": "library",
+      "name": "cachetools",
+      "version": "5.5.2",
+      "purl": "pkg:pypi/cachetools@5.5.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7327f232-a188-449b-8371-6892fbee8f4e",
+      "type": "library",
+      "name": "celery",
+      "version": "5.5.3",
+      "purl": "pkg:pypi/celery@5.5.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "65e5a84f-f56d-49f7-979c-5cfffd108654",
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.10.19",
+      "purl": "pkg:pypi/certifi@2026.10.19",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bccea916-cc72-4a4a-b7de-b32fd4993b55",
+      "type": "library",
+      "name": "cffi",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/cffi@2.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2a825a79-3d44-49cd-bdcb-9e3353639471",
+      "type": "library",
+      "name": "cfgv",
+      "version": "3.4.0",
+      "purl": "pkg:pypi/cfgv@3.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "69067104-0e38-43e2-9365-2521da552700",
+      "type": "library",
+      "name": "chalk",
+      "version": "5.6.0",
+      "purl": "pkg:npm/chalk@5.6.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f8ee8cdc-b9bf-4710-8377-111bc315f8b7",
+      "type": "library",
+      "name": "chardet",
+      "version": "2.1.0",
+      "purl": "pkg:npm/chardet@2.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "db752289-806d-4563-a09b-7320e46ee5d9",
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.4.3",
+      "purl": "pkg:pypi/charset-normalizer@3.4.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8da47c18-a8cc-4a5d-bafb-a99555c3c9aa",
+      "type": "library",
+      "name": "cheerio",
+      "version": "1.1.2",
+      "purl": "pkg:npm/cheerio@1.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6ecb3dfe-b6fc-408a-922d-58dbf4386127",
+      "type": "library",
+      "name": "cheerio-select",
+      "version": "2.1.0",
+      "purl": "pkg:npm/cheerio-select@2.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "52753362-113a-49da-996c-adbdcfcaefaa",
+      "type": "library",
+      "name": "chokidar",
+      "version": "4.0.3",
+      "purl": "pkg:npm/chokidar@4.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3065b971-e794-4c9e-92fc-c2c075899c85",
+      "type": "library",
+      "name": "ci-info",
+      "version": "4.3.0",
+      "purl": "pkg:npm/ci-info@4.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e9d1db30-fbfe-4b09-a6bb-20e3d95ec8e4",
+      "type": "library",
+      "name": "citty",
+      "version": "0.1.6",
+      "purl": "pkg:npm/citty@0.1.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "97a05b0b-3d5d-4ca5-b8a3-0cf1a17984df",
+      "type": "library",
+      "name": "cli-cursor",
+      "version": "5.0.0",
+      "purl": "pkg:npm/cli-cursor@5.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9120b301-6723-457a-96c6-d345a7a45f9b",
+      "type": "library",
+      "name": "cli-spinners",
+      "version": "2.9.2",
+      "purl": "pkg:npm/cli-spinners@2.9.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "658d417b-4bdc-46b3-80eb-bf7c47811dce",
+      "type": "library",
+      "name": "cli-width",
+      "version": "4.1.0",
+      "purl": "pkg:npm/cli-width@4.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f1fb2a5e-237f-4c86-8cab-4c173713fb8a",
+      "type": "library",
+      "name": "click",
+      "version": "8.2.1",
+      "purl": "pkg:pypi/click@8.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c8111b42-ec48-4551-a633-5fab6c513276",
+      "type": "library",
+      "name": "click-didyoumean",
+      "version": "0.3.1",
+      "purl": "pkg:pypi/click-didyoumean@0.3.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "aea00868-5b7d-46e7-a200-ba27ab90f9ce",
+      "type": "library",
+      "name": "click-plugins",
+      "version": "1.1.1.2",
+      "purl": "pkg:pypi/click-plugins@1.1.1.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3f88cb29-cb84-4719-92b3-3b734b31cea5",
+      "type": "library",
+      "name": "click-repl",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/click-repl@0.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "771aa2bf-f8cf-4b99-ac62-df6ff4ad862f",
+      "type": "library",
+      "name": "color-convert",
+      "version": "2.0.1",
+      "purl": "pkg:npm/color-convert@2.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "62b4577f-148e-4b79-97d0-9486b4355a44",
+      "type": "library",
+      "name": "color-name",
+      "version": "1.1.4",
+      "purl": "pkg:npm/color-name@1.1.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b58663a7-8d8b-4c27-8594-fc5848e20102",
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "91a22be7-f143-4420-9591-1fa67090e934",
+      "type": "library",
+      "name": "confbox",
+      "version": "0.2.2",
+      "purl": "pkg:npm/confbox@0.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "caf609de-96d4-4283-b72e-50df517cb656",
+      "type": "library",
+      "name": "consola",
+      "version": "3.4.2",
+      "purl": "pkg:npm/consola@3.4.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bc3c5444-07ec-4fa1-84e4-b71c0ffbc9e8",
+      "type": "library",
+      "name": "coverage",
+      "version": "7.10.7",
+      "purl": "pkg:pypi/coverage@7.10.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "760024dd-be9e-48fd-bd1f-1679c4ee904f",
+      "type": "library",
+      "name": "cron-descriptor",
+      "version": "2.0.5",
+      "purl": "pkg:pypi/cron-descriptor@2.0.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3091ec89-c13c-4507-8487-61a3754fea5b",
+      "type": "library",
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.0.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c01f85eb-2463-428f-9235-27e2acfe3c06",
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.0",
+      "purl": "pkg:pypi/cryptography@51.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6c817846-1e90-4259-8607-15d0d3a06439",
+      "type": "library",
+      "name": "css-select",
+      "version": "5.2.2",
+      "purl": "pkg:npm/css-select@5.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "68177d1b-d8d1-4a3a-8c0a-c34d95544b9a",
+      "type": "library",
+      "name": "css-what",
+      "version": "6.2.2",
+      "purl": "pkg:npm/css-what@6.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "02c17a99-e473-4601-815e-e8795b1e81c5",
+      "type": "library",
+      "name": "data-uri-to-buffer",
+      "version": "6.0.2",
+      "purl": "pkg:npm/data-uri-to-buffer@6.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7b92a5bf-1dfb-4860-bc0c-1919f240de87",
+      "type": "library",
+      "name": "debug",
+      "version": "4.4.1",
+      "purl": "pkg:npm/debug@4.4.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "757dbc84-bb3f-4c82-b4f4-f7c4bc391e64",
+      "type": "library",
+      "name": "debugpy",
+      "version": "1.8.16",
+      "purl": "pkg:pypi/debugpy@1.8.16",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7a13b994-c0c0-4976-aca1-7bdb04b49d0d",
+      "type": "library",
+      "name": "decorator",
+      "version": "5.2.1",
+      "purl": "pkg:pypi/decorator@5.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b5692410-9ae7-4905-8899-b7074fbf4b01",
+      "type": "library",
+      "name": "default-browser",
+      "version": "5.2.1",
+      "purl": "pkg:npm/default-browser@5.2.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "84de18d4-f58e-4a67-aec1-28104b737f55",
+      "type": "library",
+      "name": "default-browser-id",
+      "version": "5.0.0",
+      "purl": "pkg:npm/default-browser-id@5.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "62a65182-5ecc-4881-abea-a471d2c0f47e",
+      "type": "library",
+      "name": "define-lazy-prop",
+      "version": "3.0.0",
+      "purl": "pkg:npm/define-lazy-prop@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bbb18d60-1b29-44f8-94d1-a8119f571042",
+      "type": "library",
+      "name": "defu",
+      "version": "6.1.4",
+      "purl": "pkg:npm/defu@6.1.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "781f9736-e071-4d38-b7c9-12a02fe1d162",
+      "type": "library",
+      "name": "degenerator",
+      "version": "5.0.1",
+      "purl": "pkg:npm/degenerator@5.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e3807807-f22f-4ad7-89f9-f28854829534",
+      "type": "library",
+      "name": "deptry",
+      "version": "0.23.1",
+      "purl": "pkg:pypi/deptry@0.23.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e51c5d7f-642f-455f-acfb-1301ce96a411",
+      "type": "library",
+      "name": "destr",
+      "version": "2.0.5",
+      "purl": "pkg:npm/destr@2.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e1e42c43-89c2-457b-8545-2bb0988e18ff",
+      "type": "library",
+      "name": "detect-indent",
+      "version": "7.0.1",
+      "purl": "pkg:npm/detect-indent@7.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f5b9d37a-a109-4f8e-b5ff-c65c3d5b4b1b",
+      "type": "library",
+      "name": "distlib",
+      "version": "0.4.3",
+      "purl": "pkg:pypi/distlib@0.4.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "88a691a0-df75-4bfa-af53-08dc7c82971a",
+      "type": "library",
+      "name": "dj-database-url",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/dj-database-url@2.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0fc21fe5-ada5-47b0-a3c1-f37e04184bcb",
+      "type": "library",
+      "name": "dj-email-url",
+      "version": "1.0.6",
+      "purl": "pkg:pypi/dj-email-url@1.0.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "20e0e678-c629-4b33-ad0e-7af2b50484a6",
+      "type": "library",
+      "name": "django",
+      "version": "5.2.20",
+      "purl": "pkg:pypi/django@5.2.20",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ae0f8891-77a0-4e32-a2b2-457df44b3bad",
+      "type": "library",
+      "name": "django-appconf",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/django-appconf@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2e90f911-8144-41b9-a76c-44de1850730b",
+      "type": "library",
+      "name": "django-cache-url",
+      "version": "3.4.5",
+      "purl": "pkg:pypi/django-cache-url@3.4.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a1f11822-ac96-496a-b1ea-1b135be8b450",
+      "type": "library",
+      "name": "django-celery-beat",
+      "version": "2.8.1",
+      "purl": "pkg:pypi/django-celery-beat@2.8.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9c2f37b2-62bc-4e95-b41d-d0e869e06cf9",
+      "type": "library",
+      "name": "django-countries",
+      "version": "7.6.1",
+      "purl": "pkg:pypi/django-countries@7.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1de3f94c-786b-4d36-8387-fab652d248b3",
+      "type": "library",
+      "name": "django-extensions",
+      "version": "4.1",
+      "purl": "pkg:pypi/django-extensions@4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "579ad84a-dc2f-4802-a5f8-b48f52b7d9a1",
+      "type": "library",
+      "name": "django-filter",
+      "version": "25.1",
+      "purl": "pkg:pypi/django-filter@25.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ec812381-1288-451a-84dd-7cd59272f1db",
+      "type": "library",
+      "name": "django-js-asset",
+      "version": "3.1.2",
+      "purl": "pkg:pypi/django-js-asset@3.1.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b3b25ac8-1a82-4c78-97e3-604ee68d7031",
+      "type": "library",
+      "name": "django-measurement",
+      "version": "3.2.4",
+      "purl": "pkg:pypi/django-measurement@3.2.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "16708a57-4fa2-45ad-a2e5-e4dbba1874e1",
+      "type": "library",
+      "name": "django-mptt",
+      "version": "0.18.0",
+      "purl": "pkg:pypi/django-mptt@0.18.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c669d87a-6d58-4aea-b766-8ac45abf8b9d",
+      "type": "library",
+      "name": "django-phonenumber-field",
+      "version": "8.1.0",
+      "purl": "pkg:pypi/django-phonenumber-field@8.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9d86dc0c-1ee3-4d24-ad16-dae8e34b6971",
+      "type": "library",
+      "name": "django-storages",
+      "version": "1.14.6",
+      "purl": "pkg:pypi/django-storages@1.14.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "22b87fa3-fa50-402d-81eb-742d9a202e2d",
+      "type": "library",
+      "name": "django-stubs",
+      "version": "5.2.2",
+      "purl": "pkg:pypi/django-stubs@5.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f890754d-5a2f-4b71-b116-9cf0e75adeeb",
+      "type": "library",
+      "name": "django-stubs-ext",
+      "version": "5.2.5",
+      "purl": "pkg:pypi/django-stubs-ext@5.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "10fa5db9-88e1-4a0a-8c03-6bf777effe13",
+      "type": "library",
+      "name": "django-timezone-field",
+      "version": "7.1",
+      "purl": "pkg:pypi/django-timezone-field@7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f139bdf1-cfe9-468f-a4d3-0c35cb77b714",
+      "type": "library",
+      "name": "docker",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/docker@7.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ed5e7ea9-2846-430d-b6dc-683b9d0ca6d7",
+      "type": "library",
+      "name": "dom-serializer",
+      "version": "2.0.0",
+      "purl": "pkg:npm/dom-serializer@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3cea7688-3b56-4b33-883d-5f5907f8fbcd",
+      "type": "library",
+      "name": "domelementtype",
+      "version": "2.3.0",
+      "purl": "pkg:npm/domelementtype@2.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "330c6f2b-78ae-4232-b0ff-9340cf27ed1b",
+      "type": "library",
+      "name": "domhandler",
+      "version": "5.0.3",
+      "purl": "pkg:npm/domhandler@5.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d020d64a-721b-424c-803c-33fb37d99b7f",
+      "type": "library",
+      "name": "domutils",
+      "version": "3.2.2",
+      "purl": "pkg:npm/domutils@3.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f1bdb67d-dc4d-44fd-ae2e-bb1ef7608491",
+      "type": "library",
+      "name": "dotenv",
+      "version": "16.6.1",
+      "purl": "pkg:npm/dotenv@16.6.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "40ca64e7-14fd-456a-a83b-353302650647",
+      "type": "library",
+      "name": "ecdsa",
+      "version": "0.19.2",
+      "purl": "pkg:pypi/ecdsa@0.19.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "46d4cc49-68c6-4ee4-bb50-269477dd3031",
+      "type": "library",
+      "name": "emoji-regex",
+      "version": "10.4.0",
+      "purl": "pkg:npm/emoji-regex@10.4.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "49a3b749-47c6-44ab-86d1-123559cf2520",
+      "type": "library",
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "purl": "pkg:npm/emoji-regex@8.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f23987c8-3411-4b82-a07e-f275df6e7356",
+      "type": "library",
+      "name": "encoding-sniffer",
+      "version": "0.2.1",
+      "purl": "pkg:npm/encoding-sniffer@0.2.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7ae5dd62-8d74-446b-88c4-1c36d001c0d4",
+      "type": "library",
+      "name": "entities",
+      "version": "4.5.0",
+      "purl": "pkg:npm/entities@4.5.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a2506c02-bbc7-4494-8848-c1dbb6a14049",
+      "type": "library",
+      "name": "entities",
+      "version": "6.0.1",
+      "purl": "pkg:npm/entities@6.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "91c165d2-f7f4-47a7-ab56-cd9d9e5416e0",
+      "type": "library",
+      "name": "escodegen",
+      "version": "2.1.0",
+      "purl": "pkg:npm/escodegen@2.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "495fe73f-0dd1-4b9d-a8e0-1591de277cb8",
+      "type": "library",
+      "name": "esprima",
+      "version": "4.0.1",
+      "purl": "pkg:npm/esprima@4.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "97bfd741-70ca-4a41-8930-0410b02e5928",
+      "type": "library",
+      "name": "estraverse",
+      "version": "5.3.0",
+      "purl": "pkg:npm/estraverse@5.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4912f3f2-70f7-4558-a44b-2b2a5016f516",
+      "type": "library",
+      "name": "esutils",
+      "version": "2.0.3",
+      "purl": "pkg:npm/esutils@2.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4f2c9c54-2228-49b7-9122-1b7ee92ee2e2",
+      "type": "library",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e70f37f2-b9f5-4f6b-9419-0634a317e08a",
+      "type": "library",
+      "name": "eta",
+      "version": "3.5.0",
+      "purl": "pkg:npm/eta@3.5.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c3bc99d1-e9d9-4745-98cd-6a1793281211",
+      "type": "library",
+      "name": "execa",
+      "version": "8.0.1",
+      "purl": "pkg:npm/execa@8.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "961af8b2-4f7f-4c29-80d5-c6f2d09b633b",
+      "type": "library",
+      "name": "execnet",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/execnet@2.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "01a42c95-e7a8-4793-9c44-cb56b6e11943",
+      "type": "library",
+      "name": "executing",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/executing@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "49a4d29b-c625-4741-a101-a8b00b2e97cb",
+      "type": "library",
+      "name": "exsolve",
+      "version": "1.0.7",
+      "purl": "pkg:npm/exsolve@1.0.7?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "042fad28-6b7c-4861-93e1-27274f7a364c",
+      "type": "library",
+      "name": "faker",
+      "version": "26.3.0",
+      "purl": "pkg:pypi/faker@26.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "87b8bbc2-ca1d-43c0-8b76-c5efe665cf34",
+      "type": "library",
+      "name": "fakeredis",
+      "version": "2.31.1",
+      "purl": "pkg:pypi/fakeredis@2.31.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "249c4aa9-4e1a-4ad6-ba5c-ebec964b1b06",
+      "type": "library",
+      "name": "fast-content-type-parse",
+      "version": "2.0.1",
+      "purl": "pkg:npm/fast-content-type-parse@2.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4aa18d29-8993-47a0-9963-e3002bde0bd5",
+      "type": "library",
+      "name": "fast-glob",
+      "version": "3.3.3",
+      "purl": "pkg:npm/fast-glob@3.3.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "df12d20a-6dd2-4b3f-8c1e-759219b9d819",
+      "type": "library",
+      "name": "fastq",
+      "version": "1.19.1",
+      "purl": "pkg:npm/fastq@1.19.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "af0ecee0-f02d-46ca-b3d9-1c1edc5e1a7c",
+      "type": "library",
+      "name": "fdir",
+      "version": "6.5.0",
+      "purl": "pkg:npm/fdir@6.5.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0e2f523e-26b6-46bc-b460-a183a501a1f5",
+      "type": "library",
+      "name": "filelock",
+      "version": "4.0.9",
+      "purl": "pkg:pypi/filelock@4.0.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9ae5e30f-511a-425d-bfb5-f0da18da0213",
+      "type": "library",
+      "name": "fill-range",
+      "version": "7.1.1",
+      "purl": "pkg:npm/fill-range@7.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "52c3ead9-9459-4f8a-8739-d345a82931a6",
+      "type": "library",
+      "name": "freezegun",
+      "version": "1.5.5",
+      "purl": "pkg:pypi/freezegun@1.5.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a58b14ab-2e7d-4177-8646-6a4326042af5",
+      "type": "library",
+      "name": "get-east-asian-width",
+      "version": "1.3.0",
+      "purl": "pkg:npm/get-east-asian-width@1.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "04f8d96f-0d98-4ab4-802d-b45865aad133",
+      "type": "library",
+      "name": "get-stream",
+      "version": "8.0.1",
+      "purl": "pkg:npm/get-stream@8.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "409908cc-f536-4b0a-bc5f-302db35d17cc",
+      "type": "library",
+      "name": "get-uri",
+      "version": "6.0.5",
+      "purl": "pkg:npm/get-uri@6.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3fe5261a-da8e-451d-b768-06201819437f",
+      "type": "library",
+      "name": "giget",
+      "version": "2.0.0",
+      "purl": "pkg:npm/giget@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3b6523ad-6fb5-426f-9d0f-a08b06d934f8",
+      "type": "library",
+      "name": "git-up",
+      "version": "8.1.1",
+      "purl": "pkg:npm/git-up@8.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "254d1453-1dab-4c4e-8e3c-f5a1bbc10fcb",
+      "type": "library",
+      "name": "git-url-parse",
+      "version": "16.1.0",
+      "purl": "pkg:npm/git-url-parse@16.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5fc2eef0-5f7a-4808-999a-d8da687be4de",
+      "type": "library",
+      "name": "glob-parent",
+      "version": "5.1.2",
+      "purl": "pkg:npm/glob-parent@5.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5b8a1c6b-dcd4-4ab3-81b6-a293201182d0",
+      "type": "library",
+      "name": "google-api-core",
+      "version": "2.25.1",
+      "purl": "pkg:pypi/google-api-core@2.25.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6729ce79-a65d-47f2-84ef-9b78c770e3f9",
+      "type": "library",
+      "name": "google-auth",
+      "version": "2.40.3",
+      "purl": "pkg:pypi/google-auth@2.40.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e5b0ba20-7662-477f-b814-64a242fdd8f1",
+      "type": "library",
+      "name": "google-cloud-core",
+      "version": "2.4.3",
+      "purl": "pkg:pypi/google-cloud-core@2.4.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "76d4b9ae-d205-47a2-84f4-35de30019c60",
+      "type": "library",
+      "name": "google-cloud-pubsub",
+      "version": "2.31.1",
+      "purl": "pkg:pypi/google-cloud-pubsub@2.31.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "07367532-9b89-4234-8f70-a0010c58d701",
+      "type": "library",
+      "name": "google-cloud-storage",
+      "version": "2.19.0",
+      "purl": "pkg:pypi/google-cloud-storage@2.19.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "10d86a8a-52fc-4289-90f9-d7c86a957c60",
+      "type": "library",
+      "name": "google-crc32c",
+      "version": "1.7.1",
+      "purl": "pkg:pypi/google-crc32c@1.7.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fb68d530-0306-4bd5-aa66-47c37249a524",
+      "type": "library",
+      "name": "google-i18n-address",
+      "version": "3.1.1",
+      "purl": "pkg:pypi/google-i18n-address@3.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ee10785b-3504-4d06-9024-a6931cb5a9ea",
+      "type": "library",
+      "name": "google-resumable-media",
+      "version": "2.7.2",
+      "purl": "pkg:pypi/google-resumable-media@2.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f626dfdd-6ae0-4407-9863-1f3b8b2ce971",
+      "type": "library",
+      "name": "googleapis-common-protos",
+      "version": "1.70.0",
+      "purl": "pkg:pypi/googleapis-common-protos@1.70.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a1abddcb-4a63-49cb-81b8-591aba215379",
+      "type": "library",
+      "name": "graphene",
+      "version": "2.1.9",
+      "purl": "pkg:pypi/graphene@2.1.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7aeeae39-445d-44a4-ad25-5634b2d3d94e",
+      "type": "library",
+      "name": "graphql-core",
+      "version": "2.3.2",
+      "purl": "pkg:pypi/graphql-core@2.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "963e5a23-9a4d-4ff3-9940-9b9f28ca5b64",
+      "type": "library",
+      "name": "graphql-relay",
+      "version": "2.0.1",
+      "purl": "pkg:pypi/graphql-relay@2.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7808721c-c222-449a-9997-eb84ee89dc1d",
+      "type": "library",
+      "name": "grpc-google-iam-v1",
+      "version": "0.14.2",
+      "purl": "pkg:pypi/grpc-google-iam-v1@0.14.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1feaa0e3-271c-4071-8f56-608799639e81",
+      "type": "library",
+      "name": "grpcio",
+      "version": "1.74.0",
+      "purl": "pkg:pypi/grpcio@1.74.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "74537482-badf-42d2-8117-2555aff56123",
+      "type": "library",
+      "name": "grpcio-status",
+      "version": "1.71.2",
+      "purl": "pkg:pypi/grpcio-status@1.71.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "df48e194-f3c3-4dba-8049-8ae8de3a711a",
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4c646bad-5bc5-4e64-b19c-5cabf5d44db1",
+      "type": "library",
+      "name": "htmlparser2",
+      "version": "10.0.0",
+      "purl": "pkg:npm/htmlparser2@10.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "81559c8f-c9b8-4f06-ad1d-4c69dadba7ce",
+      "type": "library",
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "purl": "pkg:npm/http-proxy-agent@7.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b33aea17-6621-4a8f-b419-0380f0241c90",
+      "type": "library",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "purl": "pkg:npm/https-proxy-agent@7.0.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e9da5ab1-d65e-4706-9d60-960d54c4f737",
+      "type": "library",
+      "name": "httptools",
+      "version": "0.6.4",
+      "purl": "pkg:pypi/httptools@0.6.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dff9e37c-b9d6-46a3-be9b-35d1c69bac60",
+      "type": "library",
+      "name": "human-signals",
+      "version": "5.0.0",
+      "purl": "pkg:npm/human-signals@5.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f97b5df4-e1ae-48b6-aa3c-f9bcec4aaafd",
+      "type": "library",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "purl": "pkg:npm/iconv-lite@0.6.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5a2c9621-82d6-412e-9d43-c0d8f5ee1946",
+      "type": "library",
+      "name": "identify",
+      "version": "2.6.13",
+      "purl": "pkg:pypi/identify@2.6.13",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b9d5a37a-1b45-4c24-a4c0-b0605a862ee6",
+      "type": "library",
+      "name": "idna",
+      "version": "3.15",
+      "purl": "pkg:pypi/idna@3.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "acff1cb9-de79-4194-a4e4-66812ff1fa5a",
+      "type": "library",
+      "name": "importlib-metadata",
+      "version": "8.6.1",
+      "purl": "pkg:pypi/importlib-metadata@8.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "29c0d550-91ba-4db2-9e5f-b699e4fef46f",
+      "type": "library",
+      "name": "ini",
+      "version": "5.0.0",
+      "purl": "pkg:npm/ini@5.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "703a8266-1260-4117-819b-9a74268241e2",
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.1.0",
+      "purl": "pkg:pypi/iniconfig@2.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a762f8c0-4535-489e-8629-be994951eca4",
+      "type": "library",
+      "name": "inquirer",
+      "version": "12.7.0",
+      "purl": "pkg:npm/inquirer@12.7.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c3c4f68a-6e6c-45cd-b684-52ccdf967f4e",
+      "type": "library",
+      "name": "ip-address",
+      "version": "10.0.1",
+      "purl": "pkg:npm/ip-address@10.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d11b4491-7d55-4e32-9329-42da6aea31d7",
+      "type": "library",
+      "name": "ipdb",
+      "version": "0.13.13",
+      "purl": "pkg:pypi/ipdb@0.13.13",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4432f63d-1453-48e5-aa01-7c0acd129f17",
+      "type": "library",
+      "name": "ipython",
+      "version": "9.5.0",
+      "purl": "pkg:pypi/ipython@9.5.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c73e0f47-9445-4f44-8e03-4b31fe31f3cd",
+      "type": "library",
+      "name": "ipython-pygments-lexers",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/ipython-pygments-lexers@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "181991f2-f2d0-4452-9b08-d1d69e1799d0",
+      "type": "library",
+      "name": "is-docker",
+      "version": "3.0.0",
+      "purl": "pkg:npm/is-docker@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1ed67115-a01a-47bf-9468-c5201c692e17",
+      "type": "library",
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "purl": "pkg:npm/is-extglob@2.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5f513aee-f019-4dfd-9ae7-e00bf9a35ca6",
+      "type": "library",
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "purl": "pkg:npm/is-fullwidth-code-point@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fb334ef2-855c-46c7-836d-67eff0ce4b7f",
+      "type": "library",
+      "name": "is-glob",
+      "version": "4.0.3",
+      "purl": "pkg:npm/is-glob@4.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0d825049-e682-4860-85f3-4b71801d5512",
+      "type": "library",
+      "name": "is-inside-container",
+      "version": "1.0.0",
+      "purl": "pkg:npm/is-inside-container@1.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e634b107-d4db-4d3a-912a-205fc1fee49f",
+      "type": "library",
+      "name": "is-interactive",
+      "version": "2.0.0",
+      "purl": "pkg:npm/is-interactive@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f97a2ab8-5117-43e2-9b13-f4f396bb5ba4",
+      "type": "library",
+      "name": "is-number",
+      "version": "7.0.0",
+      "purl": "pkg:npm/is-number@7.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "88fe8450-eb2a-4a66-9121-ffef25e40a29",
+      "type": "library",
+      "name": "is-ssh",
+      "version": "1.4.1",
+      "purl": "pkg:npm/is-ssh@1.4.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "153bcd4d-03d9-4f33-b585-cba11f6cba3c",
+      "type": "library",
+      "name": "is-stream",
+      "version": "3.0.0",
+      "purl": "pkg:npm/is-stream@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e109cc70-482e-47a1-a4aa-88f588ab5f63",
+      "type": "library",
+      "name": "is-unicode-supported",
+      "version": "1.3.0",
+      "purl": "pkg:npm/is-unicode-supported@1.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d1821809-436c-46c8-a1c8-9f349557093f",
+      "type": "library",
+      "name": "is-unicode-supported",
+      "version": "2.1.0",
+      "purl": "pkg:npm/is-unicode-supported@2.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d7e3c0a5-92c6-40d8-bc66-837bd6d027ba",
+      "type": "library",
+      "name": "is-wsl",
+      "version": "3.1.0",
+      "purl": "pkg:npm/is-wsl@3.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9e016c7b-629f-4941-8cee-85760909ae95",
+      "type": "library",
+      "name": "isexe",
+      "version": "2.0.0",
+      "purl": "pkg:npm/isexe@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6d523a98-b86d-4c98-a2c9-f9ca084c5960",
+      "type": "library",
+      "name": "isodate",
+      "version": "0.7.2",
+      "purl": "pkg:pypi/isodate@0.7.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "95e14e36-b1d2-4f07-a200-ce78becc7688",
+      "type": "library",
+      "name": "issue-parser",
+      "version": "7.0.1",
+      "purl": "pkg:npm/issue-parser@7.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9f975445-9e42-4543-a6d3-3e94bdcdd19a",
+      "type": "library",
+      "name": "jedi",
+      "version": "0.19.2",
+      "purl": "pkg:pypi/jedi@0.19.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0f665ccf-dd55-432f-a513-039e027648eb",
+      "type": "library",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d9e5c98f-4045-4aea-b595-b8773ae2167f",
+      "type": "library",
+      "name": "jiti",
+      "version": "2.5.1",
+      "purl": "pkg:npm/jiti@2.5.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d85bdb13-3466-4e45-bf09-c12b66c70d42",
+      "type": "library",
+      "name": "jmespath",
+      "version": "1.0.1",
+      "purl": "pkg:pypi/jmespath@1.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "11c291c6-6e69-46be-8b7d-d3b93d3efca3",
+      "type": "library",
+      "name": "joserfc",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/joserfc@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "961c1cb6-9c79-48e8-a5d9-62a4ba09111a",
+      "type": "library",
+      "name": "js-yaml",
+      "version": "4.1.1",
+      "purl": "pkg:npm/js-yaml@4.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6d37010c-f59e-4e9b-81fd-1acd454bb374",
+      "type": "library",
+      "name": "kombu",
+      "version": "5.5.4",
+      "purl": "pkg:pypi/kombu@5.5.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7c127c3a-cf88-4ff3-b516-aecbd9afaed7",
+      "type": "library",
+      "name": "linkify-it-py",
+      "version": "2.0.3",
+      "purl": "pkg:pypi/linkify-it-py@2.0.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f4cf7795-57cc-40b2-9997-4075917f1043",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "960590f9-5821-4140-9b72-9047d5f182e3",
+      "type": "library",
+      "name": "lodash-es",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash-es@4.17.21?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "87f2c4e0-a666-40a1-bf7e-314a533eeded",
+      "type": "library",
+      "name": "lodash.capitalize",
+      "version": "4.2.1",
+      "purl": "pkg:npm/lodash.capitalize@4.2.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "569a6adf-7d43-4210-99ba-27cbf9e63a95",
+      "type": "library",
+      "name": "lodash.escaperegexp",
+      "version": "4.1.2",
+      "purl": "pkg:npm/lodash.escaperegexp@4.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1a1eb784-5856-4d97-8598-d70e3e8a21b1",
+      "type": "library",
+      "name": "lodash.isplainobject",
+      "version": "4.0.6",
+      "purl": "pkg:npm/lodash.isplainobject@4.0.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "25047db4-08dc-4a2a-b29f-8e43a5fba922",
+      "type": "library",
+      "name": "lodash.isstring",
+      "version": "4.0.1",
+      "purl": "pkg:npm/lodash.isstring@4.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bac6617d-6402-475e-a414-c552571762c2",
+      "type": "library",
+      "name": "lodash.merge",
+      "version": "4.6.2",
+      "purl": "pkg:npm/lodash.merge@4.6.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cc6fe2cb-42fc-4a1c-96f1-4a9c72ec0dd0",
+      "type": "library",
+      "name": "lodash.uniqby",
+      "version": "4.7.0",
+      "purl": "pkg:npm/lodash.uniqby@4.7.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4e226f60-6f57-47cb-a0dd-b63f7bd62c86",
+      "type": "library",
+      "name": "log-symbols",
+      "version": "6.0.0",
+      "purl": "pkg:npm/log-symbols@6.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ff778fca-752b-4891-8bad-eafdd2f0d310",
+      "type": "library",
+      "name": "lru-cache",
+      "version": "7.18.3",
+      "purl": "pkg:npm/lru-cache@7.18.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2272c957-4bdd-4784-bb8c-45d9f9984d8e",
+      "type": "library",
+      "name": "lxml",
+      "version": "4.9.4",
+      "purl": "pkg:pypi/lxml@4.9.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a7c66e1c-2c96-4080-bc29-2f0e34f37a79",
+      "type": "library",
+      "name": "macos-release",
+      "version": "3.4.0",
+      "purl": "pkg:npm/macos-release@3.4.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dc5b84df-cb1a-4e87-8d72-7621e39ff450",
+      "type": "library",
+      "name": "markdown",
+      "version": "3.9",
+      "purl": "pkg:pypi/markdown@3.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "776ee0f0-b1cf-4170-884d-af7dbb8fdec1",
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/markdown-it-py@4.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0dc99380-9c50-4edc-8d68-1e7bd7683f1b",
+      "type": "library",
+      "name": "markupsafe",
+      "version": "3.0.2",
+      "purl": "pkg:pypi/markupsafe@3.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cc898d20-5c8d-4f1a-95d0-5b762646d772",
+      "type": "library",
+      "name": "matplotlib-inline",
+      "version": "0.1.7",
+      "purl": "pkg:pypi/matplotlib-inline@0.1.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c4a5e731-97ee-48ee-b2ae-7863bff482d6",
+      "type": "library",
+      "name": "mdit-py-plugins",
+      "version": "0.5.0",
+      "purl": "pkg:pypi/mdit-py-plugins@0.5.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "11810f66-ce0c-4af1-b339-545b69e89976",
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "081f1b47-a977-48fa-b5fd-dc7e24113e9b",
+      "type": "library",
+      "name": "measurement",
+      "version": "3.2.2",
+      "purl": "pkg:pypi/measurement@3.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1cbbe7d6-ec54-4364-95e9-5afe9e205182",
+      "type": "library",
+      "name": "memray",
+      "version": "1.18.0",
+      "purl": "pkg:pypi/memray@1.18.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3ade690c-93c0-4072-ab22-069e4ed972bc",
+      "type": "library",
+      "name": "merge-stream",
+      "version": "2.0.0",
+      "purl": "pkg:npm/merge-stream@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f1efecc7-6407-42ef-87a0-89303d005543",
+      "type": "library",
+      "name": "merge2",
+      "version": "1.4.1",
+      "purl": "pkg:npm/merge2@1.4.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fe5179e8-4988-452a-855b-f2b664ce45ed",
+      "type": "library",
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "745722a4-a3c9-4356-8adb-6e97864a7f27",
+      "type": "library",
+      "name": "micawber",
+      "version": "0.5.6",
+      "purl": "pkg:pypi/micawber@0.5.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f3e8cef4-c835-4950-a2f1-2e4836e83f7d",
+      "type": "library",
+      "name": "micromatch",
+      "version": "4.0.8",
+      "purl": "pkg:npm/micromatch@4.0.8?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "540c5ec9-6ba2-4d5f-9587-b44df6f302b0",
+      "type": "library",
+      "name": "mime-db",
+      "version": "1.54.0",
+      "purl": "pkg:npm/mime-db@1.54.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "aaadc647-7a81-41e4-bdd1-3aba2ea28921",
+      "type": "library",
+      "name": "mime-types",
+      "version": "3.0.1",
+      "purl": "pkg:npm/mime-types@3.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3fbd518c-4a62-4b6b-a5f2-33d7fb4371ab",
+      "type": "library",
+      "name": "mimic-fn",
+      "version": "4.0.0",
+      "purl": "pkg:npm/mimic-fn@4.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a88ea676-ed8d-443d-b4ae-9e415ff4f58a",
+      "type": "library",
+      "name": "mimic-function",
+      "version": "5.0.1",
+      "purl": "pkg:npm/mimic-function@5.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b412ac70-b4bc-4e3e-b88c-45a961882cc9",
+      "type": "library",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fed5b67c-2e69-4c86-ba26-feecd759da4c",
+      "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "purl": "pkg:npm/ms@2.1.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6d17fca2-f383-4e7f-993c-208a34812b55",
+      "type": "library",
+      "name": "mute-stream",
+      "version": "2.0.0",
+      "purl": "pkg:npm/mute-stream@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "095ffe84-6326-4775-82b6-3b318172e761",
+      "type": "library",
+      "name": "mypy",
+      "version": "1.17.1",
+      "purl": "pkg:pypi/mypy@1.17.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "163630bd-2265-4e1d-bfd2-1853104a5f46",
+      "type": "library",
+      "name": "mypy-extensions",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/mypy-extensions@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a5834617-c68b-47f8-8111-870c32bfaf51",
+      "type": "library",
+      "name": "netmask",
+      "version": "2.0.2",
+      "purl": "pkg:npm/netmask@2.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ff7a86d0-6623-401e-ad24-645823de46a8",
+      "type": "library",
+      "name": "new-github-release-url",
+      "version": "2.0.0",
+      "purl": "pkg:npm/new-github-release-url@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0381a1b6-a685-47e2-8fa8-ea87ee521ac8",
+      "type": "library",
+      "name": "nh3",
+      "version": "0.3.2",
+      "purl": "pkg:pypi/nh3@0.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b9fb5613-3b16-4339-98cc-5e710d87ece3",
+      "type": "library",
+      "name": "node-fetch-native",
+      "version": "1.6.7",
+      "purl": "pkg:npm/node-fetch-native@1.6.7?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "948a5e60-7551-42a3-ace7-b486b4e658ce",
+      "type": "library",
+      "name": "nodeenv",
+      "version": "1.9.1",
+      "purl": "pkg:pypi/nodeenv@1.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a279a942-bb74-41cc-86d3-b4b93ac91a24",
+      "type": "library",
+      "name": "npm-run-path",
+      "version": "5.3.0",
+      "purl": "pkg:npm/npm-run-path@5.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8ac2ebd5-ac9e-4f04-8070-66516579bb8b",
+      "type": "library",
+      "name": "nth-check",
+      "version": "2.1.1",
+      "purl": "pkg:npm/nth-check@2.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9a8e8e87-11ca-4741-8753-6249b6e1d6d2",
+      "type": "library",
+      "name": "nypm",
+      "version": "0.6.1",
+      "purl": "pkg:npm/nypm@0.6.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "60d32792-88a7-4c27-820c-29ce04d88609",
+      "type": "library",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "purl": "pkg:pypi/oauthlib@4.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "07e66d01-258c-4508-b710-1c98628b6384",
+      "type": "library",
+      "name": "ohash",
+      "version": "2.0.11",
+      "purl": "pkg:npm/ohash@2.0.11?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f3daad4f-e176-494f-8eb9-90d75d680e4f",
+      "type": "library",
+      "name": "onetime",
+      "version": "6.0.0",
+      "purl": "pkg:npm/onetime@6.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "26d0f387-1730-44b8-bb4d-420dfe3b6fb0",
+      "type": "library",
+      "name": "onetime",
+      "version": "7.0.0",
+      "purl": "pkg:npm/onetime@7.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "58c40462-7c84-4461-8a9f-ed23a111d812",
+      "type": "library",
+      "name": "open",
+      "version": "10.2.0",
+      "purl": "pkg:npm/open@10.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "93078e45-f118-47af-bf46-635d36c3b83e",
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f576effd-0a2a-4af6-aa51-b6d051efad4e",
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-api@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e82403db-e1cc-4a3e-b984-4e4603dbb17c",
+      "type": "library",
+      "name": "opentelemetry-distro",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-distro@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8a38f51b-2715-4124-90f0-0ea2d82c0ae8",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cbcab9ba-f679-4eea-b9cf-c2dae36de19e",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1db5c938-9010-472c-bfe7-28ab6be96307",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "21b74b48-dd91-487c-8cf4-5af79461c6fd",
+      "type": "library",
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "58bcffc2-7efb-4684-8e90-64177061159e",
+      "type": "library",
+      "name": "opentelemetry-instrumentation",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8753a59f-de66-4338-a1aa-3139839164f4",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-botocore",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-botocore@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5c6aae86-614d-404d-af53-89022b552975",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-celery",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-celery@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1000ebf7-768b-4145-b5e7-7aed0fdd94fe",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-dbapi",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-dbapi@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "93b6b2c3-7c98-4d08-ab05-81551d44df42",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-psycopg",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-psycopg@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0bb51adf-6a2d-40f9-bc3b-f1724eb52c2b",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-redis",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-redis@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3e817dfa-8d5f-463b-b5b3-ae3151bac997",
+      "type": "library",
+      "name": "opentelemetry-instrumentation-threading",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-threading@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "660fc621-e235-46ff-b127-402360ccc45e",
+      "type": "library",
+      "name": "opentelemetry-propagator-aws-xray",
+      "version": "1.0.2",
+      "purl": "pkg:pypi/opentelemetry-propagator-aws-xray@1.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2b74aee9-1b55-4ea9-856c-201da5448fb5",
+      "type": "library",
+      "name": "opentelemetry-proto",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-proto@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f806e4b3-7977-42b6-bcae-38313df54a94",
+      "type": "library",
+      "name": "opentelemetry-sdk",
+      "version": "1.37.0",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5d716ba1-a17c-41b8-895f-359ced64423f",
+      "type": "library",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.58b0",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.58b0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a54781c5-dfe9-498f-9186-b5cf4f1e204b",
+      "type": "library",
+      "name": "ora",
+      "version": "8.2.0",
+      "purl": "pkg:npm/ora@8.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f722c966-c2f5-4037-ac17-cfc2d4919a1a",
+      "type": "library",
+      "name": "os-name",
+      "version": "6.1.0",
+      "purl": "pkg:npm/os-name@6.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "155687fa-3dca-4f06-b917-e28eab591310",
+      "type": "library",
+      "name": "pac-proxy-agent",
+      "version": "7.2.0",
+      "purl": "pkg:npm/pac-proxy-agent@7.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a89807bc-e0ec-418d-a299-83149f429893",
+      "type": "library",
+      "name": "pac-resolver",
+      "version": "7.0.1",
+      "purl": "pkg:npm/pac-resolver@7.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d9c34dc0-1c5e-4705-b389-7a750466a5df",
+      "type": "library",
+      "name": "packaging",
+      "version": "26.3",
+      "purl": "pkg:pypi/packaging@26.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d941b98f-9cbd-49ff-9653-aec889f52445",
+      "type": "library",
+      "name": "parse-path",
+      "version": "7.1.0",
+      "purl": "pkg:npm/parse-path@7.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "240ac48f-1ca7-4834-bdcb-52e24d0e7b26",
+      "type": "library",
+      "name": "parse-url",
+      "version": "9.2.0",
+      "purl": "pkg:npm/parse-url@9.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "09838a2a-fef6-438d-ae5c-f01c8f7513f8",
+      "type": "library",
+      "name": "parse5",
+      "version": "7.3.0",
+      "purl": "pkg:npm/parse5@7.3.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4b35cbcd-a7e5-467a-b9d2-1ab0c9679081",
+      "type": "library",
+      "name": "parse5-htmlparser2-tree-adapter",
+      "version": "7.1.0",
+      "purl": "pkg:npm/parse5-htmlparser2-tree-adapter@7.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e041be7d-1f01-4f86-a24f-179f433d0de2",
+      "type": "library",
+      "name": "parse5-parser-stream",
+      "version": "7.1.2",
+      "purl": "pkg:npm/parse5-parser-stream@7.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "83b4d500-349d-4fdb-bb18-9fab9a316238",
+      "type": "library",
+      "name": "parso",
+      "version": "0.8.5",
+      "purl": "pkg:pypi/parso@0.8.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "69d97ab1-1a8c-4687-86ee-2aaa2fdf4bc1",
+      "type": "library",
+      "name": "pastel",
+      "version": "0.2.1",
+      "purl": "pkg:pypi/pastel@0.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2a1a9684-f949-4be8-84b8-0d584e85a21d",
+      "type": "library",
+      "name": "path-key",
+      "version": "3.1.1",
+      "purl": "pkg:npm/path-key@3.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b30bab05-b678-4e44-9296-f3103d56a44d",
+      "type": "library",
+      "name": "path-key",
+      "version": "4.0.0",
+      "purl": "pkg:npm/path-key@4.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "126db4b1-81a3-4701-b7b8-85e12e0f2490",
+      "type": "library",
+      "name": "pathe",
+      "version": "2.0.3",
+      "purl": "pkg:npm/pathe@2.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "70345713-765b-4fe5-a552-e37d5a7ae2eb",
+      "type": "library",
+      "name": "pathspec",
+      "version": "0.12.1",
+      "purl": "pkg:pypi/pathspec@0.12.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d09f32d3-a465-4bae-9142-3ce474e11a8f",
+      "type": "library",
+      "name": "perfect-debounce",
+      "version": "1.0.0",
+      "purl": "pkg:npm/perfect-debounce@1.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1ba3d9db-1062-493e-afb8-dc8b5fe14947",
+      "type": "library",
+      "name": "petl",
+      "version": "1.7.17",
+      "purl": "pkg:pypi/petl@1.7.17",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7e9177ac-67b2-45e8-a2f9-65261be8f54c",
+      "type": "library",
+      "name": "pexpect",
+      "version": "4.9.0",
+      "purl": "pkg:pypi/pexpect@4.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5378d024-de70-4004-b555-40ec7e26f117",
+      "type": "library",
+      "name": "phonenumberslite",
+      "version": "9.0.14",
+      "purl": "pkg:pypi/phonenumberslite@9.0.14",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "afd7b165-4239-4fd4-bd65-c4caa0b9293c",
+      "type": "library",
+      "name": "picomatch",
+      "version": "2.3.1",
+      "purl": "pkg:npm/picomatch@2.3.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ba42df34-636f-47e2-9f4f-9110151657f5",
+      "type": "library",
+      "name": "picomatch",
+      "version": "4.0.3",
+      "purl": "pkg:npm/picomatch@4.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e567af88-de76-40c8-8e3a-91f85cebe056",
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "db0a8adc-a938-408a-899c-3a4374bda51b",
+      "type": "library",
+      "name": "pkg-types",
+      "version": "2.2.0",
+      "purl": "pkg:npm/pkg-types@2.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6f0a21d9-cb63-4c4e-b399-2cc48fd2d6e6",
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.4.0",
+      "purl": "pkg:pypi/platformdirs@4.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5ce8f78c-a89b-4ed8-af72-8a1804fd1f28",
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.6.0",
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a2bb0683-96b3-460b-8682-8b34a42a7735",
+      "type": "library",
+      "name": "poethepoet",
+      "version": "0.32.2",
+      "purl": "pkg:pypi/poethepoet@0.32.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7ecad406-3e8b-4f5a-a891-6570d7ece3e7",
+      "type": "library",
+      "name": "pre-commit",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/pre-commit@4.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d90f581a-3296-4711-a335-dfa9a9269cf4",
+      "type": "library",
+      "name": "prices",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/prices@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f51ff047-7e3d-4b58-9131-22bb8cdacee3",
+      "type": "library",
+      "name": "promise",
+      "version": "2.3",
+      "purl": "pkg:pypi/promise@2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "786fe3e9-c675-44fd-b6c1-cf2572e6bf7c",
+      "type": "library",
+      "name": "prompt-toolkit",
+      "version": "3.0.52",
+      "purl": "pkg:pypi/prompt-toolkit@3.0.52",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f9e42420-ebc7-4e35-b289-e251b2b111af",
+      "type": "library",
+      "name": "proto-plus",
+      "version": "1.26.1",
+      "purl": "pkg:pypi/proto-plus@1.26.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "64c3299e-e8d9-4cb0-b3f2-85ae42b032a6",
+      "type": "library",
+      "name": "protobuf",
+      "version": "5.29.6",
+      "purl": "pkg:pypi/protobuf@5.29.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "658c540b-0305-4b56-ab9a-a02cc834e6b3",
+      "type": "library",
+      "name": "protocols",
+      "version": "2.0.2",
+      "purl": "pkg:npm/protocols@2.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "433ed9e7-83b2-4fc2-9273-5fc79f04a6df",
+      "type": "library",
+      "name": "proxy-agent",
+      "version": "6.5.0",
+      "purl": "pkg:npm/proxy-agent@6.5.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "291a92cd-ee02-4329-82ae-80b65c7373a2",
+      "type": "library",
+      "name": "proxy-from-env",
+      "version": "1.1.0",
+      "purl": "pkg:npm/proxy-from-env@1.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "db0c29f9-b402-432d-9802-491682314aff",
+      "type": "library",
+      "name": "psutil",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/psutil@7.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2f08c658-ee73-4c34-984b-6787c8186376",
+      "type": "library",
+      "name": "psycopg",
+      "version": "3.2.9",
+      "purl": "pkg:pypi/psycopg@3.2.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "87c96a49-84b6-4ba6-a174-1003ea484706",
+      "type": "library",
+      "name": "psycopg-binary",
+      "version": "3.2.9",
+      "purl": "pkg:pypi/psycopg-binary@3.2.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c640c448-3f98-48e9-b14b-e167196caeb5",
+      "type": "library",
+      "name": "ptyprocess",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/ptyprocess@0.7.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "729492a2-dff9-4d81-97a6-61c74e2924b1",
+      "type": "library",
+      "name": "pure-eval",
+      "version": "0.2.3",
+      "purl": "pkg:pypi/pure-eval@0.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f6e3007f-b6ff-47a3-814a-f456a1f98945",
+      "type": "library",
+      "name": "pyasn1",
+      "version": "0.6.5",
+      "purl": "pkg:pypi/pyasn1@0.6.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "19e4ec64-7904-436f-9e84-3c782358eeec",
+      "type": "library",
+      "name": "pyasn1-modules",
+      "version": "0.4.2",
+      "purl": "pkg:pypi/pyasn1-modules@0.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3a8379a4-7171-4b63-9a94-14413ac8c4da",
+      "type": "library",
+      "name": "pybars3",
+      "version": "0.9.7",
+      "purl": "pkg:pypi/pybars3@0.9.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "24c21525-0ad6-45ce-9033-e72e8f947a0d",
+      "type": "library",
+      "name": "pycparser",
+      "version": "2.22",
+      "purl": "pkg:pypi/pycparser@2.22",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6b92c412-641c-4341-97c7-eba3f63aa239",
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.12.5",
+      "purl": "pkg:pypi/pydantic@2.12.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8546cdc5-f988-48ee-ada4-52343f14855d",
+      "type": "library",
+      "name": "pydantic-core",
+      "version": "2.41.5",
+      "purl": "pkg:pypi/pydantic-core@2.41.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5063aa6f-8251-4ff0-b91e-b85f7c56b645",
+      "type": "library",
+      "name": "pygments",
+      "version": "2.20.0",
+      "purl": "pkg:pypi/pygments@2.20.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9ff10323-1421-4470-a138-79fa227cbd23",
+      "type": "library",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dd860efc-7993-4b9d-a505-e28af837afa6",
+      "type": "library",
+      "name": "pymeta3",
+      "version": "0.5.1",
+      "purl": "pkg:pypi/pymeta3@0.5.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "24231d5d-8f1c-4195-bc59-0bdaa887d203",
+      "type": "library",
+      "name": "pytest",
+      "version": "8.4.2",
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "180ace41-9cfa-49f6-8b3d-5b71f2e1ed4c",
+      "type": "library",
+      "name": "pytest-asyncio",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/pytest-asyncio@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1918dcdf-cf16-42c3-931a-5fdc537f2177",
+      "type": "library",
+      "name": "pytest-celery",
+      "version": "1.2.1",
+      "purl": "pkg:pypi/pytest-celery@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d94db382-ddcc-4d2c-80a5-803af628147d",
+      "type": "library",
+      "name": "pytest-cov",
+      "version": "6.3.0",
+      "purl": "pkg:pypi/pytest-cov@6.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fe14960a-4e1b-4d60-9615-9b317b27b2cd",
+      "type": "library",
+      "name": "pytest-django",
+      "version": "4.11.1",
+      "purl": "pkg:pypi/pytest-django@4.11.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5d8d45f6-34bb-40ac-8bec-d1fe5f0de881",
+      "type": "library",
+      "name": "pytest-django-queries",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/pytest-django-queries@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "217c0c28-df07-4c0a-952c-a46dee6c1932",
+      "type": "library",
+      "name": "pytest-docker-tools",
+      "version": "3.1.9",
+      "purl": "pkg:pypi/pytest-docker-tools@3.1.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "361f7c7d-b164-4767-8a3c-945f6cb2d63a",
+      "type": "library",
+      "name": "pytest-memray",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/pytest-memray@1.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7abf3ffa-4bbd-4cdd-a52f-1e4d4a67aac3",
+      "type": "library",
+      "name": "pytest-mock",
+      "version": "3.15.1",
+      "purl": "pkg:pypi/pytest-mock@3.15.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7748ecd9-d83c-4ed4-b3f2-a94799b65161",
+      "type": "library",
+      "name": "pytest-recording",
+      "version": "0.13.4",
+      "purl": "pkg:pypi/pytest-recording@0.13.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bf1860c7-587e-4da8-ac76-a56545cb048a",
+      "type": "library",
+      "name": "pytest-socket",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/pytest-socket@0.7.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "531095f2-5988-404e-b8f2-a75c06b367f9",
+      "type": "library",
+      "name": "pytest-xdist",
+      "version": "3.8.0",
+      "purl": "pkg:pypi/pytest-xdist@3.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "63e08eb6-b3a4-46c5-aa4d-c1a1cb2df29e",
+      "type": "library",
+      "name": "python-crontab",
+      "version": "3.3.0",
+      "purl": "pkg:pypi/python-crontab@3.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "424d1efe-9685-481c-9bbf-0cca2a41d734",
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7b95a393-b3a1-498e-91a5-431e2fa81458",
+      "type": "library",
+      "name": "python-discovery",
+      "version": "1.6.1",
+      "purl": "pkg:pypi/python-discovery@1.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9f8fd289-3f4d-49c9-af8b-8d860912d6e3",
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/python-dotenv@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "89d0c1e6-5018-41ea-b686-133468a23c95",
+      "type": "library",
+      "name": "python-http-client",
+      "version": "3.3.7",
+      "purl": "pkg:pypi/python-http-client@3.3.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "046e39e5-c481-41ca-91ed-df73c0280a1f",
+      "type": "library",
+      "name": "python-json-logger",
+      "version": "3.2.1",
+      "purl": "pkg:pypi/python-json-logger@3.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "26706a7a-eed4-4f76-ab68-3a06772f3414",
+      "type": "library",
+      "name": "python-magic",
+      "version": "0.4.27",
+      "purl": "pkg:pypi/python-magic@0.4.27",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "22ab0d39-e699-4a91-a4cd-96f2be5e490c",
+      "type": "library",
+      "name": "python-magic-bin",
+      "version": "0.4.14",
+      "purl": "pkg:pypi/python-magic-bin@0.4.14",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "94c45de4-d2da-485f-88cb-746c6f10523f",
+      "type": "library",
+      "name": "pytimeparse",
+      "version": "1.1.8",
+      "purl": "pkg:pypi/pytimeparse@1.1.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1360373f-aa08-4852-abcb-2a92ae0c62a0",
+      "type": "library",
+      "name": "pywatchman",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pywatchman@2.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "24156de2-af9a-42a2-8653-c51acbd2a6cd",
+      "type": "library",
+      "name": "pywin32",
+      "version": "311",
+      "purl": "pkg:pypi/pywin32@311",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "01385032-494a-4a77-bd0a-f42aacbc3063",
+      "type": "library",
+      "name": "pyxb-x",
+      "version": "1.2.6.3",
+      "purl": "pkg:pypi/pyxb-x@1.2.6.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1e1e6d21-681a-446b-9722-cd946fd5f821",
+      "type": "library",
+      "name": "pyyaml",
+      "version": "6.0.2",
+      "purl": "pkg:pypi/pyyaml@6.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1877cc29-d810-487c-9751-0464ab9c5d45",
+      "type": "library",
+      "name": "queue-microtask",
+      "version": "1.2.3",
+      "purl": "pkg:npm/queue-microtask@1.2.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "df95560b-ab45-4cab-a5a9-19de8eeb20b2",
+      "type": "library",
+      "name": "razorpay",
+      "version": "1.4.2",
+      "purl": "pkg:pypi/razorpay@1.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "42c32af5-8c4f-4eb8-a298-8de76243b1c3",
+      "type": "library",
+      "name": "rc9",
+      "version": "2.1.2",
+      "purl": "pkg:npm/rc9@2.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f3d3d316-4754-4d9a-bfa3-87801ec8512a",
+      "type": "library",
+      "name": "readdirp",
+      "version": "4.1.2",
+      "purl": "pkg:npm/readdirp@4.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "423075e3-4114-4883-ac26-352206ba80bb",
+      "type": "library",
+      "name": "redis",
+      "version": "5.2.1",
+      "purl": "pkg:pypi/redis@5.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "24070cfc-2315-42e9-b961-a9eec30abdbc",
+      "type": "library",
+      "name": "release-it",
+      "version": "19.0.4",
+      "purl": "pkg:npm/release-it@19.0.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b938236d-1652-4379-8041-ecbb69adb3d6",
+      "type": "library",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2a851b2d-8ec4-4d5a-973c-6b7ad72a90c5",
+      "type": "library",
+      "name": "requests-hardened",
+      "version": "1.2.1",
+      "purl": "pkg:pypi/requests-hardened@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cee80d6e-27ec-492d-bc5c-2dd32dd76c5c",
+      "type": "library",
+      "name": "requirements-parser",
+      "version": "0.13.0",
+      "purl": "pkg:pypi/requirements-parser@0.13.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "aae0ba22-1c60-4b4f-b25f-8a31584e1091",
+      "type": "library",
+      "name": "restore-cursor",
+      "version": "5.1.0",
+      "purl": "pkg:npm/restore-cursor@5.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3f767d8c-7d47-4bef-9fd8-f9e676ed0e88",
+      "type": "library",
+      "name": "retry",
+      "version": "0.13.1",
+      "purl": "pkg:npm/retry@0.13.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cb48a032-d372-46ae-b410-1d0be65477a2",
+      "type": "library",
+      "name": "reusify",
+      "version": "1.1.0",
+      "purl": "pkg:npm/reusify@1.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c2467714-181c-4196-9b49-1c4aff8ba4a1",
+      "type": "library",
+      "name": "rich",
+      "version": "14.1.0",
+      "purl": "pkg:pypi/rich@14.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7ffd6473-856f-4f5c-8a9b-39ffc40fbd42",
+      "type": "library",
+      "name": "rsa",
+      "version": "4.9.1",
+      "purl": "pkg:pypi/rsa@4.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "32a659d8-23a0-43e5-80de-f7da5dd93765",
+      "type": "library",
+      "name": "ruff",
+      "version": "0.12.12",
+      "purl": "pkg:pypi/ruff@0.12.12",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d3d05c4b-77c3-403f-84fa-7881fbee3ab9",
+      "type": "library",
+      "name": "run-applescript",
+      "version": "7.0.0",
+      "purl": "pkg:npm/run-applescript@7.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f0a14398-1ff5-4725-9eb1-fc61bda8960f",
+      "type": "library",
+      "name": "run-async",
+      "version": "4.0.6",
+      "purl": "pkg:npm/run-async@4.0.6?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ce490e9d-f1fd-43ee-8998-87c2f2e4a389",
+      "type": "library",
+      "name": "run-parallel",
+      "version": "1.2.0",
+      "purl": "pkg:npm/run-parallel@1.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cd2ad9a7-e4bc-4608-9d77-f2c26aa34e15",
+      "type": "library",
+      "name": "rx",
+      "version": "1.6.3",
+      "purl": "pkg:pypi/rx@1.6.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0bea9333-d958-4ef0-9265-8b61fa2eadda",
+      "type": "library",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "purl": "pkg:npm/rxjs@7.8.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e02c500b-a811-457d-835f-ff74723e7936",
+      "type": "library",
+      "name": "s3transfer",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/s3transfer@0.14.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ed516004-adbd-4365-ac88-780ae1758d57",
+      "type": "library",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "purl": "pkg:npm/safer-buffer@2.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1979b6ab-91fc-4b37-b8c4-c392e3efa149",
+      "type": "library",
+      "name": "saleor",
+      "version": "3.23.54",
+      "purl": "pkg:npm/saleor@3.23.54?source=UNKNOWN",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dcae2007-2240-4493-9496-9f04a180027c",
+      "type": "library",
+      "name": "saleor",
+      "version": "3.23.54",
+      "purl": "pkg:pypi/saleor@3.23.54",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pyproject.toml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e9fb748a-e588-4e91-a3d0-ad86f208ecd2",
+      "type": "library",
+      "name": "semantic-version",
+      "version": "2.10.0",
+      "purl": "pkg:pypi/semantic-version@2.10.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4433ff22-dfa2-4db7-bc46-8760bb74812f",
+      "type": "library",
+      "name": "semver",
+      "version": "7.7.2",
+      "purl": "pkg:npm/semver@7.7.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a14cc7a5-e5d9-4d4b-ab02-ceb45663397c",
+      "type": "library",
+      "name": "sendgrid",
+      "version": "6.12.4",
+      "purl": "pkg:pypi/sendgrid@6.12.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2c01397d-066f-4bb5-b36a-85f1a1a04747",
+      "type": "library",
+      "name": "sentry-sdk",
+      "version": "2.38.0",
+      "purl": "pkg:pypi/sentry-sdk@2.38.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5be4de0f-2ca3-4dca-a86b-4ce01a0e66c5",
+      "type": "library",
+      "name": "setuptools",
+      "version": "78.1.1",
+      "purl": "pkg:pypi/setuptools@78.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "81a22167-f07a-404a-b7b7-d39232bc39f6",
+      "type": "library",
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "purl": "pkg:npm/shebang-command@2.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "847b16e6-f60a-477f-b9e7-f68b73537708",
+      "type": "library",
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "purl": "pkg:npm/shebang-regex@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0690205a-e25f-49aa-9080-f2e10860b5bd",
+      "type": "library",
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "purl": "pkg:npm/signal-exit@4.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fcab6bd8-3026-43dd-8171-24cf911fda0b",
+      "type": "library",
+      "name": "six",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "02cec711-6f2f-4d34-ad74-cb11f38dc5b1",
+      "type": "library",
+      "name": "smart-buffer",
+      "version": "4.2.0",
+      "purl": "pkg:npm/smart-buffer@4.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c3ffab6f-fe02-4554-bbce-daef69d8d391",
+      "type": "library",
+      "name": "socks",
+      "version": "2.8.7",
+      "purl": "pkg:npm/socks@2.8.7?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "03a0dbed-3a70-4c12-8c1a-6b2da4c2f894",
+      "type": "library",
+      "name": "socks-proxy-agent",
+      "version": "8.0.5",
+      "purl": "pkg:npm/socks-proxy-agent@8.0.5?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f5c05ab3-fde0-40ce-89a7-8de5b5038dfd",
+      "type": "library",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ba62f988-aae5-40ab-9dae-bd9af4ca78d9",
+      "type": "library",
+      "name": "source-map",
+      "version": "0.6.1",
+      "purl": "pkg:npm/source-map@0.6.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0e3d6096-9558-4278-872f-666264a28055",
+      "type": "library",
+      "name": "sqlparse",
+      "version": "0.6.0",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c6c2a399-bba5-475c-b926-caf856c94d75",
+      "type": "library",
+      "name": "stack-data",
+      "version": "0.6.3",
+      "purl": "pkg:pypi/stack-data@0.6.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0846ce1f-f7e1-4caa-b3c8-34f53a45b09c",
+      "type": "library",
+      "name": "stdin-discarder",
+      "version": "0.2.2",
+      "purl": "pkg:npm/stdin-discarder@0.2.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "972a547e-ca3c-4ac8-8852-611f7749ce6b",
+      "type": "library",
+      "name": "string-width",
+      "version": "4.2.3",
+      "purl": "pkg:npm/string-width@4.2.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "16bcb213-10cf-46d2-9e24-c26d72557340",
+      "type": "library",
+      "name": "string-width",
+      "version": "7.2.0",
+      "purl": "pkg:npm/string-width@7.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b669717e-51bd-48ba-918f-e947ad4ffb18",
+      "type": "library",
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "purl": "pkg:npm/strip-ansi@6.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5869728b-98fb-417f-a49e-16fd7e0c219e",
+      "type": "library",
+      "name": "strip-ansi",
+      "version": "7.1.0",
+      "purl": "pkg:npm/strip-ansi@7.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "99b382a1-7384-4011-b125-43a580a68833",
+      "type": "library",
+      "name": "strip-final-newline",
+      "version": "3.0.0",
+      "purl": "pkg:npm/strip-final-newline@3.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8125f8c6-27cb-40fa-a79c-b615d6fb8e23",
+      "type": "library",
+      "name": "stripe",
+      "version": "3.5.0",
+      "purl": "pkg:pypi/stripe@3.5.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "78cda716-17c1-4083-ac60-18155f384f2f",
+      "type": "library",
+      "name": "sympy",
+      "version": "1.14.0",
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e2d619e5-1f92-48bb-85da-77f4768b4af1",
+      "type": "library",
+      "name": "tenacity",
+      "version": "9.1.2",
+      "purl": "pkg:pypi/tenacity@9.1.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4475922c-e8c5-4c3f-9ac5-9f9a052e0232",
+      "type": "library",
+      "name": "text-unidecode",
+      "version": "1.3",
+      "purl": "pkg:pypi/text-unidecode@1.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a09e7afd-b343-45f0-b660-99900b7330df",
+      "type": "library",
+      "name": "textual",
+      "version": "6.0.0",
+      "purl": "pkg:pypi/textual@6.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d1460f53-88a8-458c-ae57-0fda254e7e69",
+      "type": "library",
+      "name": "tinyexec",
+      "version": "1.0.1",
+      "purl": "pkg:npm/tinyexec@1.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6819242c-70ef-49e5-bf00-48415d0c2aca",
+      "type": "library",
+      "name": "tinyglobby",
+      "version": "0.2.14",
+      "purl": "pkg:npm/tinyglobby@0.2.14?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fbf695bb-9144-425b-9f73-ffcad27d7612",
+      "type": "library",
+      "name": "to-regex-range",
+      "version": "5.0.1",
+      "purl": "pkg:npm/to-regex-range@5.0.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b1d0c205-32c3-4a14-ac2a-8a1810d5d533",
+      "type": "library",
+      "name": "traitlets",
+      "version": "5.14.3",
+      "purl": "pkg:pypi/traitlets@5.14.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "58ee9f20-5028-4614-9db7-63db1cde8111",
+      "type": "library",
+      "name": "tslib",
+      "version": "2.8.1",
+      "purl": "pkg:npm/tslib@2.8.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e02d5466-f407-49fb-93b1-7aef672a8570",
+      "type": "library",
+      "name": "type-fest",
+      "version": "0.21.3",
+      "purl": "pkg:npm/type-fest@0.21.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8ca9b8f0-11e9-4466-867f-6fceaae83373",
+      "type": "library",
+      "name": "type-fest",
+      "version": "2.19.0",
+      "purl": "pkg:npm/type-fest@2.19.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "18b62d8d-c971-457b-9786-3060fca944b9",
+      "type": "library",
+      "name": "types-certifi",
+      "version": "2021.10.8.3",
+      "purl": "pkg:pypi/types-certifi@2021.10.8.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a9c17e6f-3c9f-4256-baf1-1f6da8e22e99",
+      "type": "library",
+      "name": "types-cffi",
+      "version": "1.17.0.20250822",
+      "purl": "pkg:pypi/types-cffi@1.17.0.20250822",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2afbabb5-4f5c-4aef-baec-5be1f17062ae",
+      "type": "library",
+      "name": "types-freezegun",
+      "version": "1.1.10",
+      "purl": "pkg:pypi/types-freezegun@1.1.10",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0d89145c-9751-431d-8029-f7af06b1fa06",
+      "type": "library",
+      "name": "types-mock",
+      "version": "5.2.0.20250809",
+      "purl": "pkg:pypi/types-mock@5.2.0.20250809",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0ec807a4-e56c-46b7-adaf-7560ffa3e5e9",
+      "type": "library",
+      "name": "types-pyopenssl",
+      "version": "24.1.0.20240722",
+      "purl": "pkg:pypi/types-pyopenssl@24.1.0.20240722",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "af1b0814-9a1a-455f-a074-8473e6bc6c8b",
+      "type": "library",
+      "name": "types-python-dateutil",
+      "version": "2.9.0.20250822",
+      "purl": "pkg:pypi/types-python-dateutil@2.9.0.20250822",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3a13b0f2-8010-44c3-b592-7a61a072f0c7",
+      "type": "library",
+      "name": "types-pyyaml",
+      "version": "6.0.12.20250822",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20250822",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "143ed490-ca8a-417e-97cc-326c03bb58d5",
+      "type": "library",
+      "name": "types-redis",
+      "version": "4.6.0.20241004",
+      "purl": "pkg:pypi/types-redis@4.6.0.20241004",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2dbae194-f79b-495f-bf34-1440eaa74895",
+      "type": "library",
+      "name": "types-requests",
+      "version": "2.32.4.20250913",
+      "purl": "pkg:pypi/types-requests@2.32.4.20250913",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "eb5f4180-6751-426f-8a48-ba8cc3eff419",
+      "type": "library",
+      "name": "types-setuptools",
+      "version": "80.9.0.20250822",
+      "purl": "pkg:pypi/types-setuptools@80.9.0.20250822",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5a87c1f1-e6a6-4f88-885f-be848f39cb07",
+      "type": "library",
+      "name": "types-six",
+      "version": "1.17.0.20250515",
+      "purl": "pkg:pypi/types-six@1.17.0.20250515",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "82b0aef3-cc98-4332-bae6-8de973c26971",
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "purl": "pkg:pypi/typing-extensions@4.15.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1ed8c188-3a8a-41fd-bae3-0f0c82bc2d2c",
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.2",
+      "purl": "pkg:pypi/typing-inspection@0.4.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "09c2da63-904e-41b7-9d82-d5ff6d9b570d",
+      "type": "library",
+      "name": "tzdata",
+      "version": "2025.2",
+      "purl": "pkg:pypi/tzdata@2025.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ebb17da0-1829-40fe-abfd-cd6baca1a32a",
+      "type": "library",
+      "name": "uc-micro-py",
+      "version": "1.0.3",
+      "purl": "pkg:pypi/uc-micro-py@1.0.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "08a7814f-e59d-46dd-b5f2-cd3b28629306",
+      "type": "library",
+      "name": "undici",
+      "version": "6.21.3",
+      "purl": "pkg:npm/undici@6.21.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a825a3b2-24f0-4502-9b61-973afe0a2262",
+      "type": "library",
+      "name": "undici",
+      "version": "7.14.0",
+      "purl": "pkg:npm/undici@7.14.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2310a694-9ead-41f3-928b-682a5c49ec09",
+      "type": "library",
+      "name": "universal-user-agent",
+      "version": "7.0.3",
+      "purl": "pkg:npm/universal-user-agent@7.0.3?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "17454e60-e701-4f2a-8f46-6b911b44bd28",
+      "type": "library",
+      "name": "url-join",
+      "version": "5.0.0",
+      "purl": "pkg:npm/url-join@5.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "63676def-fd93-4c2d-ad48-3faab22c627e",
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9798e1c2-35ce-4009-b5cf-ae66bca4601e",
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.32.1",
+      "purl": "pkg:pypi/uvicorn@0.32.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6a8e93c1-c104-4767-9eb7-8d35e1ff0fcf",
+      "type": "library",
+      "name": "uvloop",
+      "version": "0.21.0",
+      "purl": "pkg:pypi/uvloop@0.21.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5ced49de-f800-42e2-9236-e90e35cffaa2",
+      "type": "library",
+      "name": "vcrpy",
+      "version": "8.2.1",
+      "purl": "pkg:pypi/vcrpy@8.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "72b999b3-79b9-459e-a7cb-61eca1cd41cf",
+      "type": "library",
+      "name": "vine",
+      "version": "5.1.0",
+      "purl": "pkg:pypi/vine@5.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a98f16e8-73b7-4b3b-ac36-44c7a7425c16",
+      "type": "library",
+      "name": "virtualenv",
+      "version": "21.14.13",
+      "purl": "pkg:pypi/virtualenv@21.14.13",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "83f86258-5e64-47d7-852c-e09172c15ff1",
+      "type": "library",
+      "name": "watchfiles",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/watchfiles@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2eab623a-e199-4504-a835-e7054748d7c3",
+      "type": "library",
+      "name": "wcwidth",
+      "version": "0.2.13",
+      "purl": "pkg:pypi/wcwidth@0.2.13",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "76106c03-9b77-4529-9809-a2c350fb8072",
+      "type": "library",
+      "name": "websockets",
+      "version": "15.0.1",
+      "purl": "pkg:pypi/websockets@15.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e00eab4c-6209-4317-870b-86679df7480c",
+      "type": "library",
+      "name": "werkzeug",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/werkzeug@3.1.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "62461ada-bbc3-45e7-9572-445a49f35996",
+      "type": "library",
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "purl": "pkg:npm/whatwg-encoding@3.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c7d02af7-225d-421e-8a44-c491954b884a",
+      "type": "library",
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "purl": "pkg:npm/whatwg-mimetype@4.0.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bbb5db20-69d8-4273-99fa-6ab21c09fa74",
+      "type": "library",
+      "name": "which",
+      "version": "2.0.2",
+      "purl": "pkg:npm/which@2.0.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "874d30bf-2fb7-4083-9c56-5defbea95493",
+      "type": "library",
+      "name": "wildcard-match",
+      "version": "5.1.4",
+      "purl": "pkg:npm/wildcard-match@5.1.4?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6ca5ba89-0aa2-4f34-8b52-5b3e0d29fc4d",
+      "type": "library",
+      "name": "windows-release",
+      "version": "6.1.0",
+      "purl": "pkg:npm/windows-release@6.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "15cc27d8-60c9-4ba4-80f2-65eb7f625a77",
+      "type": "library",
+      "name": "wrap-ansi",
+      "version": "6.2.0",
+      "purl": "pkg:npm/wrap-ansi@6.2.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a4afe426-4641-4f7b-95c4-0298dba3acfb",
+      "type": "library",
+      "name": "wrapt",
+      "version": "1.17.3",
+      "purl": "pkg:pypi/wrapt@1.17.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "88ae76e8-acb5-4c60-b3b2-bb91efe5a709",
+      "type": "library",
+      "name": "wsl-utils",
+      "version": "0.1.0",
+      "purl": "pkg:npm/wsl-utils@0.1.0?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3464e78b-7a1f-41a4-8f32-e0506c849f4e",
+      "type": "library",
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "purl": "pkg:npm/yargs-parser@21.1.1?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ee164ce4-28dd-458d-bdc2-e2b1f59766d3",
+      "type": "library",
+      "name": "yoctocolors-cjs",
+      "version": "2.1.2",
+      "purl": "pkg:npm/yoctocolors-cjs@2.1.2?source=PUBLIC_REGISTRY",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "package-lock.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ca9f12d7-3cb5-4d34-ba37-154c4c7d59ea",
+      "type": "library",
+      "name": "zipp",
+      "version": "3.23.0",
+      "purl": "pkg:pypi/zipp@3.23.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    }
+  ]
+}

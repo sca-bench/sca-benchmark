@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:526e6aa6-5fde-459b-903b-deb980506081",
+  "serialNumber" : "urn:uuid:d0b02974-ecf6-4757-9ac6-178d5d3e413d",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:09:01Z",
+    "timestamp" : "2026-12-16T11:34:31Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "gradle-lock",
       "version" : "",
@@ -333,13 +333,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@40576c970aab1d6f5f15a675bec1062ba6ed035d",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "Maven:com.fasterxml.jackson.core:jackson-databind:2.13.0"
       ]

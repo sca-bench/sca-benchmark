@@ -10,7 +10,7 @@
     "ref": "fixtures/go-reach-called"
   },
   "buildTarget": "linux/amd64",
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": false,
   "vulnComplete": false,
   "axes": [

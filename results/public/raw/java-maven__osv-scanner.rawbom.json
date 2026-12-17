@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/java-maven/pom.xml",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/java-maven/pom.xml",
         "type": "lockfile"
       },
       "packages": [
@@ -7619,7 +7619,7 @@
     },
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/java-maven/pom.xml",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/java-maven/pom.xml",
         "type": "unknown"
       },
       "packages": [

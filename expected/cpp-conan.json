@@ -7,7 +7,7 @@
   "category": "dependency",
   "buildTarget": "linux/amd64",
   "input": { "kind": "source", "ref": "fixtures/cpp-conan" },
-  "dbSnapshot": "2026-12-13",
+  "dbSnapshot": "2026-12-16",
   "componentsComplete": true,
   "vulnComplete": false,
   "notes": "C/C++ 패키지 관리자(Conan 2) 입력. conanfile.txt 의 requires 는 fmt/11.2.0, libpng/1.6.55, bzip2/1.0.8 로 정확히 고정했고, tool_requires 는 ninja/1.12.1 이다. conan.lock 은 일부러 두지 않았다(컴포넌트 평가 항목은 lockfile 없는 입력에서 도구가 갈린다). 정답은 실제 빌드 결과 4개: 직접 3개와 libpng 가 끌어오는 전이 zlib. 빌드는 정적 링크라 실행 파일 하나에 네 라이브러리가 모두 들어가며, 각 패키지의 정적 라이브러리가 정의한 전역 함수 심볼이 실행 파일에서도 정의돼 있는지로 링크를 확인했다(fmt 12개, libpng 369개, zlib 61개, bzip2 33개). main.cpp 는 libpng 로 PNG 를 메모리에 써서 zlib 압축 코드까지 실제로 링크되게 한다. ninja 는 Conan 그래프에서 build 컨텍스트이고 CMake 생성기로만 쓰여 실행 파일에 들어가지 않으므로 정답에서 뺐다(conanfile.txt 를 그대로 읽어 tool_requires 까지 내면 과탐). 버전 변동 위험: libpng recipe 는 zlib 을 버전 범위([>=1.2.11 <2])로 요구해 conancenter 의 최신 zlib 으로 해석된다. 2026-12-13 해석 결과는 zlib/1.4(recipe 개정 f51abf05ab684e2283b6d4c1243b624f)이고, conancenter 에 새 zlib 판이 올라오거나 libpng recipe 개정이 범위를 바꾸면 달라진다. 그래서 zlib 은 이름만 비교한다(version 빈 문자열). 직접 3개는 버전이 고정돼 있지만 recipe 개정(fmt 15c2efeeecd75ba2fb9dafbec8dfa4cc, libpng f32362d4db3c562271d907c99be24091, bzip2 c470882369c2d95c5c77e970c0c7e321, ninja fd583651bf0c6a901943495d49878803)은 고정하지 않았다. 개정이 바뀌어도 버전은 그대로지만 옵션 기본값이나 의존 범위가 바뀔 수 있으므로 재도출이 어긋나면 개정부터 확인한다. 라이선스는 conancenter recipe 의 license 필드와 원 프로젝트 LICENSE 를 대조했다: fmt 는 MIT(LICENSE 에 컴파일된 형태 재배포 시 고지 면제 예외 문단이 있으나 SPDX 로는 MIT), libpng 1.6.55 는 PNG Reference Library License version 2(libpng-2.0), zlib 은 Zlib, bzip2 1.0.8 은 bzip2-1.0.6(SPDX 식별자 이름의 판은 라이선스 문서 판이며 1.0.8 본문과 같다). 취약점은 고른 판에 널리 알려진 CVE 가 없어 담지 않았다(vulnComplete=false). purl 은 pkg:conan/<name>@<version>, Conan Center 패키지라 user/channel 이 없다.",

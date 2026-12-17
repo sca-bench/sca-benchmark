@@ -5,27 +5,26 @@
       "tool_version": "33.0.0",
       "options": {
         "input": [
-          "~/projects/sca-benchmark-internal/fixtures/src-licenses"
+          "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/src-licenses"
         ],
-        "--ignore-binaries": false,
-        "--json-pp": "~/projects/sca-benchmark-internal/results/public/raw/src-licenses__scancode.tmp.json",
+        "--json-pp": "/home/runner/work/sca-benchmark/sca-benchmark/results/public/raw/src-licenses__scancode.tmp.json",
         "--license": true
       },
       "notice": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.",
-      "start_timestamp": "2026-12-13T011019.633489",
-      "end_timestamp": "2026-12-13T011023.881180",
+      "start_timestamp": "2026-12-16T103945.281528",
+      "end_timestamp": "2026-12-16T103948.316290",
       "output_format_version": "4.1.0",
-      "duration": 4.24775505065918,
+      "duration": 3.0347728729248047,
       "message": null,
       "errors": [],
       "warnings": [],
       "extra_data": {
         "system_environment": {
-          "operating_system": "mac",
+          "operating_system": "linux",
           "cpu_architecture": "64",
-          "platform": "macOS-26.7-arm64-arm-64bit",
-          "platform_version": "Darwin Kernel Version 25.6.0: Tue Aug 18 17:51:47 PDT 2026; root:xnu-12377.161.15.700.19~2/RELEASE_ARM64_T6050",
-          "python_version": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]"
+          "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+          "platform_version": "#19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026",
+          "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]"
         },
         "spdx_license_list_version": "3.28",
         "files_count": 4

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:11:47Z",
+    "timestamp": "2026-12-16T10:37:04Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "7bc989ad-c121-4dc0-b6a3-0835c8a516be",
+      "bom-ref": "403f7b8f-baf6-461c-874e-b25b02d377df",
       "type": "library",
       "name": "unknown",
       "version": "unknown",

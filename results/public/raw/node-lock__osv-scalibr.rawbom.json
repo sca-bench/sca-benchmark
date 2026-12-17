@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:26:45Z",
+    "timestamp": "2026-12-16T10:37:08Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "381e89b8-1323-4e15-95cb-483208f61799",
+      "bom-ref": "67e3695a-6d8a-4297-b9be-20bcb703e406",
       "type": "library",
       "name": "debug",
       "version": "4.3.1",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "5024a145-4eeb-41a4-b19d-e7bdfdcc2878",
+      "bom-ref": "27e741e9-b639-4141-ba9c-d8634d6b5462",
       "type": "library",
       "name": "minimist",
       "version": "1.2.5",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "299d026e-37e2-4650-9915-de4938cdf0c1",
+      "bom-ref": "75d641aa-d48b-4339-ba49-d1a5bfa072c3",
       "type": "library",
       "name": "ms",
       "version": "2.1.2",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "21cb9d9a-c705-4c37-978a-83330f313d0d",
+      "bom-ref": "792035f0-abb0-4864-8bdf-b3a34c21a5b4",
       "type": "library",
       "name": "node-lock",
       "version": "1.0.0",

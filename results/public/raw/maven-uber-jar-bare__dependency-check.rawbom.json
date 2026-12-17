@@ -1,0 +1,60 @@
+{
+    "reportSchema": "1.1",
+    "scanInfo": {
+        "engineVersion": "13.1.0",
+        "dataSource": [
+{
+                "name": "NVD API Last Checked",
+                "timestamp": "2026-12-16T08:43:38Z"
+            }
+,{
+                "name": "NVD API Last Modified",
+                "timestamp": "2026-12-16T08:19:26Z"
+            }
+        ]
+
+
+    },
+    "projectInfo": {
+        "name": "maven-uber-jar-bare",
+        "reportDate": "2026-12-16T11:45:48.810453050Z",
+        "credits": {
+            "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
+            "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "NPM": "This report may contain data retrieved from the Github Advisory Database (via NPM Audit API): https://github.com/advisories/",
+            "RETIREJS": "This report may contain data retrieved from the RetireJS community: https://retirejs.github.io/retire.js/",
+            "OSSINDEX": "This report may contain data retrieved from the Sonatype Guide OSS Index API: https://www.sonatype.com/products/sonatype-guide/oss-index-users"
+        }
+    },
+    "dependencies": [
+{
+            "isVirtual": false,
+            "fileName": "app.jar",
+            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/maven-uber-jar-bare\/app.jar"
+,"md5": "318e4b8d6eae106b4cbaf23168d818ed",
+            "sha1": "78e0289375c6a969f113e8f4ae6f41666acbeead",
+            "sha256": "2d0712ae03cb7f0cdd1c7022a5df6eab043b62ceefd374bba76a19ee4eda34cd"            ,"evidenceCollected": {
+                "vendorEvidence": [
+{
+                            "type": "vendor",
+                            "confidence": "HIGH",
+                            "source": "file",
+                            "name": "name",
+                            "value": "app"
+                        }
+                ],
+                "productEvidence": [
+{
+                            "type": "product",
+                            "confidence": "HIGH",
+                            "source": "file",
+                            "name": "name",
+                            "value": "app"
+                    }
+                ],
+                "versionEvidence": [
+                ]
+            }
+
+        }    ]
+}

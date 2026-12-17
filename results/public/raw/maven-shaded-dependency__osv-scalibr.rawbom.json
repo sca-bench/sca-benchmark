@@ -1,0 +1,53 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:07Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "ed4a2b7b-6a02-4ff3-a53a-8e2f53857f47",
+      "type": "library",
+      "name": "io.grpc:grpc-netty-shaded",
+      "version": "1.70.0",
+      "purl": "pkg:maven/io.grpc/grpc-netty-shaded@1.70.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pom.xml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fba48bb6-9073-4884-9b0b-4cd2c725757b",
+      "type": "library",
+      "name": "junit:junit",
+      "version": "4.13.2",
+      "purl": "pkg:maven/junit/junit@4.13.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pom.xml"
+          }
+        ]
+      }
+    }
+  ]
+}

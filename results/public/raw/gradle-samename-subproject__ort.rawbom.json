@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:d440582b-c46a-46b5-9900-2396d04e99c7",
+  "serialNumber" : "urn:uuid:43786ae2-e3c0-4d91-ae4e-b861457c0fdc",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-12T23:11:57Z",
+    "timestamp" : "2026-12-16T11:35:05Z",
     "tools" : {
       "components" : [
         {
@@ -16,7 +16,7 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@a4fe8464df4fcea69821b49efbb307525bf761b4",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "com.example",
       "name" : "demo",
       "version" : "1.0.0",
@@ -58,7 +58,7 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ]

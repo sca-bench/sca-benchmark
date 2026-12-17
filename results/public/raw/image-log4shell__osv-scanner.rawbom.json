@@ -2869,8 +2869,8 @@
     "os": "",
     "layer_metadata": [
       {
-        "diff_id": "sha256:44c5e1c1219299b12cf8e91dd22d808f7f0b9a00e7d1026cebac7b559c753851",
-        "command": "COPY log4j-core-2.14.1.jar /app/log4j-core-2.14.1.jar # buildkit",
+        "diff_id": "sha256:21c75c491184481505bb67488d3ab51cf63becd6effad81d906d5b4f0dcdaf2d",
+        "command": "ADD https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar /app/log4j-core-2.14.1.jar # buildkit",
         "is_empty": false,
         "base_image_index": 0
       }

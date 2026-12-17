@@ -1,0 +1,207 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:07Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "ef9c4966-18de-415e-b18b-9bae67d4be9f",
+      "type": "library",
+      "name": "certifi",
+      "version": "2024.2.2",
+      "purl": "pkg:pypi/certifi@2024.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dcb35b01-dd6e-4af8-b991-d68628f152df",
+      "type": "library",
+      "name": "chardet",
+      "version": "5.2.0",
+      "purl": "pkg:pypi/chardet@5.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d3184214-8a6e-4b0b-a77b-c0f7c493e287",
+      "type": "library",
+      "name": "charset-normalizer",
+      "version": "3.3.2",
+      "purl": "pkg:pypi/charset-normalizer@3.3.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0b86e1d0-ce63-4b7d-988e-3e46b6151b37",
+      "type": "library",
+      "name": "clang",
+      "version": "17.0.6",
+      "purl": "pkg:pypi/clang@17.0.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "da57fedc-c1c6-42f7-9289-8b85a4058132",
+      "type": "library",
+      "name": "idna",
+      "version": "3.6",
+      "purl": "pkg:pypi/idna@3.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "da0f8780-2892-4d34-80ee-ee49666c1acd",
+      "type": "library",
+      "name": "packaging",
+      "version": "24.0",
+      "purl": "pkg:pypi/packaging@24.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f09e1166-321f-493b-94e1-00e450deff85",
+      "type": "library",
+      "name": "pyasn1",
+      "version": "0.4.8",
+      "purl": "pkg:pypi/pyasn1@0.4.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cff8c978-d896-45fd-a6fb-d5007a402621",
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3da15696-aa85-4d85-81ac-1cf30ad2cd0c",
+      "type": "library",
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e0c318d8-ef32-4ce2-a46f-033dcf373f79",
+      "type": "library",
+      "name": "scab-license-metadata-hard",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/scab-license-metadata-hard@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pyproject.toml"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e45205bd-e15e-410d-8e22-407878db497c",
+      "type": "library",
+      "name": "simplejson",
+      "version": "3.19.2",
+      "purl": "pkg:pypi/simplejson@3.19.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "73b1b956-1175-4ef6-a9ae-304e5d084df6",
+      "type": "library",
+      "name": "six",
+      "version": "1.16.0",
+      "purl": "pkg:pypi/six@1.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d25fbd4e-0caf-4fb0-88c1-a12a9c06e854",
+      "type": "library",
+      "name": "urllib3",
+      "version": "2.2.1",
+      "purl": "pkg:pypi/urllib3@2.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "uv.lock"
+          }
+        ]
+      }
+    }
+  ]
+}

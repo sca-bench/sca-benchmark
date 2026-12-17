@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T00:42:24Z",
+    "timestamp": "2026-12-16T10:37:08Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "c9d7cbb0-430a-454c-abe1-0319ef3f26bc",
+      "bom-ref": "c8c0ac68-b912-49a2-9096-2d6c8e823e84",
       "type": "library",
       "name": "iniconfig",
       "version": "2.0.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "cd391c5e-fa34-48bf-9cc8-bc993d5c46ef",
+      "bom-ref": "1519d282-ce16-40c4-b7a6-a2a23286c0bd",
       "type": "library",
       "name": "python-dateutil",
       "version": "2.8.2",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "7d0e0ddf-d373-44b0-b07e-9ebcd4662ec4",
+      "bom-ref": "66900e46-d319-4103-9922-bd62912c5903",
       "type": "library",
       "name": "scab-uv-lock",
       "version": "1.0.0",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "732622a9-d252-4359-bdc8-9d169dfb5fa2",
+      "bom-ref": "555f1f62-85c6-4967-a177-7f69630531fe",
       "type": "library",
       "name": "six",
       "version": "1.16.0",

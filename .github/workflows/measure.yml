@@ -158,15 +158,31 @@ jobs:
               # android fixture 용 SDK 이미지. SDK 약관상 배포하지 않으므로 이 실행 안에서만 빌드해 쓴다.
               docker build -q --build-arg ANDROID_API=34 -t bomlens-android-sdk34:latest "$HOME/projects/bomlens/docker/android" ;;
           esac
+      - name: Maven Central 접속 확인
+        # 공유 러너 IP 가 막히면 Maven, Gradle 해석이 오류 없이 빈 결과가 된다(2026-12-16: ORT, dependency-check).
+        # 막힌 러너에서는 재지 않고 멈춘다. 이 작업만 다시 실행하면 다른 러너를 받는다.
+        if: contains(fromJSON('["ort","dependency-check","trivy","cdxgen","bomlens"]'), matrix.tool)
+        run: |
+          u=https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$u" || true)
+            echo "Maven Central 응답 $code"
+            [ "$code" = 200 ] && exit 0
+            sleep 30
+          done
+          echo "Maven Central 에 접속할 수 없어 측정을 멈춥니다(응답 $code)" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: 빌드 캐시 채우기
         # 측정 중 의존성 해석이 공유 러너 네트워크에 기대지 않게 한다(scripts/warm-build-cache.sh 머리 주석).
         #   trivy: pom 해석과 Go 라이선스를 로컬 캐시에서 읽는다(비면 Maven Central 차단, Go 라이선스 0).
         #   cdxgen: Maven, Gradle 해석이 가끔 오류 없이 실패해 점수가 실행마다 달라졌다.
-        if: matrix.tool == 'trivy' || matrix.tool == 'cdxgen'
+        #   ort, dependency-check: 같은 이유로 2026-12-16 측정에서 Maven, Gradle fixture 가 빈 결과가 됐다.
+        if: contains(fromJSON('["ort","dependency-check","trivy","cdxgen"]'), matrix.tool)
         run: |
           case "$TOOL" in
             trivy) sh scripts/warm-build-cache.sh maven go ;;
-            cdxgen) sh scripts/warm-build-cache.sh maven gradle ;;
+            cdxgen|ort) sh scripts/warm-build-cache.sh maven gradle ;;
+            dependency-check) sh scripts/warm-build-cache.sh maven ;;
           esac
       - name: 측정
         timeout-minutes: 280

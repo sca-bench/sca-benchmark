@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-uber-jar-bare/app.jar",
+        "type": "artifact"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "unknown:unknown",
+            "version": "unknown",
+            "ecosystem": "Maven",
+            "purl": "pkg:maven/unknown/unknown@unknown"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}

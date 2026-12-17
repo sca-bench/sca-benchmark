@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0521ac22-55eb-4bd3-ae39-5ca058b7f242",
+  "serialNumber": "urn:uuid:f9c3b485-dd8b-4a8d-9e9e-e6094ae94362",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:19:43+00:00",
+    "timestamp": "2026-12-16T10:40:46+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "617b28af-e29c-490f-886f-6bd19225e44e",
+      "bom-ref": "bee7c7e0-e823-43d3-98be-3214663212ac",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/cpp-conan",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/cpp-conan",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "617b28af-e29c-490f-886f-6bd19225e44e",
+      "ref": "bee7c7e0-e823-43d3-98be-3214663212ac",
       "dependsOn": []
     }
   ],

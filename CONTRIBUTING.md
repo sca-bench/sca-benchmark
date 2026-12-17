@@ -4,9 +4,9 @@ English | [한국어](CONTRIBUTING.ko.md)
 
 This guide explains how to add an SCA tool to the sca-benchmark leaderboard.
 
-## Model: integrate through contributions, verify with private validation fixtures
+## Model: integrate through contributions
 
-This combines the central automated evaluation used by AI model leaderboards (Hugging Face Open LLM Leaderboard) with validation on private problems (SWE-bench). Because SCA tools are deterministic executable code, they are integrated through adapter contributions rather than by submitting model files.
+Like AI model leaderboards (Hugging Face Open LLM Leaderboard), all tools are evaluated centrally and automatically. Because SCA tools are deterministic executable code, they are integrated through adapter contributions rather than by submitting model files.
 
 ## OSS tools (grade 1, public leaderboard)
 
@@ -39,11 +39,9 @@ To try the entry on your computer, run `npx tsx runner/cli.ts run --only <tool>`
 
 Only tools that do not output CycloneDX or that need special build preparation use a dedicated adapter: implement an `Adapter` in `adapters/<tool>.ts` (`run` returns a `ToolOutput`; `adapters/syft.ts` is a short example), register it in `runner/registry.ts`, and send a PR.
 
-### Private validation fixtures (preventing overfitting)
+### Existing and new fixtures (making tuning visible)
 
-The operator separately maintains private fixtures of the same types as the public fixtures (`fixtures/holdout/`, with ground truth in `expected/holdout/`, both gitignored). `npx tsx runner/cli.ts run --holdout` runs the same tools and scores the same axes, and the results are kept only in `results/private/holdout-scores.json` (not published on the public leaderboard). The private leaderboard shows, per tool, the public fixture average next to the private validation average, and marks a possible overfitting signal when the public average is clearly higher than the private validation average (by 0.2 or more). The inputs, ground truth, and individual scores of the private validation fixtures are not published, because publishing them would remove their effect against overfitting.
-
-So that anyone can confirm later that their contents did not change, the file count and a bundle hash of each private validation fixture are published in `results/public/holdout-hashes.json` before a round is measured, and `run-info.json` records the sha256 of that file. Each fixture is used for two rounds and then becomes a public fixture; at that point `npx tsx runner/cli.ts holdout-hashes verify` checks that it matches the first published hashes (see the section on checking fixtures each round in the methodology).
+Each round adds new fixtures and shows each tool's average on the existing and the new fixtures side by side. See [GOVERNANCE.md](GOVERNANCE.md#existing-and-new-fixtures).
 
 ## Commercial tools
 

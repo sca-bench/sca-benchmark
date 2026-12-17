@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:bfa18bc7-6bf7-4251-97cb-d586183e683d",
+  "serialNumber": "urn:uuid:2711b7fc-a94b-41d7-9f8b-5954969c8e80",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:23:28+00:00",
+    "timestamp": "2026-12-16T10:40:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "ddf815f1-ea38-48be-8f50-77d1ae99cf5f",
+      "bom-ref": "c3da8b19-8f80-420e-8e40-9762e4037371",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/maven-duplicate-dependency",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-duplicate-dependency",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "75208cf9-599d-46da-a4bf-f1f97943f2fd",
+      "bom-ref": "32e68cc7-898f-428f-a5c6-ffde0064016d",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -64,7 +64,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.errorprone:error_prone_annotations:2.36.0::a2db4569"
+          "value": "com.google.errorprone:error_prone_annotations:2.36.0::d0554d02"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -89,7 +89,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:failureaccess:1.0.3::67e12e95"
+          "value": "com.google.guava:failureaccess:1.0.3::b1d82573"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -114,7 +114,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:guava:33.4.8-jre::e56c2525"
+          "value": "com.google.guava:guava:33.4.8-jre::94e1ac98"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -139,7 +139,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava::1e694a70"
+          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava::3999a2f4"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -164,7 +164,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.j2objc:j2objc-annotations:3.0.0::d1ce5304"
+          "value": "com.google.j2objc:j2objc-annotations:3.0.0::17312671"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -182,7 +182,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "demo:dup-demo:1.0::9872340c"
+          "value": "demo:dup-demo:1.0::18dabc2c"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -207,7 +207,7 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jspecify:jspecify:1.0.0::dd19af3f"
+          "value": "org.jspecify:jspecify:1.0.0::90743f5b"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -218,15 +218,15 @@
   ],
   "dependencies": [
     {
-      "ref": "75208cf9-599d-46da-a4bf-f1f97943f2fd",
+      "ref": "32e68cc7-898f-428f-a5c6-ffde0064016d",
       "dependsOn": [
         "pkg:maven/demo/dup-demo@1.0"
       ]
     },
     {
-      "ref": "ddf815f1-ea38-48be-8f50-77d1ae99cf5f",
+      "ref": "c3da8b19-8f80-420e-8e40-9762e4037371",
       "dependsOn": [
-        "75208cf9-599d-46da-a4bf-f1f97943f2fd"
+        "32e68cc7-898f-428f-a5c6-ffde0064016d"
       ]
     },
     {

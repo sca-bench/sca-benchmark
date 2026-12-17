@@ -2,7 +2,7 @@
   "results": [
     {
       "source": {
-        "path": "~/projects/sca-benchmark-internal/fixtures/gradle-lock/gradle.lockfile",
+        "path": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-lock/gradle.lockfile",
         "type": "lockfile"
       },
       "packages": [

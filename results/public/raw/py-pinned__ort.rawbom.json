@@ -1,10 +1,10 @@
 {
   "bomFormat" : "CycloneDX",
   "specVersion" : "1.7",
-  "serialNumber" : "urn:uuid:b30647c3-daae-499c-811f-23a06db0991d",
+  "serialNumber" : "urn:uuid:76029072-576a-4216-8270-54fc6b711d66",
   "version" : 1,
   "metadata" : {
-    "timestamp" : "2026-12-13T00:33:19Z",
+    "timestamp" : "2026-12-16T11:38:40Z",
     "tools" : {
       "components" : [
         {
@@ -16,10 +16,10 @@
     },
     "component" : {
       "type" : "application",
-      "bom-ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "bom-ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -36,13 +36,13 @@
   "components" : [
     {
       "type" : "library",
-      "bom-ref" : "PIP::requirements.txt:deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "bom-ref" : "PIP::requirements.txt:14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "group" : "",
       "name" : "requirements.txt",
-      "version" : "deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "version" : "14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "description" : "",
       "scope" : "required",
-      "purl" : "pkg:pip/requirements.txt@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "purl" : "pkg:pip/requirements.txt@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "properties" : [
         {
           "name" : "ort:effectiveLicense",
@@ -655,13 +655,13 @@
   "externalReferences" : [
     {
       "type" : "vcs",
-      "url" : "https://github.com/haksungjang/sca-benchmark-internal.git",
+      "url" : "https://github.com/sca-bench/sca-benchmark.git",
       "comment" : "URL to the Git repository of the projects"
     }
   ],
   "dependencies" : [
     {
-      "ref" : "https://github.com/haksungjang/sca-benchmark-internal.git@deac7a50608a0f12721e4eb955cf276cacd7cc67",
+      "ref" : "https://github.com/sca-bench/sca-benchmark.git@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
       "dependsOn" : [
         "PyPI::flask:2.0.1",
         "PyPI::requests:2.25.1"

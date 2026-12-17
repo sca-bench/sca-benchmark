@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:50c62e8d-393b-4f35-b640-840b24bb1521",
+  "serialNumber": "urn:uuid:c7157857-6411-4ca6-ad25-d345437f017c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:19:58+00:00",
+    "timestamp": "2026-12-16T10:40:47+00:00",
     "tools": {
       "components": [
         {
@@ -20,9 +20,9 @@
       ]
     },
     "component": {
-      "bom-ref": "f0ef9f09-d7d3-4287-adad-a3ce2dd9365b",
+      "bom-ref": "72cc8e6c-f9b5-42ac-b292-856fdf710b4d",
       "type": "application",
-      "name": "~/projects/sca-benchmark-internal/fixtures/go-mod",
+      "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-mod",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "ba673ffd-075b-46c4-8799-4bb78c0b65f4",
+      "bom-ref": "36d59312-d746-4f0b-8227-4cff217c4687",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -168,15 +168,15 @@
   ],
   "dependencies": [
     {
-      "ref": "ba673ffd-075b-46c4-8799-4bb78c0b65f4",
+      "ref": "36d59312-d746-4f0b-8227-4cff217c4687",
       "dependsOn": [
         "pkg:golang/scab-go-mod"
       ]
     },
     {
-      "ref": "f0ef9f09-d7d3-4287-adad-a3ce2dd9365b",
+      "ref": "72cc8e6c-f9b5-42ac-b292-856fdf710b4d",
       "dependsOn": [
-        "ba673ffd-075b-46c4-8799-4bb78c0b65f4"
+        "36d59312-d746-4f0b-8227-4cff217c4687"
       ]
     },
     {

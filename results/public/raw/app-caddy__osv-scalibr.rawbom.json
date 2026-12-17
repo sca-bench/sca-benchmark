@@ -1,0 +1,2363 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T10:37:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "cc727a56-84bb-4bcd-bcf3-9de0391f291a",
+      "type": "library",
+      "name": "cel.dev/cel-go",
+      "version": "0.32.0",
+      "purl": "pkg:golang/cel.dev/cel-go@0.32.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "11ea380c-e6f9-4686-9b01-0b9968e73212",
+      "type": "library",
+      "name": "cel.dev/expr",
+      "version": "0.25.3",
+      "purl": "pkg:golang/cel.dev/expr@0.25.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7c0462bb-5874-4219-b3d1-8c2b4ff65c23",
+      "type": "library",
+      "name": "cloud.google.com/go/auth",
+      "version": "0.23.3",
+      "purl": "pkg:golang/cloud.google.com/go/auth@0.23.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "773b9745-1dbf-4331-9f7e-2e7a78d1632b",
+      "type": "library",
+      "name": "cloud.google.com/go/auth/oauth2adapt",
+      "version": "0.2.8",
+      "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.2.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "756aa083-e7d7-49d7-9d87-e733e5950ad6",
+      "type": "library",
+      "name": "cloud.google.com/go/compute/metadata",
+      "version": "0.9.1",
+      "purl": "pkg:golang/cloud.google.com/go/compute/metadata@0.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4ad986ba-ea97-4d33-a63c-a325dfa8e0b4",
+      "type": "library",
+      "name": "dario.cat/mergo",
+      "version": "1.0.2",
+      "purl": "pkg:golang/dario.cat/mergo@1.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3c6aeee6-f3fd-4c04-a544-4c9e6f156b87",
+      "type": "library",
+      "name": "filippo.io/bigmod",
+      "version": "0.1.0",
+      "purl": "pkg:golang/filippo.io/bigmod@0.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5c5a85c1-4451-42c4-a822-d0a80d4ce29c",
+      "type": "library",
+      "name": "filippo.io/edwards25519",
+      "version": "1.2.0",
+      "purl": "pkg:golang/filippo.io/edwards25519@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ca7e6ea3-be42-4502-b904-769da5339e20",
+      "type": "library",
+      "name": "github.com/AndreasBriese/bbloom",
+      "version": "0.0.0-20190825152654-46b345b51c96",
+      "purl": "pkg:golang/github.com/andreasbriese/bbloom@0.0.0-20190825152654-46b345b51c96",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "363692e2-cfa6-4454-bff0-39a8433f1131",
+      "type": "library",
+      "name": "github.com/BurntSushi/toml",
+      "version": "1.6.0",
+      "purl": "pkg:golang/github.com/burntsushi/toml@1.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a455410e-2344-4721-9367-7e6d26478bd7",
+      "type": "library",
+      "name": "github.com/DeRuina/timberjack",
+      "version": "1.4.8",
+      "purl": "pkg:golang/github.com/deruina/timberjack@1.4.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "766ebc92-b020-4a73-abdd-e1bacf6ea03c",
+      "type": "library",
+      "name": "github.com/KimMachineGun/automemlimit",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/kimmachinegun/automemlimit@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e6a45ee4-ce76-4aad-af1e-7549fb65f298",
+      "type": "library",
+      "name": "github.com/Masterminds/goutils",
+      "version": "1.1.1",
+      "purl": "pkg:golang/github.com/masterminds/goutils@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c4edcea8-29fa-46b0-81ff-30da5e0dd442",
+      "type": "library",
+      "name": "github.com/Masterminds/semver/v3",
+      "version": "3.5.0",
+      "purl": "pkg:golang/github.com/masterminds/semver/v3@3.5.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bfc0ae7b-9045-407f-aa6e-58f8c109ef99",
+      "type": "library",
+      "name": "github.com/Masterminds/sprig/v3",
+      "version": "3.3.0",
+      "purl": "pkg:golang/github.com/masterminds/sprig/v3@3.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "63fd2137-ca4e-4c67-b960-69ac159ff461",
+      "type": "library",
+      "name": "github.com/alecthomas/chroma/v2",
+      "version": "2.27.0",
+      "purl": "pkg:golang/github.com/alecthomas/chroma/v2@2.27.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3acbbb62-5cd2-424c-9342-b4579edd8dac",
+      "type": "library",
+      "name": "github.com/antlr4-go/antlr/v4",
+      "version": "4.13.1",
+      "purl": "pkg:golang/github.com/antlr4-go/antlr/v4@4.13.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6b642211-b235-4cfe-8827-54c218d98cad",
+      "type": "library",
+      "name": "github.com/aryann/difflib",
+      "version": "0.0.0-20210328193216-ff5ff6dc229b",
+      "purl": "pkg:golang/github.com/aryann/difflib@0.0.0-20210328193216-ff5ff6dc229b",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ca4dc33b-86a6-4eaa-a9a3-725ee9fb98a8",
+      "type": "library",
+      "name": "github.com/beorn7/perks",
+      "version": "1.0.1",
+      "purl": "pkg:golang/github.com/beorn7/perks@1.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5a8306d0-2418-4fe7-bba6-fc1b3086e362",
+      "type": "library",
+      "name": "github.com/bits-and-blooms/bitset",
+      "version": "1.25.0",
+      "purl": "pkg:golang/github.com/bits-and-blooms/bitset@1.25.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9e633274-48b8-4186-8b34-7bf96652ccb7",
+      "type": "library",
+      "name": "github.com/caddyserver/certmagic",
+      "version": "0.25.6",
+      "purl": "pkg:golang/github.com/caddyserver/certmagic@0.25.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d76542d0-f7c4-42d8-b70d-b49764869824",
+      "type": "library",
+      "name": "github.com/caddyserver/zerossl",
+      "version": "0.1.6",
+      "purl": "pkg:golang/github.com/caddyserver/zerossl@0.1.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "40f24c1d-49e4-4335-9150-2317a196d072",
+      "type": "library",
+      "name": "github.com/ccoveille/go-safecast/v2",
+      "version": "2.0.1",
+      "purl": "pkg:golang/github.com/ccoveille/go-safecast/v2@2.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "06b9ec1f-3308-4e95-b6a1-4c9470af9b5d",
+      "type": "library",
+      "name": "github.com/cenkalti/backoff/v5",
+      "version": "5.0.3",
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v5@5.0.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "034aa6a9-7eac-4b14-98a5-c710de9201fa",
+      "type": "library",
+      "name": "github.com/cespare/xxhash",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/cespare/xxhash@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "17d3ebbe-f84c-4619-949d-45bcc0cc2b8e",
+      "type": "library",
+      "name": "github.com/cespare/xxhash/v2",
+      "version": "2.3.0",
+      "purl": "pkg:golang/github.com/cespare/xxhash/v2@2.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6a88ffa6-ebd2-4ada-bbbc-b12853145b49",
+      "type": "library",
+      "name": "github.com/chzyer/readline",
+      "version": "1.5.1",
+      "purl": "pkg:golang/github.com/chzyer/readline@1.5.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1b212aff-7634-4e14-8639-f639c524f4c3",
+      "type": "library",
+      "name": "github.com/cloudflare/circl",
+      "version": "1.6.5",
+      "purl": "pkg:golang/github.com/cloudflare/circl@1.6.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "21ad6940-2812-474d-8f14-b3fff3185ae7",
+      "type": "library",
+      "name": "github.com/coreos/go-oidc/v3",
+      "version": "3.21.0",
+      "purl": "pkg:golang/github.com/coreos/go-oidc/v3@3.21.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0832f522-ad7b-4d81-9ef3-978c11f11b72",
+      "type": "library",
+      "name": "github.com/cpuguy83/go-md2man/v2",
+      "version": "2.0.7",
+      "purl": "pkg:golang/github.com/cpuguy83/go-md2man/v2@2.0.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "869c7aa9-8826-467a-9ecd-8a4d58fdc44e",
+      "type": "library",
+      "name": "github.com/dgraph-io/badger",
+      "version": "1.6.2",
+      "purl": "pkg:golang/github.com/dgraph-io/badger@1.6.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "de1c22f7-8f0a-4f60-9ec1-2c2e0d537854",
+      "type": "library",
+      "name": "github.com/dgraph-io/badger/v2",
+      "version": "2.2007.4",
+      "purl": "pkg:golang/github.com/dgraph-io/badger/v2@2.2007.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ef653bdb-b4ac-4d50-8e35-5cb73a747f39",
+      "type": "library",
+      "name": "github.com/dgraph-io/ristretto",
+      "version": "0.2.0",
+      "purl": "pkg:golang/github.com/dgraph-io/ristretto@0.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f71ef53b-95fe-457d-918d-57217f1da420",
+      "type": "library",
+      "name": "github.com/dgryski/go-farm",
+      "version": "0.0.0-20240924180020-3414d57e47da",
+      "purl": "pkg:golang/github.com/dgryski/go-farm@0.0.0-20240924180020-3414d57e47da",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a6234165-fe05-4d0d-86f8-52fe4ade72e2",
+      "type": "library",
+      "name": "github.com/dlclark/regexp2/v2",
+      "version": "2.8.0",
+      "purl": "pkg:golang/github.com/dlclark/regexp2/v2@2.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "59fa23aa-f8f3-4b1a-a789-8de449cf8d7b",
+      "type": "library",
+      "name": "github.com/dunglas/go-urlpattern",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/dunglas/go-urlpattern@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c87ab21c-f9f7-460c-8563-8b29d1918a55",
+      "type": "library",
+      "name": "github.com/dunglas/httpsfv",
+      "version": "1.1.1",
+      "purl": "pkg:golang/github.com/dunglas/httpsfv@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "672b16fc-90d3-4385-b9d6-4f7b7ab24d1b",
+      "type": "library",
+      "name": "github.com/dustin/go-humanize",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/dustin/go-humanize@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c8b2a70b-cf6e-4908-899d-a4238c8a43d7",
+      "type": "library",
+      "name": "github.com/felixge/httpsnoop",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/felixge/httpsnoop@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f4447449-e056-4927-ba2e-1e5466d5cb54",
+      "type": "library",
+      "name": "github.com/fxamacker/cbor/v2",
+      "version": "2.9.4",
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "95823347-71df-4254-ba9e-3ca0f6519ded",
+      "type": "library",
+      "name": "github.com/go-chi/chi/v5",
+      "version": "5.4.0",
+      "purl": "pkg:golang/github.com/go-chi/chi/v5@5.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "786a6c07-f683-41f1-a13e-7f3460b799bc",
+      "type": "library",
+      "name": "github.com/go-jose/go-jose/v3",
+      "version": "3.0.5",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v3@3.0.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6869ca48-18d2-4bb6-9ace-9f817f0ab913",
+      "type": "library",
+      "name": "github.com/go-jose/go-jose/v4",
+      "version": "4.1.6",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6f0f71a5-a863-4623-aea1-7850e2930f8f",
+      "type": "library",
+      "name": "github.com/go-logr/logr",
+      "version": "1.4.4",
+      "purl": "pkg:golang/github.com/go-logr/logr@1.4.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "acad2963-7df1-426b-8a1a-57e2e8eaaf8a",
+      "type": "library",
+      "name": "github.com/go-logr/stdr",
+      "version": "1.2.2",
+      "purl": "pkg:golang/github.com/go-logr/stdr@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7d61cdf6-5b80-4508-a672-d69099b4273b",
+      "type": "library",
+      "name": "github.com/go-sql-driver/mysql",
+      "version": "1.10.1",
+      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0ce227f5-2ff7-4259-b8ec-869a19ce1638",
+      "type": "library",
+      "name": "github.com/golang/protobuf",
+      "version": "1.5.4",
+      "purl": "pkg:golang/github.com/golang/protobuf@1.5.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8ccda608-f8a3-40de-870d-de90e750bdc8",
+      "type": "library",
+      "name": "github.com/golang/snappy",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/golang/snappy@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "736aab27-9648-40af-9ff6-8a3412ffa8a6",
+      "type": "library",
+      "name": "github.com/google/certificate-transparency-go",
+      "version": "1.3.3",
+      "purl": "pkg:golang/github.com/google/certificate-transparency-go@1.3.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "24194baa-f665-4157-9bd7-464685fdccd6",
+      "type": "library",
+      "name": "github.com/google/go-tpm",
+      "version": "0.9.8",
+      "purl": "pkg:golang/github.com/google/go-tpm@0.9.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7c871f86-7eff-4c4a-8e3a-f992961854c8",
+      "type": "library",
+      "name": "github.com/google/go-tspi",
+      "version": "0.3.0",
+      "purl": "pkg:golang/github.com/google/go-tspi@0.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "15c765fe-2477-4503-8b89-673e534e90cb",
+      "type": "library",
+      "name": "github.com/google/s2a-go",
+      "version": "0.1.10",
+      "purl": "pkg:golang/github.com/google/s2a-go@0.1.10",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "89023f14-c279-47ba-803e-60d6990a80fd",
+      "type": "library",
+      "name": "github.com/google/uuid",
+      "version": "1.6.0",
+      "purl": "pkg:golang/github.com/google/uuid@1.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "65641e15-985d-47cd-8d3b-6165502b4796",
+      "type": "library",
+      "name": "github.com/googleapis/enterprise-certificate-proxy",
+      "version": "0.3.22",
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.22",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "656afff0-5fce-411c-a1ea-43882dc9a4da",
+      "type": "library",
+      "name": "github.com/googleapis/gax-go/v2",
+      "version": "2.25.0",
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.25.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e45a991f-0521-45e8-9b7a-364e44b9ff9f",
+      "type": "library",
+      "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "version": "2.30.0",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.30.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1bfe3220-6bf6-4815-ba2b-f270fda13bbc",
+      "type": "library",
+      "name": "github.com/huandu/xstrings",
+      "version": "1.6.1",
+      "purl": "pkg:golang/github.com/huandu/xstrings@1.6.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9ac25152-ea6d-41fd-a226-dca26dea69bb",
+      "type": "library",
+      "name": "github.com/inconshreveable/mousetrap",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/inconshreveable/mousetrap@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "90302c72-bef8-4a32-9842-8d9752d96fcf",
+      "type": "library",
+      "name": "github.com/jackc/pgpassfile",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/jackc/pgpassfile@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6dc90aef-829a-4fdc-9169-923e5eb6b6d1",
+      "type": "library",
+      "name": "github.com/jackc/pgservicefile",
+      "version": "0.0.0-20240606120523-5a60cdf6a761",
+      "purl": "pkg:golang/github.com/jackc/pgservicefile@0.0.0-20240606120523-5a60cdf6a761",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "47594d77-22d0-425b-a03a-9c4984774944",
+      "type": "library",
+      "name": "github.com/jackc/pgx/v5",
+      "version": "5.11.0",
+      "purl": "pkg:golang/github.com/jackc/pgx/v5@5.11.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d296f6c6-ea8c-4836-8374-8f3067731268",
+      "type": "library",
+      "name": "github.com/jackc/puddle/v2",
+      "version": "2.2.2",
+      "purl": "pkg:golang/github.com/jackc/puddle/v2@2.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4a86ec88-dd94-4bfb-84ea-fe3dc60cd4a4",
+      "type": "library",
+      "name": "github.com/klauspost/compress",
+      "version": "1.20.1",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cdb876a8-9448-499a-ba14-e5268e18dac0",
+      "type": "library",
+      "name": "github.com/klauspost/cpuid/v2",
+      "version": "2.4.0",
+      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9a86f84e-cf49-4dc8-b682-ebeb61cad66d",
+      "type": "library",
+      "name": "github.com/kylelemons/godebug",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/kylelemons/godebug@1.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8006c7d6-9c1f-46fc-b33a-fa0162ba8c88",
+      "type": "library",
+      "name": "github.com/libdns/libdns",
+      "version": "1.1.1",
+      "purl": "pkg:golang/github.com/libdns/libdns@1.1.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ce6f9a34-82c1-47ce-af5e-076f217c20d4",
+      "type": "library",
+      "name": "github.com/manifoldco/promptui",
+      "version": "0.9.0",
+      "purl": "pkg:golang/github.com/manifoldco/promptui@0.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c4676011-cc6e-427e-9d21-1f68407d7118",
+      "type": "library",
+      "name": "github.com/mattn/go-colorable",
+      "version": "0.1.15",
+      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "183c35d5-0a57-40ac-a44f-fcb51f0c7aeb",
+      "type": "library",
+      "name": "github.com/mattn/go-isatty",
+      "version": "0.0.24",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@0.0.24",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b20b7915-52bf-4898-ae22-466df57c1e75",
+      "type": "library",
+      "name": "github.com/mgutz/ansi",
+      "version": "0.0.0-20200706080929-d51e80ef957d",
+      "purl": "pkg:golang/github.com/mgutz/ansi@0.0.0-20200706080929-d51e80ef957d",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0a264be8-f971-48f4-a5c1-2e6f95ffade9",
+      "type": "library",
+      "name": "github.com/mholt/acmez/v3",
+      "version": "3.1.7",
+      "purl": "pkg:golang/github.com/mholt/acmez/v3@3.1.7",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4648d553-e519-46ce-b2aa-a55510dc2e1c",
+      "type": "library",
+      "name": "github.com/miekg/dns",
+      "version": "1.1.73",
+      "purl": "pkg:golang/github.com/miekg/dns@1.1.73",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "581043a6-6bba-41f1-b3cc-297c8c4cb161",
+      "type": "library",
+      "name": "github.com/mitchellh/copystructure",
+      "version": "1.2.0",
+      "purl": "pkg:golang/github.com/mitchellh/copystructure@1.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c283f5ca-1122-47a0-b825-5c8e02a207c1",
+      "type": "library",
+      "name": "github.com/mitchellh/go-ps",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/mitchellh/go-ps@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "07d2bbf7-d474-4af9-8dc5-44bb5aa9c348",
+      "type": "library",
+      "name": "github.com/mitchellh/reflectwalk",
+      "version": "1.0.2",
+      "purl": "pkg:golang/github.com/mitchellh/reflectwalk@1.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "63e1f8b3-9290-4a9c-bb6c-6c2b0e77a055",
+      "type": "library",
+      "name": "github.com/munnerz/goautoneg",
+      "version": "0.0.0-20191010083416-a7dc8b61c822",
+      "purl": "pkg:golang/github.com/munnerz/goautoneg@0.0.0-20191010083416-a7dc8b61c822",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "33df5ace-c2f5-4ace-ad20-7c78bf918655",
+      "type": "library",
+      "name": "github.com/nlnwa/whatwg-url",
+      "version": "0.6.2",
+      "purl": "pkg:golang/github.com/nlnwa/whatwg-url@0.6.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "91549db8-5246-4da4-9aa1-1737db0a3a4a",
+      "type": "library",
+      "name": "github.com/pbnjay/memory",
+      "version": "0.0.0-20210728143218-7b4eea64cf58",
+      "purl": "pkg:golang/github.com/pbnjay/memory@0.0.0-20210728143218-7b4eea64cf58",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c8c5b62a-7020-49f5-9977-331b73f9a448",
+      "type": "library",
+      "name": "github.com/pires/go-proxyproto",
+      "version": "0.15.0",
+      "purl": "pkg:golang/github.com/pires/go-proxyproto@0.15.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8a8b5ddf-7b23-4060-923a-e0246b22a6eb",
+      "type": "library",
+      "name": "github.com/pkg/errors",
+      "version": "0.9.1",
+      "purl": "pkg:golang/github.com/pkg/errors@0.9.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d41ac435-5a38-46fa-b909-65175cc63378",
+      "type": "library",
+      "name": "github.com/prometheus/client_golang",
+      "version": "1.24.1",
+      "purl": "pkg:golang/github.com/prometheus/client_golang@1.24.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "93f75591-5dfe-4840-b11a-f264fd563e87",
+      "type": "library",
+      "name": "github.com/prometheus/client_model",
+      "version": "0.6.3",
+      "purl": "pkg:golang/github.com/prometheus/client_model@0.6.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "718ba280-d3f5-495e-8b2a-26b7bb24e198",
+      "type": "library",
+      "name": "github.com/prometheus/common",
+      "version": "0.71.0",
+      "purl": "pkg:golang/github.com/prometheus/common@0.71.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "566ee52a-b99a-4129-9e69-c812fa075a92",
+      "type": "library",
+      "name": "github.com/prometheus/otlptranslator",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/prometheus/otlptranslator@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "1ae7f47c-efc1-4868-9425-831b93342361",
+      "type": "library",
+      "name": "github.com/prometheus/procfs",
+      "version": "0.22.0",
+      "purl": "pkg:golang/github.com/prometheus/procfs@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "df010a23-6157-4c3f-b592-b5945966a80f",
+      "type": "library",
+      "name": "github.com/quic-go/qpack",
+      "version": "0.6.0",
+      "purl": "pkg:golang/github.com/quic-go/qpack@0.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "124fcc9d-1e3c-4eb8-9c0e-cc1720acd151",
+      "type": "library",
+      "name": "github.com/quic-go/quic-go",
+      "version": "0.63.0",
+      "purl": "pkg:golang/github.com/quic-go/quic-go@0.63.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fe0f8c67-15f5-4331-89f9-f92e9a6a990b",
+      "type": "library",
+      "name": "github.com/rs/xid",
+      "version": "1.6.0",
+      "purl": "pkg:golang/github.com/rs/xid@1.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ca57dda0-7df2-4538-953a-8e8dbd5c4740",
+      "type": "library",
+      "name": "github.com/russross/blackfriday/v2",
+      "version": "2.1.0",
+      "purl": "pkg:golang/github.com/russross/blackfriday/v2@2.1.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d9ca5cee-88d0-43db-8616-46552fb42ba8",
+      "type": "library",
+      "name": "github.com/shopspring/decimal",
+      "version": "1.4.0",
+      "purl": "pkg:golang/github.com/shopspring/decimal@1.4.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "eb066e5f-1d83-4c14-b84c-cf54bae71f1c",
+      "type": "library",
+      "name": "github.com/shurcooL/sanitized_anchor_name",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/shurcool/sanitized_anchor_name@1.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "747e5630-0c70-4163-a8db-b97f9eb16239",
+      "type": "library",
+      "name": "github.com/sirupsen/logrus",
+      "version": "1.10.2",
+      "purl": "pkg:golang/github.com/sirupsen/logrus@1.10.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "134d619d-b499-481d-b0c2-bbaa30a98876",
+      "type": "library",
+      "name": "github.com/slackhq/nebula",
+      "version": "1.11.2",
+      "purl": "pkg:golang/github.com/slackhq/nebula@1.11.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3037d1e9-9e3e-4c4f-abd1-84c2704b9434",
+      "type": "library",
+      "name": "github.com/smallstep/certificates",
+      "version": "0.30.2",
+      "purl": "pkg:golang/github.com/smallstep/certificates@0.30.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3fc980a4-f982-443d-93e0-eafe2d60fb33",
+      "type": "library",
+      "name": "github.com/smallstep/cli-utils",
+      "version": "0.12.2",
+      "purl": "pkg:golang/github.com/smallstep/cli-utils@0.12.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "570d7b9e-dc5d-4c2c-a9d4-209eca5af8f5",
+      "type": "library",
+      "name": "github.com/smallstep/go-attestation",
+      "version": "0.4.4-0.20260814222900-a849f4e2cd68",
+      "purl": "pkg:golang/github.com/smallstep/go-attestation@0.4.4-0.20260814222900-a849f4e2cd68",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b04ca70d-ba0f-4183-8310-213086210a0b",
+      "type": "library",
+      "name": "github.com/smallstep/linkedca",
+      "version": "0.26.0",
+      "purl": "pkg:golang/github.com/smallstep/linkedca@0.26.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "58d93605-6b16-4ecb-9813-6e49dd2d9695",
+      "type": "library",
+      "name": "github.com/smallstep/nosql",
+      "version": "0.8.0",
+      "purl": "pkg:golang/github.com/smallstep/nosql@0.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "865c4622-1266-41af-b01c-11bc229e700b",
+      "type": "library",
+      "name": "github.com/smallstep/pkcs7",
+      "version": "0.2.3",
+      "purl": "pkg:golang/github.com/smallstep/pkcs7@0.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f8b56920-2674-4412-a255-eb0daaa3916e",
+      "type": "library",
+      "name": "github.com/smallstep/scep",
+      "version": "0.0.0-20260331191114-261f960a40d1",
+      "purl": "pkg:golang/github.com/smallstep/scep@0.0.0-20260331191114-261f960a40d1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "41b14dea-31af-4a24-9217-3a7e61b6febd",
+      "type": "library",
+      "name": "github.com/smallstep/truststore",
+      "version": "0.13.0",
+      "purl": "pkg:golang/github.com/smallstep/truststore@0.13.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9a6a6a51-f1ab-464b-ae13-fc93345dbf8d",
+      "type": "library",
+      "name": "github.com/spf13/cast",
+      "version": "1.10.0",
+      "purl": "pkg:golang/github.com/spf13/cast@1.10.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0ad3d3de-a2ab-4de2-a29d-b72445c60dbf",
+      "type": "library",
+      "name": "github.com/spf13/cobra",
+      "version": "1.10.2",
+      "purl": "pkg:golang/github.com/spf13/cobra@1.10.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "647a18f2-c6ab-47c5-a50f-98edc2c90c5b",
+      "type": "library",
+      "name": "github.com/spf13/pflag",
+      "version": "1.0.10",
+      "purl": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "92301481-3d7c-4d33-bc35-16b918e34275",
+      "type": "library",
+      "name": "github.com/stretchr/testify",
+      "version": "1.12.1",
+      "purl": "pkg:golang/github.com/stretchr/testify@1.12.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "28f001d3-3442-48ff-8b2c-e02887890d41",
+      "type": "library",
+      "name": "github.com/tailscale/go-winio",
+      "version": "0.0.0-20231025203758-c4f33415bf55",
+      "purl": "pkg:golang/github.com/tailscale/go-winio@0.0.0-20231025203758-c4f33415bf55",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "de855aa9-1763-43de-9eea-e4eff5fde15e",
+      "type": "library",
+      "name": "github.com/tailscale/tscert",
+      "version": "0.0.0-20251216020129-aea342f6d747",
+      "purl": "pkg:golang/github.com/tailscale/tscert@0.0.0-20251216020129-aea342f6d747",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "82ea8fa8-eb5a-4cc2-9a41-3f2879d11b03",
+      "type": "library",
+      "name": "github.com/urfave/cli",
+      "version": "1.22.17",
+      "purl": "pkg:golang/github.com/urfave/cli@1.22.17",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "08390db7-80e7-41ad-af2a-02ece4569987",
+      "type": "library",
+      "name": "github.com/x448/float16",
+      "version": "0.8.4",
+      "purl": "pkg:golang/github.com/x448/float16@0.8.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "56c0e60c-63b5-44a0-a5c8-718910077077",
+      "type": "library",
+      "name": "github.com/yuin/goldmark",
+      "version": "1.8.6",
+      "purl": "pkg:golang/github.com/yuin/goldmark@1.8.6",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e7d66213-e7f0-4377-b200-f79616ed0fff",
+      "type": "library",
+      "name": "github.com/yuin/goldmark-highlighting/v2",
+      "version": "2.0.0-20230729083705-37449abec8cc",
+      "purl": "pkg:golang/github.com/yuin/goldmark-highlighting/v2@2.0.0-20230729083705-37449abec8cc",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "315ae74a-daf5-45e1-a9a0-4d8c17dfde58",
+      "type": "library",
+      "name": "github.com/zeebo/blake3",
+      "version": "0.2.4",
+      "purl": "pkg:golang/github.com/zeebo/blake3@0.2.4",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7be0b7ce-6901-47c7-a337-b0feb5ef9b8c",
+      "type": "library",
+      "name": "go.etcd.io/bbolt",
+      "version": "1.5.0",
+      "purl": "pkg:golang/go.etcd.io/bbolt@1.5.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fcdedbb7-bed5-49af-a0f5-53d76be30d00",
+      "type": "library",
+      "name": "go.opentelemetry.io/auto/sdk",
+      "version": "1.2.1",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7862ee05-fa9f-4f3c-bee5-67062eaf62f0",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/bridges/prometheus",
+      "version": "0.71.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@0.71.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7d51fa22-e0da-4be4-bfcd-d3fba1f62557",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/exporters/autoexport",
+      "version": "0.71.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@0.71.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c16a2a2f-83cb-4a9b-96a7-7945ee8c3e02",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "0.71.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.71.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dff76804-2ec8-413f-ac87-82f154bb3f58",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/propagators/autoprop",
+      "version": "0.71.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@0.71.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "091ab470-70a8-4371-8043-a356eafd937c",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/propagators/aws",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "195516df-b012-44f0-ab1a-b38aea16f29e",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/propagators/b3",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ea537e88-48ac-4e26-9653-d66f581d96cd",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/propagators/jaeger",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f445e304-2fd8-47eb-b176-489b89b762e6",
+      "type": "library",
+      "name": "go.opentelemetry.io/contrib/propagators/ot",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "da113ecf-f59e-4751-b77b-34ed40b81a09",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "65dfceb7-cc4b-47e4-863e-44c640f6c9d4",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dc0c279b-9511-4d69-8202-ab33e538805c",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fd8eefcb-8fd3-4a4a-a7aa-109b5c0fa82b",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dad9006a-2d66-4e7c-92d4-f70dbf2f8c3d",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "52655580-4e57-47bf-b8a6-ecd37afdf20d",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "75ce5642-ad9a-43da-82f8-3362de17fed5",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e37866d5-d948-493b-a6a5-07cfc5fa2e73",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a6c182f1-c84b-4fa6-93ae-79cbd8343202",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "0.68.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@0.68.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "84be023c-d076-43a9-a375-5642134799e0",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "version": "0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "34cdc583-65d2-4a89-9c1d-faf0a25a291f",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b1df97a3-d362-4f66-bca7-df8331e93c51",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7d8126c1-7a1d-4444-8c36-431d01c143c5",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/log",
+      "version": "0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5dcb6697-2b18-4e6e-8824-da076fae2d2a",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/metric",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ab1ee35c-185a-4b34-a9f2-7de193189734",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8f6930bf-5054-4d3d-91d6-1a6ebad5bf9d",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/sdk/log",
+      "version": "0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@0.22.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7ca14466-a279-401c-99de-66c0cb0942ea",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/sdk/metric",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "712a413f-64d1-4114-953b-70c57027900c",
+      "type": "library",
+      "name": "go.opentelemetry.io/otel/trace",
+      "version": "1.46.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c1680cdb-a614-4420-8e2b-1f6cd02fd84c",
+      "type": "library",
+      "name": "go.opentelemetry.io/proto/otlp",
+      "version": "1.11.0",
+      "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "33e2b7ed-13f1-4f4b-9c17-9fcc014d8531",
+      "type": "library",
+      "name": "go.step.sm/crypto",
+      "version": "0.91.0",
+      "purl": "pkg:golang/go.step.sm/crypto@0.91.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f762fe4a-715c-40b8-848f-aecb95a20ad7",
+      "type": "library",
+      "name": "go.uber.org/automaxprocs",
+      "version": "1.6.0",
+      "purl": "pkg:golang/go.uber.org/automaxprocs@1.6.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "b9afadda-a85c-4a59-a16a-116f8cc5e585",
+      "type": "library",
+      "name": "go.uber.org/multierr",
+      "version": "1.11.0",
+      "purl": "pkg:golang/go.uber.org/multierr@1.11.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "06121a08-5275-4af5-92c8-a6818195527c",
+      "type": "library",
+      "name": "go.uber.org/zap",
+      "version": "1.28.0",
+      "purl": "pkg:golang/go.uber.org/zap@1.28.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c1bdd0e6-ba02-4f41-b0bd-f1772e4847d4",
+      "type": "library",
+      "name": "go.uber.org/zap/exp",
+      "version": "0.3.0",
+      "purl": "pkg:golang/go.uber.org/zap/exp@0.3.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ce08c445-f263-48dc-a6cf-54813c9f8b0c",
+      "type": "library",
+      "name": "go.yaml.in/yaml/v3",
+      "version": "3.0.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6e0255e3-8dd5-4778-bc63-d9d88c7c1dd7",
+      "type": "library",
+      "name": "golang.org/x/crypto",
+      "version": "0.57.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "75ea4575-1966-484d-b036-c7f1a97343fe",
+      "type": "library",
+      "name": "golang.org/x/crypto/x509roots/fallback",
+      "version": "0.0.0-20261030153154-30a33513ff6d",
+      "purl": "pkg:golang/golang.org/x/crypto/x509roots/fallback@0.0.0-20261030153154-30a33513ff6d",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d83f448f-9f07-4461-b0b0-3715dba5a859",
+      "type": "library",
+      "name": "golang.org/x/exp",
+      "version": "0.0.0-20260908205506-85c1c2202aba",
+      "purl": "pkg:golang/golang.org/x/exp@0.0.0-20260908205506-85c1c2202aba",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "16a9d5c7-47b3-40fb-bfbb-1d748034d2c5",
+      "type": "library",
+      "name": "golang.org/x/mod",
+      "version": "0.41.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.41.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "08cbf6b3-35e2-44b5-9845-29f962b628e1",
+      "type": "library",
+      "name": "golang.org/x/net",
+      "version": "0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "33a26cb7-3b88-4f9b-8f5a-1f3dfcb79f48",
+      "type": "library",
+      "name": "golang.org/x/oauth2",
+      "version": "0.37.0",
+      "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0e928ad9-e0d3-4e7b-a019-29ba46d6c7cb",
+      "type": "library",
+      "name": "golang.org/x/sync",
+      "version": "0.23.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.23.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ccf81c27-b28d-4350-a473-125fc64a4c05",
+      "type": "library",
+      "name": "golang.org/x/sys",
+      "version": "0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "9ef85c93-597f-4220-8ccb-87fb90a7dc7e",
+      "type": "library",
+      "name": "golang.org/x/term",
+      "version": "0.46.0",
+      "purl": "pkg:golang/golang.org/x/term@0.46.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2033024c-5135-40d3-9366-6e4d635f3916",
+      "type": "library",
+      "name": "golang.org/x/text",
+      "version": "0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2841ef63-afba-4472-a444-10af3422c7b7",
+      "type": "library",
+      "name": "golang.org/x/time",
+      "version": "0.16.0",
+      "purl": "pkg:golang/golang.org/x/time@0.16.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cdf582a6-071c-4b10-b830-e1a79f329362",
+      "type": "library",
+      "name": "golang.org/x/tools",
+      "version": "0.50.0",
+      "purl": "pkg:golang/golang.org/x/tools@0.50.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f51036b6-47bf-46c8-acc9-f94177a657b9",
+      "type": "library",
+      "name": "google.golang.org/api",
+      "version": "0.298.0",
+      "purl": "pkg:golang/google.golang.org/api@0.298.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "32594e84-77ca-4142-ae8c-0ab8c48d0b4e",
+      "type": "library",
+      "name": "google.golang.org/genproto/googleapis/api",
+      "version": "0.0.0-20260921155816-b14227669459",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260921155816-b14227669459",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e9f02f2b-7088-4804-8c45-377ab419fe45",
+      "type": "library",
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "version": "0.0.0-20260921155816-b14227669459",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260921155816-b14227669459",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d9921b52-2c98-41a9-a7cf-a5c4c7108086",
+      "type": "library",
+      "name": "google.golang.org/grpc",
+      "version": "1.83.2",
+      "purl": "pkg:golang/google.golang.org/grpc@1.83.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c63d3c1a-8dcb-4bf2-909c-b84934a49b7b",
+      "type": "library",
+      "name": "google.golang.org/grpc/cmd/protoc-gen-go-grpc",
+      "version": "1.6.2",
+      "purl": "pkg:golang/google.golang.org/grpc/cmd/protoc-gen-go-grpc@1.6.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "13ad6e4a-039b-4b8f-88ac-dbb3110e7f07",
+      "type": "library",
+      "name": "google.golang.org/protobuf",
+      "version": "1.36.12",
+      "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ade846c6-68ee-4a9c-b350-45961fbade23",
+      "type": "library",
+      "name": "gopkg.in/yaml.v3",
+      "version": "3.0.1",
+      "purl": "pkg:golang/gopkg.in/yaml.v3@3.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a6a88db3-991f-43af-ae1c-8ed8ba2646bd",
+      "type": "library",
+      "name": "howett.net/plist",
+      "version": "1.0.1",
+      "purl": "pkg:golang/howett.net/plist@1.0.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go.mod"
+          }
+        ]
+      }
+    }
+  ]
+}

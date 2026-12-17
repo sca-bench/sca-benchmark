@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:d18d7bfc-841d-4e9a-a071-47ee2a38686a",
+  "serialNumber": "urn:uuid:75e2a64f-7322-4f1d-9355-0d57ea79ba3b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T01:19:25+00:00",
+    "timestamp": "2026-12-16T10:40:46+00:00",
     "tools": {
       "components": [
         {
@@ -31,7 +31,7 @@
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7"
+          "value": "sha256:802c91d5298192c0f3a08101aeb5f9ade2992e22c9e27fa8b88eab82602550d0"
         },
         {
           "name": "aquasecurity:trivy:Reference",
@@ -39,10 +39,6 @@
         },
         {
           "name": "aquasecurity:trivy:RepoDigest",
-          "value": "alpine@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7"
-        },
-        {
-          "name": "aquasecurity:trivy:RepoTag",
           "value": "alpine@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7"
         },
         {
@@ -58,7 +54,7 @@
   },
   "components": [
     {
-      "bom-ref": "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1",
+      "bom-ref": "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2",
       "type": "operating-system",
       "name": "alpine",
       "version": "3.18.12",
@@ -891,7 +887,7 @@
   ],
   "dependencies": [
     {
-      "ref": "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1",
+      "ref": "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2",
       "dependsOn": [
         "pkg:apk/alpine/alpine-baselayout@3.4.3-r1?arch=x86_64&distro=3.18.12",
         "pkg:apk/alpine/alpine-keys@2.4-r1?arch=x86_64&distro=3.18.12",
@@ -994,7 +990,7 @@
     {
       "ref": "pkg:oci/alpine@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7?arch=amd64&repository_url=index.docker.io%2Flibrary%2Falpine",
       "dependsOn": [
-        "84e242f6-6aaa-4116-841b-ec4f5bb6c5e1"
+        "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2"
       ]
     }
   ],

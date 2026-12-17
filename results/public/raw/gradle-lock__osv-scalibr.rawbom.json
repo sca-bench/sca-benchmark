@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T23:08:52Z",
+    "timestamp": "2026-12-16T10:37:04Z",
     "tools": {
       "components": [
         {
@@ -22,7 +22,7 @@
   },
   "components": [
     {
-      "bom-ref": "21668f9b-dfe7-4a50-9bd7-efd45b25e438",
+      "bom-ref": "615fa378-b034-4c36-8e65-71badc4b2f6d",
       "type": "library",
       "name": "com.fasterxml.jackson.core:jackson-annotations",
       "version": "2.13.0",
@@ -36,7 +36,7 @@
       }
     },
     {
-      "bom-ref": "f3d8b77f-26c3-4ba7-8606-0deff73b67cf",
+      "bom-ref": "369e3af5-189a-48cd-aaa2-83a5cbadcd76",
       "type": "library",
       "name": "com.fasterxml.jackson.core:jackson-core",
       "version": "2.13.0",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "bom-ref": "0e1e7665-0489-47d5-87c2-85e349d8ccf7",
+      "bom-ref": "11094e6b-0acb-413a-9e59-2933e0a8268d",
       "type": "library",
       "name": "com.fasterxml.jackson.core:jackson-databind",
       "version": "2.13.0",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "bom-ref": "f9c4701f-a729-452f-b5e5-0d66f45ebd1f",
+      "bom-ref": "ae1c97de-3514-4173-bce8-77a713928457",
       "type": "library",
       "name": "com.fasterxml.jackson:jackson-bom",
       "version": "2.13.0",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "bom-ref": "6e15daeb-6a8b-4a45-a630-c7c01c9250bc",
+      "bom-ref": "934fc5be-4334-483b-b0e4-4af289b8c10a",
       "type": "library",
       "name": "unknown",
       "version": "unknown",

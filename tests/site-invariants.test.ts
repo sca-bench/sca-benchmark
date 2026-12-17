@@ -8,7 +8,7 @@ import path from "node:path";
 import os from "node:os";
 import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
-import { buildSite, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
+import { buildSite, isSharedAccount, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
 import { isSubmissionKey, publicSubmissionKeys } from "../runner/submission.js";
 import type { Score, Expected } from "../core/schema.js";
@@ -359,4 +359,10 @@ test("인접 순위 비교 표: 개요 표의 카테고리마다 있고, 형식�
   }
   assert.ok(index.includes("Adjacent tools compared on common fixtures") && indexKo.includes("인접 순위 도구의 공통 검증 대상 비교"), "비교 표 제목이 없다");
   assert.ok(index.includes("<dt>Group</dt>") && indexKo.includes("<dt>묶음</dt>"), "표 읽는 법에 묶음 설명이 없다");
+});
+
+test("배포 점검: CI 러너의 공용 계정 이름만 계정 이름 점검에서 뺀다", () => {
+  assert.equal(isSharedAccount("runner"), true);
+  assert.equal(isSharedAccount("alice"), false);
+  assert.equal(isSharedAccount("nonexistent"), false);
 });

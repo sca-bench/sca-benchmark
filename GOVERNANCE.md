@@ -7,7 +7,7 @@ This document sets out who decides what, how the operator's interests are handle
 ## Roles
 
 - Operator: the repository maintainers of the sca-bench organization. Runs each round, writes fixtures and ground truth, maintains the scoring code, and publishes the leaderboard.
-- External reviewers: two people with no interest in any measured tool. They review ground truth, approve decisions that involve the operator's interests, and take part in deciding disputes. Names, affiliations, and terms are listed in the "External reviewers" section below.
+- External reviewers: at least two people with no interest in any measured tool. They review ground truth, approve decisions that involve the operator's interests, and take part in deciding disputes. Names, affiliations, and terms are listed in the "External reviewers" section below.
 - Tool maintainers: the developers of the measured tools. They can comment on the published test plan and results. They are not notified individually during the startup period (see "When individual notices start" below).
 
 ## Operator's interests
@@ -30,7 +30,7 @@ A round is measured once per quarter, in the following order.
 2. Comments open: anyone can comment on the test plan issue. Once individual notices start, every measured tool's maintainers also receive the test plan in the same format.
 3. Measurement: the official measurement runs on a linux/amd64 CI runner. Tools that only license holders can run and self-reported tools are not mixed into these results.
 4. Review before publication (not applied during the startup period, see "When the review before publication starts" below): the draft results are posted on a public branch and in the test plan issue, and comments are accepted for 14 days. Once individual notices start, the results are also sent to every maintainer. In the same period, the external reviewers check the ground truth of new fixtures and changes that involve the operator's interests.
-5. Publication: the publication date is written to `published` in `reports/highlights.json`, and self-reported submissions are accepted for 30 days from that date. Comments received and how they were handled are published with the round record. Composition and scoring do not change within a round, and fixes accepted during the review period go into the next round. The exception is ground truth confirmed to be wrong, which is fixed in the current round and recorded in the corrections log.
+5. Publication: the publication date is written to `published` in `reports/highlights.json`, and self-reported submissions are accepted from that date until the measurement of the next round starts. The start date of that measurement is written to `submissionsClosed` in the same file. Comments received and how they were handled are published with the round record. Composition and scoring do not change within a round, and fixes accepted during the review period go into the next round. The exception is ground truth confirmed to be wrong, which is fixed in the current round and recorded in the corrections log.
 
 ## When individual notices start
 
@@ -45,6 +45,12 @@ This rule change is pending external review.
 ## Existing and new fixtures
 
 Tools can end up tuned to fixtures whose ground truth is public. To make that visible, each round adds new fixtures, and the leaderboard record shows each tool's average on the existing fixtures next to its average on the new ones. New fixtures are published only after the tool versions for the round are fixed, so no measured release can have been changed in response to them. A lower average on new fixtures is not proof of tuning, because new fixtures can also be harder. The operator sees new fixtures before they are published, and this remains a limit for BomLens.
+
+## Who can submit self-reported results and until when
+
+Only the tool's vendor, or someone the vendor has authorized, can submit results for a tool that needs a license or an account. Users can score such a tool on their own computer, but a license may forbid publishing the results, and the operators cannot rerun the tool to check its settings. Submissions are accepted until the measurement of the next round starts, so that vendors have time to prepare. A tool run later can report vulnerabilities published in the meantime, so the run date and the vulnerability database date are shown with the scores.
+
+This section and the change to at least two external reviewers are pending external review.
 
 ## Corrections log
 

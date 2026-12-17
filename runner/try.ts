@@ -15,7 +15,7 @@ import type { ParsedSbom } from "../core/cyclonedx.js";
 import { scoreAll } from "../core/score.js";
 import { componentKey, normalizeLicense } from "../core/normalize.js";
 import { logger } from "../core/log.js";
-import { DATE, DEADLINE_DAYS, MANIFEST_FILE, TOOL_NAME, VAGUE_VERSION, fixtureInputs, hashSubmission, loadSubmission, parseSubmissionRaw, prepareInputs, roundExpecteds, submissionDeadline } from "./submission.js";
+import { DATE, MANIFEST_FILE, TOOL_NAME, VAGUE_VERSION, fixtureInputs, hashSubmission, loadSubmission, parseSubmissionRaw, prepareInputs, roundExpecteds } from "./submission.js";
 import type { OutRow } from "./rescore.js";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -315,17 +315,13 @@ export function readAnswer(x: Question, answer: string, suggestion?: string): { 
 }
 
 /** 제출 폴더와 zip 을 만든다. 보내는 것은 사용자가 이슈에 첨부할 때다. */
-async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; published?: string; last: LastRun; rel: (p: string) => string }): Promise<number> {
-  if (meta.published) {
-    const deadline = submissionDeadline(meta.published);
-    if (new Date().toISOString().slice(0, 10) > deadline) {
-      logger.error(L(`Submissions for round ${meta.round} closed on ${deadline}. Update the repository when the next round is published, and run your tool again.`, `${meta.round} 회차의 제출은 ${deadline} 에 마감했습니다. 다음 회차가 게시되면 저장소를 갱신해 도구를 다시 실행하세요.`));
-      return 1;
-    }
-    logger.info(L(`Round ${meta.round}. Submissions close on ${deadline}.`, `${meta.round} 회차에 제출합니다. 마감은 ${deadline} 입니다.`));
-  } else {
-    logger.info(L(`Round ${meta.round}. The results are not published yet, and submissions close ${DEADLINE_DAYS} days after they are.`, `${meta.round} 회차에 제출합니다. 아직 결과를 게시하지 않았으며, 마감은 게시일로부터 ${DEADLINE_DAYS}일입니다.`));
+async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; submissionsClosed?: string; last: LastRun; rel: (p: string) => string }): Promise<number> {
+  if (meta.submissionsClosed && new Date().toISOString().slice(0, 10) >= meta.submissionsClosed) {
+    logger.error(L(`Submissions for round ${meta.round} closed on ${meta.submissionsClosed}, when the measurement of the next round started. Update the repository when the next round is published, and run your tool again.`, `${meta.round} 회차의 제출은 다음 회차 측정을 시작한 ${meta.submissionsClosed} 에 마감했습니다. 다음 회차가 게시되면 저장소를 갱신해 도구를 다시 실행하세요.`));
+    return 1;
   }
+  logger.info(L(`Round ${meta.round}. Submissions are open until the measurement of the next round starts.`, `${meta.round} 회차에 제출합니다. 다음 회차 측정을 시작하기 전까지 받습니다.`));
+  logger.info(L("Only the tool's vendor, or someone the vendor has authorized, can submit these results.", "결과는 도구의 개발사나 개발사의 허락을 받은 사람만 제출할 수 있습니다."));
   const csv = files.filter((f) => !/\.json$/i.test(f));
   if (csv.length) { logger.error(`${L("A submission needs CycloneDX JSON or SPDX JSON, not", "제출에는 CycloneDX JSON 이나 SPDX JSON 이 필요합니다. 쓸 수 없는 파일")}: ${csv.join(", ")}`); return 1; }
   if (ev.failed.length) { logger.error(L("Fix the files above first.", "위 파일을 먼저 고치세요.")); return 1; }
@@ -363,7 +359,7 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
   await writeFile(mf, JSON.stringify(m, null, 2) + "\n");
   await hashSubmission(out);
   const pub = JSON.parse(await readFile(path.join(ROOT, "results/public/outputs.json"), "utf8")) as OutRow[];
-  const sub = await loadSubmission(out, { expecteds: roundExpecteds(everything, pub), round: meta.round, dbSnapshot: meta.dbSnapshot, published: meta.published });
+  const sub = await loadSubmission(out, { expecteds: roundExpecteds(everything, pub), round: meta.round, dbSnapshot: meta.dbSnapshot, submissionsClosed: meta.submissionsClosed });
   const errors = sub.problems.filter((p) => p.level === "error"), missing = sub.problems.filter((p) => p.level === "warning" && p.fixture).map((p) => p.fixture!);
   if (missing.length) logger.warn(`\n${L(`${missing.length} fixtures have no result and would score 0 (npm run try -- --all prepares source and JAR inputs)`, `결과가 없어 0 점이 되는 fixture 가 ${missing.length}종 있습니다(npm run try -- --all 로 소스와 JAR 입력을 준비할 수 있습니다)`)}: ${missing.join(", ")}`);
   if (errors.length) {
@@ -409,7 +405,7 @@ export async function main(argv: string[]): Promise<number> {
   // 파일 단위 라이선스, 도달성, AI 모델처럼 특정 도구만 재는 fixture 도 뺀다.
   const expecteds = roundExpecteds(everything, await readJson<OutRow[]>("results/public/outputs.json", [])).filter((e) => e.components.length > 0 && !["source", "reachability", "aibom"].includes(e.category ?? "dependency"));
   const known = new Set(expecteds.map((e) => e.fixture));
-  const { round = "?", published: publishedOn } = await readJson<{ round?: string; published?: string }>("reports/highlights.json", {});
+  const { round = "?", submissionsClosed } = await readJson<{ round?: string; submissionsClosed?: string }>("reports/highlights.json", {});
   const dbSnapshot = (await readJson<{ dbSnapshot?: string }>("results/public/run-info.json", {})).dbSnapshot;
   const lastFile = path.join(dir, "last-run.json");
   const isJar = (f: string): boolean => expecteds.find((e) => e.fixture === f)?.input.ref.endsWith(".jar") ?? false;
@@ -462,7 +458,7 @@ export async function main(argv: string[]): Promise<number> {
   const ev = evaluate(await Promise.all(files.map(async (f) => ({ file: f, text: await readFile(path.join(results, f), "utf8").catch(() => "") }))), expecteds, tool);
   for (const x of ev.failed) logger.error(`  x  ${x.file}: ${x.error}`);
   if (!ev.fixtures.length) { logger.error(L("No result file could be scored.", "채점할 수 있는 결과 파일이 없습니다.")); return 1; }
-  if (opt["--submit"]) return buildSubmission(dir, files, ev, [...known], everything, { round, dbSnapshot, published: publishedOn, rel, last: JSON.parse(await readFile(lastFile, "utf8").catch(() => "{}")) as LastRun });
+  if (opt["--submit"]) return buildSubmission(dir, files, ev, [...known], everything, { round, dbSnapshot, submissionsClosed, rel, last: JSON.parse(await readFile(lastFile, "utf8").catch(() => "{}")) as LastRun });
   const published = await readJson<Score[]>("results/public/scores.json", []);
   // 공개 도구와 이름이 같으면 어느 줄이 내 결과인지 구별되게 적는다.
   const shown = published.some((s) => s.tool === tool) ? `${tool} (${L("mine", "내 결과")})` : tool;

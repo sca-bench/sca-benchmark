@@ -2,7 +2,7 @@
 
 English | [한국어](vendor-submission.ko.md)
 
-This is the path to the leaderboard for tools we do not run ourselves, for example because their license or account terms make independent reproduction difficult. The vendor runs the tool on the round's public fixtures and submits the raw outputs. The benchmark code scores them. Results are published in a separate grade (grade 3) labeled "Vendor self-reported, not independently reproduced" and are not ranked together with the reproducible (grade 1) tools.
+This is the path to the leaderboard for tools we do not run ourselves, for example because their license or account terms make independent reproduction difficult. The vendor runs the tool on the round's public fixtures and submits the raw outputs. The benchmark code scores them. Only the vendor, or someone the vendor has authorized, can submit. Results are published in a separate grade (grade 3) labeled "Vendor self-reported, not independently reproduced" and are not ranked together with the reproducible (grade 1) tools.
 
 ## Which round and which fixtures
 
@@ -10,7 +10,7 @@ A submission targets one measurement round (for example `2026-12`). The fixture 
 
 - `npx tsx runner/cli.ts submission inputs --out inputs.json` lists every input of the current round: fixture, input kind, build target, scored axes, and how the input is pinned (repository path with a sha256 over its files, remote repository with commit and archive sha256, or container image reference with its sha256 hash).
 - `npx tsx runner/cli.ts submission prepare <dir>` puts every input in `<dir>/<fixture>/` (repository fixtures as tracked files only, remote sources downloaded and checked against their sha256, binaries and firmware as files, images as `image-ref.txt`) and writes `inputs.json` next to them.
-- Deadline: 30 days after the round's results are published on the leaderboard (`published` in `reports/highlights.json`). `runDate` must be on or after the freeze. Late submissions wait for the next round.
+- Submission period: from the day the round's results are published until the measurement of the next round starts (`submissionsClosed` in `reports/highlights.json`; while it is absent, submissions are open). `runDate` must be on or after the freeze. Late submissions wait for the next round.
 
 The short way is `npm run try -- "<command>" --all` and then `npm run try -- --submit`: it fills in the manifest, runs the check and builds one zip. The rest of this page describes what is in it and how to build it by hand, which you need for container images.
 

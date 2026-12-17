@@ -23,5 +23,8 @@ run:
 
 ### Needs a license or an account / 라이선스나 계정이 필요한 도구
 
+Only the vendor, or someone the vendor has authorized, can submit results.
+결과는 개발사나 개발사의 허락을 받은 사람만 제출할 수 있습니다.
+
 Drag `my-eval/submission.zip` here. `npm run try -- --submit` builds and checks it, so nothing else is needed. The scores and raw outputs are published and labeled as self-reported.
 `my-eval/submission.zip` 을 여기에 끌어다 놓으세요. `npm run try -- --submit` 이 만들고 검사한 파일이라 더 적을 것은 없습니다. 점수와 원시 출력은 "벤더 자체 보고"로 표시해 공개합니다.

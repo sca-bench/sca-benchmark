@@ -21,6 +21,7 @@ import { readdirSync } from "node:fs";
 
 const ROUND = "2026-12";
 const FREEZE = "2026-12-13";
+const PUBLISHED = "2026-12-14";
 const TODAY = "2026-12-15";
 let tmp: string;
 let expecteds: Expected[];
@@ -92,7 +93,7 @@ before(async () => {
 
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
-const ctx = (): { expecteds: Expected[]; round: string; dbSnapshot: string; today: string } => ({ expecteds, round: ROUND, dbSnapshot: FREEZE, today: TODAY });
+const ctx = (): { expecteds: Expected[]; round: string; dbSnapshot: string; published: string; today: string } => ({ expecteds, round: ROUND, dbSnapshot: FREEZE, published: PUBLISHED, today: TODAY });
 
 test("SPDX 파서: purl 이 있는 패키지만, 루트는 빼고, DEPENDS_ON 으로 직접 의존성을 가린다", () => {
   const s = parseSpdx(JSON.parse(toSpdx(rawOf("node-lock", "syft"))));
@@ -139,6 +140,14 @@ test("check: 해시 불일치, 회차 불일치, SPDX 와 취약점 평가 항�
   assert.match(msgs, /SPDX, which carries no vulnerabilities/);
   assert.match(msgs, /singleConfiguration must be true/);
   assert.match(msgs, /deadline/);
+});
+
+test("마감은 결과 게시일로부터 30일이고, 게시 전 회차에는 마감이 없다", async () => {
+  const late = async (today: string, published?: string): Promise<boolean> =>
+    (await loadSubmission(subA, { ...ctx(), published, today })).problems.some((p) => /deadline/.test(p.message));
+  assert.equal(await late("2027-01-13", PUBLISHED), false);
+  assert.equal(await late("2027-01-14", PUBLISHED), true);
+  assert.equal(await late("2027-06-01"), false);
 });
 
 test("import: grade 3 행이 들어가고, 같은 이름의 grade 1 행은 바뀌지 않으며, 비공개 가져오기는 공개되지 않는다", async () => {
@@ -198,9 +207,9 @@ test("사이트: 자체 보고 구간에 배지, 실행일, 취약점 DB 날짜 
 });
 
 test("입력 목록: 모든 공개 fixture 를 담고, 저장소 안 입력은 sha256, 원격 소스는 커밋과 압축 해시, 이미지는 sha256 해시를 적는다", async () => {
-  const m = await fixtureInputs(ROOT, expecteds, { round: ROUND, dbSnapshot: FREEZE });
+  const m = await fixtureInputs(ROOT, expecteds, { round: ROUND, dbSnapshot: FREEZE, published: PUBLISHED });
   assert.equal(m.fixtures.length, expecteds.length);
-  assert.equal(m.deadline, "2027-01-12");
+  assert.equal(m.deadline, "2027-01-13");
   for (const f of m.fixtures) {
     const i = f.input;
     if (i.type === "git") assert.match(i.commit + i.archiveSha256, /^[0-9a-f]{40}[0-9a-f]{64}$/);

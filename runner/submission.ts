@@ -28,7 +28,7 @@ export const MANIFEST_FILE = "submission.json";
 export const SUBMISSION_AXES: readonly Axis[] = ["component", "license", "vulnerability", "aibom"];
 export const SUBMISSION_KINDS: readonly InputKind[] = ["source", "binary", "firmware", "image"];
 export type SubmissionFormat = "cyclonedx-json" | "spdx-json";
-/** 회차 DB 동결일로부터 제출 마감까지의 일수(docs/vendor-submission.md 와 같은 값). */
+/** 회차 결과 게시일로부터 제출 마감까지의 일수(docs/vendor-submission.md 와 같은 값). */
 export const DEADLINE_DAYS = 30;
 
 export const submissionKey = (tool: string): string => `${tool}${SELF_REPORTED_SUFFIX}`;
@@ -94,7 +94,8 @@ export interface LoadedSubmission {
 export interface SubmissionContext {
   expecteds: Expected[];
   round?: string; // 지정하면 매니페스트 회차가 같아야 한다
-  dbSnapshot?: string; // 회차 DB 동결일. 지정하면 마감과 실행일을 점검한다
+  dbSnapshot?: string; // 회차 DB 동결일. 지정하면 실행일을 점검한다
+  published?: string; // 회차 결과 게시일. 지정하면 마감을 점검한다(게시 전 회차는 마감이 아직 없다)
   allowLate?: boolean;
   today?: string;
 }
@@ -107,8 +108,8 @@ export const VAGUE_VERSION = /^(latest|unknown|dev)$/i;
 const addDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 const str = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 
-/** 회차 제출 마감일(DB 동결일 + DEADLINE_DAYS). */
-export const submissionDeadline = (dbSnapshot: string): string => addDays(dbSnapshot, DEADLINE_DAYS);
+/** 회차 제출 마감일(결과 게시일 + DEADLINE_DAYS). */
+export const submissionDeadline = (published: string): string => addDays(published, DEADLINE_DAYS);
 
 /** 매니페스트 필드를 검사한다. 고칠 수 있게 무엇이 왜 틀렸는지 적는다. */
 export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] {
@@ -126,10 +127,10 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
   else {
     const today = ctx.today ?? new Date().toISOString().slice(0, 10);
     if (x.runDate > today) err(`runDate ${x.runDate} is in the future`);
-    if (ctx.dbSnapshot) {
-      if (x.runDate < ctx.dbSnapshot) err(`runDate ${x.runDate} is before the round's vulnerability database freeze ${ctx.dbSnapshot}. Run on the round's inputs after the freeze`);
-      const deadline = submissionDeadline(ctx.dbSnapshot);
-      if (today > deadline) (ctx.allowLate ? warn : err)(`the submission deadline for round ${String(x.round)} was ${deadline} (${DEADLINE_DAYS} days after the freeze ${ctx.dbSnapshot})`);
+    if (ctx.dbSnapshot && x.runDate < ctx.dbSnapshot) err(`runDate ${x.runDate} is before the round's vulnerability database freeze ${ctx.dbSnapshot}. Run on the round's inputs after the freeze`);
+    if (ctx.published) {
+      const deadline = submissionDeadline(ctx.published);
+      if (today > deadline) (ctx.allowLate ? warn : err)(`the submission deadline for round ${String(x.round)} was ${deadline} (${DEADLINE_DAYS} days after the results were published on ${ctx.published})`);
     }
   }
   if (!str(x.environment)) err("environment must summarize the run environment (OS, architecture, runtimes the tool needs)");
@@ -495,6 +496,7 @@ export interface FixtureInputEntry {
 export interface InputsManifest {
   round?: string;
   dbSnapshot?: string;
+  published?: string;
   deadline?: string;
   benchmarkCommit?: string;
   generatedAt: string;
@@ -532,7 +534,7 @@ export async function treeSha256(dir: string, files: string[]): Promise<string> 
 }
 
 /** 회차의 공개 fixture 입력 목록을 만든다. 저장소 안 입력은 git 추적 파일 기준으로 해시한다. */
-export async function fixtureInputs(root: string, expecteds: Expected[], meta: { round?: string; dbSnapshot?: string }): Promise<InputsManifest> {
+export async function fixtureInputs(root: string, expecteds: Expected[], meta: { round?: string; dbSnapshot?: string; published?: string }): Promise<InputsManifest> {
   const fixtures: FixtureInputEntry[] = [];
   for (const e of [...expecteds].sort((a, b) => a.fixture.localeCompare(b.fixture))) {
     const axes = expectedAxes(e).filter((a) => !e.axes || e.axes.includes(a));
@@ -558,7 +560,8 @@ export async function fixtureInputs(root: string, expecteds: Expected[], meta: {
   try { benchmarkCommit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* git 없음 */ }
   return {
     ...(meta.round ? { round: meta.round } : {}),
-    ...(meta.dbSnapshot ? { dbSnapshot: meta.dbSnapshot, deadline: addDays(meta.dbSnapshot, DEADLINE_DAYS) } : {}),
+    ...(meta.dbSnapshot ? { dbSnapshot: meta.dbSnapshot } : {}),
+    ...(meta.published ? { published: meta.published, deadline: submissionDeadline(meta.published) } : {}),
     ...(benchmarkCommit ? { benchmarkCommit } : {}),
     generatedAt: new Date().toISOString(),
     treeHash: TREE_HASH_NOTE,

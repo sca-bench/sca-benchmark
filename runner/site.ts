@@ -2264,6 +2264,8 @@ ${errBlock}`;
  */
 const HOME_PREFIX = `${process.env.HOME ?? "/nonexistent"}/`;
 const HOME_USER = path.basename(process.env.HOME ?? "/nonexistent");
+// CI 러너와 컨테이너의 공용 계정 이름은 개인 정보가 아니고 출력에 일반 단어로 나오므로(예: "runner") 점검하지 않는다.
+export const isSharedAccount = (user: string): boolean => ["runner", "root"].includes(user);
 /** 홈 경로를 ~ 로 바꾼다. JSON 이 슬래시를 이스케이프한 형태(\/Users\/...)도 함께 바꾼다. */
 const redactHome = (text: string): string => text.split(HOME_PREFIX).join("~/").split(HOME_PREFIX.replace(/\//g, "\\/")).join("~\\/");
 
@@ -2329,7 +2331,7 @@ export async function deploySite(outDir: string, deploy: DeployOptions): Promise
     const text = await readFile(path.join(outDir, f), "utf8");
     if (leak.test(text)) throw new Error(`배포 묶음에 비공개 도구 흔적이 있다: ${f}`);
   }
-  for (const f of await readdir(path.join(outDir, "raw"))) {
+  if (!isSharedAccount(HOME_USER)) for (const f of await readdir(path.join(outDir, "raw"))) {
     if ((await readFile(path.join(outDir, "raw", f), "utf8")).includes(HOME_USER)) throw new Error(`배포 묶음에 측정 기기 계정 이름이 남아 있다: raw/${f}`);
   }
   logger.info(`배포 묶음 생성: ${outDir} (페이지: 영어 2, 한국어 2, 원시 출력 ${nRaw}, 정답 ${nExp})`);

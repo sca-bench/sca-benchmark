@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5393828f-544a-4556-9105-61a1fd7bcac3",
+  "serialNumber": "urn:uuid:5fec2c8b-515b-42b5-a591-a08a8c571438",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:06+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "6db0fe8e-cb57-4a8a-bc6a-fc85ce8ff6a7",
+      "bom-ref": "550bcf71-91ea-46c2-923b-4750eda1b4d0",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-vuln-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb",
+      "bom-ref": "2df29dca-b19d-4d94-b5d4-83e485437964",
       "type": "application",
       "name": "requirements.txt",
       "properties": [
@@ -141,7 +141,7 @@
   ],
   "dependencies": [
     {
-      "ref": "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb",
+      "ref": "2df29dca-b19d-4d94-b5d4-83e485437964",
       "dependsOn": [
         "pkg:pypi/certifi@2026.11.20",
         "pkg:pypi/charset-normalizer@3.5.3",
@@ -153,9 +153,9 @@
       ]
     },
     {
-      "ref": "6db0fe8e-cb57-4a8a-bc6a-fc85ce8ff6a7",
+      "ref": "550bcf71-91ea-46c2-923b-4750eda1b4d0",
       "dependsOn": [
-        "27ee90fc-c421-4c7e-9d3b-e6e6952a5afb"
+        "2df29dca-b19d-4d94-b5d4-83e485437964"
       ]
     },
     {

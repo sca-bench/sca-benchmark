@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:9bbc398d-5538-4e13-962d-b6326aceafc7",
+  "serialNumber": "urn:uuid:47faf95c-ecd8-49b3-a931-d9fa22d999a7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:04+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "5e90ac7d-b650-46c7-b823-8923148997e6",
+      "bom-ref": "e3b3dbad-9b7f-41a9-9be3-903ebd172c83",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-uber-jar/app.jar",
       "properties": [
@@ -245,7 +245,7 @@
   ],
   "dependencies": [
     {
-      "ref": "5e90ac7d-b650-46c7-b823-8923148997e6",
+      "ref": "e3b3dbad-9b7f-41a9-9be3-903ebd172c83",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.10.1",
         "pkg:maven/org.apache.commons/commons-lang3@3.11",

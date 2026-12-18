@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f6ae0c40-8421-498e-9f81-30deffce0e46",
+  "serialNumber": "urn:uuid:c3004760-9302-43ec-87a2-4b0e81f65593",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:49+00:00",
+    "timestamp": "2026-12-18T13:12:59+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "9e858fc0-ca5f-49de-b0a4-5f5eefd3915e",
+      "bom-ref": "990799f8-1da2-4a65-a463-1b08239df176",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22",
+      "bom-ref": "cabb20b6-29ff-4066-b795-66de738b3700",
       "type": "application",
       "name": "gradle.lockfile",
       "properties": [
@@ -122,13 +122,13 @@
   ],
   "dependencies": [
     {
-      "ref": "9e858fc0-ca5f-49de-b0a4-5f5eefd3915e",
+      "ref": "990799f8-1da2-4a65-a463-1b08239df176",
       "dependsOn": [
-        "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22"
+        "cabb20b6-29ff-4066-b795-66de738b3700"
       ]
     },
     {
-      "ref": "b70a0f23-3a0e-4c7a-b72e-25e6d94cbf22",
+      "ref": "cabb20b6-29ff-4066-b795-66de738b3700",
       "dependsOn": [
         "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.13.0",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.0",

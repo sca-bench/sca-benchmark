@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:3120ee00-c0dc-422e-8355-8a7dc7d7d66a",
+  "serialNumber": "urn:uuid:f88a1c4a-3f17-41da-9776-7adb0b57f305",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:40+00:00",
+    "timestamp": "2026-12-18T13:12:52+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "8fff422c-5a42-401a-b420-0601d44a0343",
+      "bom-ref": "fa84bc80-d001-4396-880e-788c6182c203",
       "type": "application",
       "name": "/home/runner/.cache/scab-fixtures/app-bat@a1a7917e6bdc/src",
       "properties": [
@@ -33,7 +33,22 @@
   },
   "components": [
     {
-      "bom-ref": "091b4295-4dc6-4fe3-a91b-9b69ffde1103",
+      "bom-ref": "1d9d55f7-ff3c-4428-9353-8be25ce12219",
+      "type": "application",
+      "name": "Cargo.lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "cargo"
+        }
+      ]
+    },
+    {
+      "bom-ref": "481fd525-9187-4146-bcab-8572b9f6dedc",
       "type": "application",
       "name": "tests/syntax-tests/source/Go/go.mod",
       "properties": [
@@ -48,7 +63,7 @@
       ]
     },
     {
-      "bom-ref": "759707cb-6577-4f36-9f5a-a567589824d3",
+      "bom-ref": "f655cc67-575b-4956-a01a-0e2d298f2f8b",
       "type": "application",
       "name": "tests/syntax-tests/source/Requirements.txt/requirements.txt",
       "properties": [
@@ -59,21 +74,6 @@
         {
           "name": "aquasecurity:trivy:Type",
           "value": "pip"
-        }
-      ]
-    },
-    {
-      "bom-ref": "af06bcf5-3603-4774-b367-a7936c20e622",
-      "type": "application",
-      "name": "Cargo.lock",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:Class",
-          "value": "lang-pkgs"
-        },
-        {
-          "name": "aquasecurity:trivy:Type",
-          "value": "cargo"
         }
       ]
     },
@@ -4861,13 +4861,19 @@
   ],
   "dependencies": [
     {
-      "ref": "091b4295-4dc6-4fe3-a91b-9b69ffde1103",
+      "ref": "1d9d55f7-ff3c-4428-9353-8be25ce12219",
+      "dependsOn": [
+        "pkg:cargo/bat@0.27.0"
+      ]
+    },
+    {
+      "ref": "481fd525-9187-4146-bcab-8572b9f6dedc",
       "dependsOn": [
         "pkg:golang/hugeparam"
       ]
     },
     {
-      "ref": "759707cb-6577-4f36-9f5a-a567589824d3",
+      "ref": "f655cc67-575b-4956-a01a-0e2d298f2f8b",
       "dependsOn": [
         "pkg:pypi/alabaster@0.7.6",
         "pkg:pypi/docutils@0.12",
@@ -4886,17 +4892,11 @@
       ]
     },
     {
-      "ref": "8fff422c-5a42-401a-b420-0601d44a0343",
+      "ref": "fa84bc80-d001-4396-880e-788c6182c203",
       "dependsOn": [
-        "091b4295-4dc6-4fe3-a91b-9b69ffde1103",
-        "759707cb-6577-4f36-9f5a-a567589824d3",
-        "af06bcf5-3603-4774-b367-a7936c20e622"
-      ]
-    },
-    {
-      "ref": "af06bcf5-3603-4774-b367-a7936c20e622",
-      "dependsOn": [
-        "pkg:cargo/bat@0.27.0"
+        "1d9d55f7-ff3c-4428-9353-8be25ce12219",
+        "481fd525-9187-4146-bcab-8572b9f6dedc",
+        "f655cc67-575b-4956-a01a-0e2d298f2f8b"
       ]
     },
     {

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:c7157857-6411-4ca6-ad25-d345437f017c",
+  "serialNumber": "urn:uuid:3bb9bbb2-446e-4aa5-baaa-fb88d16938da",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:47+00:00",
+    "timestamp": "2026-12-18T13:12:58+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "72cc8e6c-f9b5-42ac-b292-856fdf710b4d",
+      "bom-ref": "35891c96-b9cf-483a-b117-9a5bf881cbed",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-mod",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "36d59312-d746-4f0b-8227-4cff217c4687",
+      "bom-ref": "0a472eff-64d5-4c8c-86d8-4618018d47a7",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -56,13 +56,6 @@
         {
           "alg": "SHA-256",
           "content": "c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
@@ -92,13 +85,6 @@
           "content": "eda25a671d41f39aa5b4b31ce78eb39f9f01c717d9751fd6db67a3f4216811fd"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0",
       "properties": [
         {
@@ -124,13 +110,6 @@
         {
           "alg": "SHA-256",
           "content": "8b2f951543823f56bef3216da3f76b836089e6ed3246807b7d9c370cabff2570"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/spf13/pflag@v1.0.5",
@@ -168,15 +147,15 @@
   ],
   "dependencies": [
     {
-      "ref": "36d59312-d746-4f0b-8227-4cff217c4687",
+      "ref": "0a472eff-64d5-4c8c-86d8-4618018d47a7",
       "dependsOn": [
         "pkg:golang/scab-go-mod"
       ]
     },
     {
-      "ref": "72cc8e6c-f9b5-42ac-b292-856fdf710b4d",
+      "ref": "35891c96-b9cf-483a-b117-9a5bf881cbed",
       "dependsOn": [
-        "36d59312-d746-4f0b-8227-4cff217c4687"
+        "0a472eff-64d5-4c8c-86d8-4618018d47a7"
       ]
     },
     {
@@ -185,10 +164,7 @@
     },
     {
       "ref": "pkg:golang/github.com/spf13/cobra@v1.8.0",
-      "dependsOn": [
-        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.5"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/spf13/pflag@v1.0.5",
@@ -197,7 +173,9 @@
     {
       "ref": "pkg:golang/scab-go-mod",
       "dependsOn": [
-        "pkg:golang/github.com/spf13/cobra@v1.8.0"
+        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+        "pkg:golang/github.com/spf13/cobra@v1.8.0",
+        "pkg:golang/github.com/spf13/pflag@v1.0.5"
       ]
     }
   ],

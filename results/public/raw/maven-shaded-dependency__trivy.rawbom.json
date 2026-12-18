@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f4bfb315-2776-4ba2-b85d-89ce60172e4e",
+  "serialNumber": "urn:uuid:9a081027-109c-42d7-8cff-3a18d9089594",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:52+00:00",
+    "timestamp": "2026-12-18T13:13:04+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "f98a5454-8741-4341-8e20-88632e22feac",
+      "bom-ref": "e9334c9d-fa18-4b11-9b8b-468704829c12",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-shaded-dependency",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "d8ce53c2-c2af-4a48-8351-7194009219db",
+      "bom-ref": "2ff93994-f6c0-442b-9013-fdc637e23be1",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -468,15 +468,15 @@
   ],
   "dependencies": [
     {
-      "ref": "d8ce53c2-c2af-4a48-8351-7194009219db",
+      "ref": "2ff93994-f6c0-442b-9013-fdc637e23be1",
       "dependsOn": [
         "pkg:maven/org.openchain.scab/maven-shaded-dependency@1.0.0"
       ]
     },
     {
-      "ref": "f98a5454-8741-4341-8e20-88632e22feac",
+      "ref": "e9334c9d-fa18-4b11-9b8b-468704829c12",
       "dependsOn": [
-        "d8ce53c2-c2af-4a48-8351-7194009219db"
+        "2ff93994-f6c0-442b-9013-fdc637e23be1"
       ]
     },
     {

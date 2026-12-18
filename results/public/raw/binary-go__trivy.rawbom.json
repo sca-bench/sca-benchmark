@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5d8e0310-2a52-4081-aaba-25553ae2fc63",
+  "serialNumber": "urn:uuid:dd1f212f-ffb8-4376-89a0-eddb7f58c589",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:45+00:00",
+    "timestamp": "2026-12-18T13:12:56+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "477b25b2-5714-480a-b954-d10ea2193360",
+      "bom-ref": "38802e4a-5b16-4deb-8c8e-af68eaea9b04",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/binary-go/app",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "cb193f9f-4c86-4b96-93ee-2f6b05dd5244",
+      "bom-ref": "85b96c73-0199-4b73-ad69-88a3c91fc23b",
       "type": "application",
       "name": "app",
       "properties": [
@@ -137,13 +137,13 @@
   ],
   "dependencies": [
     {
-      "ref": "477b25b2-5714-480a-b954-d10ea2193360",
+      "ref": "38802e4a-5b16-4deb-8c8e-af68eaea9b04",
       "dependsOn": [
-        "cb193f9f-4c86-4b96-93ee-2f6b05dd5244"
+        "85b96c73-0199-4b73-ad69-88a3c91fc23b"
       ]
     },
     {
-      "ref": "cb193f9f-4c86-4b96-93ee-2f6b05dd5244",
+      "ref": "85b96c73-0199-4b73-ad69-88a3c91fc23b",
       "dependsOn": [
         "pkg:golang/scab-binary-go"
       ]

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:b2354a58-ab1d-488a-84bc-d50f513814d1",
+  "serialNumber": "urn:uuid:e8d5b08d-10e1-4ac9-aa43-4c498a16a3ee",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:48+00:00",
+    "timestamp": "2026-12-18T13:12:58+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "3ab07521-7eb5-48c7-838c-0c2120ee3cb4",
+      "bom-ref": "560cff5e-b004-4d09-95cf-8ff3a03f9b26",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-reach-called",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "dddda7ca-de1e-4184-a158-d86bb8c1371d",
+      "bom-ref": "d43e1e5d-8dbc-45ed-bce3-cd015376092b",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -74,13 +74,6 @@
           "content": "a25a70bcfd8a69c5b5656bec47bb90868c9362f280ba97d0ad118114cdf9d869"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/golang.org/x/text@v0.3.7",
       "properties": [
         {
@@ -100,13 +93,13 @@
   ],
   "dependencies": [
     {
-      "ref": "3ab07521-7eb5-48c7-838c-0c2120ee3cb4",
+      "ref": "560cff5e-b004-4d09-95cf-8ff3a03f9b26",
       "dependsOn": [
-        "dddda7ca-de1e-4184-a158-d86bb8c1371d"
+        "d43e1e5d-8dbc-45ed-bce3-cd015376092b"
       ]
     },
     {
-      "ref": "dddda7ca-de1e-4184-a158-d86bb8c1371d",
+      "ref": "d43e1e5d-8dbc-45ed-bce3-cd015376092b",
       "dependsOn": [
         "pkg:golang/example.com/scab-go-reach-called"
       ]

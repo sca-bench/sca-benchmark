@@ -35,6 +35,9 @@ export function parsePurl(purl: string): ParsedPurl | null {
 /** 에코시스템별 이름 정규화(pypi는 대소문자·구분자 무시 등). */
 function normalizeName(type: string, name: string, namespace?: string): string {
   if (type === "pypi") return name.toLowerCase().replace(/[_.]+/g, "-");
+  // purl 명세의 golang 타입은 네임스페이스와 이름을 소문자로 쓰게 한다. 도구마다 원래 대소문자를 두기도 하고
+  // 소문자로 바꾸기도 해서(app-caddy 의 BurntSushi/toml 등), 대소문자를 가리지 않고 비교한다.
+  if (type === "golang") return (namespace ? `${namespace}/${name}` : name).toLowerCase();
   if (type === "npm" && namespace) return `${namespace}/${name}`;
   if (namespace) return `${namespace}/${name}`;
   return name;

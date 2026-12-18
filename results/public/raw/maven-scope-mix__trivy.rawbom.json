@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:b9ba6f1e-c5a3-43d6-be3a-070931e7a83a",
+  "serialNumber": "urn:uuid:a35cc01d-303a-4a11-8406-add3989cdd74",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:52+00:00",
+    "timestamp": "2026-12-18T13:13:03+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "159bd675-1ecc-4686-aeab-37713598aedd",
+      "bom-ref": "a8bc2dfc-6645-490d-9f0f-327f673275af",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-scope-mix",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636",
+      "bom-ref": "e5349b7c-2805-42a9-8c03-8ebafe3f8856",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -203,13 +203,13 @@
   ],
   "dependencies": [
     {
-      "ref": "159bd675-1ecc-4686-aeab-37713598aedd",
+      "ref": "a8bc2dfc-6645-490d-9f0f-327f673275af",
       "dependsOn": [
-        "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636"
+        "e5349b7c-2805-42a9-8c03-8ebafe3f8856"
       ]
     },
     {
-      "ref": "b3511b72-24d9-4dbe-bcc2-eb8e0ba0d636",
+      "ref": "e5349b7c-2805-42a9-8c03-8ebafe3f8856",
       "dependsOn": [
         "pkg:maven/com.example.scab/scope-mix-web@1.0.0"
       ]

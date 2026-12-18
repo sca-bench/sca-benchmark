@@ -147,6 +147,10 @@ export const dependencyCheckAdapter: Adapter = {
         "--data", DATA_DIR,
         "--noupdate",
         "--enableExperimental",
+        // 이 두 분석기는 외부 도구(cargo-audit, pnpm)가 있어야 돌고, 없으면 초기화에 실패한 채 정상 종료해
+        // "0건"으로 채점된다. pnpm audit 는 실시간 조회라 동결 DB 원칙과도 맞지 않아 명시적으로 끈다.
+        "--disableCargoAudit",
+        "--disablePnpmAudit",
         "--project", input.fixture,
       ]);
       base.durationMs = r.durationMs;

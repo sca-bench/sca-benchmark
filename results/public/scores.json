@@ -26,13 +26,13 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "13.10.0",
+    "toolVersion": "13.9.0",
     "fixture": "aibom-model-files",
     "axis": "aibom",
     "grade": 1,
     "metrics": {
       "modelRecall": 1,
-      "formatAccuracy": 0.5,
+      "formatAccuracy": 1,
       "dangerousRecall": 1,
       "dangerousPrecision": 0.667
     },
@@ -41,18 +41,14 @@
         "tiny-llama.gguf (gguf)",
         "tiny-classifier.safetensors (safetensors)",
         "tiny-graph.onnx (onnx)",
-        "payload-eval.pkl (python-pickle)",
-        "plain-weights.pkl (python-pickle)",
-        "payload-eval-torch.pt (pytorch-pickle)"
+        "payload-eval.pkl (pickle)",
+        "plain-weights.pkl (pickle)",
+        "payload-eval-torch.pt (pytorch)"
       ],
       "falsePositives": [
         "plain-weights.pkl 위험 직렬화가 아닌데 위험 표시"
       ],
-      "falseNegatives": [
-        "payload-eval.pkl 형식 기대[pickle] 실제[python-pickle]",
-        "plain-weights.pkl 형식 기대[pickle] 실제[python-pickle]",
-        "payload-eval-torch.pt 형식 기대[pytorch] 실제[pytorch-pickle]"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -3590,20 +3586,20 @@
   },
   {
     "tool": "osv-scanner",
-    "toolVersion": "2.7.1",
+    "toolVersion": "unknown",
     "fixture": "app-bat",
     "axis": "vulnerability",
     "grade": 1,
     "metrics": {
-      "recall": 0,
-      "remediationRate": 0
+      "recall": 1,
+      "remediationRate": 1
     },
     "detail": {
-      "truePositives": [],
-      "falsePositives": [],
-      "falseNegatives": [
+      "truePositives": [
         "GHSA-JH2M-FHPJ-3VR7"
-      ]
+      ],
+      "falsePositives": [],
+      "falseNegatives": []
     }
   },
   {
@@ -9611,18 +9607,18 @@
   },
   {
     "tool": "bomlens",
-    "toolVersion": "1.15.16 (sha256:f92ee1c753d0)",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.925,
-      "recall": 0.948,
-      "f1": 0.936,
+      "precision": 0.975,
+      "recall": 1,
+      "f1": 0.987,
       "negatives": 12,
       "negativesReported": 4,
       "fpr": 0.333,
-      "youden": 0.615
+      "youden": 0.667
     },
     "detail": {
       "truePositives": [
@@ -9634,6 +9630,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -9703,6 +9706,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -9775,42 +9779,25 @@
         "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
       ],
       "falsePositives": [
-        "pkg:golang/github.com/andreasbriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
         "pkg:golang/github.com/beorn7/perks@v1.0.1",
-        "pkg:golang/github.com/burntsushi/toml@v1.6.0",
-        "pkg:golang/github.com/deruina/timberjack@v1.4.8",
         "pkg:golang/github.com/google/go-tspi@v0.3.0",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
-        "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@v1.0.0"
+        "pkg:golang/github.com/mattn/go-isatty@v0.0.24"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
     "tool": "bomlens",
-    "toolVersion": "1.15.16 (sha256:f92ee1c753d0)",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 147,
+      "evaluated": 155,
       "expected": 155,
       "licenseMissing": 0,
-      "licenseMatchRate": 0.993
+      "licenseMatchRate": 0.987
     },
     "detail": {
       "truePositives": [
@@ -9822,6 +9809,12 @@
         "pkg:golang/dario.cat/mergo@v1.0.2 [BSD-3-Clause]",
         "pkg:golang/filippo.io/bigmod@v0.1.0 [BSD-3-Clause]",
         "pkg:golang/filippo.io/edwards25519@v1.2.0 [BSD-3-Clause]",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0 [MIT]",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8 [MIT]",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0 [MIT]",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1 [Apache-2.0]",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0 [MIT]",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0 [MIT]",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1 [BSD-3-Clause]",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b [MIT]",
         "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0 [BSD-3-Clause]",
@@ -9890,6 +9883,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0 [MIT]",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0 [BSD-2-Clause]",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0 [MIT]",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0 [MIT]",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2 [MIT]",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2 [MIT]",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2 [Apache-2.0]",
@@ -9963,6 +9957,7 @@
       ],
       "falsePositives": [],
       "falseNegatives": [
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96 기대[MIT AND CC0-1.0] 실제[mit]",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0 기대[MIT AND OFL-1.1] 실제[mit]"
       ]
     }
@@ -9998,19 +9993,19 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "13.10.0",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.85,
-      "recall": 0.948,
-      "f1": 0.896,
-      "scopeMislabeled": 98,
+      "precision": 0.896,
+      "recall": 1,
+      "f1": 0.945,
+      "scopeMislabeled": 102,
       "negatives": 12,
       "negativesReported": 4,
       "fpr": 0.333,
-      "youden": 0.615
+      "youden": 0.667
     },
     "detail": {
       "truePositives": [
@@ -10022,6 +10017,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -10091,6 +10093,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -10163,18 +10166,10 @@
         "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
       ],
       "falsePositives": [
-        "pkg:golang/github.com/andreasbriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
         "pkg:golang/github.com/beorn7/perks@v1.0.1",
-        "pkg:golang/github.com/burntsushi/toml@v1.6.0",
-        "pkg:golang/github.com/deruina/timberjack@v1.4.8",
         "pkg:golang/github.com/google/go-tspi@v0.3.0",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@v1.0.0",
         "pkg:github/step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
         "pkg:github/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "pkg:github/ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e",
@@ -10190,16 +10185,7 @@
         "pkg:github/golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f",
         "pkg:github/actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ],
+      "falseNegatives": [],
       "scopeMislabeled": [
         "pkg:golang/cel.dev/expr@v0.25.3",
         "pkg:golang/cloud.google.com/go/auth/oauth2adapt@v0.2.8",
@@ -10208,6 +10194,9 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0",
         "pkg:golang/github.com/ccoveille/go-safecast/v2@v2.0.1",
@@ -10258,6 +10247,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/cli-utils@v0.12.2",
@@ -10304,15 +10294,15 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "13.10.0",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 147,
+      "evaluated": 155,
       "expected": 155,
       "licenseMissing": 0,
-      "licenseMatchRate": 0.993
+      "licenseMatchRate": 0.987
     },
     "detail": {
       "truePositives": [
@@ -10324,6 +10314,12 @@
         "pkg:golang/dario.cat/mergo@v1.0.2 [BSD-3-Clause]",
         "pkg:golang/filippo.io/bigmod@v0.1.0 [BSD-3-Clause]",
         "pkg:golang/filippo.io/edwards25519@v1.2.0 [BSD-3-Clause]",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0 [MIT]",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8 [MIT]",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0 [MIT]",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1 [Apache-2.0]",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0 [MIT]",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0 [MIT]",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1 [BSD-3-Clause]",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b [MIT]",
         "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0 [BSD-3-Clause]",
@@ -10392,6 +10388,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0 [MIT]",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0 [BSD-2-Clause]",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0 [MIT]",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0 [MIT]",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2 [MIT]",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2 [MIT]",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2 [Apache-2.0]",
@@ -10465,6 +10462,7 @@
       ],
       "falsePositives": [],
       "falseNegatives": [
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96 기대[MIT AND CC0-1.0] 실제[mit]",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0 기대[MIT AND OFL-1.1] 실제[mit]"
       ]
     }
@@ -10476,13 +10474,13 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.247,
-      "recall": 0.948,
-      "f1": 0.393,
+      "precision": 0.261,
+      "recall": 1,
+      "f1": 0.414,
       "negatives": 12,
       "negativesReported": 12,
       "fpr": 1,
-      "youden": -0.052
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -10494,6 +10492,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -10563,6 +10568,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -10660,7 +10666,6 @@
         "pkg:golang/github.com/abirdcfly/dupword@0.1.8",
         "pkg:golang/github.com/adminbenni/iota-mixing@1.0.0",
         "pkg:golang/github.com/alwxsin/noinlineerr@1.0.6",
-        "pkg:golang/github.com/andreasbriese/bbloom@0.0.0-20190825152654-46b345b51c96",
         "pkg:golang/github.com/antonboom/errname@1.1.2",
         "pkg:golang/github.com/antonboom/nilnil@1.1.2",
         "pkg:golang/github.com/antonboom/testifylint@1.6.4",
@@ -10670,18 +10675,12 @@
         "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/security/keyvault/azkeys@1.5.0",
         "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/security/keyvault/internal@1.2.0",
         "pkg:golang/github.com/azuread/microsoft-authentication-library-for-go@1.8.0",
-        "pkg:golang/github.com/burntsushi/toml@1.6.0",
         "pkg:golang/github.com/clickhouse/clickhouse-go-linter@1.2.1",
         "pkg:golang/github.com/data-dog/go-sqlmock@1.5.2",
-        "pkg:golang/github.com/deruina/timberjack@1.4.8",
         "pkg:golang/github.com/definednet/netlink@1.3.2-dn.1",
         "pkg:golang/github.com/djarvur/go-err113@0.1.1",
         "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/detectors/gcp@1.33.0",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@1.0.0",
-        "pkg:golang/github.com/masterminds/goutils@1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@3.5.0",
         "pkg:golang/github.com/masterminds/semver@1.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@3.3.0",
         "pkg:golang/github.com/masterminds/sprig@2.22.0%2Bincompatible",
         "pkg:golang/github.com/mirrexone/unqueryvet@1.5.4",
         "pkg:golang/github.com/oneofone/xxhash@1.2.2",
@@ -10982,7 +10981,6 @@
         "pkg:golang/github.com/schollz/jsonstore@1.1.0",
         "pkg:golang/github.com/securego/gosec/v2@2.28.0",
         "pkg:golang/github.com/sergi/go-diff@1.4.0",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@1.0.0",
         "pkg:golang/github.com/sivchari/containedctx@1.0.3",
         "pkg:golang/github.com/skip2/go-qrcode@0.0.0-20200617195104-da1b6568686e",
         "pkg:golang/github.com/smallstep/assert@0.0.0-20200723003110-82e2b9b3b262",
@@ -11083,16 +11081,7 @@
         "pkg:golang/sigs.k8s.io/json@0.0.0-20241010143419-9aa6b5e7a4b3",
         "pkg:golang/sigs.k8s.io/yaml@1.4.0"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -11155,18 +11144,18 @@
   },
   {
     "tool": "ort",
-    "toolVersion": "101.0.0",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.835,
-      "recall": 0.948,
-      "f1": 0.888,
+      "precision": 0.881,
+      "recall": 1,
+      "f1": 0.937,
       "negatives": 12,
       "negativesReported": 12,
       "fpr": 1,
-      "youden": -0.052
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11178,6 +11167,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -11247,6 +11243,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -11328,20 +11325,12 @@
         "pkg:githubaction/.github/workflows/release_published.yml",
         "pkg:githubaction/.github/workflows/scorecard.yml",
         "pkg:gomod/github.com/caddyserver/caddy/v2@14c65a68820ff2ec77f1f48a83dc2016e1ddc1bd",
-        "pkg:golang/github.com/andreasbriese/bbloom@0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/burntsushi/toml@1.6.0",
-        "pkg:golang/github.com/deruina/timberjack@1.4.8",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@1.0.0",
-        "pkg:golang/github.com/masterminds/goutils@1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@3.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@3.3.0",
         "pkg:golang/github.com/beorn7/perks@1.0.1",
         "pkg:golang/github.com/google/go-tspi@0.3.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@1.1.0",
         "pkg:golang/github.com/kylelemons/godebug@1.1.0",
         "pkg:golang/github.com/mattn/go-colorable@0.1.15",
         "pkg:golang/github.com/mattn/go-isatty@0.0.24",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@1.0.0",
         "pkg:golang/github.com/stretchr/testify@1.12.1",
         "pkg:golang/github.com/tailscale/go-winio@0.0.0-20231025203758-c4f33415bf55",
         "pkg:golang/golang.org/x/mod@0.41.0",
@@ -11349,28 +11338,19 @@
         "pkg:golang/google.golang.org/grpc/cmd/protoc-gen-go-grpc@1.6.2",
         "pkg:golang/howett.net/plist@1.0.1"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
     "tool": "ort",
-    "toolVersion": "101.0.0",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 147,
+      "evaluated": 155,
       "expected": 155,
-      "licenseMissing": 147,
+      "licenseMissing": 155,
       "licenseMatchRate": 0
     },
     "detail": {
@@ -11385,6 +11365,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/filippo.io/bigmod@v0.1.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/filippo.io/edwards25519@v1.2.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96 기대[MIT AND CC0-1.0] 실제[없음]",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0 기대[MIT AND OFL-1.1] 실제[없음]",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b 기대[MIT] 실제[없음]",
@@ -11454,6 +11441,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0 기대[BSD-2-Clause] 실제[없음]",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2 기대[Apache-2.0] 실제[없음]",
@@ -11529,18 +11517,18 @@
   },
   {
     "tool": "osv-scalibr",
-    "toolVersion": "0.5.4",
+    "toolVersion": "unknown",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.88,
-      "recall": 0.948,
-      "f1": 0.913,
+      "precision": 0.928,
+      "recall": 1,
+      "f1": 0.963,
       "negatives": 12,
       "negativesReported": 12,
       "fpr": 1,
-      "youden": -0.052
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -11552,6 +11540,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -11621,6 +11616,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -11693,20 +11689,12 @@
         "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
       ],
       "falsePositives": [
-        "pkg:golang/github.com/andreasbriese/bbloom@0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/burntsushi/toml@1.6.0",
-        "pkg:golang/github.com/deruina/timberjack@1.4.8",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@1.0.0",
-        "pkg:golang/github.com/masterminds/goutils@1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@3.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@3.3.0",
         "pkg:golang/github.com/beorn7/perks@1.0.1",
         "pkg:golang/github.com/google/go-tspi@0.3.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@1.1.0",
         "pkg:golang/github.com/kylelemons/godebug@1.1.0",
         "pkg:golang/github.com/mattn/go-colorable@0.1.15",
         "pkg:golang/github.com/mattn/go-isatty@0.0.24",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@1.0.0",
         "pkg:golang/github.com/stretchr/testify@1.12.1",
         "pkg:golang/github.com/tailscale/go-winio@0.0.0-20231025203758-c4f33415bf55",
         "pkg:golang/golang.org/x/mod@0.41.0",
@@ -11714,16 +11702,7 @@
         "pkg:golang/google.golang.org/grpc/cmd/protoc-gen-go-grpc@1.6.2",
         "pkg:golang/howett.net/plist@1.0.1"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -12402,13 +12381,13 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.88,
-      "recall": 0.948,
-      "f1": 0.913,
+      "precision": 0.928,
+      "recall": 1,
+      "f1": 0.963,
       "negatives": 12,
       "negativesReported": 12,
       "fpr": 1,
-      "youden": -0.052
+      "youden": 0
     },
     "detail": {
       "truePositives": [
@@ -12420,6 +12399,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2",
         "pkg:golang/filippo.io/bigmod@v0.1.0",
         "pkg:golang/filippo.io/edwards25519@v1.2.0",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
@@ -12489,6 +12475,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2",
@@ -12561,20 +12548,12 @@
         "pkg:golang/gopkg.in/yaml.v3@v3.0.1"
       ],
       "falsePositives": [
-        "pkg:golang/github.com/andreasbriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
         "pkg:golang/github.com/beorn7/perks@v1.0.1",
-        "pkg:golang/github.com/burntsushi/toml@v1.6.0",
-        "pkg:golang/github.com/deruina/timberjack@v1.4.8",
         "pkg:golang/github.com/google/go-tspi@v0.3.0",
         "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
-        "pkg:golang/github.com/kimmachinegun/automemlimit@v1.0.0",
         "pkg:golang/github.com/kylelemons/godebug@v1.1.0",
-        "pkg:golang/github.com/masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/masterminds/sprig/v3@v3.3.0",
         "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
         "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
-        "pkg:golang/github.com/shurcool/sanitized_anchor_name@v1.0.0",
         "pkg:golang/github.com/stretchr/testify@v1.12.1",
         "pkg:golang/github.com/tailscale/go-winio@v0.0.0-20231025203758-c4f33415bf55",
         "pkg:golang/golang.org/x/mod@v0.41.0",
@@ -12582,16 +12561,7 @@
         "pkg:golang/google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2",
         "pkg:golang/howett.net/plist@v1.0.1"
       ],
-      "falseNegatives": [
-        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
-        "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
-        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
-        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
-        "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
-        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
-        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
-        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0"
-      ]
+      "falseNegatives": []
     }
   },
   {
@@ -12601,19 +12571,13 @@
     "axis": "license",
     "grade": 1,
     "metrics": {
-      "evaluated": 147,
+      "evaluated": 155,
       "expected": 155,
-      "licenseMissing": 142,
-      "licenseMatchRate": 0.034
+      "licenseMissing": 155,
+      "licenseMatchRate": 0
     },
     "detail": {
-      "truePositives": [
-        "pkg:golang/github.com/dustin/go-humanize@v1.1.0 [MIT]",
-        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0 [MIT]",
-        "pkg:golang/github.com/spf13/cast@v1.10.0 [MIT]",
-        "pkg:golang/github.com/spf13/cobra@v1.10.2 [Apache-2.0]",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10 [BSD-3-Clause]"
-      ],
+      "truePositives": [],
       "falsePositives": [],
       "falseNegatives": [
         "pkg:golang/cel.dev/cel-go@v0.32.0 기대[Apache-2.0 AND BSD-3-Clause] 실제[없음]",
@@ -12624,6 +12588,13 @@
         "pkg:golang/dario.cat/mergo@v1.0.2 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/filippo.io/bigmod@v0.1.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/filippo.io/edwards25519@v1.2.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96 기대[MIT AND CC0-1.0] 실제[없음]",
+        "pkg:golang/github.com/BurntSushi/toml@v1.6.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/DeRuina/timberjack@v1.4.8 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/goutils@v1.1.1 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0 기대[MIT AND OFL-1.1] 실제[없음]",
         "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b 기대[MIT] 실제[없음]",
@@ -12645,6 +12616,7 @@
         "pkg:golang/github.com/dlclark/regexp2/v2@v2.8.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/dunglas/go-urlpattern@v1.0.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/dunglas/httpsfv@v1.1.1 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/dustin/go-humanize@v1.1.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/felixge/httpsnoop@v1.1.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.4 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/go-chi/chi/v5@v5.4.0 기대[MIT] 실제[없음]",
@@ -12663,6 +12635,7 @@
         "pkg:golang/github.com/googleapis/gax-go/v2@v2.25.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/huandu/xstrings@v1.6.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/jackc/pgx/v5@v5.11.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/jackc/puddle/v2@v2.2.2 기대[MIT] 실제[없음]",
@@ -12691,6 +12664,7 @@
         "pkg:golang/github.com/rs/xid@v1.6.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0 기대[BSD-2-Clause] 실제[없음]",
         "pkg:golang/github.com/shopspring/decimal@v1.4.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/sirupsen/logrus@v1.10.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/slackhq/nebula@v1.11.2 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/smallstep/certificates@v0.30.2 기대[Apache-2.0] 실제[없음]",
@@ -12701,6 +12675,9 @@
         "pkg:golang/github.com/smallstep/pkcs7@v0.2.3 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/smallstep/scep@v0.0.0-20260331191114-261f960a40d1 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/smallstep/truststore@v0.13.0 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/spf13/cast@v1.10.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/spf13/cobra@v1.10.2 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/spf13/pflag@v1.0.10 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/tailscale/tscert@v0.0.0-20251216020129-aea342f6d747 기대[BSD-3-Clause] 실제[없음]",
         "pkg:golang/github.com/urfave/cli@v1.22.17 기대[MIT] 실제[없음]",
         "pkg:golang/github.com/x448/float16@v0.8.4 기대[MIT] 실제[없음]",
@@ -17054,36 +17031,30 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.6,
-      "recall": 0.4,
-      "f1": 0.48
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
     },
     "detail": {
       "truePositives": [
         "pkg:apk/alpine/alpine-baselayout@3.4.3-r1",
+        "pkg:apk/alpine/alpine-baselayout-data@3.4.3-r1",
         "pkg:apk/alpine/alpine-keys@2.4-r1",
         "pkg:apk/alpine/apk-tools@2.14.4-r0",
         "pkg:apk/alpine/busybox@1.36.1-r7",
-        "pkg:apk/alpine/musl@1.2.4-r3",
-        "pkg:apk/alpine/zlib@1.2.13-r1"
-      ],
-      "falsePositives": [
-        "pkg:apk/alpine/ca-certificates@20241121-r1",
-        "pkg:apk/alpine/libc-dev@0.7.2-r5",
-        "pkg:apk/alpine/openssl@3.1.8-r0",
-        "pkg:apk/alpine/pax-utils@1.3.7-r1"
-      ],
-      "falseNegatives": [
-        "pkg:apk/alpine/alpine-baselayout-data@3.4.3-r1",
         "pkg:apk/alpine/busybox-binsh@1.36.1-r7",
         "pkg:apk/alpine/ca-certificates-bundle@20241121-r1",
         "pkg:apk/alpine/libc-utils@0.7.2-r5",
         "pkg:apk/alpine/libcrypto3@3.1.8-r0",
         "pkg:apk/alpine/libssl3@3.1.8-r0",
+        "pkg:apk/alpine/musl@1.2.4-r3",
         "pkg:apk/alpine/musl-utils@1.2.4-r3",
         "pkg:apk/alpine/scanelf@1.3.7-r1",
-        "pkg:apk/alpine/ssl_client@1.36.1-r7"
-      ]
+        "pkg:apk/alpine/ssl_client@1.36.1-r7",
+        "pkg:apk/alpine/zlib@1.2.13-r1"
+      ],
+      "falsePositives": [],
+      "falseNegatives": []
     }
   },
   {
@@ -19276,78 +19247,78 @@
     "metrics": {
       "evaluated": 64,
       "expected": 64,
-      "licenseMissing": 0,
-      "licenseMatchRate": 1
+      "licenseMissing": 64,
+      "licenseMatchRate": 0
     },
     "detail": {
-      "truePositives": [
-        "pkg:golang/charm.land/bubbles/v2@v2.2.2 [MIT]",
-        "pkg:golang/charm.land/bubbletea/v2@v2.1.3 [MIT]",
-        "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb [MIT]",
-        "pkg:golang/charm.land/lipgloss/v2@v2.1.1 [MIT]",
-        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0 [MIT]",
-        "pkg:golang/github.com/atotto/clipboard@v0.1.4 [BSD-3-Clause]",
-        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1 [MIT]",
-        "pkg:golang/github.com/aymerick/douceur@v0.2.0 [MIT]",
-        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6 [BSD-3-Clause]",
-        "pkg:golang/github.com/caarlos0/env/v11@v11.3.1 [MIT]",
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3 [MIT]",
-        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834 [MIT]",
-        "pkg:golang/github.com/charmbracelet/log@v0.4.2 [MIT]",
-        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2 [MIT]",
-        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1 [MIT]",
-        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0 [MIT]",
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0 [MIT]",
-        "pkg:golang/github.com/dlclark/regexp2@v1.11.0 [MIT]",
-        "pkg:golang/github.com/dustin/go-humanize@v1.1.0 [MIT]",
-        "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0 [BSD-3-Clause]",
-        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0 [MIT]",
-        "pkg:golang/github.com/gorilla/css@v1.0.1 [BSD-3-Clause]",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1 [MIT]",
-        "pkg:golang/github.com/mattn/go-isatty@v0.0.20 [MIT]",
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31 [MIT]",
-        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27 [BSD-3-Clause]",
-        "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0 [MIT]",
-        "pkg:golang/github.com/muesli/cancelreader@v0.2.2 [MIT]",
-        "pkg:golang/github.com/muesli/gitcha@v0.3.0 [MIT]",
-        "pkg:golang/github.com/muesli/go-app-paths@v0.2.2 [MIT]",
-        "pkg:golang/github.com/muesli/mango-cobra@v1.3.0 [MIT]",
-        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0 [MIT]",
-        "pkg:golang/github.com/muesli/mango@v0.2.0 [MIT]",
-        "pkg:golang/github.com/muesli/reflow@v0.3.0 [MIT]",
-        "pkg:golang/github.com/muesli/roff@v0.1.0 [MIT]",
-        "pkg:golang/github.com/muesli/termenv@v0.16.0 [MIT]",
-        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4 [MIT]",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06 [MIT]",
-        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94 [MIT]",
-        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0 [MIT]",
-        "pkg:golang/github.com/sahilm/fuzzy@v0.1.3 [MIT]",
-        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8 [MIT]",
-        "pkg:golang/github.com/spf13/afero@v1.15.0 [Apache-2.0]",
-        "pkg:golang/github.com/spf13/cast@v1.10.0 [MIT]",
-        "pkg:golang/github.com/spf13/cobra@v1.10.2 [Apache-2.0]",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10 [BSD-3-Clause]",
-        "pkg:golang/github.com/spf13/viper@v1.21.0 [MIT]",
-        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c [BSD-3-Clause]",
-        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef [BSD-3-Clause]",
-        "pkg:golang/github.com/subosito/gotenv@v1.6.0 [MIT]",
-        "pkg:golang/github.com/xo/terminfo@v1.0.0 [MIT]",
-        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5 [MIT]",
-        "pkg:golang/github.com/yuin/goldmark@v1.8.5 [MIT]",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4 [MIT AND Apache-2.0]",
-        "pkg:golang/golang.org/x/image@v0.45.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/net@v0.56.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/sys@v0.47.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/term@v0.44.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/text@v0.41.0 [BSD-3-Clause]",
-        "pkg:golang/mvdan.cc/sh/v3@v3.13.1 [BSD-3-Clause]"
-      ],
+      "truePositives": [],
       "falsePositives": [],
-      "falseNegatives": []
+      "falseNegatives": [
+        "pkg:golang/charm.land/bubbles/v2@v2.2.2 기대[MIT] 실제[없음]",
+        "pkg:golang/charm.land/bubbletea/v2@v2.1.3 기대[MIT] 실제[없음]",
+        "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb 기대[MIT] 실제[없음]",
+        "pkg:golang/charm.land/lipgloss/v2@v2.1.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/atotto/clipboard@v0.1.4 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/aymerick/douceur@v0.2.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/caarlos0/env/v11@v11.3.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/log@v0.4.2 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/dlclark/regexp2@v1.11.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/dustin/go-humanize@v1.1.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/gorilla/css@v1.0.1 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/mattn/go-isatty@v0.0.20 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/cancelreader@v0.2.2 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/gitcha@v0.3.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/go-app-paths@v0.2.2 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/mango-cobra@v1.3.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/mango@v0.2.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/reflow@v0.3.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/roff@v0.1.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/muesli/termenv@v0.16.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/sahilm/fuzzy@v0.1.3 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/spf13/afero@v1.15.0 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/spf13/cast@v1.10.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/spf13/cobra@v1.10.2 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/spf13/pflag@v1.0.10 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/spf13/viper@v1.21.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/github.com/subosito/gotenv@v1.6.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/xo/terminfo@v1.0.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/yuin/goldmark@v1.8.5 기대[MIT] 실제[없음]",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4 기대[MIT AND Apache-2.0] 실제[없음]",
+        "pkg:golang/golang.org/x/image@v0.45.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/golang.org/x/net@v0.56.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/golang.org/x/sys@v0.47.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/golang.org/x/term@v0.44.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/golang.org/x/text@v0.41.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/mvdan.cc/sh/v3@v3.13.1 기대[BSD-3-Clause] 실제[없음]"
+      ]
     }
   },
   {
@@ -19655,16 +19626,16 @@
     "metrics": {
       "evaluated": 2,
       "expected": 2,
-      "licenseMissing": 0,
-      "licenseMatchRate": 1
+      "licenseMissing": 2,
+      "licenseMatchRate": 0
     },
     "detail": {
-      "truePositives": [
-        "pkg:golang/github.com/spf13/cobra@v1.8.0 [Apache-2.0]",
-        "pkg:golang/github.com/spf13/pflag@v1.0.5 [BSD-3-Clause]"
-      ],
+      "truePositives": [],
       "falsePositives": [],
-      "falseNegatives": []
+      "falseNegatives": [
+        "pkg:golang/github.com/spf13/cobra@v1.8.0 기대[Apache-2.0] 실제[없음]",
+        "pkg:golang/github.com/spf13/pflag@v1.0.5 기대[BSD-3-Clause] 실제[없음]"
+      ]
     }
   },
   {
@@ -20481,19 +20452,19 @@
     "metrics": {
       "evaluated": 5,
       "expected": 5,
-      "licenseMissing": 0,
-      "licenseMatchRate": 1
+      "licenseMissing": 5,
+      "licenseMatchRate": 0
     },
     "detail": {
-      "truePositives": [
-        "pkg:golang/github.com/jackc/pgx/v5@v5.5.1 [MIT]",
-        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0 [MIT]",
-        "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a [MIT]",
-        "pkg:golang/golang.org/x/crypto@v0.59.0 [BSD-3-Clause]",
-        "pkg:golang/golang.org/x/text@v0.44.0 [BSD-3-Clause]"
-      ],
+      "truePositives": [],
       "falsePositives": [],
-      "falseNegatives": []
+      "falseNegatives": [
+        "pkg:golang/github.com/jackc/pgx/v5@v5.5.1 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0 기대[MIT] 실제[없음]",
+        "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a 기대[MIT] 실제[없음]",
+        "pkg:golang/golang.org/x/crypto@v0.59.0 기대[BSD-3-Clause] 실제[없음]",
+        "pkg:golang/golang.org/x/text@v0.44.0 기대[BSD-3-Clause] 실제[없음]"
+      ]
     }
   },
   {
@@ -22953,25 +22924,21 @@
     "axis": "component",
     "grade": 1,
     "metrics": {
-      "precision": 0.667,
-      "recall": 0.667,
-      "f1": 0.667
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
     },
     "detail": {
       "truePositives": [
         "pkg:deb/debian/base-files@12.4+deb12u12",
+        "pkg:deb/debian/libc6@2.36-9+deb12u13",
+        "pkg:deb/debian/libssl3@3.0.17-1~deb12u3",
         "pkg:deb/debian/media-types@10.0.0",
         "pkg:deb/debian/netbase@6.4",
         "pkg:deb/debian/tzdata@2025b-0+deb12u2"
       ],
-      "falsePositives": [
-        "pkg:deb/debian/glibc@2.36-9+deb12u13",
-        "pkg:deb/debian/openssl@3.0.17-1~deb12u3"
-      ],
-      "falseNegatives": [
-        "pkg:deb/debian/libc6@2.36-9+deb12u13",
-        "pkg:deb/debian/libssl3@3.0.17-1~deb12u3"
-      ]
+      "falsePositives": [],
+      "falseNegatives": []
     }
   },
   {

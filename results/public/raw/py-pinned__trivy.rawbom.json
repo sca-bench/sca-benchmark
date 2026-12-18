@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:228acdc1-66b6-43c9-8b9f-a34378d0979b",
+  "serialNumber": "urn:uuid:acc75c90-3076-4ff0-ac24-45e6aad84b8b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:05+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "1e347bc8-022b-4f62-ad36-dc6b3ce3881f",
+      "bom-ref": "fc1a1e6a-5f4b-4432-a3ee-d06573f5e69e",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "b475c8d1-81b9-4526-b550-31b8c6fbe6d5",
+      "bom-ref": "c6580764-de55-4f3a-b126-e1cd0e81abda",
       "type": "application",
       "name": "requirements.txt",
       "properties": [
@@ -102,18 +102,18 @@
   ],
   "dependencies": [
     {
-      "ref": "1e347bc8-022b-4f62-ad36-dc6b3ce3881f",
-      "dependsOn": [
-        "b475c8d1-81b9-4526-b550-31b8c6fbe6d5"
-      ]
-    },
-    {
-      "ref": "b475c8d1-81b9-4526-b550-31b8c6fbe6d5",
+      "ref": "c6580764-de55-4f3a-b126-e1cd0e81abda",
       "dependsOn": [
         "pkg:pypi/flask@2.0.1",
         "pkg:pypi/jinja2@3.0.1",
         "pkg:pypi/requests@2.25.1",
         "pkg:pypi/urllib3@1.26.4"
+      ]
+    },
+    {
+      "ref": "fc1a1e6a-5f4b-4432-a3ee-d06573f5e69e",
+      "dependsOn": [
+        "c6580764-de55-4f3a-b126-e1cd0e81abda"
       ]
     },
     {

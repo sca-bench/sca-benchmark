@@ -13,68 +13,11 @@
             }
         ]
 
-            ,"analysisExceptions":[
-{            
-            
-            
-            "exception":{"message":"org.owasp.dependencycheck.exception.InitializationException: Unable to read pnpm audit output."
-                ,"stackTrace":[
-"org.owasp.dependencycheck.analyzer.PnpmAuditAnalyzer.prepareFileTypeAnalyzer(PnpmAuditAnalyzer.java:171)"
-,"org.owasp.dependencycheck.analyzer.AbstractFileTypeAnalyzer.prepareAnalyzer(AbstractFileTypeAnalyzer.java:83)"
-,"org.owasp.dependencycheck.analyzer.AbstractAnalyzer.prepare(AbstractAnalyzer.java:102)"
-,"org.owasp.dependencycheck.Engine.initializeAnalyzer(Engine.java:796)"
-,"org.owasp.dependencycheck.Engine.analyzeDependencies(Engine.java:632)"
-,"org.owasp.dependencycheck.App.runScan(App.java:275)"
-,"org.owasp.dependencycheck.App.run(App.java:207)"
-,"org.owasp.dependencycheck.App.main(App.java:90)"
-                ]
-                ,            
-            
-            
-            "cause":{"message":"java.io.IOException: Cannot run program \"pnpm\": Exec failed, error: 2 (No such file or directory) "
-                ,"stackTrace":[
-"java.base\/java.lang.ProcessBuilder.start(ProcessBuilder.java:1112)"
-,"java.base\/java.lang.ProcessBuilder.start(ProcessBuilder.java:1046)"
-,"org.owasp.dependencycheck.analyzer.PnpmAuditAnalyzer.prepareFileTypeAnalyzer(PnpmAuditAnalyzer.java:152)"
-,"org.owasp.dependencycheck.analyzer.AbstractFileTypeAnalyzer.prepareAnalyzer(AbstractFileTypeAnalyzer.java:83)"
-,"org.owasp.dependencycheck.analyzer.AbstractAnalyzer.prepare(AbstractAnalyzer.java:102)"
-,"org.owasp.dependencycheck.Engine.initializeAnalyzer(Engine.java:796)"
-,"org.owasp.dependencycheck.Engine.analyzeDependencies(Engine.java:632)"
-,"org.owasp.dependencycheck.App.runScan(App.java:275)"
-,"org.owasp.dependencycheck.App.run(App.java:207)"
-,"org.owasp.dependencycheck.App.main(App.java:90)"
-                ]
-                ,            
-            
-            
-            "cause":{"message":"java.io.IOException: Exec failed, error: 2 (No such file or directory) "
-                ,"stackTrace":[
-"java.base\/java.lang.ProcessImpl.forkAndExec(Native Method)"
-,"java.base\/java.lang.ProcessImpl.<init>(ProcessImpl.java:300)"
-,"java.base\/java.lang.ProcessImpl.start(ProcessImpl.java:231)"
-,"java.base\/java.lang.ProcessBuilder.start(ProcessBuilder.java:1078)"
-,"java.base\/java.lang.ProcessBuilder.start(ProcessBuilder.java:1046)"
-,"org.owasp.dependencycheck.analyzer.PnpmAuditAnalyzer.prepareFileTypeAnalyzer(PnpmAuditAnalyzer.java:152)"
-,"org.owasp.dependencycheck.analyzer.AbstractFileTypeAnalyzer.prepareAnalyzer(AbstractFileTypeAnalyzer.java:83)"
-,"org.owasp.dependencycheck.analyzer.AbstractAnalyzer.prepare(AbstractAnalyzer.java:102)"
-,"org.owasp.dependencycheck.Engine.initializeAnalyzer(Engine.java:796)"
-,"org.owasp.dependencycheck.Engine.analyzeDependencies(Engine.java:632)"
-,"org.owasp.dependencycheck.App.runScan(App.java:275)"
-,"org.owasp.dependencycheck.App.run(App.java:207)"
-,"org.owasp.dependencycheck.App.main(App.java:90)"
-                ]
-            }
-
-            }
-
-            }
-}
-            ]
 
     },
     "projectInfo": {
         "name": "pnpm-workspace",
-        "reportDate": "2026-12-16T11:47:17.600943089Z",
+        "reportDate": "2026-12-18T13:16:19.197150242Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -124,35 +67,6 @@
                 "vendorEvidence": [
                 ],
                 "productEvidence": [
-                ],
-                "versionEvidence": [
-                ]
-            }
-
-        },{
-            "isVirtual": false,
-            "fileName": "pnpm-lock.yaml",
-            "filePath": "\/home\/runner\/work\/sca-benchmark\/sca-benchmark\/fixtures\/pnpm-workspace\/pnpm-lock.yaml"
-,"md5": "07db25f047e4239e7ef957db47f33d0e",
-            "sha1": "f24e3999bd41ce1b690eb02c3c22d3e7e614c82f",
-            "sha256": "a224fcdae195b6cb24a0a560691f15acdf84b8b5293901ce1919829b54f6fbfa"            ,"evidenceCollected": {
-                "vendorEvidence": [
-{
-                            "type": "vendor",
-                            "confidence": "HIGH",
-                            "source": "file",
-                            "name": "name",
-                            "value": "pnpm-lock"
-                        }
-                ],
-                "productEvidence": [
-{
-                            "type": "product",
-                            "confidence": "HIGH",
-                            "source": "file",
-                            "name": "name",
-                            "value": "pnpm-lock"
-                    }
                 ],
                 "versionEvidence": [
                 ]

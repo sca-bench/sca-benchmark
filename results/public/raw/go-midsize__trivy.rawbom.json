@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:7237a91d-ff0d-47ff-a862-bffe3895276c",
+  "serialNumber": "urn:uuid:579869be-9bc2-47c2-9abf-04f318177919",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:46+00:00",
+    "timestamp": "2026-12-18T13:12:57+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "a2f17e89-9c7a-4b7d-9db2-fecab3b18c80",
+      "bom-ref": "a858f65e-c7c6-4be1-9b9f-a8ff5eff3e8e",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-midsize",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "3f64b210-9799-4930-8d8b-48cd5a97b489",
+      "bom-ref": "4d818bac-9691-4d2f-93ae-2ebbc2a3145c",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -56,13 +56,6 @@
         {
           "alg": "SHA-256",
           "content": "9574c05fd791cd6e2df76afea46e2a4f3915d6f53aac83ba4da22811315feefe"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/charm.land/bubbles/v2@v2.2.2",
@@ -92,13 +85,6 @@
           "content": "51ab12849f31df1552e517e71d127c79104a79740e7feba50be5b74779103bf9"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
       "properties": [
         {
@@ -124,13 +110,6 @@
         {
           "alg": "SHA-256",
           "content": "e5d0b991d56b33258e4ab2860e5c012e27dbadc1d2e8cd4dc2a299a46822f952"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
@@ -176,13 +155,6 @@
           "content": "17ebca5a2b3d2b3dcc151b1b20248316d4f567054bfbc7fedfa0ed83e3a92b07"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
       "properties": [
         {
@@ -208,13 +180,6 @@
         {
           "alg": "SHA-256",
           "content": "477fb0ce99d402b19c433edf0844d00733b99fd20c362d77888b38e9a53857d1"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
@@ -244,13 +209,6 @@
           "content": "107d334959de64f4ae151d7506547d629a504d50db879fb5e8099c262e20d73e"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
       "properties": [
         {
@@ -276,13 +234,6 @@
         {
           "alg": "SHA-256",
           "content": "1f0a511db14c7192c456be360f8a7b5c1aa3caec501f948c884ac34f85a42769"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
@@ -312,13 +263,6 @@
           "content": "32ffa601e1f543e9fd16bfa8c9a98e94091434f58f940f0f3c6474400698b8f9"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/aymerick/douceur@v0.2.0",
       "properties": [
         {
@@ -344,13 +288,6 @@
         {
           "alg": "SHA-256",
           "content": "a9cadfb59515048c1fb3e9be9e1a020403d3f993d9663b62f126c76c3410919e"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
@@ -380,13 +317,6 @@
           "content": "700acf582d79856984b7e81693b6018bb9445d35c2be96927428991365f99820"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
       "properties": [
         {
@@ -412,13 +342,6 @@
         {
           "alg": "SHA-256",
           "content": "40f6b521691823e00e07e7c4fa683fe7fe0744c65c6977b1f6de4a5fbea2db44"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
@@ -448,13 +371,6 @@
           "content": "651eded2ba3e4996622190fb9ac27203e36390234d6afba23c12e07ab6cece21"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
       "properties": [
         {
@@ -480,13 +396,6 @@
         {
           "alg": "SHA-256",
           "content": "858b7c423e9af322e7bd1fa1eccc2c26ffd7be60495e2b9e51c237708c6cca28"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/log@v0.4.2",
@@ -516,13 +425,6 @@
           "content": "84848bcd46f072f25b1a8351e80dcbfd3a60b9146700206664e79ef0b7072c9c"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
       "properties": [
         {
@@ -548,13 +450,6 @@
         {
           "alg": "SHA-256",
           "content": "1a3717dfeac093ef300d7fe36345f0ad9b2dc648d170b9185374efc336568910"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
@@ -584,13 +479,6 @@
           "content": "babde9672d28eb3fd1ec4ca5113f3bec20716a21354a9d46331a053c0233b4f2"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
       "properties": [
         {
@@ -616,13 +504,6 @@
         {
           "alg": "SHA-256",
           "content": "a7af7f769be5c114ecf6e6223de016aeec2c1ea4c5cc7853bd039dfd65525fdf"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
@@ -652,13 +533,6 @@
           "content": "acb1b461be8c4120ca741e766865f9e494f5a22d0fd0ab9a8fbc22d5b2d4a672"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
       "properties": [
         {
@@ -684,13 +558,6 @@
         {
           "alg": "SHA-256",
           "content": "c55453fd2d9970a76184eb923f8b7970b8b9a3e271925b2810e6c14a07e06519"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
@@ -720,13 +587,6 @@
           "content": "a374366d3f1eab31a718f39885ea184bc78495e4f9655358372f096b08da3596"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
       "properties": [
         {
@@ -752,13 +612,6 @@
         {
           "alg": "SHA-256",
           "content": "2287da9e6baf6b19ca1ee574e2c0b4781cbfb261ba9082ab586dbf8d89f61ae3"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
@@ -788,13 +641,6 @@
           "content": "94173a918e38545c3e4c3c7823ca298bf12d2fd9b6d16484160c08c0ef9454cf"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
       "properties": [
         {
@@ -820,13 +666,6 @@
         {
           "alg": "SHA-256",
           "content": "fa0b38a0167680f7d5aca3ed8706cccd664368014f1982bbd85d0d26fdafed59"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
@@ -856,13 +695,6 @@
           "content": "1bf9eb72839aed95e5a686bff753775fb98cdebf1e22530104966fb33fe6c4a2"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
       "properties": [
         {
@@ -888,13 +720,6 @@
         {
           "alg": "SHA-256",
           "content": "75b293aef0f492571b055fe1e0058974cb99a202400a8325bd62166796f6c568"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
@@ -924,13 +749,6 @@
           "content": "d8c97e3893736d8093cecc6dbfcbca4850fd3db2639a1605d7893f8ca0bb4bd9"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
       "properties": [
         {
@@ -956,13 +774,6 @@
         {
           "alg": "SHA-256",
           "content": "c06618bb7ba271876a5d582861bbe792b3d55e4b8b335a7589fba00cc11d462e"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
@@ -992,13 +803,6 @@
           "content": "101b33b6cb22991fc238d2d2659d3813ca80931358ab8429f4bbc7f76c19520b"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
       "properties": [
         {
@@ -1024,13 +828,6 @@
         {
           "alg": "SHA-256",
           "content": "9ed35a048821a7a266bd69f16d92803682f2b974cf678700325a3a4728656cef"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/gorilla/css@v1.0.1",
@@ -1060,13 +857,6 @@
           "content": "c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
       "properties": [
         {
@@ -1092,13 +882,6 @@
         {
           "alg": "SHA-256",
           "content": "d443be581ef7f841fc1156f396b1b728b01f132a505951c806a9537feda136cb"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
@@ -1128,13 +911,6 @@
           "content": "c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
       "properties": [
         {
@@ -1160,13 +936,6 @@
         {
           "alg": "SHA-256",
           "content": "d68095e11793968b0305ceab611c3970bf12ff8cbc8afe68465e12279201830a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
@@ -1196,13 +965,6 @@
           "content": "329114a2d9259300922de1fe41dc7554980da8b969636297c1714cd3cca065f9"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
       "properties": [
         {
@@ -1228,13 +990,6 @@
         {
           "alg": "SHA-256",
           "content": "96e905f738971710c53e4035becaf9ce97355ee3c39ffc059edab9986fb81346"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
@@ -1264,13 +1019,6 @@
           "content": "dc8e0ab780508ce479e0d6afaa70e8831fcc22858115ad12b4f03c10b5171e60"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
       "properties": [
         {
@@ -1296,13 +1044,6 @@
         {
           "alg": "SHA-256",
           "content": "f8f26454aac35d5074560467ff2571d82a925520c63127a9cefa21b02acf62d4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/muesli/gitcha@v0.3.0",
@@ -1332,13 +1073,6 @@
           "content": "36a1b8104670348841abfa511207c19a00e6b778754a6af53236625dba595272"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
       "properties": [
         {
@@ -1364,13 +1098,6 @@
         {
           "alg": "SHA-256",
           "content": "bd0cb91af3e0de774e4a976ec6eb6a16820d856937bc3e4ad9d5e8e44f29a9e7"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
@@ -1400,13 +1127,6 @@
           "content": "5000ea6d88295324680636b783a2d42fedcb12b8e9b0ec1a0bdcb0bc159eed28"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
       "properties": [
         {
@@ -1432,13 +1152,6 @@
         {
           "alg": "SHA-256",
           "content": "88d35cd1ce552d0e9fb0c800a864287c1c8d5011f64369c46c3e93688fb9cb24"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/muesli/mango@v0.2.0",
@@ -1468,13 +1181,6 @@
           "content": "205b0de8af4d7c6b637a08053feebc2387212d9576c882ac5c914d67e79687ab"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/muesli/reflow@v0.3.0",
       "properties": [
         {
@@ -1500,13 +1206,6 @@
         {
           "alg": "SHA-256",
           "content": "603d256a50a8b6662e1791e166588a5a5231ec81218977927eaee136316a185f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/muesli/roff@v0.1.0",
@@ -1536,13 +1235,6 @@
           "content": "4b902550df5d10d079eebb1b9e43f27dd1ae5889649b32636c57f44dfe455947"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/muesli/termenv@v0.16.0",
       "properties": [
         {
@@ -1568,13 +1260,6 @@
         {
           "alg": "SHA-256",
           "content": "9b27bd5ee850ea0be7e61dbcf958a52abacfa1055a9f0e4f330fd3074b7911ce"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
@@ -1604,13 +1289,6 @@
           "content": "7b77741aaa42fffdad4d5f1ce37b5548d9944bf35a4742545f2aa2814b9ce82a"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
       "properties": [
         {
@@ -1636,13 +1314,6 @@
         {
           "alg": "SHA-256",
           "content": "1b4e1e4b42640085597da24b8e56bd74dc642423e2288199970f407ce873383d"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
@@ -1672,13 +1343,6 @@
           "content": "d62bab26098cf46dcf03f23ec166083b0ff94b206dc5aa5e1c3720f800081577"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
       "properties": [
         {
@@ -1704,13 +1368,6 @@
         {
           "alg": "SHA-256",
           "content": "8ee072112492df69d50fcd6fafab4798a980ffccdd7bb804fb1e422f1af35cf5"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
@@ -1740,13 +1397,6 @@
           "content": "fa3ba61cd0345ab7a585eeb88bc17a1cd952f29928c8cbf9b2b786c76472e51c"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
       "properties": [
         {
@@ -1772,13 +1422,6 @@
         {
           "alg": "SHA-256",
           "content": "6ff60108b58025d15625337d70b8625d7703ee6cca9fd0e6f3a74d9dfc90c352"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/spf13/afero@v1.15.0",
@@ -1808,13 +1451,6 @@
           "content": "876c74bb6b2173542e2c77f18be71326fb37d3e6401ce19189cf2ec864c35b16"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/spf13/cast@v1.10.0",
       "properties": [
         {
@@ -1840,13 +1476,6 @@
         {
           "alg": "SHA-256",
           "content": "0cc4d3a27c799bae4873418ea11636735e9609b1f138ec3ac717b3b8b681a5c5"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
@@ -1876,13 +1505,6 @@
           "content": "e04061d8a01807068e363e9bd987b51a21dfc23ab244ea05e11c183bebcfc059"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
       "properties": [
         {
@@ -1908,13 +1530,6 @@
         {
           "alg": "SHA-256",
           "content": "c794bed04536ecb6e9869e142a6d42fb5a103beacac77eaf7c2a1a55e6cb1525"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/spf13/viper@v1.21.0",
@@ -1944,13 +1559,6 @@
           "content": "926f06a6842eb74e5e6371a261611e75b4d3d2a9d2c6b0a3b156dbef2298d4a1"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
       "properties": [
         {
@@ -1976,13 +1584,6 @@
         {
           "alg": "SHA-256",
           "content": "0a1e90f80654c4304256a76423c152a45c990ed09505cd9599e8dd36b9b9ad14"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
@@ -2012,13 +1613,6 @@
           "content": "f4d9530dcd454ece2abb40c3abb004b533cdc3a4959bbb8132c50252300121ff"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
       "properties": [
         {
@@ -2044,13 +1638,6 @@
         {
           "alg": "SHA-256",
           "content": "d99a58cea5b3cb2cad8e4dd33fa68954386430091cf7dff5c4a41d0374c34c16"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/xo/terminfo@v1.0.0",
@@ -2080,13 +1667,6 @@
           "content": "10c556c8218f95725f517057a6e32efa28b74c86b16d5067117f6e6830b87089"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
       "properties": [
         {
@@ -2112,13 +1692,6 @@
         {
           "alg": "SHA-256",
           "content": "afa37969f579aa3ff94b8513721f1a8191c9f14c4d08cc17ed68e49096a6d8d0"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
@@ -2148,18 +1721,6 @@
           "content": "b5fab7da27b626fd94c5715d2c9761de35ee3b35a22f57e8d1bbbf15bb8aa5b7"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        },
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
       "properties": [
         {
@@ -2185,13 +1746,6 @@
         {
           "alg": "SHA-256",
           "content": "2e86173460128541b79bf7a1364e2215cb6e8465fff91d59a5f278fe26bcd093"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
@@ -2221,13 +1775,6 @@
           "content": "14c6f59d36c7e47f6f179e52ae2407805c391a734bf4983a2f6e41c172b3841d"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/golang.org/x/image@v0.45.0",
       "properties": [
         {
@@ -2253,13 +1800,6 @@
         {
           "alg": "SHA-256",
           "content": "470f23fe11731af2546703415e702d7f9b150d5b7eeb948ad82ec8c42c59b79a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -2289,13 +1829,6 @@
           "content": "4998e96de2e6ac2938c614526453595b980551e09e1608de92f23ffa07d271e9"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/golang.org/x/sync@v0.22.0",
       "properties": [
         {
@@ -2321,13 +1854,6 @@
         {
           "alg": "SHA-256",
           "content": "a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/golang.org/x/sys@v0.47.0",
@@ -2357,13 +1883,6 @@
           "content": "d2b2ef0d10ad363d20664c885e10b239bd8e0331212d5a9ce01fa1aec061ae67"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/golang.org/x/term@v0.44.0",
       "properties": [
         {
@@ -2389,13 +1908,6 @@
         {
           "alg": "SHA-256",
           "content": "bf3fec780d259d7f3b3ad86ed9fff42f6e11720ad70fdfd81534ae1a38f7ac7f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/golang.org/x/text@v0.41.0",
@@ -2425,13 +1937,6 @@
           "content": "1de8bfe000df756a8993564cc54369aa7b4dc1a59cba0ac18c088796aa918959"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-2-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
       "properties": [
         {
@@ -2459,13 +1964,6 @@
           "content": "0cfdd37e06610e44fb95ead4767a7a3d318acb1c73cfa4fe70e958ff112f7d69"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/mvdan.cc/sh/v3@v3.13.1",
       "properties": [
         {
@@ -2485,57 +1983,28 @@
   ],
   "dependencies": [
     {
-      "ref": "3f64b210-9799-4930-8d8b-48cd5a97b489",
+      "ref": "4d818bac-9691-4d2f-93ae-2ebbc2a3145c",
       "dependsOn": [
         "pkg:golang/charm.land/glow/v3"
       ]
     },
     {
-      "ref": "a2f17e89-9c7a-4b7d-9db2-fecab3b18c80",
+      "ref": "a858f65e-c7c6-4be1-9b9f-a8ff5eff3e8e",
       "dependsOn": [
-        "3f64b210-9799-4930-8d8b-48cd5a97b489"
+        "4d818bac-9691-4d2f-93ae-2ebbc2a3145c"
       ]
     },
     {
       "ref": "pkg:golang/charm.land/bubbles/v2@v2.2.2",
-      "dependsOn": [
-        "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
-        "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
-        "pkg:golang/github.com/atotto/clipboard@v0.1.4",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
-        "pkg:golang/github.com/sahilm/fuzzy@v0.1.3"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
-      "dependsOn": [
-        "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
-        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
-        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
-        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
-        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
-        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
-        "pkg:golang/github.com/yuin/goldmark@v1.8.5",
-        "pkg:golang/golang.org/x/image@v0.45.0",
-        "pkg:golang/golang.org/x/text@v0.41.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/charm.land/glow/v3",
@@ -2544,52 +2013,82 @@
         "pkg:golang/charm.land/bubbletea/v2@v2.1.3",
         "pkg:golang/charm.land/glamour/v2@v2.0.2-0.20261125143641-1dec67b96dcb",
         "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
+        "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
         "pkg:golang/github.com/atotto/clipboard@v0.1.4",
+        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
+        "pkg:golang/github.com/aymerick/douceur@v0.2.0",
+        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
         "pkg:golang/github.com/caarlos0/env/v11@v11.3.1",
+        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
+        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
         "pkg:golang/github.com/charmbracelet/log@v0.4.2",
         "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
         "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
+        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
         "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
+        "pkg:golang/github.com/charmbracelet/x/exp/slice@v0.0.0-20250327172914-2fdc97757edf",
+        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
+        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
+        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
+        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+        "pkg:golang/github.com/dlclark/regexp2@v1.11.0",
         "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
+        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
+        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
         "pkg:golang/github.com/gorilla/css@v1.0.1",
+        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
+        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
+        "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
         "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+        "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
         "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
         "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
         "pkg:golang/github.com/muesli/gitcha@v0.3.0",
         "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
         "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
+        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
+        "pkg:golang/github.com/muesli/mango@v0.2.0",
         "pkg:golang/github.com/muesli/reflow@v0.3.0",
         "pkg:golang/github.com/muesli/roff@v0.1.0",
         "pkg:golang/github.com/muesli/termenv@v0.16.0",
+        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
         "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
+        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94",
+        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
         "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
+        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+        "pkg:golang/github.com/spf13/afero@v1.15.0",
+        "pkg:golang/github.com/spf13/cast@v1.10.0",
         "pkg:golang/github.com/spf13/cobra@v1.10.2",
+        "pkg:golang/github.com/spf13/pflag@v1.0.10",
         "pkg:golang/github.com/spf13/viper@v1.21.0",
+        "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+        "pkg:golang/github.com/subosito/gotenv@v1.6.0",
+        "pkg:golang/github.com/xo/terminfo@v1.0.0",
+        "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
+        "pkg:golang/github.com/yuin/goldmark@v1.8.5",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
+        "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
+        "pkg:golang/golang.org/x/image@v0.45.0",
+        "pkg:golang/golang.org/x/net@v0.56.0",
+        "pkg:golang/golang.org/x/sync@v0.22.0",
         "pkg:golang/golang.org/x/sys@v0.47.0",
         "pkg:golang/golang.org/x/term@v0.44.0",
         "pkg:golang/golang.org/x/text@v0.41.0",
+        "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
         "pkg:golang/mvdan.cc/sh/v3@v3.13.1"
       ]
     },
     {
       "ref": "pkg:golang/charm.land/lipgloss/v2@v2.1.1",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-        "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/alecthomas/chroma/v2@v2.14.0",
-      "dependsOn": [
-        "pkg:golang/github.com/dlclark/regexp2@v1.11.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/atotto/clipboard@v0.1.4",
@@ -2613,68 +2112,27 @@
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/xo/terminfo@v1.0.0",
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
-        "pkg:golang/github.com/muesli/termenv@v0.16.0",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/log@v0.4.2",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1-0.20250404203927-76690c660834",
-        "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
-        "pkg:golang/github.com/muesli/termenv@v0.16.0",
-        "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/ultraviolet@v0.0.0-20261008173134-6b8d4baf91b4",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-        "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
-        "pkg:golang/github.com/xo/terminfo@v1.0.0",
-        "pkg:golang/golang.org/x/sync@v0.22.0",
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-      "dependsOn": [
-        "pkg:golang/github.com/bits-and-blooms/bitset@v1.24.6",
-        "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/cellbuf@v0.0.15",
-      "dependsOn": [
-        "pkg:golang/github.com/charmbracelet/colorprofile@v0.4.3",
-        "pkg:golang/github.com/charmbracelet/x/ansi@v0.11.10",
-        "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/editor@v0.1.0",
@@ -2686,27 +2144,19 @@
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/term@v0.2.2",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/termios@v0.1.1",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/charmbracelet/x/windows@v0.2.2",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
-      "dependsOn": [
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
@@ -2722,9 +2172,7 @@
     },
     {
       "ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/go-logfmt/logfmt@v0.6.0",
@@ -2748,22 +2196,15 @@
     },
     {
       "ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
-      "dependsOn": [
-        "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/microcosm-cc/bluemonday@v1.0.27",
-      "dependsOn": [
-        "pkg:golang/github.com/aymerick/douceur@v0.2.0",
-        "pkg:golang/golang.org/x/net@v0.56.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
@@ -2771,50 +2212,31 @@
     },
     {
       "ref": "pkg:golang/github.com/muesli/cancelreader@v0.2.2",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/gitcha@v0.3.0",
-      "dependsOn": [
-        "pkg:golang/github.com/sabhiram/go-gitignore@v0.0.0-20180611051255-d3107576ba94"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/go-app-paths@v0.2.2",
-      "dependsOn": [
-        "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/mango-cobra@v1.3.0",
-      "dependsOn": [
-        "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
-        "pkg:golang/github.com/muesli/mango@v0.2.0",
-        "pkg:golang/github.com/muesli/roff@v0.1.0",
-        "pkg:golang/github.com/spf13/cobra@v1.10.2"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/mango-pflag@v0.1.0",
-      "dependsOn": [
-        "pkg:golang/github.com/muesli/mango@v0.2.0",
-        "pkg:golang/github.com/muesli/roff@v0.1.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/mango@v0.2.0",
-      "dependsOn": [
-        "pkg:golang/github.com/muesli/roff@v0.1.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/reflow@v0.3.0",
-      "dependsOn": [
-        "pkg:golang/github.com/mattn/go-runewidth@v0.0.31"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/muesli/roff@v0.1.0",
@@ -2822,13 +2244,7 @@
     },
     {
       "ref": "pkg:golang/github.com/muesli/termenv@v0.16.0",
-      "dependsOn": [
-        "pkg:golang/github.com/aymanbagabas/go-osc52/v2@v2.0.1",
-        "pkg:golang/github.com/lucasb-eyer/go-colorful@v1.4.1",
-        "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
-        "pkg:golang/github.com/rivo/uniseg@v0.4.8-0.20261110175422-3a370411ca06",
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
@@ -2844,10 +2260,7 @@
     },
     {
       "ref": "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
-      "dependsOn": [
-        "pkg:golang/github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
-        "pkg:golang/github.com/spf13/afero@v1.15.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/sahilm/fuzzy@v0.1.3",
@@ -2859,9 +2272,7 @@
     },
     {
       "ref": "pkg:golang/github.com/spf13/afero@v1.15.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/text@v0.41.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/spf13/cast@v1.10.0",
@@ -2869,11 +2280,7 @@
     },
     {
       "ref": "pkg:golang/github.com/spf13/cobra@v1.10.2",
-      "dependsOn": [
-        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
@@ -2881,49 +2288,27 @@
     },
     {
       "ref": "pkg:golang/github.com/spf13/viper@v1.21.0",
-      "dependsOn": [
-        "pkg:golang/github.com/fsnotify/fsnotify@v1.9.0",
-        "pkg:golang/github.com/go-viper/mapstructure/v2@v2.4.0",
-        "pkg:golang/github.com/pelletier/go-toml/v2@v2.2.4",
-        "pkg:golang/github.com/sagikazarmark/locafero@v0.11.0",
-        "pkg:golang/github.com/spf13/afero@v1.15.0",
-        "pkg:golang/github.com/spf13/cast@v1.10.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10",
-        "pkg:golang/github.com/subosito/gotenv@v1.6.0",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.4"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
-      "dependsOn": [
-        "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
-        "pkg:golang/golang.org/x/image@v0.45.0",
-        "pkg:golang/golang.org/x/net@v0.56.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/image@v0.45.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/subosito/gotenv@v1.6.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/text@v0.41.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/xo/terminfo@v1.0.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/yuin/goldmark-emoji@v1.0.5",
-      "dependsOn": [
-        "pkg:golang/github.com/yuin/goldmark@v1.8.5"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/yuin/goldmark@v1.8.5",
@@ -2931,9 +2316,7 @@
     },
     {
       "ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.4",
-      "dependsOn": [
-        "pkg:golang/gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/exp@v0.0.0-20240604190554-fc45aab8b7f8",
@@ -2941,18 +2324,11 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/image@v0.45.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0",
-        "pkg:golang/golang.org/x/text@v0.41.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/net@v0.56.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0",
-        "pkg:golang/golang.org/x/term@v0.44.0",
-        "pkg:golang/golang.org/x/text@v0.41.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/sync@v0.22.0",
@@ -2964,9 +2340,7 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/term@v0.44.0",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/text@v0.41.0",
@@ -2978,10 +2352,7 @@
     },
     {
       "ref": "pkg:golang/mvdan.cc/sh/v3@v3.13.1",
-      "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0",
-        "pkg:golang/golang.org/x/term@v0.44.0"
-      ]
+      "dependsOn": []
     }
   ],
   "vulnerabilities": [

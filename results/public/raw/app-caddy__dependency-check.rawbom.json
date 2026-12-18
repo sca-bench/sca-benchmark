@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "app-caddy",
-        "reportDate": "2026-12-16T11:42:44.992314307Z",
+        "reportDate": "2026-12-18T13:11:16.486594450Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -2707,11 +2707,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:microsoft:authentication_library:*:*:*:*:*:.net:*:*"
-,"versionEndExcluding":"4.61.3"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"4.61.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:microsoft:authentication_library:*:*:*:*:*:java:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.15.1"                        }
+,"versionEndExcluding":"1.15.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:microsoft:authentication_library:*:*:*:*:*:node.js:*:*"
@@ -27711,11 +27711,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndExcluding":"1.24.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.24.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:node.js:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.1.8"                        }
+,"versionEndExcluding":"1.1.8"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -29519,11 +29519,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndIncluding":"1.59.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"1.59.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.56.3"                        }
+,"versionEndExcluding":"1.56.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
@@ -32207,11 +32207,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndIncluding":"1.59.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"1.59.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.56.3"                        }
+,"versionEndExcluding":"1.56.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
@@ -33941,7 +33941,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.14.10"                        }
+,"versionEndExcluding":"1.14.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -33949,7 +33949,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.14.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.14.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34003,11 +34003,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
+,"versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -34037,11 +34037,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.8.0","versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.0","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.0","versionEndExcluding":"1.16.23"                        }
+,"versionStartIncluding":"0.8.0","versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34227,7 +34227,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -34243,7 +34243,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
+,"versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34383,11 +34383,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.6.0","versionEndExcluding":"1.21.0"                        }
+,"versionStartIncluding":"0.6.0","versionEndExcluding":"1.21.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.6.0","versionEndExcluding":"1.16.27"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.6.0","versionEndExcluding":"1.16.27"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34493,7 +34493,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.3.6"                        }
+,"versionEndExcluding":"1.3.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -34501,7 +34501,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.3.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.3.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34593,7 +34593,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.6.4"                        }
+,"versionEndExcluding":"1.6.4"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -34601,7 +34601,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.6.4"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.6.4"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34637,11 +34637,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
+,"versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -34737,7 +34737,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -34745,7 +34745,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
+,"versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -34785,11 +34785,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"2.0.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
+,"versionEndExcluding":"2.0.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -34931,11 +34931,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35235,11 +35235,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35297,7 +35297,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.7.5"                        }
+,"versionEndExcluding":"1.7.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -35305,7 +35305,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.7.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.7.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35457,7 +35457,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
+,"versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -35465,7 +35465,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35561,7 +35561,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
+,"versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -35569,7 +35569,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35619,11 +35619,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.8.0"                        }
+,"versionEndExcluding":"1.8.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.8.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.8.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -35663,7 +35663,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.9.10"                        }
+,"versionEndExcluding":"1.9.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -35675,7 +35675,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.9.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.9.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35805,11 +35805,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -35963,7 +35963,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.14.10"                        }
+,"versionEndExcluding":"1.14.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -35971,7 +35971,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.14.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.14.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36025,11 +36025,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
+,"versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndIncluding":"1.3.3"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -36059,11 +36059,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.8.0","versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.0","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.0","versionEndExcluding":"1.16.23"                        }
+,"versionStartIncluding":"0.8.0","versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36249,7 +36249,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -36265,7 +36265,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
+,"versionStartIncluding":"0.8.3","versionEndExcluding":"1.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36405,11 +36405,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.6.0","versionEndExcluding":"1.21.0"                        }
+,"versionStartIncluding":"0.6.0","versionEndExcluding":"1.21.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.6.0","versionEndExcluding":"1.16.27"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.6.0","versionEndExcluding":"1.16.27"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36515,7 +36515,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.3.6"                        }
+,"versionEndExcluding":"1.3.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -36523,7 +36523,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.3.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.3.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36615,7 +36615,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.6.4"                        }
+,"versionEndExcluding":"1.6.4"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -36623,7 +36623,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.6.4"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.6.4"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36659,11 +36659,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
+,"versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.10.0","versionEndExcluding":"1.13.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -36759,7 +36759,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -36767,7 +36767,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
+,"versionStartIncluding":"0.11.0","versionEndExcluding":"1.15.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -36807,11 +36807,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"2.0.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
+,"versionEndExcluding":"2.0.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -36953,11 +36953,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37257,11 +37257,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37319,7 +37319,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.7.5"                        }
+,"versionEndExcluding":"1.7.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -37327,7 +37327,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.7.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.7.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37479,7 +37479,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
+,"versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -37487,7 +37487,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37583,7 +37583,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
+,"versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -37591,7 +37591,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37641,11 +37641,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.8.0"                        }
+,"versionEndExcluding":"1.8.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.8.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.8.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -37685,7 +37685,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.9.10"                        }
+,"versionEndExcluding":"1.9.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
@@ -37697,7 +37697,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"1.9.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.9.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -37827,11 +37827,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"1.20.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.20.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.16.23"                        }
+,"versionEndExcluding":"1.16.23"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
@@ -39753,11 +39753,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:-:*:*:*"
-,"versionEndExcluding":"2.0.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:hashicorp:vault:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"2.0.0"                        }
+,"versionEndExcluding":"2.0.0"                        }
                     }                ]
                 }            ]        },{
             "isVirtual": true,
@@ -51330,11 +51330,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndExcluding":"1.24.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.24.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:node.js:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.1.8"                        }
+,"versionEndExcluding":"1.1.8"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -53138,11 +53138,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndIncluding":"1.59.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"1.59.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.56.3"                        }
+,"versionEndExcluding":"1.56.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
@@ -56929,11 +56929,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndExcluding":"1.24.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.24.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:node.js:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.1.8"                        }
+,"versionEndExcluding":"1.1.8"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -58737,11 +58737,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndIncluding":"1.59.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"1.59.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.56.3"                        }
+,"versionEndExcluding":"1.56.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
@@ -64633,11 +64633,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:-:*:*"
-,"versionEndIncluding":"1.59.2"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"1.59.2"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"1.56.3"                        }
+,"versionEndExcluding":"1.56.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:grpc:grpc:*:*:*:*:*:go:*:*"

@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "maven-shade-relocated",
-        "reportDate": "2026-12-16T11:45:31.035202373Z",
+        "reportDate": "2026-12-18T13:13:31.433667432Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",

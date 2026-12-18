@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8b067bf4-ebac-4ae1-834b-01a5758bfda1",
+  "serialNumber": "urn:uuid:185a3fd3-8be2-4b67-8034-8628ffb3a919",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:06+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "b5d5ae2c-f0b9-43db-86a1-8737f1df0aaa",
+      "bom-ref": "9dc8a53e-efee-4753-ae57-b6aba507dace",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/ruby-nolock",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "b5d5ae2c-f0b9-43db-86a1-8737f1df0aaa",
+      "ref": "9dc8a53e-efee-4753-ae57-b6aba507dace",
       "dependsOn": []
     }
   ],

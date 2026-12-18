@@ -18,7 +18,7 @@ interface OsvVuln {
   database_specific?: { severity?: string };
 }
 interface OsvPkg {
-  package?: { name?: string; version?: string; ecosystem?: string };
+  package?: { name?: string; version?: string; ecosystem?: string; os_package_name?: string };
   vulnerabilities?: OsvVuln[];
   groups?: { ids?: string[]; max_severity?: string; experimental_analysis?: Record<string, { called?: boolean }> }[];
 }
@@ -84,11 +84,13 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
       else if (/^debian/i.test(rawEco)) { eco = "deb"; ns = "debian/"; }
       else if (/^ubuntu/i.test(rawEco)) { eco = "deb"; ns = "ubuntu/"; }
       // maven 은 osv 가 "group:artifact" 로 주므로 purl 네임스페이스(group/artifact)로 바꾼다.
-      const pname = eco === "maven" ? (p.package?.name ?? "").replace(":", "/") : p.package?.name;
+      // OS 패키지의 name 은 소스 패키지(openssl, glibc)라 바이너리 패키지(libcrypto3, libssl3)가 하나로 합쳐진다.
+      // 설치된 패키지 이름인 os_package_name 을 쓴다.
+      const pname = eco === "maven" ? (p.package?.name ?? "").replace(":", "/") : ns ? (p.package?.os_package_name ?? p.package?.name) : p.package?.name;
       const purl = pname ? `pkg:${eco}/${ns}${pname}@${p.package?.version ?? ""}` : undefined;
       if (purl && !compSeen.has(purl)) {
         compSeen.add(purl);
-        comps.push({ purl, name: p.package?.name ?? "", version: p.package?.version ?? "", licenses: [], scope: "unknown" });
+        comps.push({ purl, name: (ns ? pname : p.package?.name) ?? "", version: p.package?.version ?? "", licenses: [], scope: "unknown" });
       }
       // 호출 분석(--call-analysis) 결과: 그룹의 experimental_analysis 가 식별자별 called 를 준다.
       const called = new Map<string, boolean>();

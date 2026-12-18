@@ -12,7 +12,7 @@ const CATEGORIES = new Set(["source", "dependency", "image", "firmware", "reacha
 // 정답의 대표 식별자는 CVE, 예외적으로 GHSA(정답 작성 시 기록). 별칭(aliases)도 같은 형식.
 // 별칭에는 Go 취약점 데이터베이스 식별자(GO-YYYY-NNNN)도 허용한다(Go 전용 권고는 CVE 가 늦게 붙거나 없다).
 const VULN_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4})$/i;
-const ALIAS_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|GO-\d{4}-\d+|PYSEC-\d{4}-\d+|NSWG-ECO-\d+)$/i;
+const ALIAS_ID = /^(CVE-\d{4}-\d+|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|GO-\d{4}-\d+|PYSEC-\d{4}-\d+|RUSTSEC-\d{4}-\d+|NSWG-ECO-\d+)$/i;
 
 class Ctx {
   errors: string[] = [];
@@ -157,7 +157,7 @@ export function validateExpected(data: unknown, source: string): Expected {
       if (v?.fixedVersion !== undefined && !isStr(v.fixedVersion)) ctx.fail(`${at}.fixedVersion`, "비어 있지 않은 문자열이어야 합니다");
       if (v?.aliases !== undefined) {
         if (!isStrArr(v.aliases)) ctx.fail(`${at}.aliases`, "문자열 배열이어야 합니다");
-        else (v.aliases as string[]).forEach((a, j) => { if (!ALIAS_ID.test(a)) ctx.fail(`${at}.aliases[${j}]`, `CVE, GHSA, GO, PYSEC, NSWG-ECO 형식이어야 합니다("${a}")`); });
+        else (v.aliases as string[]).forEach((a, j) => { if (!ALIAS_ID.test(a)) ctx.fail(`${at}.aliases[${j}]`, `CVE, GHSA, GO, PYSEC, RUSTSEC, NSWG-ECO 형식이어야 합니다("${a}")`); });
       }
       if (v?.reachability !== undefined && v.reachability !== "affected" && v.reachability !== "not_affected") {
         ctx.fail(`${at}.reachability`, `affected 또는 not_affected 여야 합니다(현재 ${JSON.stringify(v.reachability)})`);

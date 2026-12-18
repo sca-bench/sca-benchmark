@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2b853fbc-46d6-41bd-9b52-bf2471d3d6db",
+  "serialNumber": "urn:uuid:efddc0aa-615a-4c5a-8f03-ada2a72154de",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:51+00:00",
+    "timestamp": "2026-12-18T13:13:01+00:00",
     "tools": {
       "components": [
         {
@@ -106,7 +106,7 @@
   },
   "components": [
     {
-      "bom-ref": "a52580bd-0733-4d4a-8865-ce6fb19412cd",
+      "bom-ref": "534619d5-b762-4943-9d41-ee1e1813cf8b",
       "type": "operating-system",
       "name": "debian",
       "version": "12.12",
@@ -438,7 +438,7 @@
   ],
   "dependencies": [
     {
-      "ref": "a52580bd-0733-4d4a-8865-ce6fb19412cd",
+      "ref": "534619d5-b762-4943-9d41-ee1e1813cf8b",
       "dependsOn": [
         "pkg:deb/debian/base-files@12.4%2Bdeb12u12?arch=amd64&distro=debian-12.12",
         "pkg:deb/debian/libc6@2.36-9%2Bdeb12u13?arch=amd64&distro=debian-12.12",
@@ -475,7 +475,7 @@
     {
       "ref": "pkg:oci/base-debian12@sha256:32e0952baa02da4713cf71be3824d8495a8cc41901d75d2807e5d91e47703cb9?arch=amd64&repository_url=gcr.io%2Fdistroless%2Fbase-debian12",
       "dependsOn": [
-        "a52580bd-0733-4d4a-8865-ce6fb19412cd"
+        "534619d5-b762-4943-9d41-ee1e1813cf8b"
       ]
     }
   ],

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:417ec976-595a-4a1a-bea8-a6871e3c241b",
+  "serialNumber": "urn:uuid:dc9019ef-33d8-45bf-9bee-be793551f556",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:39+00:00",
+    "timestamp": "2026-12-18T13:12:51+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "285b0df1-8576-4783-a924-2148b8213746",
+      "bom-ref": "8a9d3b33-82c6-473b-91d9-c1c92d1e7e4f",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/android-app",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "285b0df1-8576-4783-a924-2148b8213746",
+      "ref": "8a9d3b33-82c6-473b-91d9-c1c92d1e7e4f",
       "dependsOn": []
     }
   ],

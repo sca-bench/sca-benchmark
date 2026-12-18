@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f9c3b485-dd8b-4a8d-9e9e-e6094ae94362",
+  "serialNumber": "urn:uuid:a33c90aa-e56d-4d67-93f6-215f936d29ff",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:46+00:00",
+    "timestamp": "2026-12-18T13:12:57+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "bee7c7e0-e823-43d3-98be-3214663212ac",
+      "bom-ref": "d4af8981-598b-4f7b-93f4-21e9eabd7586",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/cpp-conan",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "bee7c7e0-e823-43d3-98be-3214663212ac",
+      "ref": "d4af8981-598b-4f7b-93f4-21e9eabd7586",
       "dependsOn": []
     }
   ],

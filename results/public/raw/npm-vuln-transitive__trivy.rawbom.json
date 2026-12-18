@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0c1b80e2-2c56-40af-a278-c260110155e8",
+  "serialNumber": "urn:uuid:a42e0c5e-1213-4925-aba6-0a918e390f21",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:05+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "e1addff1-3bb9-4dc5-9ea0-049d35efa1a9",
+      "bom-ref": "2a2ed0e5-76e7-4c62-86a1-90cfa1b141e5",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/npm-vuln-transitive",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "780254e4-7652-4e2c-ae58-903c7ab92db2",
+      "bom-ref": "60b8498d-a90c-4030-a626-ff983fe2a290",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -266,17 +266,17 @@
   ],
   "dependencies": [
     {
-      "ref": "780254e4-7652-4e2c-ae58-903c7ab92db2",
+      "ref": "2a2ed0e5-76e7-4c62-86a1-90cfa1b141e5",
+      "dependsOn": [
+        "60b8498d-a90c-4030-a626-ff983fe2a290"
+      ]
+    },
+    {
+      "ref": "60b8498d-a90c-4030-a626-ff983fe2a290",
       "dependsOn": [
         "pkg:npm/loader-utils@1.4.2",
         "pkg:npm/make-dir@3.1.0",
         "pkg:npm/mkdirp@0.5.1"
-      ]
-    },
-    {
-      "ref": "e1addff1-3bb9-4dc5-9ea0-049d35efa1a9",
-      "dependsOn": [
-        "780254e4-7652-4e2c-ae58-903c7ab92db2"
       ]
     },
     {

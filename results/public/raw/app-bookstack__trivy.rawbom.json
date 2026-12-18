@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:09020eed-04d1-4447-b155-feaadc34e703",
+  "serialNumber": "urn:uuid:9401e52c-c63e-42b8-ba12-559d5792be89",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:42+00:00",
+    "timestamp": "2026-12-18T13:12:53+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "f73975e3-9ffb-4d99-8d0d-599857f83055",
+      "bom-ref": "c8e1db95-f474-4eba-9489-273975fe50a3",
       "type": "application",
       "name": "/home/runner/.cache/scab-fixtures/app-bookstack@ff375a7a05f8/src",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "7b753e62-3e26-4ed0-9783-cfa342876f47",
+      "bom-ref": "39648a8a-d768-4175-bc5d-a2c6a86c0a3b",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "bom-ref": "f819d770-3988-4c1f-9bd3-3623c69f9a79",
+      "bom-ref": "bf252ab3-d59b-4ab9-9a70-bad6b63f7bac",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -3931,7 +3931,7 @@
   ],
   "dependencies": [
     {
-      "ref": "7b753e62-3e26-4ed0-9783-cfa342876f47",
+      "ref": "39648a8a-d768-4175-bc5d-a2c6a86c0a3b",
       "dependsOn": [
         "pkg:composer/bacon/bacon-qr-code@v3.1.1",
         "pkg:composer/dompdf/dompdf@v3.1.6",
@@ -3960,14 +3960,7 @@
       ]
     },
     {
-      "ref": "f73975e3-9ffb-4d99-8d0d-599857f83055",
-      "dependsOn": [
-        "7b753e62-3e26-4ed0-9783-cfa342876f47",
-        "f819d770-3988-4c1f-9bd3-3623c69f9a79"
-      ]
-    },
-    {
-      "ref": "f819d770-3988-4c1f-9bd3-3623c69f9a79",
+      "ref": "bf252ab3-d59b-4ab9-9a70-bad6b63f7bac",
       "dependsOn": [
         "pkg:npm/%40codemirror/commands@6.11.2",
         "pkg:npm/%40codemirror/lang-css@6.3.1",
@@ -3991,6 +3984,13 @@
         "pkg:npm/markdown-it@15.0.3",
         "pkg:npm/snabbdom@3.6.4",
         "pkg:npm/sortablejs@1.15.7"
+      ]
+    },
+    {
+      "ref": "c8e1db95-f474-4eba-9489-273975fe50a3",
+      "dependsOn": [
+        "39648a8a-d768-4175-bc5d-a2c6a86c0a3b",
+        "bf252ab3-d59b-4ab9-9a70-bad6b63f7bac"
       ]
     },
     {

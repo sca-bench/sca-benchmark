@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:293faeed-28c4-42ff-b82d-cb537319c2f0",
+  "serialNumber": "urn:uuid:14514023-b5f2-402b-8619-1c721aad4ace",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:06+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "dd7e14c8-a2ef-4cfc-81b7-f289fd922152",
+      "bom-ref": "dbe32964-fc0c-48b0-9740-8afa7af8ed80",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/rust-cargo",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "dd7e14c8-a2ef-4cfc-81b7-f289fd922152",
+      "ref": "dbe32964-fc0c-48b0-9740-8afa7af8ed80",
       "dependsOn": []
     }
   ],

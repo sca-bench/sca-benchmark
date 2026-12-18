@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:be94ae54-3d22-47c7-9559-b7ad02fc8585",
+  "serialNumber": "urn:uuid:f2b04898-c8ec-4344-9a43-72b657f301d9",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:04+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "55a28028-e843-443b-869d-cecb67850003",
+      "bom-ref": "21b485e2-2d97-4eab-95c8-54999f095b91",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/node-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "a6820816-74af-4d43-bd8c-7bdbb9f2f2ae",
+      "bom-ref": "dc0e3a54-048f-4b7d-91b5-fb55538a0568",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -122,13 +122,13 @@
   ],
   "dependencies": [
     {
-      "ref": "55a28028-e843-443b-869d-cecb67850003",
+      "ref": "21b485e2-2d97-4eab-95c8-54999f095b91",
       "dependsOn": [
-        "a6820816-74af-4d43-bd8c-7bdbb9f2f2ae"
+        "dc0e3a54-048f-4b7d-91b5-fb55538a0568"
       ]
     },
     {
-      "ref": "a6820816-74af-4d43-bd8c-7bdbb9f2f2ae",
+      "ref": "dc0e3a54-048f-4b7d-91b5-fb55538a0568",
       "dependsOn": [
         "pkg:npm/debug@4.3.1",
         "pkg:npm/minimist@1.2.5"

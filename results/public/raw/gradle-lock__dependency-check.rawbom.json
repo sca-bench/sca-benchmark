@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "gradle-lock",
-        "reportDate": "2026-12-16T11:43:42.099562049Z",
+        "reportDate": "2026-12-18T13:12:16.623750812Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",

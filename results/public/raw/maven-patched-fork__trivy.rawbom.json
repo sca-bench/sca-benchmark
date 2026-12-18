@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:7960cfee-f778-48bb-8d7e-6f451c3a6323",
+  "serialNumber": "urn:uuid:a941cf6b-03a2-4157-9529-9197c7ed0cb5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:52+00:00",
+    "timestamp": "2026-12-18T13:13:03+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "377d04ee-01ad-493c-abe3-c4221c4828e5",
+      "bom-ref": "1351a688-569b-479f-ad4f-ad4a94d0b68e",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-patched-fork/app.jar",
       "properties": [
@@ -245,7 +245,7 @@
   ],
   "dependencies": [
     {
-      "ref": "377d04ee-01ad-493c-abe3-c4221c4828e5",
+      "ref": "1351a688-569b-479f-ad4f-ad4a94d0b68e",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.10.1",
         "pkg:maven/org.apache.commons/commons-lang3@3.11",

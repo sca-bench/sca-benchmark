@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:3d55eb01-7ad1-4946-9ea2-b81195a11741",
+  "serialNumber": "urn:uuid:2fafbdbf-1579-45b2-aade-cf65ed71139e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:52+00:00",
+    "timestamp": "2026-12-18T13:13:02+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "a9a41a57-c9b8-4d5b-80be-6b48cb219df7",
+      "bom-ref": "77e1bb80-c758-4f43-940c-81991e59d82d",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/java-maven",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "fc899b17-0b16-4e8c-a0ea-623acd122e94",
+      "bom-ref": "09739623-fd6c-4266-bb28-aab4944ae1cd",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -393,15 +393,15 @@
   ],
   "dependencies": [
     {
-      "ref": "a9a41a57-c9b8-4d5b-80be-6b48cb219df7",
+      "ref": "09739623-fd6c-4266-bb28-aab4944ae1cd",
       "dependsOn": [
-        "fc899b17-0b16-4e8c-a0ea-623acd122e94"
+        "pkg:maven/com.example/java-maven@1.0.0"
       ]
     },
     {
-      "ref": "fc899b17-0b16-4e8c-a0ea-623acd122e94",
+      "ref": "77e1bb80-c758-4f43-940c-81991e59d82d",
       "dependsOn": [
-        "pkg:maven/com.example/java-maven@1.0.0"
+        "09739623-fd6c-4266-bb28-aab4944ae1cd"
       ]
     },
     {

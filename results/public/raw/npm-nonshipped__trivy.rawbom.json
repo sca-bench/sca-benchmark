@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:157c6343-16a1-4b36-94bf-fec9820abf44",
+  "serialNumber": "urn:uuid:fd84ede1-02cb-4f4c-af2c-5e9072b4b412",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:05+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "4d629915-a3fc-462e-953a-1faa30c2223d",
+      "bom-ref": "a769f7c7-7edb-404d-a427-98d83848e954",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/npm-nonshipped",
       "properties": [
@@ -33,9 +33,9 @@
   },
   "components": [
     {
-      "bom-ref": "609de3e8-1965-415a-aff3-007a99ffc2b0",
+      "bom-ref": "74b2a8d3-b907-47e6-829c-ff48c2aed3ce",
       "type": "application",
-      "name": "test/fixtures/app/package-lock.json",
+      "name": "package-lock.json",
       "properties": [
         {
           "name": "aquasecurity:trivy:Class",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "bom-ref": "6af739f2-035a-418f-9d8c-aa8e1f8d9e49",
+      "bom-ref": "7f38ebf9-dee7-4f0b-9e96-9b7a73e6cc1b",
       "type": "application",
       "name": "examples/demo/package-lock.json",
       "properties": [
@@ -63,9 +63,9 @@
       ]
     },
     {
-      "bom-ref": "cb6be57a-9d4e-4f56-8c58-8bb890732b26",
+      "bom-ref": "ea8b6fd7-28ca-4962-9388-d639f5f3e26b",
       "type": "application",
-      "name": "package-lock.json",
+      "name": "test/fixtures/app/package-lock.json",
       "properties": [
         {
           "name": "aquasecurity:trivy:Class",
@@ -176,29 +176,29 @@
   ],
   "dependencies": [
     {
-      "ref": "4d629915-a3fc-462e-953a-1faa30c2223d",
+      "ref": "74b2a8d3-b907-47e6-829c-ff48c2aed3ce",
       "dependsOn": [
-        "609de3e8-1965-415a-aff3-007a99ffc2b0",
-        "6af739f2-035a-418f-9d8c-aa8e1f8d9e49",
-        "cb6be57a-9d4e-4f56-8c58-8bb890732b26"
+        "pkg:npm/debug@4.3.4"
       ]
     },
     {
-      "ref": "609de3e8-1965-415a-aff3-007a99ffc2b0",
-      "dependsOn": [
-        "pkg:npm/kind-of@6.0.3"
-      ]
-    },
-    {
-      "ref": "6af739f2-035a-418f-9d8c-aa8e1f8d9e49",
+      "ref": "7f38ebf9-dee7-4f0b-9e96-9b7a73e6cc1b",
       "dependsOn": [
         "pkg:npm/left-pad@1.3.0"
       ]
     },
     {
-      "ref": "cb6be57a-9d4e-4f56-8c58-8bb890732b26",
+      "ref": "a769f7c7-7edb-404d-a427-98d83848e954",
       "dependsOn": [
-        "pkg:npm/debug@4.3.4"
+        "74b2a8d3-b907-47e6-829c-ff48c2aed3ce",
+        "7f38ebf9-dee7-4f0b-9e96-9b7a73e6cc1b",
+        "ea8b6fd7-28ca-4962-9388-d639f5f3e26b"
+      ]
+    },
+    {
+      "ref": "ea8b6fd7-28ca-4962-9388-d639f5f3e26b",
+      "dependsOn": [
+        "pkg:npm/kind-of@6.0.3"
       ]
     },
     {

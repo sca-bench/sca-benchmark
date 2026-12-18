@@ -17,39 +17,6 @@
 {            
             
             
-            "exception":{"message":"org.owasp.dependencycheck.exception.InitializationException: Install cargo-audit to analyze Cargo.lock files"
-                ,"stackTrace":[
-"org.owasp.dependencycheck.analyzer.RustCargoAuditAnalyzer.prepareFileTypeAnalyzer(RustCargoAuditAnalyzer.java:100)"
-,"org.owasp.dependencycheck.analyzer.AbstractFileTypeAnalyzer.prepareAnalyzer(AbstractFileTypeAnalyzer.java:83)"
-,"org.owasp.dependencycheck.analyzer.AbstractAnalyzer.prepare(AbstractAnalyzer.java:102)"
-,"org.owasp.dependencycheck.Engine.initializeAnalyzer(Engine.java:796)"
-,"org.owasp.dependencycheck.Engine.analyzeDependencies(Engine.java:632)"
-,"org.owasp.dependencycheck.App.runScan(App.java:275)"
-,"org.owasp.dependencycheck.App.run(App.java:207)"
-,"org.owasp.dependencycheck.App.main(App.java:90)"
-                ]
-                ,            
-            
-            
-            "cause":{"message":"org.owasp.dependencycheck.analyzer.exception.AnalysisException: cargo audit failed: error: no such command: `audit`\n\nhelp: a command with a similar name exists: `add`\n\nhelp: view all installed commands with `cargo --list`\nhelp: find a package to install `audit` with `cargo search cargo-audit`\n"
-                ,"stackTrace":[
-"org.owasp.dependencycheck.analyzer.RustCargoAuditAnalyzer.run(RustCargoAuditAnalyzer.java:125)"
-,"org.owasp.dependencycheck.analyzer.RustCargoAuditAnalyzer.prepareFileTypeAnalyzer(RustCargoAuditAnalyzer.java:97)"
-,"org.owasp.dependencycheck.analyzer.AbstractFileTypeAnalyzer.prepareAnalyzer(AbstractFileTypeAnalyzer.java:83)"
-,"org.owasp.dependencycheck.analyzer.AbstractAnalyzer.prepare(AbstractAnalyzer.java:102)"
-,"org.owasp.dependencycheck.Engine.initializeAnalyzer(Engine.java:796)"
-,"org.owasp.dependencycheck.Engine.analyzeDependencies(Engine.java:632)"
-,"org.owasp.dependencycheck.App.runScan(App.java:275)"
-,"org.owasp.dependencycheck.App.run(App.java:207)"
-,"org.owasp.dependencycheck.App.main(App.java:90)"
-                ]
-            }
-
-            }
-}
-,{            
-            
-            
             "exception":{"message":"org.owasp.dependencycheck.analyzer.exception.AnalysisException: org.owasp.dependencycheck.data.nuget.MSBuildProjectParseException: Error parsing Directory.Build.props"
                 ,"stackTrace":[
 "org.owasp.dependencycheck.analyzer.MSBuildProjectAnalyzer.analyzeDependency(MSBuildProjectAnalyzer.java:213)"
@@ -135,7 +102,7 @@
     },
     "projectInfo": {
         "name": "app-bat",
-        "reportDate": "2026-12-16T11:42:21.621851984Z",
+        "reportDate": "2026-12-18T13:10:51.400718172Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -340,35 +307,6 @@
                 "vendorEvidence": [
                 ],
                 "productEvidence": [
-                ],
-                "versionEvidence": [
-                ]
-            }
-
-        },{
-            "isVirtual": false,
-            "fileName": "Cargo.lock",
-            "filePath": "\/home\/runner\/.cache\/scab-fixtures\/app-bat@a1a7917e6bdc\/src\/Cargo.lock"
-,"md5": "63bd9be32c7e8326c57fc06cf80e1554",
-            "sha1": "3fe5ecd71ba08ede8fde5898280cb8f802cff152",
-            "sha256": "ef4ada75e38c5da84c78e5bd27b24ef9ce72a54c28ed575d9110b57f5d4f7251"            ,"evidenceCollected": {
-                "vendorEvidence": [
-{
-                            "type": "vendor",
-                            "confidence": "HIGH",
-                            "source": "file",
-                            "name": "name",
-                            "value": "Cargo"
-                        }
-                ],
-                "productEvidence": [
-{
-                            "type": "product",
-                            "confidence": "HIGH",
-                            "source": "file",
-                            "name": "name",
-                            "value": "Cargo"
-                    }
                 ],
                 "versionEvidence": [
                 ]

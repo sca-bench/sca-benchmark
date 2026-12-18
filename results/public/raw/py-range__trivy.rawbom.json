@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:031d6ee4-7000-43f6-9cff-114f097efaa2",
+  "serialNumber": "urn:uuid:dcd5e9bf-5edf-46b1-be23-8e59e29c9b54",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:06+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "7a7644e4-4e57-4ccb-887d-872bb704fc87",
+      "bom-ref": "0dd78666-207e-41c4-a465-a8fd4ed60496",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/py-range",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "7a7644e4-4e57-4ccb-887d-872bb704fc87",
+      "ref": "0dd78666-207e-41c4-a465-a8fd4ed60496",
       "dependsOn": []
     }
   ],

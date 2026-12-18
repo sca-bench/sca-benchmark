@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5d0d1abf-afd6-462c-9224-9b402f761844",
+  "serialNumber": "urn:uuid:1ee72464-028f-43e8-9d38-80e873fc1e19",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:42+00:00",
+    "timestamp": "2026-12-18T13:12:53+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "cfb53b55-4a69-4caa-9eab-78833a2f1e65",
+      "bom-ref": "f32ae848-cf8e-46df-95c8-083a82561bf0",
       "type": "application",
       "name": "/home/runner/.cache/scab-fixtures/app-caddy@0d98caea58f7/src",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "e5f1f540-5b51-4c2a-a556-3203fd8e0b09",
+      "bom-ref": "c6bb0e9b-c3d2-45bd-956f-07f921ce9144",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -965,13 +965,6 @@
           "content": "75b293aef0f492571b055fe1e0058974cb99a202400a8325bd62166796f6c568"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
       "properties": [
         {
@@ -1512,13 +1505,6 @@
           "content": "c0dfb1e0d546a4cb0eec4ad49ff994237bc4a04e89b75dd7dacd1bab0a7db5cf"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
       "properties": [
         {
@@ -1544,13 +1530,6 @@
         {
           "alg": "SHA-256",
           "content": "ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
@@ -2822,13 +2801,6 @@
           "content": "876c74bb6b2173542e2c77f18be71326fb37d3e6401ce19189cf2ec864c35b16"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/spf13/cast@v1.10.0",
       "properties": [
         {
@@ -2856,13 +2828,6 @@
           "content": "0cc4d3a27c799bae4873418ea11636735e9609b1f138ec3ac717b3b8b681a5c5"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
       "properties": [
         {
@@ -2888,13 +2853,6 @@
         {
           "alg": "SHA-256",
           "content": "e04061d8a01807068e363e9bd987b51a21dfc23ab244ea05e11c183bebcfc059"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
@@ -4617,15 +4575,15 @@
   ],
   "dependencies": [
     {
-      "ref": "cfb53b55-4a69-4caa-9eab-78833a2f1e65",
+      "ref": "c6bb0e9b-c3d2-45bd-956f-07f921ce9144",
       "dependsOn": [
-        "e5f1f540-5b51-4c2a-a556-3203fd8e0b09"
+        "pkg:golang/github.com/caddyserver/caddy/v2"
       ]
     },
     {
-      "ref": "e5f1f540-5b51-4c2a-a556-3203fd8e0b09",
+      "ref": "f32ae848-cf8e-46df-95c8-083a82561bf0",
       "dependsOn": [
-        "pkg:golang/github.com/caddyserver/caddy/v2"
+        "c6bb0e9b-c3d2-45bd-956f-07f921ce9144"
       ]
     },
     {
@@ -4715,6 +4673,7 @@
         "pkg:golang/github.com/chzyer/readline@v1.5.1",
         "pkg:golang/github.com/cloudflare/circl@v1.6.5",
         "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0",
+        "pkg:golang/github.com/cpuguy83/go-md2man/v2@v2.0.7",
         "pkg:golang/github.com/deruina/timberjack@v1.4.8",
         "pkg:golang/github.com/dgraph-io/badger/v2@v2.2007.4",
         "pkg:golang/github.com/dgraph-io/badger@v1.6.2",
@@ -4743,6 +4702,7 @@
         "pkg:golang/github.com/googleapis/gax-go/v2@v2.25.0",
         "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
         "pkg:golang/github.com/huandu/xstrings@v1.6.1",
+        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
         "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
         "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
         "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
@@ -4835,6 +4795,7 @@
         "pkg:golang/go.uber.org/multierr@v1.11.0",
         "pkg:golang/go.uber.org/zap/exp@v0.3.0",
         "pkg:golang/go.uber.org/zap@v1.28.0",
+        "pkg:golang/go.yaml.in/yaml/v3@v3.0.5",
         "pkg:golang/golang.org/x/crypto/x509roots/fallback@v0.0.0-20261030153154-30a33513ff6d",
         "pkg:golang/golang.org/x/crypto@v0.57.0",
         "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba",
@@ -5015,9 +4976,7 @@
     },
     {
       "ref": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
-      "dependsOn": [
-        "pkg:golang/github.com/stretchr/testify@v1.12.1"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
@@ -5209,12 +5168,7 @@
     },
     {
       "ref": "pkg:golang/github.com/spf13/cobra@v1.10.2",
-      "dependsOn": [
-        "pkg:golang/github.com/cpuguy83/go-md2man/v2@v2.0.7",
-        "pkg:golang/github.com/inconshreveable/mousetrap@v1.1.0",
-        "pkg:golang/github.com/spf13/pflag@v1.0.10",
-        "pkg:golang/go.yaml.in/yaml/v3@v3.0.5"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",

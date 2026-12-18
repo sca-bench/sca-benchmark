@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:6d62e33e-a7cb-419d-ad49-66e21d96477a",
+  "serialNumber": "urn:uuid:b585c2ee-bf9e-4f7a-98a9-669d9fbde8ef",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:49+00:00",
+    "timestamp": "2026-12-18T13:12:59+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "a4bed35d-bfa7-45f6-9bfc-5d15a736e0d0",
+      "bom-ref": "3f366af9-172a-4c10-9a99-5343ca6e24f4",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-nolock",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "a4bed35d-bfa7-45f6-9bfc-5d15a736e0d0",
+      "ref": "3f366af9-172a-4c10-9a99-5343ca6e24f4",
       "dependsOn": []
     }
   ],

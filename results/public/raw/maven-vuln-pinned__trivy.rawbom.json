@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:455a4fc0-0344-422b-afea-f2a87aecf428",
+  "serialNumber": "urn:uuid:5177af6f-f5a6-4deb-9cd2-86c500f8e301",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:04+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "6c6f36bd-33ed-4ab5-ad0b-79fd94f34d0d",
+      "bom-ref": "2314bf33-9cf1-49c2-a5db-6d1e42e84a5c",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/maven-vuln-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "44ff49dc-23d1-48af-971b-e47067a23775",
+      "bom-ref": "61fc5799-4d89-4a2b-9eeb-5c89757de5e7",
       "type": "application",
       "name": "pom.xml",
       "properties": [
@@ -218,15 +218,15 @@
   ],
   "dependencies": [
     {
-      "ref": "44ff49dc-23d1-48af-971b-e47067a23775",
+      "ref": "2314bf33-9cf1-49c2-a5db-6d1e42e84a5c",
       "dependsOn": [
-        "pkg:maven/org.openchain.scab/maven-vuln-pinned@1.0.0"
+        "61fc5799-4d89-4a2b-9eeb-5c89757de5e7"
       ]
     },
     {
-      "ref": "6c6f36bd-33ed-4ab5-ad0b-79fd94f34d0d",
+      "ref": "61fc5799-4d89-4a2b-9eeb-5c89757de5e7",
       "dependsOn": [
-        "44ff49dc-23d1-48af-971b-e47067a23775"
+        "pkg:maven/org.openchain.scab/maven-vuln-pinned@1.0.0"
       ]
     },
     {

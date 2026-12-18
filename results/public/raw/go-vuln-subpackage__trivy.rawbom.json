@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:abbe39ee-b819-42f0-bae6-7d135a5bc5c0",
+  "serialNumber": "urn:uuid:81f03de8-890a-4dab-b6be-1650560d3b36",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:49+00:00",
+    "timestamp": "2026-12-18T13:12:58+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "e70b466a-8e30-4ecc-a1aa-f84eb0321285",
+      "bom-ref": "6e00874f-9c10-4182-b533-8123070b71a6",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-vuln-subpackage",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "62b62e1f-69e0-47a0-ab71-0aa64c918a32",
+      "bom-ref": "8d0dbe2a-8b55-4789-aba9-56bb15c0ea69",
       "type": "application",
       "name": "go.mod",
       "properties": [
@@ -74,13 +74,6 @@
           "content": "ffa1e6ab2d774acdb30aaeb655d346f2d335c1c867f338d218e049ea2729b083"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
       "properties": [
         {
@@ -106,13 +99,6 @@
         {
           "alg": "SHA-256",
           "content": "6db3de283d31996fd8db9592e9ca2412cce2e60f92d10c48fdde393e4462ecd9"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
         }
       ],
       "purl": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a",
@@ -142,13 +128,6 @@
           "content": "e48f5eb6b1a42eb37ed973c2b22e972e55790c84db48bff105976603115c5cf2"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "purl": "pkg:golang/github.com/jackc/pgx/v5@v5.5.1",
       "properties": [
         {
@@ -174,13 +153,6 @@
         {
           "alg": "SHA-256",
           "content": "c52da386a61bccdae9be458fd984c37f84c9c01cb7ca4474de2f2f143c4473b7"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
         }
       ],
       "purl": "pkg:golang/golang.org/x/crypto@v0.59.0",
@@ -210,13 +182,6 @@
           "content": "608b5da7f9903469ec9ab82971d039c90ddb9d1c427e8fd38ff881c865bd186a"
         }
       ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
       "purl": "pkg:golang/golang.org/x/text@v0.44.0",
       "properties": [
         {
@@ -236,21 +201,25 @@
   ],
   "dependencies": [
     {
-      "ref": "62b62e1f-69e0-47a0-ab71-0aa64c918a32",
+      "ref": "6e00874f-9c10-4182-b533-8123070b71a6",
+      "dependsOn": [
+        "8d0dbe2a-8b55-4789-aba9-56bb15c0ea69"
+      ]
+    },
+    {
+      "ref": "8d0dbe2a-8b55-4789-aba9-56bb15c0ea69",
       "dependsOn": [
         "pkg:golang/example.com/scab-go-vuln-subpackage"
       ]
     },
     {
-      "ref": "e70b466a-8e30-4ecc-a1aa-f84eb0321285",
-      "dependsOn": [
-        "62b62e1f-69e0-47a0-ab71-0aa64c918a32"
-      ]
-    },
-    {
       "ref": "pkg:golang/example.com/scab-go-vuln-subpackage",
       "dependsOn": [
-        "pkg:golang/github.com/jackc/pgx/v5@v5.5.1"
+        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+        "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a",
+        "pkg:golang/github.com/jackc/pgx/v5@v5.5.1",
+        "pkg:golang/golang.org/x/crypto@v0.59.0",
+        "pkg:golang/golang.org/x/text@v0.44.0"
       ]
     },
     {
@@ -263,12 +232,7 @@
     },
     {
       "ref": "pkg:golang/github.com/jackc/pgx/v5@v5.5.1",
-      "dependsOn": [
-        "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
-        "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20221227161230-091c0ba34f0a",
-        "pkg:golang/golang.org/x/crypto@v0.59.0",
-        "pkg:golang/golang.org/x/text@v0.44.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/crypto@v0.59.0",

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:34f79ab0-9101-4019-9883-e9188d864c54",
+  "serialNumber": "urn:uuid:b328903e-5b6e-49f1-924e-fe7a26bcdad3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:05+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "2e501045-a715-401c-b221-d4b1eb0e8237",
+      "bom-ref": "9dfff63f-7dc5-4ef9-8e08-37fc49d95393",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/npm-vuln-pinned",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "f4de5849-9264-4c62-97cf-603f56207699",
+      "bom-ref": "8c86be9a-8e82-4d31-88ae-ac6d80114924",
       "type": "application",
       "name": "package-lock.json",
       "properties": [
@@ -67,15 +67,15 @@
   ],
   "dependencies": [
     {
-      "ref": "2e501045-a715-401c-b221-d4b1eb0e8237",
+      "ref": "8c86be9a-8e82-4d31-88ae-ac6d80114924",
       "dependsOn": [
-        "f4de5849-9264-4c62-97cf-603f56207699"
+        "pkg:npm/lodash@4.17.15"
       ]
     },
     {
-      "ref": "f4de5849-9264-4c62-97cf-603f56207699",
+      "ref": "9dfff63f-7dc5-4ef9-8e08-37fc49d95393",
       "dependsOn": [
-        "pkg:npm/lodash@4.17.15"
+        "8c86be9a-8e82-4d31-88ae-ac6d80114924"
       ]
     },
     {

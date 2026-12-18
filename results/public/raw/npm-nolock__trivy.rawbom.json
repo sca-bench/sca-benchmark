@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:4f7773a2-3b67-4908-b4d8-d08802066b39",
+  "serialNumber": "urn:uuid:8570d0e2-aad6-4cf4-8cef-17e7fcb168cf",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:53+00:00",
+    "timestamp": "2026-12-18T13:13:04+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "252992ad-6f78-404c-af3a-ad5f5bd2444d",
+      "bom-ref": "da2f843c-15c3-4c10-a7db-ba4d2ad295c2",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/npm-nolock",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "252992ad-6f78-404c-af3a-ad5f5bd2444d",
+      "ref": "da2f843c-15c3-4c10-a7db-ba4d2ad295c2",
       "dependsOn": []
     }
   ],

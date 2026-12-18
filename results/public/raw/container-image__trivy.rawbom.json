@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:75e2a64f-7322-4f1d-9355-0d57ea79ba3b",
+  "serialNumber": "urn:uuid:caaf135a-bef2-4aaf-b26a-5677ef4f2574",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:46+00:00",
+    "timestamp": "2026-12-18T13:12:57+00:00",
     "tools": {
       "components": [
         {
@@ -54,7 +54,7 @@
   },
   "components": [
     {
-      "bom-ref": "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2",
+      "bom-ref": "3ab393b7-d29f-4920-bd6f-9218f2cd7ed7",
       "type": "operating-system",
       "name": "alpine",
       "version": "3.18.12",
@@ -887,7 +887,7 @@
   ],
   "dependencies": [
     {
-      "ref": "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2",
+      "ref": "3ab393b7-d29f-4920-bd6f-9218f2cd7ed7",
       "dependsOn": [
         "pkg:apk/alpine/alpine-baselayout@3.4.3-r1?arch=x86_64&distro=3.18.12",
         "pkg:apk/alpine/alpine-keys@2.4-r1?arch=x86_64&distro=3.18.12",
@@ -990,7 +990,7 @@
     {
       "ref": "pkg:oci/alpine@sha256:fd032399cd767f310a1d1274e81cab9f0fd8a49b3589eba2c3420228cd45b6a7?arch=amd64&repository_url=index.docker.io%2Flibrary%2Falpine",
       "dependsOn": [
-        "175e2e38-e4cf-4c50-bb52-fe6551f2a2d2"
+        "3ab393b7-d29f-4920-bd6f-9218f2cd7ed7"
       ]
     }
   ],

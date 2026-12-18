@@ -17,7 +17,7 @@
     },
     "projectInfo": {
         "name": "app-bookstack",
-        "reportDate": "2026-12-16T11:42:34.188309926Z",
+        "reportDate": "2026-12-18T13:11:03.981616283Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -3492,7 +3492,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -3504,7 +3504,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -3738,7 +3738,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -3750,7 +3750,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -3800,7 +3800,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -3812,7 +3812,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -3866,7 +3866,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -3878,7 +3878,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5028,7 +5028,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"19.3.9"                        }
+,"versionEndExcluding":"19.3.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5040,7 +5040,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"19.3.9"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"19.3.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5158,7 +5158,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.5.7"                        }
+,"versionEndExcluding":"15.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5170,7 +5170,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"15.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5328,7 +5328,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"10.1.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"10.1.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5340,7 +5340,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"10.1.6"                        }
+,"versionEndExcluding":"10.1.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5398,7 +5398,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5410,7 +5410,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5624,7 +5624,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"10.1.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"10.1.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5636,7 +5636,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"10.1.6"                        }
+,"versionEndExcluding":"10.1.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5924,7 +5924,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.3.12"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.12"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -5936,7 +5936,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.12"                        }
+,"versionEndExcluding":"11.3.12"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -5990,7 +5990,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.14"                        }
+,"versionEndExcluding":"11.3.14"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -6002,7 +6002,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"11.3.14"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.14"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -6336,11 +6336,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.0.3"                        }
+,"versionEndExcluding":"12.0.3"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.0.3"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.0.3"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -6684,7 +6684,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -6696,7 +6696,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -6754,7 +6754,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -6766,7 +6766,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -6820,11 +6820,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndIncluding":"12.8.1"                        }
+,"versionEndIncluding":"12.8.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndIncluding":"12.8.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"12.8.1"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -6986,7 +6986,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
+,"versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -6994,7 +6994,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.9.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -7482,7 +7482,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
+,"versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -7494,7 +7494,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"15.2.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -7542,7 +7542,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.5.7"                        }
+,"versionEndExcluding":"15.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -7554,7 +7554,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"15.5.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.5.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -7598,7 +7598,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"12.9.8"                        }
+,"versionStartIncluding":"1.0.0","versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -7606,7 +7606,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"1.0.0","versionEndExcluding":"12.9.8"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -8682,11 +8682,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.1.0:*:*:*:community:*:*:*"
-                        }
+,"vulnerabilityIdMatched":"true"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.1.0:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true"                        }
+                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.2.0:*:*:*:*:*:*:*"
@@ -9096,11 +9096,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.1.0:*:*:*:community:*:*:*"
-                        }
+,"vulnerabilityIdMatched":"true"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.1.0:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true"                        }
+                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:4.2.0:*:*:*:community:*:*:*"
@@ -9512,7 +9512,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.3.11"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.11"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -9524,7 +9524,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.11"                        }
+,"versionEndExcluding":"11.3.11"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -9774,7 +9774,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.11.8"                        }
+,"versionEndExcluding":"11.11.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -9786,7 +9786,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"11.11.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.11.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -10192,7 +10192,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -10204,7 +10204,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -10258,11 +10258,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndIncluding":"12.8.1"                        }
+,"versionEndIncluding":"12.8.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndIncluding":"12.8.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"12.8.1"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -10598,7 +10598,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"13.10.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -10610,7 +10610,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.10.5"                        }
+,"versionEndExcluding":"13.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -10668,7 +10668,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"13.10.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -10680,7 +10680,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.10.5"                        }
+,"versionEndExcluding":"13.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11058,7 +11058,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
+,"versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11070,7 +11070,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"15.2.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11262,7 +11262,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.6"                        }
+,"versionEndExcluding":"16.10.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11270,7 +11270,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"16.10.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11418,7 +11418,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"16.10.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11430,7 +11430,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.7"                        }
+,"versionEndExcluding":"16.10.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11474,7 +11474,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"16.9.7"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.9.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11486,7 +11486,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.9.7"                        }
+,"versionEndExcluding":"16.9.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11582,7 +11582,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.6"                        }
+,"versionEndExcluding":"16.10.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11590,7 +11590,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"16.10.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.10.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -11690,7 +11690,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"16.11.5"                        }
+,"versionStartIncluding":"1.0.0","versionEndExcluding":"16.11.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -11698,7 +11698,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"1.0.0","versionEndExcluding":"16.11.5"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"16.11.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -12682,7 +12682,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
+,"versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -12694,7 +12694,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.9.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -12870,7 +12870,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"4.1.0","versionEndExcluding":"16.1.5"                        }
+,"versionStartIncluding":"4.1.0","versionEndExcluding":"16.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -12878,7 +12878,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionStartIncluding":"4.1.0","versionEndExcluding":"16.1.5"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"4.1.0","versionEndExcluding":"16.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:16.3.0:*:*:*:community:*:*:*"
@@ -12926,7 +12926,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.11.8"                        }
+,"versionEndExcluding":"11.11.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -12938,7 +12938,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"11.11.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.11.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -12996,7 +12996,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -13008,7 +13008,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -13172,7 +13172,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -13184,7 +13184,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -13810,11 +13810,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.5.1"                        }
+,"versionEndExcluding":"12.5.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.5.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.5.1"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -14418,7 +14418,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"16.11.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.11.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -14430,7 +14430,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.11.6"                        }
+,"versionEndExcluding":"16.11.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -14540,7 +14540,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.3.11"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.11"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -14552,7 +14552,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.3.11"                        }
+,"versionEndExcluding":"11.3.11"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -14746,11 +14746,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.5.1"                        }
+,"versionEndExcluding":"12.5.1"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.5.1"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.5.1"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -14850,7 +14850,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -14862,7 +14862,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -14920,7 +14920,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -14932,7 +14932,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -14990,7 +14990,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15002,7 +15002,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15060,7 +15060,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15072,7 +15072,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15130,7 +15130,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15142,7 +15142,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15334,7 +15334,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15342,7 +15342,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15720,7 +15720,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.5.6"                        }
+,"versionEndExcluding":"16.5.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15728,7 +15728,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"16.5.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.5.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15784,7 +15784,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.9.6"                        }
+,"versionEndExcluding":"16.9.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15792,7 +15792,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"16.9.6"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"16.9.6"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15836,7 +15836,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"18.1.5"                        }
+,"versionEndExcluding":"18.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15844,7 +15844,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"18.1.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"18.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -15888,7 +15888,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"18.1.5"                        }
+,"versionEndExcluding":"18.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -15896,7 +15896,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"18.1.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"18.1.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -16648,7 +16648,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
+,"versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -16656,7 +16656,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"12.9.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"12.9.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -17040,11 +17040,11 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndIncluding":"13.10.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"13.10.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndIncluding":"13.10.0"                        }
+,"versionEndIncluding":"13.10.0"                        }
                     }                ]
                 }, {
                 "source": "NVD",
@@ -17094,7 +17094,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -17102,7 +17102,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -17506,7 +17506,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"14.10.5"                        }
+,"versionEndExcluding":"14.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -17514,7 +17514,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"14.10.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"14.10.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -17688,7 +17688,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
+,"versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -17700,7 +17700,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"15.2.5"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.2.5"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -17798,7 +17798,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"15.10.8"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.10.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -17810,7 +17810,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"15.10.8"                        }
+,"versionEndExcluding":"15.10.8"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -18038,7 +18038,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -18050,7 +18050,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
+,"versionStartIncluding":"1.0.0","versionEndExcluding":"14.1.7"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -18108,7 +18108,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -18120,7 +18120,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -18178,7 +18178,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -18190,7 +18190,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -18248,7 +18248,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"versionEndExcluding":"11.6.10"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -18260,7 +18260,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"11.6.10"                        }
+,"versionEndExcluding":"11.6.10"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -18352,7 +18352,7 @@
  {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.12.9"                        }
+,"versionEndExcluding":"13.12.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*"
@@ -18364,7 +18364,7 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
-,"versionEndExcluding":"13.12.9"                        }
+,"vulnerabilityIdMatched":"true","versionEndExcluding":"13.12.9"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
@@ -19232,11 +19232,11 @@
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:htmlpurifier:htmlpurifier:*:*:lite:*:*:*:*:*"
-,"vulnerabilityIdMatched":"true","versionEndIncluding":"4.1.0"                        }
+,"versionEndIncluding":"4.1.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:htmlpurifier:htmlpurifier:*:*:standalone:*:*:*:*:*"
-,"versionEndIncluding":"4.1.0"                        }
+,"vulnerabilityIdMatched":"true","versionEndIncluding":"4.1.0"                        }
                     }, {
                         "software": { 
                             "id":"cpe:2.3:a:htmlpurifier:htmlpurifier:1.0.0:*:*:*:*:*:*:*"

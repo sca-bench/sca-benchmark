@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:71a5b3db-43e7-4cf1-ae84-b4af2fa47ee1",
+  "serialNumber": "urn:uuid:21c638e2-2483-4103-b5aa-695522490a28",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:49+00:00",
+    "timestamp": "2026-12-18T13:12:59+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "c7b259d2-0b58-40ce-92b7-791684fc6ec1",
+      "bom-ref": "569b4f0e-53d0-4d14-8b5e-b9c83eeaa27d",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/gradle-distinct-subproject",
       "properties": [
@@ -34,7 +34,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "c7b259d2-0b58-40ce-92b7-791684fc6ec1",
+      "ref": "569b4f0e-53d0-4d14-8b5e-b9c83eeaa27d",
       "dependsOn": []
     }
   ],

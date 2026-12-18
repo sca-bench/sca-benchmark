@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:810d0cd5-12a7-419f-a2aa-80524da2f70a",
+  "serialNumber": "urn:uuid:f93c5aad-d696-464f-9660-325d78b62346",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:45+00:00",
+    "timestamp": "2026-12-18T13:12:56+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "0f2686fd-bd89-415a-a0ec-b35a2f0ac249",
+      "bom-ref": "1bdaaf17-9833-48d2-b82d-051e9bf95e63",
       "type": "application",
       "name": "/home/runner/.cache/scab-fixtures/app-saleor@1353a8ef2334/src",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "34a3e3d6-4983-412d-aa3c-f9009087d8c3",
+      "bom-ref": "29291983-9deb-4ca6-b931-1a21c3075b78",
       "type": "application",
       "name": "uv.lock",
       "properties": [
@@ -2668,13 +2668,13 @@
   ],
   "dependencies": [
     {
-      "ref": "0f2686fd-bd89-415a-a0ec-b35a2f0ac249",
+      "ref": "1bdaaf17-9833-48d2-b82d-051e9bf95e63",
       "dependsOn": [
-        "34a3e3d6-4983-412d-aa3c-f9009087d8c3"
+        "29291983-9deb-4ca6-b931-1a21c3075b78"
       ]
     },
     {
-      "ref": "34a3e3d6-4983-412d-aa3c-f9009087d8c3",
+      "ref": "29291983-9deb-4ca6-b931-1a21c3075b78",
       "dependsOn": [
         "pkg:pypi/saleor@3.23.54"
       ]

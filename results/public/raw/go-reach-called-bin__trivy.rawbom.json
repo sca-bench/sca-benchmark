@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:0a83d2ef-1da7-4e5e-b399-75923f40d55b",
+  "serialNumber": "urn:uuid:9b7137e2-2616-4ecf-a738-f2a984db956a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:47+00:00",
+    "timestamp": "2026-12-18T13:12:58+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "29d7f60d-051b-46ec-bb3a-2e7a18f5528b",
+      "bom-ref": "694e0738-4cdc-496c-a453-1d4a2e825a4d",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/go-reach-called-bin/app",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "83283cb3-7b84-4be3-ae01-c1fda1924121",
+      "bom-ref": "c75649c7-7121-430e-8ba3-8f91278063da",
       "type": "application",
       "name": "app",
       "properties": [
@@ -110,13 +110,13 @@
   ],
   "dependencies": [
     {
-      "ref": "29d7f60d-051b-46ec-bb3a-2e7a18f5528b",
+      "ref": "694e0738-4cdc-496c-a453-1d4a2e825a4d",
       "dependsOn": [
-        "83283cb3-7b84-4be3-ae01-c1fda1924121"
+        "c75649c7-7121-430e-8ba3-8f91278063da"
       ]
     },
     {
-      "ref": "83283cb3-7b84-4be3-ae01-c1fda1924121",
+      "ref": "c75649c7-7121-430e-8ba3-8f91278063da",
       "dependsOn": [
         "pkg:golang/example.com/scab-go-reach-called"
       ]

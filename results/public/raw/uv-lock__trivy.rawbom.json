@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:8588e0b1-5c30-4693-bd0d-948bb53449bb",
+  "serialNumber": "urn:uuid:dfcf57e5-80d6-4021-99ad-11514f816b8b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T10:40:54+00:00",
+    "timestamp": "2026-12-18T13:13:06+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "9af9cfb9-8607-4974-82d2-c8cf59b89bf4",
+      "bom-ref": "f2f35c8f-bd3d-4ee2-b5f5-eada81b25ddd",
       "type": "application",
       "name": "/home/runner/work/sca-benchmark/sca-benchmark/fixtures/uv-lock",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "d3ee8308-3bf5-4217-9f2a-9f5cbe60d07c",
+      "bom-ref": "1f291eaa-f0a2-48d7-a34f-d4953ab7df86",
       "type": "application",
       "name": "uv.lock",
       "properties": [
@@ -101,15 +101,15 @@
   ],
   "dependencies": [
     {
-      "ref": "9af9cfb9-8607-4974-82d2-c8cf59b89bf4",
+      "ref": "1f291eaa-f0a2-48d7-a34f-d4953ab7df86",
       "dependsOn": [
-        "d3ee8308-3bf5-4217-9f2a-9f5cbe60d07c"
+        "pkg:pypi/scab-uv-lock@1.0.0"
       ]
     },
     {
-      "ref": "d3ee8308-3bf5-4217-9f2a-9f5cbe60d07c",
+      "ref": "f2f35c8f-bd3d-4ee2-b5f5-eada81b25ddd",
       "dependsOn": [
-        "pkg:pypi/scab-uv-lock@1.0.0"
+        "1f291eaa-f0a2-48d7-a34f-d4953ab7df86"
       ]
     },
     {

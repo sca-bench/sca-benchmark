@@ -771,13 +771,13 @@
       "hash": 0.9881656804733728,
       "identifier": 0.9940828402366864,
       "identifierValid": 0.9940828402366864,
-      "license": 0.03550295857988166,
+      "license": 0,
       "name": 1,
       "version": 0.9881656804733728,
       "dependency": 1
     },
     "componentCount": 169,
-    "overall": 0.6875
+    "overall": 0.6852810650887573
   },
   {
     "tool": "bomlens",
@@ -1681,13 +1681,13 @@
       "hash": 0.9726027397260274,
       "identifier": 0.9863013698630136,
       "identifierValid": 0.9863013698630136,
-      "license": 0.9726027397260274,
+      "license": 0,
       "name": 1,
       "version": 0.9726027397260274,
       "dependency": 1
     },
     "componentCount": 73,
-    "overall": 0.7431506849315069
+    "overall": 0.6823630136986302
   },
   {
     "tool": "bomlens",
@@ -1837,13 +1837,13 @@
       "hash": 0.6,
       "identifier": 0.8,
       "identifierValid": 0.8,
-      "license": 0.6,
+      "license": 0,
       "name": 1,
       "version": 0.6,
       "dependency": 1
     },
     "componentCount": 5,
-    "overall": 0.6499999999999999
+    "overall": 0.6124999999999999
   },
   {
     "tool": "bomlens",
@@ -1941,13 +1941,13 @@
       "hash": 0.3333333333333333,
       "identifier": 0.6666666666666666,
       "identifierValid": 0.6666666666666666,
-      "license": 0.3333333333333333,
+      "license": 0,
       "name": 1,
       "version": 0.3333333333333333,
       "dependency": 1
     },
     "componentCount": 3,
-    "overall": 0.5833333333333334
+    "overall": 0.5625
   },
   {
     "tool": "bomlens",
@@ -2045,13 +2045,13 @@
       "hash": 0.3333333333333333,
       "identifier": 0.6666666666666666,
       "identifierValid": 0.6666666666666666,
-      "license": 0.3333333333333333,
+      "license": 0,
       "name": 1,
       "version": 0.3333333333333333,
       "dependency": 1
     },
     "componentCount": 3,
-    "overall": 0.5833333333333334
+    "overall": 0.5625
   },
   {
     "tool": "bomlens",
@@ -2201,13 +2201,13 @@
       "hash": 0.7142857142857143,
       "identifier": 0.8571428571428571,
       "identifierValid": 0.8571428571428571,
-      "license": 0.7142857142857143,
+      "license": 0,
       "name": 1,
       "version": 0.7142857142857143,
       "dependency": 1
     },
     "componentCount": 7,
-    "overall": 0.6785714285714285
+    "overall": 0.6339285714285713
   },
   {
     "tool": "bomlens",

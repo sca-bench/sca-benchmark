@@ -52,7 +52,7 @@ export interface ParsedSbom {
 }
 
 // 도구마다 다른 모델 형식 표기를 한 이름으로 모은다.
-const MODEL_FORMAT: Record<string, string> = { "pytorch-zip": "pytorch", pt: "pytorch", pth: "pytorch", torch: "pytorch", pkl: "pickle" };
+const MODEL_FORMAT: Record<string, string> = { "pytorch-zip": "pytorch", pt: "pytorch", pth: "pytorch", torch: "pytorch", pkl: "pickle", "python-pickle": "pickle", "pytorch-pickle": "pytorch" };
 export function normalizeModelFormat(f: string): string {
   const k = f.trim().toLowerCase();
   return MODEL_FORMAT[k] ?? k;

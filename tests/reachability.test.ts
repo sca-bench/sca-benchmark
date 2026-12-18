@@ -111,3 +111,11 @@ test("어댑터에 넘기는 평가 항목: axes 를 적지 않은 fixture 도 �
   const plain: Expected = { ...noAxes, vulnerabilities: exp.vulnerabilities.map(({ reachability: _r, ...v }) => v) };
   assert.ok(!scoredAxes(plain).includes("reachability"));
 });
+
+test("osv parseRaw: OS 패키지는 소스 패키지 이름이 아니라 설치된 패키지 이름으로 purl 을 만든다(container-image 실측)", () => {
+  const pkg = (name: string, os: string) => ({ package: { name, version: "3.1.4-r0", ecosystem: "Alpine:v3.19", os_package_name: os } });
+  const raw = JSON.stringify({ results: [{ packages: [pkg("openssl", "libcrypto3"), pkg("openssl", "libssl3"), { package: { name: "org.example:lib", version: "1.0", ecosystem: "Maven" } }] }] });
+  const comps = osvAdapter.parseRaw(raw, "r").components;
+  assert.deepEqual(comps.map((c) => c.purl), ["pkg:apk/alpine/libcrypto3@3.1.4-r0", "pkg:apk/alpine/libssl3@3.1.4-r0", "pkg:maven/org.example/lib@1.0"]);
+  assert.equal(comps[2]?.name, "org.example:lib");
+});

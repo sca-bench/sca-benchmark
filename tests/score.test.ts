@@ -232,6 +232,15 @@ test("scoreVulns: 별칭(GHSA)으로 보고해도 대표 CVE 로 환원해 TP �
   assert.deepEqual(s.detail.falsePositives, []);
 });
 
+test("scoreVulns: RUSTSEC 별칭으로 보고해도 정답 GHSA 로 인정한다(app-bat, osv-scanner 실측)", () => {
+  const exp = mkExpected({
+    vulnComplete: false,
+    vulnerabilities: [{ cve: "GHSA-jh2m-fhpj-3vr7", affectedPurl: "pkg:cargo/rustix@1.1.4", aliases: ["RUSTSEC-2026-0486"] }],
+  });
+  const s = scoreVulns(exp, mkOut({ vulnerabilities: [{ cve: "RUSTSEC-2026-0486" }] }));
+  assert.equal(s.metrics.recall, 1);
+});
+
 test("scoreVulns: vulnComplete=false 면 recall 만 채점하고 과탐 목록을 비운다", () => {
   const exp = mkExpected({
     vulnComplete: false,

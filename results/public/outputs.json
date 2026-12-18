@@ -1016,10 +1016,10 @@
     "fixture": "container-image",
     "grade": 1,
     "durationMs": 2744,
-    "components": 10,
+    "components": 15,
     "direct": 0,
     "transitive": 0,
-    "unknownScope": 10,
+    "unknownScope": 15,
     "vulnerabilities": 0,
     "profile": "default"
   },

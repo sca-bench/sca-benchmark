@@ -30,6 +30,9 @@ test("cdxgen 과 BomLens 의 모델 속성을 같은 형식으로 읽는다", ()
     { name: "d", format: "pytorch", dangerous: true },
   ]);
   assert.equal(normalizeModelFormat("pytorch-zip"), "pytorch");
+  // cdxgen 13.10.0 의 cdx:ai:artifactFormat 표기
+  assert.equal(normalizeModelFormat("python-pickle"), "pickle");
+  assert.equal(normalizeModelFormat("pytorch-pickle"), "pytorch");
 });
 
 test("모두 맞히면 네 지표가 100%", () => {

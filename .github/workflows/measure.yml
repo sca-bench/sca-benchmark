@@ -9,7 +9,7 @@
 #   - cdxgen: JDK 17(Android Gradle 플러그인이 JDK 25 에서 빌드 실패), GEM_HOME(시스템 gem 폴더 쓰기 불가), bundler
 #   - ORT: python-inspector 와 setuptools(없으면 pip fixture 가 0), scancode-license-data, bun, pnpm, conan
 #   - BomLens: Android SDK 이미지를 러너에서 빌드(SDK 약관상 배포하지 않음), 파일 단위 라이선스 fixture 의 --deep-license
-#   - trivy: Maven, Go 캐시를 미리 채움(비면 공유 러너 IP 가 Maven Central 에 차단되고 Go 라이선스가 0)
+#   - trivy: Maven 캐시를 미리 채움(비면 공유 러너 IP 가 Maven Central 에 차단). Go 모듈은 받지 않음(docs/tool-settings.md)
 #   - cdxgen: Maven, Gradle 캐시를 미리 채움(측정 중 해석이 가끔 오류 없이 실패해 점수가 실행마다 달라졌다)
 name: measure
 on:
@@ -96,8 +96,10 @@ jobs:
           java-version: |
             17
             25
+      # trivy 작업에는 고정한 Go 판을 설치하지 않고 모듈도 받지 않는다. 모듈 캐시가 있으면 trivy 가 Go 라이선스를 읽어
+      # 결과가 달라진다(docs/tool-settings.md). 러너 이미지의 기본 Go 는 남지만 trivy 는 go 를 호출하지 않는다.
       - uses: actions/setup-go@v5
-        if: matrix.tool == 'ort' || matrix.tool == 'trivy'
+        if: matrix.tool == 'ort'
         with:
           go-version: ${{ env.GO_VERSION }}
       - uses: actions/setup-python@v5
@@ -174,13 +176,15 @@ jobs:
           exit 1
       - name: 빌드 캐시 채우기
         # 측정 중 의존성 해석이 공유 러너 네트워크에 기대지 않게 한다(scripts/warm-build-cache.sh 머리 주석).
-        #   trivy: pom 해석과 Go 라이선스를 로컬 캐시에서 읽는다(비면 Maven Central 차단, Go 라이선스 0).
+        #   trivy: pom 해석을 로컬 캐시에서 읽는다(비면 Maven Central 차단). Go 모듈은 받지 않는다.
+        #     go mod download 는 입력을 바꾸는 일이라 적용하지 않는다(docs/tool-settings.md). 2026-12 회차 첫 게시본은
+        #     저장소 안 Go fixture 에만 받아 같은 회차 안에서 조건이 갈렸다.
         #   cdxgen: Maven, Gradle 해석이 가끔 오류 없이 실패해 점수가 실행마다 달라졌다.
         #   ort, dependency-check: 같은 이유로 2026-12-16 측정에서 Maven, Gradle fixture 가 빈 결과가 됐다.
         if: contains(fromJSON('["ort","dependency-check","trivy","cdxgen"]'), matrix.tool)
         run: |
           case "$TOOL" in
-            trivy) sh scripts/warm-build-cache.sh maven go ;;
+            trivy) sh scripts/warm-build-cache.sh maven ;;
             cdxgen|ort) sh scripts/warm-build-cache.sh maven gradle ;;
             dependency-check) sh scripts/warm-build-cache.sh maven ;;
           esac

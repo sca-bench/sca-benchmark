@@ -1781,6 +1781,9 @@
   "vulnerabilities": [
     {
       "cve": "GHSA-jh2m-fhpj-3vr7",
+      "aliases": [
+        "RUSTSEC-2026-0486"
+      ],
       "affectedPurl": "pkg:cargo/rustix@1.1.4",
       "fixedVersion": "1.1.6"
     }

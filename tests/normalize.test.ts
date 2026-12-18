@@ -47,6 +47,14 @@ test("componentKey: composer 도 v 접두 버전을 흡수한다(app-bookstack �
   assert.notEqual(componentKey("pkg:composer/a/b@dev-main"), componentKey("pkg:composer/a/b@ev-main"));
 });
 
+test("componentKey: golang 은 대소문자를 가리지 않는다(purl 명세는 소문자, app-caddy 실측)", () => {
+  assert.equal(
+    componentKey("pkg:golang/github.com/BurntSushi/toml@v1.6.0"),
+    componentKey("pkg:golang/github.com/burntsushi/toml@1.6.0"),
+  );
+  assert.notEqual(componentKey("pkg:maven/Org.Example/Lib@1.0"), componentKey("pkg:maven/org.example/lib@1.0"));
+});
+
 test("componentKey: go_package 와 github 타입을 golang 으로 통합한다(go-mod 실측)", () => {
   const canonical = componentKey("pkg:golang/github.com/spf13/cobra@1.8.0");
   assert.equal(componentKey("pkg:go_package/github.com/spf13/cobra@1.8.0"), canonical);

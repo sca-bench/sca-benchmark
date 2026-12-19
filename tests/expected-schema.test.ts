@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { validateExpected } from "../core/validate.js";
+import { rootKeyOf, rootKeys } from "../core/score.js";
+import type { Expected } from "../core/schema.js";
 import { EXPECTED_DIR, mkExpected } from "./helpers.js";
 
 test("expected/*.json 전수가 스키마 검증을 통과한다", () => {
@@ -112,4 +114,18 @@ test("validateExpected: 수용 기준 기록(purpose, lockfile, derivation, revi
   assert.throws(() => validateExpected(mkExpected({ lockfile: "maybe" as never }), "test-fixture.json"), /lockfile/);
   assert.throws(() => validateExpected(mkExpected({ derivation: { method: "x", date: "13/12/2026" } }), "test-fixture.json"), /derivation\.date/);
   assert.throws(() => validateExpected(mkExpected({ review: { method: "robot" as never, by: "x", date: "2026-12-13" } }), "test-fixture.json"), /review\.method/);
+});
+
+test("정답 컴포넌트와 negatives 는 프로젝트 자신(타입을 뺀 루트 키)과 겹치지 않는다", () => {
+  // 채점은 프로젝트 자신을 purl 타입과 상관없이 도구 출력에서 거른다(core/score.ts rootKeyOf). 정답 항목이 그 키와
+  // 겹치면 맞게 찾은 것이 조용히 지워져 미탐이 되므로, 그런 정답은 만들지 않는다.
+  for (const f of readdirSync(EXPECTED_DIR).filter((x) => x.endsWith(".json"))) {
+    const exp = JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")) as Expected;
+    const roots = rootKeys(exp);
+    const negatives = (exp.negatives ?? []).map((n) => (typeof n === "string" ? n : (n as { purl: string }).purl));
+    for (const purl of [...exp.components.map((c) => c.purl), ...negatives]) {
+      const k = rootKeyOf(purl);
+      assert.ok(!(k && roots.has(k)), `${f}: ${purl} 가 프로젝트 자신의 키(${k})와 겹친다`);
+    }
+  }
 });

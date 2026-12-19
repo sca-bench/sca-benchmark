@@ -130,6 +130,42 @@ test("scoreComponents: rootPurls 는 이름 단위로 걸러 TP 도 FP 도 아�
   assert.deepEqual(s.detail.falsePositives, []);
 });
 
+test("scoreComponents: rootPurls 는 purl 타입이 달라도 프로젝트 자신을 거른다", () => {
+  const exp = mkExpected({
+    componentsComplete: true,
+    rootPurls: ["pkg:maven/com.example/demo", "pkg:npm/%40scab/util"],
+    components: [{ purl: "pkg:maven/com.google.guava/guava", version: "33.0.0-jre", licenses: [], scope: "direct" }],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:gradle/com.example/demo@1.0.0"), // ORT 는 Gradle 프로젝트를 pkg:gradle 로 낸다.
+      comp("pkg:pnpm/%40scab/util@1.0.0"), // pnpm 워크스페이스 패키지는 pkg:pnpm 으로 낸다.
+      comp("pkg:maven/com.google.guava/guava@33.0.0-jre"),
+    ],
+  });
+  const s = scoreComponents(exp, out);
+  assert.equal(s.metrics.f1, 1);
+  assert.deepEqual(s.detail.falsePositives, []);
+});
+
+test("scoreComponents: 루트 비교는 namespace 와 이름이 다른 컴포넌트를 거르지 않고, 합성 루트는 다른 타입의 같은 이름을 거른다", () => {
+  const exp = mkExpected({
+    fixture: "node-app",
+    componentsComplete: true,
+    rootPurls: ["pkg:maven/com.example/demo"],
+    components: [{ purl: "pkg:npm/debug", version: "4.3.4", licenses: [], scope: "direct" }],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:npm/node-app@1.0.0"), // package.json 의 name 이 fixture 이름이면 프로젝트 자신(합성 루트 pkg:generic/node-app)
+      comp("pkg:npm/demo@1.0.0"), // namespace 가 없어 com.example/demo 와 다르다
+      comp("pkg:npm/debug@4.3.4"),
+    ],
+  });
+  const s = scoreComponents(exp, out);
+  assert.deepEqual(s.detail.falsePositives, ["pkg:npm/demo@1.0.0"]);
+});
+
 test("scoreComponents: firmware 카테고리는 binaryKey 매칭을 쓴다", () => {
   const exp = mkExpected({
     category: "firmware",

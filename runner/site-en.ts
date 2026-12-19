@@ -255,6 +255,7 @@ export const TOOL_TRAITS_EN: Record<string, string> = {
   grype: "Vulnerability matcher: reports as components only the packages that have vulnerabilities (extracted with the built-in syft), so it is not scored on the component axis",
   "dependency-check": "Vulnerability matcher (NVD/CPE): identification based on file evidence. Reports npm with GHSA identifiers",
   scancode: "File-level license and copyright scanner: does not handle package dependencies",
+  ort: "Toolkit of several stages (analyzer, scanner, advisor, evaluator): measured with the analyzer and CycloneDX reporter only, with no repository configuration. Resolves through each ecosystem's build tool and reports every scope, test and development dependencies included. Licenses are the declared licenses from package metadata (none for Go modules). Not scored on vulnerabilities because the advisor is not run",
 };
 
 export const GUIDE_EN: { group: string; situation: string; note: string }[] = [

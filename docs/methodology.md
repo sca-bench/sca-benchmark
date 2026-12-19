@@ -69,12 +69,14 @@ Vulnerability matching and remediation (the fixed version) are sometimes done by
 |---|---|---|---|
 | syft | Own (parsing) | (none) | (none) |
 | cdxgen | Own (maven and other builds) | (none) | (none) |
-| trivy | Own | Own (Trivy DB) | Currently not collected because the adapter uses CycloneDX output (see below) |
+| trivy | Own | Own (Trivy DB) | Own (read from the CycloneDX `recommendation` text, see below) |
 | bomlens | Own (cdxgen + build-prep) | **Trivy** | **Trivy (FixedVersion)** |
 | osv-scanner | Own (OSV-SCALIBR) | OSV.dev | OSV.dev |
 | osv-scalibr | Own (extraction engine) | (none) | (none) |
 | grype | **Embedded syft** (vulnerable packages only) | Own vulnerability DB | Own |
 | dependency-check | Own (limited) | NVD/CPE | NVD/CPE |
+| ORT | Own (analyzer, resolves through each build tool; declared licenses only) | (advisor not run) | (advisor not run) |
+| scancode | Own (file-level license detection) | (none) | (none) |
 
 
 osv-scanner and osv-scalibr share the same component extraction engine (osv-scanner v2 uses OSV-SCALIBR as its backend). Using osv-scalibr directly gives a wider extraction scope, covering binaries (Go buildinfo and so on), installed software and container images. But if the two have similar component scores on the overlapping source manifest fixtures, that is closer to the same engine counted twice than to independent verification. osv-scalibr does not do vulnerability matching, so only the component axis is scored.
@@ -85,13 +87,9 @@ bomlens produces a security report with `scan-sbom.sh --security`, which is the 
 
 Therefore bomlens vulnerabilities and remediation come from the same engine and the same DB as Trivy. Convergence of bomlens and trivy on the vulnerability axis is not independent agreement. The two tools are not treated as separate for vulnerabilities (they are separate for components and licenses).
 
-## Why trivy's remediation rate is 0
+## How is trivy's remediation read?
 
-The trivy adapter receives trivy output with `--format cyclonedx` and normalizes it with `parseCycloneDX`. However, `parseCycloneDX` reads only the `affects` (affected purl) of each vulnerability and does not parse the fixed version. So trivy finds the vulnerabilities themselves (recall is normal) but its remediation rate comes out as 0.
-
-This is why it differs from bomlens, which uses the same Trivy engine and has a 100% remediation rate. bomlens receives `FixedVersion` from Trivy native json, but the trivy adapter uses CycloneDX output, so that information is lost in our parser. It is a problem of output format and parser, not of the engine.
-
-Possible improvement: switching the trivy adapter to native json (`--format json`), or making `parseCycloneDX` read the fixed version from `affects[].versions` (status: fixed) in CycloneDX vulnerabilities, would restore trivy's remediation rate.
+The trivy adapter receives trivy output with `--format cyclonedx` and normalizes it with `parseCycloneDX`. trivy writes the fixed version into each vulnerability's `recommendation` text (for example "Upgrade minimist to version 1.2.6, 0.2.4"), and `parseCycloneDX` takes the first version from that text as the remediation. Earlier the parser read only `affects`, so trivy's remediation rate came out as 0 even though it found the vulnerabilities. bomlens receives `FixedVersion` from Trivy native json instead, so the two read the same engine's fixed versions through different formats.
 
 ## grype's components are extracted by its embedded syft
 
@@ -188,7 +186,7 @@ For each measurement round, tool versions are pinned in `tools.lock` and install
 
 The version selection rule is "the latest stable release as of the DB freeze date" (from the 2026-11 round). Up to the 2026-10 round, to avoid versions released right after a supply chain incident, "the latest stable release at least 14 days old" was used (following the case of the malicious trivy release in March 2026), but this was dropped because it left the leaderboard 2 to 4 weeks behind the latest tool releases. Instead, the security advisories for each release are checked at install time, and checksums are verified when the distributor publishes them. The 2026-10 round was an exception to the 14-day rule and used the latest stable releases as of 2026-10-15.
 
-BomLens pins the main image and the opt-in images (firmware, deep-license) together through the image tag (`SCAB_BOMLENS_TAG`), and records the tag and the image digest in the results. If no tag is given, the `scan-sbom.sh` default (`:latest`) runs, and the recorded version and the actual image can diverge. BomLens matches vulnerabilities with the Trivy inside the image. When `SCAB_VULN_DB_DIR` is set, the adapter gives it a copy of the frozen Trivy DB (`$DIR/trivy`, the same snapshot the trivy adapter reads) with `TRIVY_SKIP_DB_UPDATE` and `TRIVY_SKIP_JAVA_DB_UPDATE`, so BomLens and trivy match against the same DB. BomLens also matches Go modules against the Go vulnerability database; it reads `$DIR/go-vulndb/vulndb.zip` when the snapshot has one (frozen by `vuln-db refresh` from round 2027 onward), and otherwise the snapshot built into the image. In round 2026-12 BomLens read the same Trivy DB as trivy (updated 2026-12-12 19:19 UTC) and the Go database bundled in the 1.15.13 image (released 2026-12-12).
+BomLens pins the main image and the opt-in images (firmware, deep-license) together through the image tag (`SCAB_BOMLENS_TAG`), and records the tag and the image digest in the results. If no tag is given, the `scan-sbom.sh` default (`:latest`) runs, and the recorded version and the actual image can diverge. BomLens matches vulnerabilities with the Trivy inside the image. When `SCAB_VULN_DB_DIR` is set, the adapter gives it a copy of the frozen Trivy DB (`$DIR/trivy`, the same snapshot the trivy adapter reads) with `TRIVY_SKIP_DB_UPDATE` and `TRIVY_SKIP_JAVA_DB_UPDATE`, so BomLens and trivy match against the same DB. BomLens also matches Go modules against the Go vulnerability database; it reads `$DIR/go-vulndb/vulndb.zip` when the snapshot has one (frozen by `vuln-db refresh` from round 2027 onward), and otherwise the snapshot built into the image. In round 2026-12 (snapshot 6, frozen 2026-12-16) BomLens read the same Trivy DB as trivy and the Go database bundled in the 1.15.16 image.
 
 ## SBOM quality (CISA 2026 minimum elements coverage)
 

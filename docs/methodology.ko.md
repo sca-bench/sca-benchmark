@@ -69,12 +69,14 @@ CycloneDX 의 `scope: excluded` 는 도구가 그 컴포넌트를 배포물에 �
 |---|---|---|---|
 | syft | 자체(파싱) | (안 함) | (안 함) |
 | cdxgen | 자체(maven 등 빌드) | (안 함) | (안 함) |
-| trivy | 자체 | 자체(Trivy DB) | 어댑터가 CycloneDX 출력을 써서 현재 미수집(아래 참조) |
+| trivy | 자체 | 자체(Trivy DB) | 자체(CycloneDX `recommendation` 문구에서 읽는다, 아래 참조) |
 | bomlens | 자체(cdxgen + build-prep) | **Trivy** | **Trivy(FixedVersion)** |
 | osv-scanner | 자체(OSV-SCALIBR) | OSV.dev | OSV.dev |
 | osv-scalibr | 자체(추출 엔진) | (안 함) | (안 함) |
 | grype | **내장 syft**(취약 패키지만) | 자체 취약점 DB | 자체 |
 | dependency-check | 자체(제한적) | NVD/CPE | NVD/CPE |
+| ORT | 자체(analyzer, 생태계별 빌드 도구로 해석, 선언 라이선스만) | (advisor 실행 안 함) | (advisor 실행 안 함) |
+| scancode | 자체(파일 단위 라이선스 검출) | (없음) | (없음) |
 
 
 osv-scanner 와 osv-scalibr 는 컴포넌트 추출 엔진이 같다(osv-scanner v2 가 OSV-SCALIBR 를 백엔드로 쓴다). osv-scalibr 를 직접 쓰면 바이너리(Go buildinfo 등), 설치본, 컨테이너 이미지까지 추출 범위가 넓지만, 겹치는 소스 매니페스트 fixture 에서 둘의 컴포넌트 점수가 비슷하면 독립 검증이 아니라 같은 엔진을 두 번 센 것에 가깝다. osv-scalibr 는 취약점 매칭을 하지 않아 컴포넌트 평가 항목만 채점한다.
@@ -85,13 +87,9 @@ bomlens 는 `scan-sbom.sh --security` 로 보안 리포트를 만드는데, 이�
 
 따라서 bomlens 의 취약점, 대응은 Trivy 와 같은 엔진, 같은 DB 에서 온다. 취약점 평가 항목에서 bomlens 와 trivy 가 수렴하는 것은 독립 동의가 아니다. 두 도구를 취약점에서 별개로 취급하지 않는다(컴포넌트, 라이선스는 별개다).
 
-## trivy 의 대응율이 0 으로 나오는 이유
+## trivy 의 대응은 어떻게 읽나요?
 
-trivy 어댑터는 trivy 를 `--format cyclonedx` 로 출력받고 `parseCycloneDX` 로 정규화한다. 그런데 `parseCycloneDX` 는 취약점의 `affects`(영향 purl)만 읽고 고칠 버전을 파싱하지 않는다. 그래서 trivy 는 취약점 자체는 잡지만(recall 정상) 대응율이 0 으로 나온다.
-
-같은 Trivy 엔진을 쓰는 bomlens 가 대응율 100% 인 것과 갈리는 이유가 이것이다. bomlens 는 Trivy native json 의 `FixedVersion` 을 받지만, trivy 어댑터는 CycloneDX 출력이라 그 정보가 우리 파서에서 누락된다. 엔진 차이가 아니라 출력 형식과 파서의 문제다.
-
-개선 여지: trivy 어댑터를 native json(`--format json`)으로 바꾸거나, `parseCycloneDX` 가 CycloneDX 취약점의 `affects[].versions`(status: fixed)에서 고칠 버전을 읽게 하면 trivy 대응율을 살릴 수 있다.
+trivy 어댑터는 trivy 를 `--format cyclonedx` 로 출력받고 `parseCycloneDX` 로 정규화한다. trivy 는 고칠 버전을 각 취약점의 `recommendation` 문구(예: "Upgrade minimist to version 1.2.6, 0.2.4")에 적고, `parseCycloneDX` 는 그 문구의 첫 버전을 대응으로 읽는다. 예전에는 파서가 `affects` 만 읽어, trivy 가 취약점을 찾고도 대응율이 0 으로 나왔다. bomlens 는 Trivy native json 의 `FixedVersion` 을 받으므로, 두 도구는 같은 엔진의 고칠 버전을 서로 다른 형식으로 읽는 셈이다.
 
 ## grype 의 컴포넌트는 내장 syft 가 추출한다
 
@@ -188,7 +186,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 
 버전 선정 규칙은 "DB 동결일 기준 최신 정식 릴리스"다(2026-11 회차부터). 2026-10 회차까지는 공급망 사고 직후 버전을 피하려고 "출시 14일이 지난 정식 릴리스 중 최신판"을 썼으나(2026년 3월 trivy 악성 릴리스 사례), 리더보드가 도구의 최신판보다 2~4주 늦어지는 문제가 있어 그만뒀다. 대신 설치할 때 각 판의 보안 권고를 확인하고, 배포처가 체크섬을 함께 내면 검증한다. 2026-10 회차는 14일 규칙의 예외로 2026-10-15 기준 최신 정식판을 썼다.
 
-BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭한다. `SCAB_VULN_DB_DIR` 를 주면 어댑터가 동결한 Trivy DB(`$DIR/trivy`, trivy 어댑터가 읽는 것과 같은 스냅샷)의 사본을 `TRIVY_SKIP_DB_UPDATE`, `TRIVY_SKIP_JAVA_DB_UPDATE` 와 함께 넘겨, BomLens 와 trivy 가 같은 DB 로 매칭한다. BomLens 는 Go 모듈을 Go 취약점 DB 로도 매칭하는데, 스냅샷에 `$DIR/go-vulndb/vulndb.zip` 이 있으면 그것을 읽고(2027년 회차부터 `vuln-db refresh` 가 함께 동결한다) 없으면 이미지에 든 스냅샷을 쓴다. 2026-12 회차의 BomLens 는 trivy 와 같은 Trivy DB(2026-12-12 19:19 UTC 갱신본)와 1.15.13 이미지(2026-12-12 출시)에 든 Go DB를 썼다.
+BomLens 는 이미지 태그(`SCAB_BOMLENS_TAG`)로 본 이미지와 opt-in 이미지(펌웨어, deep-license)를 함께 고정하고, 결과에 태그와 이미지 digest 를 기록한다. 태그를 주지 않으면 `scan-sbom.sh` 기본값(`:latest`)이 돌아, 기록한 버전과 실제 이미지가 어긋날 수 있다. BomLens 는 이미지 안의 Trivy 로 취약점을 매칭한다. `SCAB_VULN_DB_DIR` 를 주면 어댑터가 동결한 Trivy DB(`$DIR/trivy`, trivy 어댑터가 읽는 것과 같은 스냅샷)의 사본을 `TRIVY_SKIP_DB_UPDATE`, `TRIVY_SKIP_JAVA_DB_UPDATE` 와 함께 넘겨, BomLens 와 trivy 가 같은 DB 로 매칭한다. BomLens 는 Go 모듈을 Go 취약점 DB 로도 매칭하는데, 스냅샷에 `$DIR/go-vulndb/vulndb.zip` 이 있으면 그것을 읽고(2027년 회차부터 `vuln-db refresh` 가 함께 동결한다) 없으면 이미지에 든 스냅샷을 쓴다. 2026-12 회차(스냅샷 6, 2026-12-16 동결)의 BomLens 는 trivy 와 같은 Trivy DB 와 1.15.16 이미지에 든 Go DB 를 썼다.
 
 ## SBOM 품질 (CISA 2026 최소 요소 충족률)
 

@@ -81,17 +81,28 @@ function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["comp
  * 루트 모듈을 SBOM 에 넣는 것은 도구의 표기 스타일이지 과탐이 아니므로 TP 도 FP 도 아니게 한다. */
 // 파일 단위 라이선스를 담으려고 어댑터가 만드는 합성 구성요소(pkg:generic/<fixture>, bomlens 의 deep-license 와
 // scancode)도 프로젝트 자신이다. 정답이 그 purl 을 직접 담는 경우(파일 라이선스 fixture)가 아니면 함께 거른다.
-function excludeRoots(exp: Expected, comps: ToolOutput["components"]): ToolOutput["components"] {
+// 프로젝트 자신은 purl 타입을 빼고 비교한다. 도구마다 프로젝트를 다른 타입으로 낸다(ORT 는 패키지 관리자
+// 이름을 써서 pkg:gradle, pkg:pnpm, pkg:gomod 로, 정답의 rootPurls 는 pkg:maven, pkg:npm, pkg:golang 이다).
+// 정답 컴포넌트와 negatives 가 이 키와 겹치지 않는지는 tests/expected-schema.test.ts 가 확인한다.
+export function rootKeyOf(purl: string): string | null {
+  return componentKey(purl, { ignoreVersion: true })?.replace(/^[^/]+\//, "") ?? null;
+}
+
+/** 프로젝트 자신으로 보고 매칭에서 뺄 키(타입 없는 namespace/name). */
+export function rootKeys(exp: Expected): Set<string> {
   const synthetic = `pkg:generic/${exp.fixture}`;
-  const keyOf = (p: string): string | null => componentKey(p, { ignoreVersion: true });
-  const expectsSynthetic = exp.components.some((c) => keyOf(c.purl) === keyOf(synthetic));
+  const expectsSynthetic = exp.components.some((c) => rootKeyOf(c.purl) === rootKeyOf(synthetic));
   const rootList = [...(exp.rootPurls ?? []), ...(expectsSynthetic ? [] : [synthetic])];
+  return new Set(rootList.map((p) => rootKeyOf(p)).filter((k): k is string => !!k));
+}
+
+function excludeRoots(exp: Expected, comps: ToolOutput["components"]): ToolOutput["components"] {
+  const roots = rootKeys(exp);
   const subjectDigest = inputImageDigest(exp);
-  if (!rootList.length && !subjectDigest) return comps;
-  const roots = new Set(rootList.map((p) => keyOf(p)).filter((k): k is string => !!k));
+  if (!roots.size && !subjectDigest) return comps;
   return comps.filter((c) => {
     if (subjectDigest && isSubjectImage(c.purl, subjectDigest)) return false;
-    const k = componentKey(c.purl, { ignoreVersion: true });
+    const k = rootKeyOf(c.purl);
     return !(k && roots.has(k));
   });
 }

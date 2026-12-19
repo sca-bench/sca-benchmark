@@ -433,6 +433,7 @@ const TOOL_TRAITS: Record<string, string> = {
   grype: "취약점 매처, 컴포넌트는 취약점이 있는 패키지만 낸다(내장 syft 추출). 그래서 컴포넌트 평가 항목에서는 채점하지 않는다",
   "dependency-check": "취약점 매처(NVD/CPE) — 파일 증거 기반 식별. npm 은 GHSA 식별자로 보고",
   scancode: "파일 단위 라이선스와 저작권 스캐너 — 패키지 의존성은 다루지 않는다",
+  ort: "여러 단계(analyzer, scanner, advisor, evaluator)로 된 도구. analyzer 와 CycloneDX 리포터만, 저장소 설정 없이 측정했다. 생태계별 빌드 도구로 해석하고 test 와 개발 의존성을 포함한 모든 scope 를 낸다. 라이선스는 패키지 메타데이터의 선언 라이선스다(Go 모듈은 없음). advisor 를 실행하지 않아 취약점은 채점하지 않는다",
 };
 
 // 도구별 공식 사이트(문서 또는 저장소). 종합 표의 도구 이름이 이 링크로 열린다.

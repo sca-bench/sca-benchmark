@@ -99,11 +99,17 @@ export function normalizeLicense(lic: string): string {
  * 라이선스 패밀리 키 — 채점은 SPDX 정밀 식별자가 아니라 패밀리 일치로 본다.
  * 도구가 PyPI 분류 표기("BSD License", "Apache Software License")처럼 절·하위버전을
  * 특정하지 못하는 값을 내도, 같은 패밀리면 정답으로 인정한다(BSD-3-Clause ↔ BSD License).
- * 단 GPL/LGPL 은 버전이 법적으로 구분되므로(2 vs 3) 버전을 패밀리에 남긴다.
+ * 단 GPL, LGPL, AGPL 은 버전이 법적으로 구분되므로(2 대 3) 버전을 패밀리에 남기고, AGPL 은 GPL 과 다른 패밀리로 둔다.
  */
 export function licenseFamily(lic: string): string {
   const t = normalizeLicense(lic).toLowerCase();
-  const ver = (): string => t.match(/(\d+(?:\.\d+)?)/)?.[1] ?? "";
+  // 주 버전만 적은 표기("v3", "LGPLv2+")는 "3.0", "2.0" 으로 맞춘다. 버전이 없으면 빈 값이고, 대조에서 같은 패밀리의 어느 버전과도 맞는다.
+  const ver = (): string => {
+    const v = t.match(/(\d+(?:\.\d+)?)/)?.[1] ?? "";
+    return /^\d+$/.test(v) ? `${v}.0` : v;
+  };
+  // AGPL 은 네트워크 제공에도 소스 공개 의무가 붙어 GPL 과 의무가 다르므로 따로 둔다(/gpl/ 에 걸리기 전에 판정).
+  if (/agpl|affero/.test(t)) return `agpl-${ver()}`;
   if (/lgpl/.test(t)) return `lgpl-${ver()}`;
   if (/gpl/.test(t)) return `gpl-${ver()}`;
   if (/bsd/.test(t)) return "bsd";
@@ -130,10 +136,163 @@ export function splitLicenseExpression(lic: string): string[] {
   return out;
 }
 
-/** 정답 라이선스 항목 하나를 실제 패밀리 집합이 만족하는지. OR 식은 한 항, 그 외는 모든 항이 있어야 한다. */
-export function licenseSatisfied(expected: string, actualFamilies: Set<string>): boolean {
-  const terms = splitLicenseExpression(expected).map(licenseFamily);
-  return /\sOR\s/.test(expected) ? terms.some((t) => actualFamilies.has(t)) : terms.every((t) => actualFamilies.has(t));
+const VERSIONED_FAMILY = /^(agpl|lgpl|gpl)-(.*)$/;
+
+/**
+ * 패밀리 두 개가 맞는지. 같으면 맞고, GPL, LGPL, AGPL 은 한쪽이 버전을 적지 않았으면("GPL", "GNU Affero") 같은 패밀리의
+ * 어느 버전과도 맞는다. 도구가 버전을 특정하지 못한 표기를 BSD, Apache 처럼 패밀리로 인정하는 것과 같은 원칙이다.
+ */
+export function familyMatches(a: string, b: string): boolean {
+  if (a === b) return true;
+  const x = a.match(VERSIONED_FAMILY);
+  const y = b.match(VERSIONED_FAMILY);
+  return !!x && !!y && x[1] === y[1] && (!x[2] || !y[2]);
+}
+
+/** SPDX 식의 구조. 잎은 라이선스 하나이고, "X WITH 예외" 는 예외를 떼고 X 잎으로 둔다(예외는 패밀리를 바꾸지 않는다). */
+export type LicenseNode = { kind: "leaf"; id: string } | { kind: "and" | "or"; children: LicenseNode[] };
+
+// SPDX 식별자 문법(idstring, DocumentRef-x:LicenseRef-y, 끝의 +).
+const SPDX_ID = /^[A-Za-z0-9.+-]+(?::[A-Za-z0-9.+-]+)?$/;
+const OPERATORS = new Set(["AND", "OR", "WITH", "(", ")"]);
+
+/**
+ * SPDX 식을 구조로 해석한다. 우선순위는 SPDX 규격대로 WITH, AND, OR 순이고 괄호를 따른다.
+ * 연산자와 괄호가 없는 값(PyPI 분류 표기 "BSD License", 단일 식별자)은 문자열 전체를 잎 하나로 둔다.
+ * SPDX 식으로 읽을 수 없으면 null 이다. 비표준 구분자(슬래시, 쉼표, 소문자 and, or), 식별자가 아닌 토큰이 연산자와 섞인 값,
+ * 괄호가 맞지 않는 값이 여기에 든다. 이런 값은 이전 규칙(항 집합, 연산자 무시)으로 판정한다(licenseSatisfied).
+ */
+export function parseLicenseExpression(lic: string): LicenseNode | null {
+  const text = lic.trim();
+  if (isNonStandardExpression(text)) return null;
+  const toks = text.replace(/[()]/g, " $& ").split(/\s+/).filter(Boolean);
+  if (!toks.some((t) => OPERATORS.has(t))) return { kind: "leaf", id: text };
+  if (!toks.every((t) => OPERATORS.has(t) || SPDX_ID.test(t))) return null;
+  let pos = 0;
+  const peek = (): string | undefined => toks[pos];
+  const flat = (node: LicenseNode, kind: "and" | "or"): LicenseNode[] =>
+    node.kind === kind ? node.children : [node];
+  const parseAtom = (): LicenseNode => {
+    const t = toks[pos++];
+    if (t === undefined || t === ")" || t === "AND" || t === "OR" || t === "WITH") throw new Error("bad");
+    if (t === "(") {
+      const inner = parseOr();
+      if (toks[pos++] !== ")") throw new Error("bad");
+      return inner;
+    }
+    if (peek() === "WITH") {
+      pos++;
+      const exc = toks[pos++];
+      if (exc === undefined || OPERATORS.has(exc)) throw new Error("bad");
+    }
+    return { kind: "leaf", id: t };
+  };
+  const parseAnd = (): LicenseNode => {
+    let node = parseAtom();
+    while (peek() === "AND") {
+      pos++;
+      node = { kind: "and", children: [...flat(node, "and"), ...flat(parseAtom(), "and")] };
+    }
+    return node;
+  };
+  const parseOr = (): LicenseNode => {
+    let node = parseAnd();
+    while (peek() === "OR") {
+      pos++;
+      node = { kind: "or", children: [...flat(node, "or"), ...flat(parseAnd(), "or")] };
+    }
+    return node;
+  };
+  try {
+    const node = parseOr();
+    return pos === toks.length ? node : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 비표준 구분자를 쓴 값인지. URL 의 슬래시는 구분자로 보지 않는다. */
+function isNonStandardExpression(lic: string): boolean {
+  if (/,/.test(lic)) return true;
+  if (/\/./.test(lic.replace(/[a-z][a-z0-9+.-]*:\/\/\S*/gi, ""))) return true;
+  return /\s(and|or)\s/.test(lic);
+}
+
+/** 이전 규칙의 항 나누기: 쉼표와 (URL 이 아닌) 슬래시로 나눈 뒤, 대문자 AND, OR 식을 항으로 나눈다. 괄호와 WITH 예외는 뗀다. */
+function legacyTerms(lic: string): string[] {
+  const parts = lic.replace(/[a-z][a-z0-9+.-]*:\/\/\S*/gi, (u) => u.replace(/\//g, "\u0000")).split(/[,/]/)
+    .map((p) => p.replace(/\u0000/g, "/").trim()).filter(Boolean);
+  const out: string[] = [];
+  for (const p of parts) {
+    for (const t of splitLicenseExpression(p)) {
+      const bare = t.replace(/[()]/g, " ").trim().replace(/\s+WITH\s+\S+$/, "");
+      if (bare) out.push(bare);
+    }
+  }
+  return out;
+}
+
+// 논리합 표준형의 가지 수 상한. 넘으면 이전 규칙으로 판정한다(병적인 식이 계산을 붙잡지 않게).
+const MAX_BRANCHES = 256;
+
+/** 식을 논리합 표준형으로 펼친다. 가지마다 AND 로 묶인 패밀리 집합이다. 상한을 넘으면 null. */
+function toBranches(node: LicenseNode): string[][] | null {
+  if (node.kind === "leaf") return [[licenseFamily(node.id)]];
+  const parts = node.children.map(toBranches);
+  if (parts.some((p) => p === null)) return null;
+  const ps = parts as string[][][];
+  if (node.kind === "or") {
+    const all = ps.flat();
+    return all.length > MAX_BRANCHES ? null : all;
+  }
+  let acc: string[][] = [[]];
+  for (const p of ps) {
+    const next: string[][] = [];
+    for (const a of acc) for (const b of p) next.push([...new Set([...a, ...b])]);
+    if (next.length > MAX_BRANCHES) return null;
+    acc = next;
+  }
+  return acc;
+}
+
+const subsetOf = (small: string[], big: string[]): boolean => small.every((x) => big.some((y) => familyMatches(x, y)));
+
+/** 이전 규칙: 연산자를 버린 항 집합으로 본다. 정답에 OR 가 있으면 한 항, 아니면 모든 항이 있어야 한다. */
+function legacySatisfied(expected: string, actual: string[]): boolean {
+  const terms = legacyTerms(expected).map(licenseFamily);
+  const has = (t: string): boolean => actual.some((a) => familyMatches(t, a));
+  return /\sOR\s/.test(expected) ? terms.some(has) : terms.every(has);
+}
+
+/**
+ * 정답 라이선스 항목 하나를 도구 출력이 만족하는지 본다.
+ * 도구가 한 컴포넌트에 낸 라이선스 값들은 모두 적용된다고 보고(AND), 정답 식과 도구 식을 각각 논리합 표준형(OR 가지마다
+ * AND 로 묶인 라이선스 집합)으로 펼친다. 도구 식의 모든 가지가 정답 식의 어떤 한 가지를 포함할 때 맞음이다. 다만 도구가 한 값 안에서
+ * 정답의 서로 다른 OR 선택지를 AND 로 이었으면 맞지 않는다. 그래서 정답이 AND 이거나 단일인데 도구가 OR 선택지로 낸 것, 도구가 고를 수
+ * 있는 가지 중 정답에 없는 가지가 있는 것, 정답이 OR 인데 도구가 그 선택지들을 AND 식으로 낸 것은 인정하지 않는다. 남는 라이선스는
+ * 감점하지 않는다.
+ * 정답이나 도구 값 중 SPDX 식으로 읽을 수 없는 것이 있으면 이전 규칙(항 집합, 연산자 무시)으로 판정해 이전보다 엄격해지지 않게 한다.
+ * Set 을 넘기면 이미 패밀리로 바꾼 항 집합으로 보고 이전 규칙으로 판정한다.
+ */
+export function licenseSatisfied(expected: string, actual: string[] | Set<string>): boolean {
+  if (actual instanceof Set) return legacySatisfied(expected, [...actual]);
+  if (actual.length === 0) return false;
+  const legacy = (): boolean => legacySatisfied(expected, actual.flatMap(legacyTerms).map(licenseFamily));
+  const expNode = parseLicenseExpression(expected);
+  const toolNodes = actual.map(parseLicenseExpression);
+  if (!expNode || toolNodes.some((n) => n === null)) return legacy();
+  const expBranches = toBranches(expNode);
+  const perValue = (toolNodes as LicenseNode[]).map(toBranches);
+  const toolBranches = toBranches({ kind: "and", children: toolNodes as LicenseNode[] });
+  if (!expBranches || !toolBranches || perValue.some((b) => b === null)) return legacy();
+  // 정답의 서로 다른 OR 선택지를 한 가지에 함께 담았는지. 도구가 한 값 안에서 AND 로 이은 경우만 본다. 값을 여러 개로 나눠 낸 것은
+  // 도구마다 뜻이 달라(이중 라이선스의 선택지를 항목별로 나열하는 도구가 많다) AND 로 단정하지 않는다.
+  const mixesChoices = (b: string[]): boolean => {
+    const inside = expBranches.filter((e) => subsetOf(e, b));
+    return inside.length > 1 && !inside.some((e) => inside.every((o) => subsetOf(o, e)));
+  };
+  if ((perValue as string[][][]).some((bs) => bs.some(mixesChoices))) return false;
+  return toolBranches.every((t) => expBranches.some((e) => subsetOf(e, t)));
 }
 
 export interface MatchResult {

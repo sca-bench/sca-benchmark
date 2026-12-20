@@ -12,7 +12,7 @@ import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import type { Axis, Expected, NormalizedVuln, Score, ToolOutput } from "../core/schema.js";
 import type { ParsedSbom } from "../core/cyclonedx.js";
-import { scoreAll } from "../core/score.js";
+import { scoreAll, scoredAxes } from "../core/score.js";
 import { componentKey, normalizeLicense } from "../core/normalize.js";
 import { logger } from "../core/log.js";
 import { DATE, MANIFEST_FILE, TOOL_NAME, VAGUE_VERSION, fixtureInputs, hashSubmission, loadSubmission, parseSubmissionRaw, prepareInputs, roundExpecteds } from "./submission.js";
@@ -106,7 +106,7 @@ export function fixtureOf(file: string, names: string[]): string | undefined {
 
 export interface Evaluation {
   fixtures: string[]; // 채점한 fixture
-  axes: Axis[]; // 도구가 낸 평가 항목
+  axes: Axis[]; // 제출 매니페스트에 넣을 평가 항목. 라이선스나 취약점을 한 번도 내지 않으면 뺀다
   scores: Score[];
   failed: { file: string; error: string }[];
 }
@@ -124,8 +124,10 @@ export function evaluate(results: { file: string; text: string }[], expecteds: E
     if (parsed.has(f)) { failed.push({ file: r.file, error: L(`${f} has more than one result file`, `${f} 의 결과 파일이 둘 이상입니다`) }); continue; }
     try { parsed.set(f, parseResult(r.file, r.text)); } catch (e) { failed.push({ file: r.file, error: (e as Error).message }); }
   }
-  // 도구가 한 번도 내지 않은 항목(라이선스, 취약점)은 0 점이 아니라 "내지 않음"으로 둔다.
+  // 로컬 보고서는 라이선스를 비워도 채점한다(내지 않으면 0). 제출 axes 는 예전처럼, 한 번도 내지 않은 항목을 뺀다.
   const all = [...parsed.values()];
+  const reportAxes: Axis[] = ["component", "license"];
+  if (all.some((p) => p.vulnerabilities.length > 0)) reportAxes.push("vulnerability");
   const axes: Axis[] = ["component"];
   if (all.some((p) => p.components.some((c) => c.licenses.length > 0))) axes.push("license");
   if (all.some((p) => p.vulnerabilities.length > 0)) axes.push("vulnerability");
@@ -133,24 +135,28 @@ export function evaluate(results: { file: string; text: string }[], expecteds: E
   for (const [f, p] of parsed) {
     const e = byName.get(f)!;
     const out: ToolOutput = { tool, toolVersion: "", fixture: f, axis: "component", grade: 3, components: p.components, vulnerabilities: p.vulnerabilities, models: [], durationMs: 0 };
-    scores.push(...scoreAll(e, out, axes).filter((s) => s.axis !== "reachability" && (!e.axes || e.axes.includes(s.axis))));
+    scores.push(...scoreAll(e, out, reportAxes).filter((s) => s.axis !== "reachability" && (!e.axes || e.axes.includes(s.axis))));
   }
   return { fixtures: [...parsed.keys()].sort(), axes, scores, failed };
 }
 
 export const AXES: Axis[] = ["component", "license", "vulnerability"];
-export interface Row { tool: string; mine: boolean; avg: Partial<Record<Axis, { v: number; n: number }>> }
+export interface Row { tool: string; mine: boolean; avg: Partial<Record<Axis, { v: number; n: number }>>; scored: Axis[]; measured: Axis[] }
 
 /** 내 도구와 공개 도구를, 내가 채점한 fixture 에서만 평균 내 비교한다. */
-export function compareRows(ev: Evaluation, published: Score[], tool: string): Row[] {
+export function compareRows(ev: Evaluation, published: Score[], tool: string, expecteds: Expected[] = []): Row[] {
   const used = new Set(ev.fixtures);
+  const measured = AXES.filter((a) => expecteds.some((e) => used.has(e.fixture) && scoredAxes(e).includes(a)));
   const row = (name: string, mine: boolean, ss: Score[]): Row => {
     const avg: Row["avg"] = {};
+    const scored: Axis[] = [];
     for (const a of AXES) {
-      const v = ss.filter((s) => s.axis === a).map(headline).filter((x): x is number => x !== undefined);
+      const rows = ss.filter((s) => s.axis === a);
+      if (rows.length) scored.push(a);
+      const v = rows.map(headline).filter((x): x is number => x !== undefined);
       if (v.length) avg[a] = { v: v.reduce((x, y) => x + y, 0) / v.length, n: v.length };
     }
-    return { tool: name, mine, avg };
+    return { tool: name, mine, avg, scored, measured: expecteds.length ? measured : [...AXES] };
   };
   const tools = [...new Set(published.filter((s) => !s.tool.includes("@")).map((s) => s.tool))];
   return [row(tool, true, ev.scores), ...tools.map((t) => row(t, false, published.filter((s) => s.tool === t && used.has(s.fixture))))]
@@ -160,7 +166,8 @@ export function compareRows(ev: Evaluation, published: Score[], tool: string): R
 
 // ---------------------------------------------------------------- 출력
 
-const pct = (x?: { v: number; n: number }): string => (x ? `${Math.round(x.v * 100)}%` : "-");
+/** 리더보드와 같은 기호 체계. 판정은 고른 fixture 기준 근사다. 측정 대상이 아니면 대시, 채점 행이 있으면 비율(못 찾으면 0), 채점 행이 없으면 미지원. */
+export const axisCell = (r: Row, a: Axis): string => (!r.measured.includes(a) ? "-" : r.avg[a] ? `${Math.round(r.avg[a]!.v * 100)}%` : r.scored.includes(a) ? "-" : L("unsupported", "미지원"));
 const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const axisName = (a: Axis): string => (a === "component" ? L("Components", "컴포넌트") : a === "license" ? L("Licenses", "라이선스") : L("Vulnerabilities", "취약점"));
 // 한글은 터미널에서 두 칸을 차지한다.
@@ -188,7 +195,7 @@ export function reportHtml(ev: Evaluation, rows: Row[], expecteds: Expected[], p
       + (s.axis === "license" ? "" : list(`${axisName(s.axis)}: ${L("reported but not in the shipped software", "배포물에 없는데 보고한 것")}`, s.detail.falsePositives, e, "fpReasons", s.axis))).join("");
     return `<details><summary><code>${f}</code> &nbsp; ${sum}</summary>${body || `<p>${L("Nothing missed and nothing extra.", "놓친 것도, 잘못 보고한 것도 없습니다.")}</p>`}</details>`;
   }).join("\n");
-  const cells = (r: Row): string => AXES.map((a) => `<td>${pct(r.avg[a])}${r.avg[a] && r.avg[a]!.n < ev.fixtures.length ? ` <small>${r.avg[a]!.n}</small>` : ""}</td>`).join("");
+  const cells = (r: Row): string => AXES.map((a) => `<td>${axisCell(r, a)}${r.avg[a] && r.avg[a]!.n < ev.fixtures.length ? ` <small>${r.avg[a]!.n}</small>` : ""}</td>`).join("");
   return `<!DOCTYPE html>
 <html lang="${ko ? "ko" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.tool)} - SCA Bench</title>
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}th,td{padding:.45rem .7rem;border-bottom:1px solid #8884;text-align:right}th:first-child,td:first-child{text-align:left}tr.mine{background:#0d948822;font-weight:600}details{border:1px solid #8884;border-radius:8px;margin:.5rem 0;padding:.5rem .8rem}summary{cursor:pointer}small{opacity:.7;font-weight:400}code{overflow-wrap:anywhere}.err{color:#c2410c}</style></head><body>
@@ -197,7 +204,7 @@ export function reportHtml(ev: Evaluation, rows: Row[], expecteds: Expected[], p
 <table><thead><tr><th>${L("Tool", "도구")}</th>${AXES.map((a) => `<th>${axisName(a)}</th>`).join("")}</tr></thead><tbody>
 ${rows.map((r) => `<tr${r.mine ? ' class="mine"' : ""}><td>${esc(r.tool)}</td>${cells(r)}</tr>`).join("\n")}
 </tbody></table>
-<p><small>${L("Components: F1, which drops for both missed and extra components. Licenses: correct licenses among the components found. Vulnerabilities: share of known vulnerabilities found. A small number shows how many fixtures an average covers when it is not all of them. \"-\" means not reported or not scored.", "컴포넌트는 F1(놓친 것과 잘못 보고한 것이 모두 감점), 라이선스는 찾은 컴포넌트 가운데 라이선스가 맞은 비율, 취약점은 알려진 취약점 가운데 찾은 비율입니다. 작은 숫자는 평균에 든 fixture 수가 전체보다 적을 때의 개수이고, \"-\" 는 도구가 내지 않았거나 채점하지 않는 항목입니다.")}</small></p>
+<p><small>${L("Components: F1, which drops for both missed and extra components. Licenses: correct licenses among the components found. Vulnerabilities: share of known vulnerabilities found. A small number shows how many fixtures an average covers when it is not all of them. The symbols follow the leaderboard, judged on the fixtures you scored. 0 means the tool produced that metric and found nothing. \"unsupported\" means the tool does not produce that metric. \"-\" means nothing to compare, or the chosen fixtures do not measure that item.", "컴포넌트는 F1(놓친 것과 잘못 보고한 것이 모두 감점), 라이선스는 찾은 컴포넌트 가운데 라이선스가 맞은 비율, 취약점은 알려진 취약점 가운데 찾은 비율입니다. 작은 숫자는 평균에 든 fixture 수가 전체보다 적을 때의 개수입니다. 기호는 리더보드와 같은 체계이고, 판정은 채점한 fixture 기준입니다. 0 은 그 지표를 냈으나 맞은 것이 없는 경우, \"미지원\" 은 그 지표를 내지 않는 경우, \"-\" 는 대조할 대상이 없거나 고른 fixture 가 그 항목을 재지 않는 경우입니다.")}</small></p>
 ${ev.failed.length ? `<h2>${L("Files that could not be read", "읽지 못한 파일")}</h2><ul class="err">${ev.failed.map((x) => `<li><code>${esc(x.file)}</code>: ${esc(x.error)}</li>`).join("")}</ul>` : ""}
 ${meta.pending.length ? `<p>${L("Not scored yet (no result file)", "아직 결과 파일이 없어 채점하지 않은 fixture")}: ${meta.pending.map((f) => `<code>${f}</code>`).join(", ")}</p>` : ""}
 <h2>${L("By fixture", "fixture 별 결과")}</h2>
@@ -315,8 +322,9 @@ export function readAnswer(x: Question, answer: string, suggestion?: string): { 
 }
 
 /** 제출 폴더와 zip 을 만든다. 보내는 것은 사용자가 이슈에 첨부할 때다. */
-async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; submissionsClosed?: string; last: LastRun; rel: (p: string) => string }): Promise<number> {
-  if (meta.submissionsClosed && new Date().toISOString().slice(0, 10) >= meta.submissionsClosed) {
+export async function buildSubmission(dir: string, files: string[], ev: Evaluation, known: string[], everything: Expected[], meta: { round: string; dbSnapshot?: string; submissionsClosed?: string; today?: string; last: LastRun; rel: (p: string) => string }): Promise<number> {
+  const today = meta.today ?? new Date().toISOString().slice(0, 10);
+  if (meta.submissionsClosed && today >= meta.submissionsClosed) {
     logger.error(L(`Submissions for round ${meta.round} closed on ${meta.submissionsClosed}, when the measurement of the next round started. Update the repository when the next round is published, and run your tool again.`, `${meta.round} 회차의 제출은 다음 회차 측정을 시작한 ${meta.submissionsClosed} 에 마감했습니다. 다음 회차가 게시되면 저장소를 갱신해 도구를 다시 실행하세요.`));
     return 1;
   }
@@ -335,14 +343,15 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
     newest = Math.max(newest, (await stat(path.join(dir, "results", f))).mtimeMs);
   }
   const kinds = [...new Set(ev.fixtures.map((f) => everything.find((e) => e.fixture === f)!.input.kind))];
+  const axes = Array.isArray(prev.axes) && prev.axes.length ? prev.axes as Axis[] : ev.axes;
   const m: Record<string, unknown> = {
     schema: 1, tool: prev.tool ?? "", version: prev.version ?? "", round: meta.round, runDate: new Date(newest).toISOString().slice(0, 10),
     environment: prev.environment ?? `${os.platform()} ${os.arch()} ${os.release()}`, settings: prev.settings ?? "",
-    singleConfiguration: prev.singleConfiguration === true, axes: ev.axes, inputKinds: kinds,
-    ...(ev.axes.includes("vulnerability") ? { vulnDbDate: prev.vulnDbDate ?? "" } : {}),
+    singleConfiguration: prev.singleConfiguration === true, axes, inputKinds: kinds,
+    ...(axes.includes("vulnerability") ? { vulnDbDate: prev.vulnDbDate ?? "" } : {}),
     contact: prev.contact ?? "", publicationConsent: prev.publicationConsent === true, raws: [],
   };
-  const ask = questions(m, ev.axes.includes("vulnerability"));
+  const ask = questions(m, axes.includes("vulnerability"));
   if (ask.length && process.stdin.isTTY) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
     for (const x of ask) {
@@ -355,11 +364,16 @@ async function buildSubmission(dir: string, files: string[], ev: Evaluation, kno
       }
     }
     rl.close();
+  } else if (ask.length && !process.stdin.isTTY) {
+    logger.error(L(
+      `Standard input is not a terminal, so the remaining fields were not asked. Fill them in ${meta.rel(mf)} and run npm run try -- --submit again:\n${ask.map((x) => `  - ${x.key}`).join("\n")}`,
+      `표준 입력이 터미널이 아니어서 남은 칸을 묻지 않았습니다. ${meta.rel(mf)} 에 아래 칸을 채운 뒤 npm run try -- --submit 을 다시 실행하세요:\n${ask.map((x) => `  - ${x.key}`).join("\n")}`,
+    ));
   }
   await writeFile(mf, JSON.stringify(m, null, 2) + "\n");
   await hashSubmission(out);
   const pub = JSON.parse(await readFile(path.join(ROOT, "results/public/outputs.json"), "utf8")) as OutRow[];
-  const sub = await loadSubmission(out, { expecteds: roundExpecteds(everything, pub), round: meta.round, dbSnapshot: meta.dbSnapshot, submissionsClosed: meta.submissionsClosed });
+  const sub = await loadSubmission(out, { expecteds: roundExpecteds(everything, pub), round: meta.round, dbSnapshot: meta.dbSnapshot, submissionsClosed: meta.submissionsClosed, today: meta.today });
   const errors = sub.problems.filter((p) => p.level === "error"), missing = sub.problems.filter((p) => p.level === "warning" && p.fixture).map((p) => p.fixture!);
   if (missing.length) logger.warn(`\n${L(`${missing.length} fixtures have no result and would score 0 (npm run try -- --all prepares source and JAR inputs)`, `결과가 없어 0 점이 되는 fixture 가 ${missing.length}종 있습니다(npm run try -- --all 로 소스와 JAR 입력을 준비할 수 있습니다)`)}: ${missing.join(", ")}`);
   if (errors.length) {
@@ -462,14 +476,14 @@ export async function main(argv: string[]): Promise<number> {
   const published = await readJson<Score[]>("results/public/scores.json", []);
   // 공개 도구와 이름이 같으면 어느 줄이 내 결과인지 구별되게 적는다.
   const shown = published.some((s) => s.tool === tool) ? `${tool} (${L("mine", "내 결과")})` : tool;
-  const rows = compareRows(ev, published, shown);
+  const rows = compareRows(ev, published, shown, expecteds);
   const pending = runs.filter((f) => !ev.fixtures.includes(f));
   const html = path.join(dir, "report.html");
   await writeFile(html, reportHtml(ev, rows, expecteds, published, { tool: shown, round, pending }));
   const w = Math.max(18, ...rows.map((r) => width(r.tool) + 4));
   logger.info(`\n${L(`${ev.fixtures.length} fixtures scored, compared on the same fixtures`, `fixture ${ev.fixtures.length}종 채점, 같은 fixture 로 비교`)}\n`);
   logger.info(`  ${pad(L("Tool", "도구"), w)}${AXES.map((a) => pad(axisName(a), 17)).join("")}`.trimEnd());
-  for (const r of rows) logger.info(`${r.mine ? "> " : "  "}${pad(r.tool, w)}${AXES.map((a) => pad(pct(r.avg[a]), 17)).join("")}`.trimEnd());
+  for (const r of rows) logger.info(`${r.mine ? "> " : "  "}${pad(r.tool, w)}${AXES.map((a) => pad(axisCell(r, a), 17)).join("")}`.trimEnd());
   // 소스와 JAR 의 명령이 다른 도구가 많다. 같은 명령으로 JAR 에서 아무것도 찾지 못했으면 알려 준다.
   const emptyJars = ev.scores.filter((s) => s.axis === "component" && isJar(s.fixture) && !headline(s)).map((s) => s.fixture);
   if (cmd && !jarCmd && emptyJars.length) logger.warn(`\n${L("Nothing matched in these JAR files. If your tool scans a JAR with a different command, add it with --jar", "다음 JAR 에서는 맞게 찾은 것이 없습니다. JAR 을 스캔하는 명령이 다르면 --jar 로 적으세요")}: ${emptyJars.join(", ")}`);

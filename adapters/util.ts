@@ -5,6 +5,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { existsSync, readFileSync } from "node:fs";
+import { exitInfo } from "./diagnostics.js";
 
 const pexec = promisify(execFile);
 
@@ -12,6 +13,10 @@ export interface RunResult {
   stdout: string;
   stderr: string;
   durationMs: number;
+  // runTolerant 가 채운다. 정상 종료면 exitCode 0.
+  exitCode?: number;
+  signal?: string;
+  timedOut?: boolean;
 }
 
 /** 명령을 실행해 stdout 을 돌려준다. 큰 SBOM 대비 버퍼를 넉넉히 둔다. */
@@ -30,25 +35,28 @@ export async function run(
   return { stdout, stderr, durationMs: Date.now() - started };
 }
 
-/** 종료코드가 0이 아니어도 stdout 을 돌려준다(osv-scanner, dependency-check 는 발견 시 비정상 종료). */
+/** 종료코드가 0이 아니어도 stdout 을 돌려준다(osv-scanner, dependency-check 는 발견 시 비정상 종료).
+ * 종료 코드, 신호, 시간 초과를 구별해 함께 돌려준다. */
 export async function runTolerant(
   cmd: string,
   args: string[],
   opts: { cwd?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number } = {},
 ): Promise<RunResult> {
   const started = Date.now();
+  const timeout = opts.timeoutMs ?? 20 * 60 * 1000;
   try {
     const { stdout, stderr } = await pexec(cmd, args, {
       cwd: opts.cwd,
       env: opts.env ?? process.env,
       maxBuffer: 256 * 1024 * 1024,
-      timeout: opts.timeoutMs ?? 20 * 60 * 1000,
+      timeout,
     });
-    return { stdout, stderr, durationMs: Date.now() - started };
+    return { stdout, stderr, durationMs: Date.now() - started, exitCode: 0 };
   } catch (e) {
     const err = e as { stdout?: string; stderr?: string };
     // 비정상 종료라도 stdout 이 있으면(발견 결과) 그대로 쓴다. 정말 실패면 stdout 이 비어 호출부에서 걸린다.
-    return { stdout: err.stdout ?? "", stderr: err.stderr ?? "", durationMs: Date.now() - started };
+    const durationMs = Date.now() - started;
+    return { ...exitInfo(e, durationMs, timeout), stdout: err.stdout ?? "", stderr: err.stderr ?? "", durationMs };
   }
 }
 

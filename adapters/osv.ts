@@ -1,8 +1,9 @@
 // osv-scanner v2 어댑터 — OSV.dev DB 로 취약점을 매칭한다(lockfile/매니페스트 입력). 매처라 취약 패키지만 보고.
 import path from "node:path";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
-import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
+import type { ToolOutput, NormalizedVuln, ToolIssue } from "../core/schema.js";
 import { runTolerant, which, saveRaw, isJavaArchive, isGoBinary } from "./util.js";
+import { executionDiagnostics, formatIssue, issue, mergeDiagnostics } from "./diagnostics.js";
 import { osvFreezeEnv, osvFreezeArgs } from "./vulndb.js";
 
 // OSV 생태계명을 purl 타입으로.
@@ -63,6 +64,12 @@ export async function hostGoVersion(): Promise<string> {
   return runTolerant("go", ["env", "GOVERSION"]).then((r) => r.stdout.trim() || "unknown").catch(() => "unknown");
 }
 
+/** osv-scanner 표준 오류의 실패 줄. 전이 해석 포기(failed resolution)는 결과가 일부라는 뜻이라 ERROR 다. */
+export function osvStderrIssues(stderr: string): ToolIssue[] {
+  return stderr.split("\n").map((l) => l.trim()).filter((l) => /fail|error|warn/i.test(l))
+    .map((l) => issue(/failed( to)? resol|resolution failed|\bERROR\b/i.test(l) ? "error" : "warning", "stderr", l));
+}
+
 // raw(osv-scanner json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
 function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const base: ToolOutput = {
@@ -113,6 +120,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   }
   base.components = comps;
   base.vulnerabilities = vulns;
+  base.diagnostics = mergeDiagnostics({ toolIssues: formatIssue(Array.isArray(j.results), "results") }, undefined);
   return base;
 }
 
@@ -170,11 +178,14 @@ export const osvAdapter: Adapter = {
       if (input.kind === "source") base.settings = { hostGo: await hostGoVersion() };
       const r = await runTolerant("osv-scanner", args, { env: osvFreezeEnv(process.env) });
       base.durationMs = r.durationMs;
+      // 종료 코드 1 은 취약점 발견, 128 은 패키지 없음(아래에서 오류나 빈 출력으로 드러난다)이라 정상으로 본다.
+      base.diagnostics = executionDiagnostics(r, osvStderrIssues(r.stderr), [0, 1, 128]);
       if (!r.stdout.trim()) throw new Error(r.stderr.split("\n").slice(-2).join(" ").slice(0, 200) || "빈 출력");
       base.rawPath = await saveRaw(ctx.rawDir, "osv-scanner", input.fixture, r.stdout);
       const parsed = parseRaw(r.stdout, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, base.diagnostics);
     } catch (e) {
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     }

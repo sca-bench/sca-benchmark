@@ -71,4 +71,6 @@ Apart from tool adapters, fixture contributions are welcome. Put the project in 
 
 ## Regenerating scores when scoring code or ground truth changes
 
+When you write a score in a document, name the round it was observed in (YYYY-MM round) next to the figure, or point to the leaderboard instead. `tests/doc-checks.test.ts` compares with the current results only those figures whose tool and fixture can be read from the sentence. When the round changes, also tidy `tests/doc-number-exceptions.json`: the test fails on entries that no longer apply.
+
 A PR that changes scoring logic (`core/`) or ground truth (`expected/`) must regenerate `results/public/{scores,outputs}.json` with `npm run score` in the same PR and commit them together. The golden rescoring test in CI checks that "rescoring of preserved raw output == committed scores", so the test fails if the regeneration is missed.

@@ -2,6 +2,7 @@
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
 import { run, which, saveRaw } from "./util.js";
+import { executionDiagnostics, exitInfo, formatIssue, logIssues, mergeDiagnostics } from "./diagnostics.js";
 import { grypeFreezeEnv } from "./vulndb.js";
 
 interface GrypeVulnRef {
@@ -78,6 +79,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   }
   base.components = comps;
   base.vulnerabilities = vulns;
+  base.diagnostics = mergeDiagnostics({ toolIssues: formatIssue(Array.isArray(j.matches), "matches") }, undefined);
   return base;
 }
 
@@ -112,10 +114,12 @@ export const grypeAdapter: Adapter = {
       const r = await run("grype", [grypeTarget(input), "-o", "json", "-q"], { env: grypeFreezeEnv(process.env) });
       base.durationMs = r.durationMs;
       let raw = r.stdout;
+      let stderr = r.stderr;
       if (input.axes?.includes("reachability")) {
         // grype 의 기본 출력은 취약 패키지만 담는다. 도달성 채점은 패키지를 찾았는지 알아야 하므로
         // CycloneDX 출력에서 전체 패키지 목록을 함께 받아 합본으로 저장한다.
         const c = await run("grype", [grypeTarget(input), "-o", "cyclonedx-json", "-q"], { env: grypeFreezeEnv(process.env) });
+        stderr += c.stderr;
         const inv = ((JSON.parse(c.stdout) as { components?: { purl?: string }[] }).components ?? []).map((x) => x.purl).filter((x): x is string => !!x);
         raw = JSON.stringify({ grype: JSON.parse(r.stdout), inventory: inv });
       }
@@ -123,7 +127,9 @@ export const grypeAdapter: Adapter = {
       const out = parseRaw(raw, input.fixture);
       base.components = out.components;
       base.vulnerabilities = out.vulnerabilities;
+      base.diagnostics = mergeDiagnostics(out.diagnostics, executionDiagnostics({ stderr }, logIssues(stderr, "stderr")));
     } catch (e) {
+      base.diagnostics = executionDiagnostics(exitInfo(e));
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     }
     return base;

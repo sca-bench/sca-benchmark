@@ -173,6 +173,8 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
   // 찾지 못한 것도 오답으로 센다.
   const detectionIsLicense = exp.category === "source";
   const actByKey = new Map<string, Set<string>>();
+  // 같은 컴포넌트의 라이선스 값을 원문 그대로도 모은다. 판정은 이쪽으로 하고(식 구조를 본다) 위 집합은 표시용이다.
+  const licByKey = new Map<string, string[]>();
   for (const c of out.components) {
     // 라이선스는 패키지 단위라 버전을 무시하고 이름으로 매칭한다(추상 범위 fixture 의 version="" 도 매칭).
     const k = componentKey(c.purl, { ignoreVersion: true });
@@ -180,6 +182,7 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     const set = actByKey.get(k) ?? new Set<string>();
     for (const l of c.licenses) for (const t of splitLicenseExpression(l)) set.add(licenseFamily(t));
     actByKey.set(k, set);
+    licByKey.set(k, [...(licByKey.get(k) ?? []), ...c.licenses]);
   }
   let expectedTotal = 0;
   let denom = 0;
@@ -196,7 +199,8 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     if (!found && !detectionIsLicense) continue;
     const act = found ?? new Set<string>();
     denom++;
-    const ok = c.licenses.every((l) => licenseSatisfied(l, act));
+    const lics = (k ? licByKey.get(k) : undefined) ?? [];
+    const ok = c.licenses.every((l) => licenseSatisfied(l, lics));
     if (ok) {
       correct++;
       truePositives.push(`${c.purl} [${c.licenses.join(",")}]`);

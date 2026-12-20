@@ -32,6 +32,31 @@ export interface NormalizedModel {
   dangerous?: boolean; // 로드할 때 코드가 실행되는 위험 직렬화로 표시했는가
 }
 
+/** 도구가 보고한 실패나 경고 한 건. */
+export interface ToolIssue {
+  severity: "error" | "warning";
+  source: string; // 어디에서 읽었는가(analyzer, analysisException, stderr, exit, format 등)
+  message: string;
+  // 원시 출력에서 읽은 항목. 재채점 때 parseRaw 가 다시 만들므로 이전 결과에서 가져오지 않는다.
+  fromRaw?: true;
+  omitted?: number; // 개수 제한으로 생략한 건수를 적는 요약 항목
+}
+
+/**
+ * 실행 진단 기록. 채점 입력이 아니며 점수에 영향을 주지 않는다. exitCode, signal, timedOut, stderrTail 은
+ * 원시 출력에 없어 run 에서만 채우고, 재채점은 이전 결과의 값을 보존한다.
+ */
+export interface Diagnostics {
+  exitCode?: number; // 0 이 아닐 때만
+  signal?: string;
+  timedOut?: boolean;
+  stderrTail?: string;
+  toolIssues?: ToolIssue[];
+  partial?: boolean; // ERROR 이슈가 있어 결과가 일부일 수 있다
+  // 실행 진단이 나온 실행의 원시 출력 해시. 재채점은 raw 가 같을 때만 실행 진단을 보존한다.
+  rawSha256?: string;
+}
+
 /** 한 도구가 한 fixture를 스캔한 정규화 결과. */
 export interface ToolOutput {
   tool: string;
@@ -52,6 +77,8 @@ export interface ToolOutput {
   profile?: "default" | "recommended";
   // 결과에 영향을 주는 실행 조건(켠 권장 설정, 호스트 툴체인 유무 등). 값은 사람이 읽는 짧은 문자열.
   settings?: Record<string, string>;
+  // 실행 진단(도구가 보고한 실패). 러너는 outputs.json 이 아니라 옆의 diagnostics.json 에 남긴다.
+  diagnostics?: Diagnostics;
 }
 
 export type Axis =

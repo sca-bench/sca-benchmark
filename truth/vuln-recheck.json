@@ -1,0 +1,7 @@
+{
+  "_comment": "truth-check --vulns 의 fixture 별 설정. debRelease 는 OSV 생태계 Debian:<번호>, debSource 는 바이너리 패키지에서 소스 패키지로의 이름 대응(이미지의 /var/lib/dpkg/status.d 의 Source 필드, Source 가 없으면 바이너리 이름과 같다).",
+  "image-debian-backport": {
+    "debRelease": "12",
+    "debSource": { "libc6": "glibc", "libssl3": "openssl" }
+  }
+}

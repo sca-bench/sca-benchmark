@@ -7,7 +7,8 @@ import { mkdtemp, mkdir, cp, readFile, rm } from "node:fs/promises";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
-import { runTolerant, which, saveRaw } from "./util.js";
+import { runTolerant, which, saveRaw, type RunResult } from "./util.js";
+import { executionDiagnostics, cycloneDxIssues, logIssues, mergeDiagnostics } from "./diagnostics.js";
 import { runProfile, type Profile } from "./profile.js";
 
 /**
@@ -32,6 +33,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const parsed = parseCycloneDX(JSON.parse(rawContent));
   base.components = parsed.components;
   base.vulnerabilities = parsed.vulnerabilities;
+  base.diagnostics = mergeDiagnostics({ toolIssues: cycloneDxIssues(JSON.parse(rawContent)) }, undefined);
   return base;
 }
 
@@ -63,12 +65,12 @@ export const osvScalibrAdapter: Adapter = {
     const tmp = await mkdtemp(path.join(os.tmpdir(), "scalibr-"));
     const outFile = path.join(tmp, "out.cdx.json");
     // 추출 오류가 있어도 부분 결과를 파일에 쓸 수 있어 runTolerant 로 받고 파일로 판정한다.
-    const scan = async (args: string[]): Promise<{ content: string; stderr: string; durationMs: number }> => {
+    const scan = async (args: string[]): Promise<RunResult & { content: string }> => {
       const r = await runTolerant("scalibr", [...args, "-o", `cdx-json=${outFile}`]);
-      return { content: await readFile(outFile, "utf8").catch(() => ""), stderr: r.stderr, durationMs: r.durationMs };
+      return { ...r, content: await readFile(outFile, "utf8").catch(() => "") };
     };
     try {
-      let res: { content: string; stderr: string; durationMs: number };
+      let res: RunResult & { content: string };
       if (input.kind === "image") {
         // 원격 이미지를 직접 받아 스캔한다(go-containerregistry, docker 데몬 불필요).
         res = await scan(["--remote-image", input.path]);
@@ -94,12 +96,15 @@ export const osvScalibrAdapter: Adapter = {
         res = await scan(["--root", input.path, ...plugins]);
       }
       base.durationMs = res.durationMs;
+      // scalibr 의 로그는 [WARN], [ERROR] 표시 없이 나올 수 있어 종료 상태와 표준 오류 끝부분도 남긴다.
+      base.diagnostics = executionDiagnostics(res, logIssues(res.stderr, "stderr"));
       const content = res.content;
       if (!content.trim()) throw new Error(res.stderr.split("\n").slice(-2).join(" ").slice(0, 200) || "빈 출력");
       base.rawPath = await saveRaw(ctx.rawDir, "osv-scalibr", input.fixture, content);
       const parsed = parseRaw(content, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, base.diagnostics);
     } catch (e) {
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     } finally {

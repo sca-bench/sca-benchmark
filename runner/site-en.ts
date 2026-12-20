@@ -52,7 +52,7 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
   ],
   "go-midsize": [
     ["Input", "Source of a real Go program (glow v3.1.0). Versions pinned in go.mod and go.sum"],
-    ["Ground truth", "The 68 modules actually linked for the build target linux/amd64"],
+    ["Ground truth", "The 64 modules whose code remains in the executable for the build target linux/amd64"],
     ["Differentiator", "Whether the tool finds everything at scale, and excludes windows-only and test dependencies that appear only in go.sum"],
   ],
   "app-caddy": [
@@ -64,6 +64,51 @@ export const FIXTURE_DESC_EN: Record<string, Spec> = {
     ["Input", "Source of the real application Saleor 3.23.54 (remote source pinned by commit and archive sha256). pyproject.toml and uv.lock as in the original repository"],
     ["Ground truth", "The 151 distributions installed by a production install (--no-dev) from uv.lock for the build target linux/amd64 with Python 3.12"],
     ["Differentiator", "Whether the tool excludes, at application scale, the 83 development-group packages in uv.lock, windows-only entries, and the release-tool npm lockfile, and reports non-standard license metadata as SPDX"],
+  ],
+  "app-bat": [
+    ["Input", "Source of the real application bat v0.27.0 (remote source pinned by commit and archive sha256). Cargo.toml and Cargo.lock as in the original repository"],
+    ["Ground truth", "The 142 crates whose code remains in the release executable for the build target linux/amd64"],
+    ["Differentiator", "Whether the tool finds everything at the scale of a real application, and excludes crates that are in Cargo.lock but not in the executable (dev and build dependencies, other platforms)"],
+  ],
+  "app-bookstack": [
+    ["Input", "Source of the real application BookStack v26.12 (remote source pinned by commit and archive sha256). composer.lock, package-lock.json and the committed build output public/dist as in the original repository"],
+    ["Ground truth", "165 third-party items in the production deployment (Composer packages, npm packages in the committed JavaScript bundles, copied-in JavaScript)"],
+    ["Differentiator", "Whether dev dependencies are excluded, and committed bundles and copied-in code are found"],
+  ],
+  "go-vuln-subpackage": [
+    ["Input", "Go source that imports only the pgconn subpackage of github.com/jackc/pgx/v5 v5.5.1"],
+    ["Ground truth", "The 5 linked modules and all 5 applicable advisories (one of them a GHSA with no CVE alias)"],
+    ["Differentiator", "Whether an advisory without a CVE is matched by identifier, and advisories for different subpackages of one module are told apart"],
+  ],
+  "gradle-samename-subproject": [
+    ["Input", "Gradle project, no lockfile. The root and the subproject have the same name, group and version, and dependencies are declared only in the subproject"],
+    ["Ground truth", "The runtimeClasspath of the subproject (guava and 5 transitive)"],
+    ["Differentiator", "Whether the subproject dependencies are not lost"],
+  ],
+  "gradle-distinct-subproject": [
+    ["Input", "Same as gradle-samename-subproject except for the root project name"],
+    ["Ground truth", "Same as gradle-samename-subproject"],
+    ["Differentiator", "The difference between the two fixtures is the effect of the identical names"],
+  ],
+  "gradle-toolchain25": [
+    ["Input", "Gradle project, no lockfile, declaring a Java 25 toolchain"],
+    ["Ground truth", "The runtimeClasspath resolved with JDK 25"],
+    ["Differentiator", "Whether resolution fails for lack of the toolchain JDK, or only direct dependencies are reported"],
+  ],
+  "gradle-wrapper-legacy": [
+    ["Input", "Gradle 6.9.4 wrapper project with no lockfile and no toolchain declaration"],
+    ["Ground truth", "The runtimeClasspath resolved with JDK 11"],
+    ["Differentiator", "Whether a JDK that matches the wrapper version is chosen (build script compilation fails on JDK 17 or later)"],
+  ],
+  "maven-duplicate-dependency": [
+    ["Input", "Maven project whose POM declares the same test dependency (junit) twice"],
+    ["Ground truth", "Runtime dependencies resolved by Maven 3.9.16 (guava and 5 transitive)"],
+    ["Differentiator", "Whether resolution still works instead of leaving only the direct dependencies written in the POM"],
+  ],
+  "maven-scope-mix": [
+    ["Input", "Maven war project mixing compile, optional, provided, system and test"],
+    ["Ground truth", "The 5 JARs in WEB-INF/lib of the war"],
+    ["Differentiator", "Whether scope and optional are told apart by what ships"],
   ],
   "java-maven": [
     ["Input", "Java Maven project"],
@@ -260,16 +305,17 @@ export const TOOL_TRAITS_EN: Record<string, string> = {
 
 export const GUIDE_EN: { group: string; situation: string; note: string }[] = [
   { group: "Source code", situation: "Java (Maven, Gradle)", note: "Whether the build is resolved and scopes are told apart, components embedded in a dependency JAR. Results diverge widely without a lockfile" },
+  { group: "Source code", situation: "Java build conditions (subprojects, toolchain, old wrapper, duplicate declaration, scopes)", note: "Whether build settings make resolution fail or lose dependencies, and whether dependencies that do not ship are excluded" },
   { group: "Source code", situation: "Android (Gradle)", note: "Whether only dependencies actually included in the shipped edition are picked out" },
   { group: "Source code", situation: "Node.js (npm)", note: "With a lockfile the tools converge; without one they diverge on install resolution" },
   { group: "Source code", situation: "Node.js (pnpm workspace, Bun)", note: "Whether new lockfile formats are read and dev dependencies are excluded" },
   { group: "Source code", situation: "Repositories mixed with example and test directories", note: "Whether manifests that are not shipped and dev dependencies are excluded" },
   { group: "Source code", situation: "Python (requirements.txt)", note: "Resolution of transitive dependencies and version ranges, vulnerability verdicts" },
   { group: "Source code", situation: "Python (uv.lock)", note: "Whether the uv lockfile is read, dev dependency groups are excluded, and licenses with poor metadata are determined" },
-  { group: "Source code", situation: "PHP, Ruby (no lockfile)", note: "Whether dependencies are resolved without a lockfile and dev dependencies are excluded" },
-  { group: "Source code", situation: "Go (go.mod)", note: "Difference between actual linking and the full declaration, recall at the scale of a real program and application" },
+  { group: "Source code", situation: "PHP, Ruby", note: "Whether dependencies are resolved without a lockfile, dev dependencies are excluded, and committed JavaScript bundles are found" },
+  { group: "Source code", situation: "Go (go.mod)", note: "Difference between actual linking and the full declaration, recall at the scale of a real program and application, advisories per subpackage" },
   { group: "Source code", situation: "C/C++ (Conan)", note: "Whether the conanfile is read, transitive dependencies are found, and build tools are excluded" },
-  { group: "Source code", situation: "Rust (Cargo.toml)", note: "Whether crates are found without Cargo.lock" },
+  { group: "Source code", situation: "Rust", note: "Whether crates are found without Cargo.lock, and crates not in the executable are excluded" },
   { group: "Source code", situation: "Source without package files", note: "Detection of licenses in file headers" },
   { group: "Build artifacts", situation: "Container images", note: "OS package detection, backport handling, application layer vulnerabilities" },
   { group: "Build artifacts", situation: "Binaries", note: "File identification, reading build information, identifying libraries in a merged JAR (with and without metadata, relocated)" },
@@ -313,7 +359,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     summary: "The ground truth is the actual build result of the shipped artifact.",
     points: [
       ["Basis", "The purpose of an SBOM is to know what is actually in the shipped software so you can respond to vulnerabilities"],
-      ["Curation", "Written by people who check the actual linking and installation results for the build target. Anything not linked because of platform conditions is excluded"],
+      ["Authoring and verification", "AI agents wrote it from the actual linking and installation results for the build target, and agents separate from the authors verified it with re-derivation scripts. No file is recorded as reviewed by a person yet. Anything not linked because of platform conditions is excluded"],
       ["Low precision", "Reporting things that are declared but do not go into the actual build lowers precision. This is not a tool defect but a report of what the source says, and by the purpose it is a fair evaluation"],
       ["Vulnerability precision", "Scored only when the ground truth contains every applicable CVE for that fixture (vulnComplete). Otherwise only recall is considered"],
     ],
@@ -322,22 +368,22 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     title: "Tool categories and reproducibility",
     summary: "Tools are split into three groups by what the tool is and where the result came from. Reproducibility follows from this.",
     points: [
-      ["Open source", "We run these ourselves. Anyone can reproduce them with the same version, and only these appear on the public leaderboard"],
+      ["Reproducible", "Open-source tools that we run ourselves. Anyone can reproduce them with the same version, and only these appear in the ranked tables of the public leaderboard"],
       ["Closed-source tools", "Tools whose source is not public (commercial products, and services offered free but with closed source). Holders of an account or license run them in their own environment. Hard to reproduce externally, and results are not published"],
-      ["Vendor submission", "Raw output submitted by the vendor is rescored with the benchmark code. Even if the tool itself is open source, we do not run it, so it cannot be independently reproduced"],
+      ["Self-reported", "Raw output submitted by the vendor is rescored with the benchmark code. Even if the tool itself is open source, we do not run it, so it cannot be independently reproduced"],
     ],
   },
   notation: {
     title: "Notation",
     summary: "Counts are the main display, and percentages are used only where a count cannot be shown.",
     points: [
-      ["Why counts", "11 of 20 fixtures have only 1 to 3 ground-truth items. As percentages the sample size disappears, so '1 of 1' reads as 100% and gives the impression that a tool is perfect in general"],
+      ["Why counts", "Many fixtures have only 1 to 3 ground-truth items. As percentages the sample size disappears, so '1 of 1' reads as 100% and gives the impression that a tool is perfect in general"],
       ["Per-fixture tables", "Shown as correct count / total count. Only F1 is a percentage: it is a derived metric combining precision and recall and cannot be expressed as a count"],
       ["Category tables", "These combine several fixtures, so they use percentages, shown together with the number of ground-truth items the percentage covers"],
       ["0%", "Measured, but no result"],
       ["—", "Not measured, or nothing to measure (for example precision with 0 detections)"],
-      ["⚠", "No score because of a run error. Excluded from averages"],
-      ["Overall", "Average of the axis averages. Each axis is weighted equally even if the number of fixtures differs per axis. The number of fixtures is a property of benchmark coverage, not of tool quality"],
+      ["⚠", "A run error left no score. Excluded from averages. A run that fails again when rerun is averaged as 0 and shown as run error n"],
+      ["No overall", "Category tables have no overall column averaging the axes. In Dependencies, tools have values on different numbers of axes, so the average would not be comparable between tools; in Reachability and AI model files it would mix columns that measure different things; in one-column categories it would equal that column. Tables are sorted by the first column and each column is ranked on its own. The overall in the SBOM quality table is an average of field coverage, not a ground-truth score"],
     ],
   },
   // REASONS
@@ -357,7 +403,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     points: [
       ["Ground truth", "cobra, pflag. mousetrap is a windows-only transitive dependency that cobra imports only on windows, so it is excluded"],
       ["Verification", "Checked with GOOS=linux go list -deps, and compared against a windows build where it is included"],
-      ["Result", "mousetrap is in the go.sum declarations, so manifest parsers over-include it (syft and osv-scanner precision 0.667, trivy 0.5). cdxgen and bomlens, which resolve the build, have precision and recall both 1"],
+      ["Result", "mousetrap is in the go.sum declarations, so manifest parsers over-include it (syft, trivy, osv-scanner and others). cdxgen and bomlens, which resolve the build, do not over-include"],
       ["Implication", "Since the purpose of an SBOM is the shipped contents, the latter is correct. This is where purpose-based scoring shows its ability to differentiate"],
     ],
   },
@@ -373,10 +419,10 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     title: "Gradle BOM constraint false positive (jackson-bom)",
     summary: "A false positive that promotes dependency management metadata to a real component.",
     points: [
-      ["Observation", "Build-resolving tools report jackson-bom as a component and precision drops to 0.75"],
+      ["Observation", "Tools that report jackson-bom as a component (ORT, lockfile readers and others) lose that much precision. bomlens and cdxgen do not report it"],
       ["Cause", "The Gradle dependency graph contains a BOM (Bill of Materials) constraint"],
       ["Ground truth", "The BOM is treated as dependency management metadata and excluded"],
-      ["Scope", "Common to build-resolving tools on the gradle fixtures"],
+      ["Scope", "gradle-lock and gradle-nolock"],
     ],
   },
   "grype-components": {
@@ -384,7 +430,7 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     summary: "grype is a vulnerability matcher, not an SBOM generator.",
     points: [
       ["Cause", "Its output has no full artifacts list, only matches (vulnerabilities), so the adapter takes only vulnerability-matched packages as components"],
-      ["Result", "On container-image, syft and trivy report 15/15 but grype reports 6/15"],
+      ["Result", "On container-image, syft and trivy report every package but grype reports only the vulnerable ones"],
       ["Scoring", "Because this is not a full inventory, grype is scored on the vulnerability axis only, not the component axis"],
     ],
   },
@@ -394,18 +440,18 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     points: [
       ["Divergence", "Tools that follow the distro security database account for backports and are accurate. Tools that match upstream version ranges also report already-fixed CVEs, which are false positives"],
       ["Alpine", "On container-image, trivy reports 0 and grype 14. This is where the difference was first observed"],
-      ["Debian", "On image-debian-backport both use tracker-based data, so trivy and grype both score 42/42 (precision and recall 1.0). Remediation also correctly gives the backport revision (3.0.20-1~deb12u2)"],
+      ["Debian", "On image-debian-backport both use tracker-based data, find every ground-truth CVE and give the backport revision as the fix. See the leaderboard table for precision"],
     ],
   },
   "osv-debian-offline": {
-    title: "osv-scanner on Debian: from cache limitation to full marks",
-    summary: "In round 1 it could not be measured at all; with the round 2 freeze it got full marks.",
+    title: "osv-scanner on Debian: from a cache limitation to being measurable",
+    summary: "In round 1 it could not be measured at all; with the round 2 freeze it became measurable.",
     points: [
       ["Round 1", "In the 2026-06-30 snapshot, the offline cache had no Debian ecosystem, so it could not be measured. Not a tool defect but a limitation of the frozen cache"],
       ["Round 2", "In the 2026-07-03 freeze, refresh was improved to load the ecosystems of the image fixtures as well"],
       ["Normalization", "Distro record identifiers (DEBIAN-CVE-*, DSA links to upstream projects) are mapped back to CVEs"],
-      ["Result", "Vulnerability precision and recall 1.0, remediation 1.0, on par with tools based on the distro security database. Components score 0.667 because it reports source package names"],
-      ["2026-10 round", "Precision and recall 1.0 against 65 ground-truth items as well. OSV began grouping different GHSAs as aliases, so the adapter was fixed to take in every CVE among a record's aliases"],
+      ["Observed in round 2026-07", "Vulnerability precision and recall 1.0, remediation 1.0, on par with tools based on the distro security database. Components scored 0.667 because it reports source package names"],
+      ["Observed in round 2026-10", "Precision and recall 1.0 against 65 ground-truth items as well. OSV began grouping different GHSAs as aliases, so the adapter was fixed to take in every CVE among a record's aliases"],
     ],
   },
   "bomlens-os-vuln-zero": {
@@ -415,8 +461,8 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
       ["First observation", "On image-debian-backport, bomlens reported 0 vulnerabilities. trivy run on its own reported 42"],
       ["First cause", "Trivy read the source package name used to look up distro security advisories only from its own SBOM-specific property (aquasecurity:trivy:SrcName), so rescanning a syft-style SBOM silently gave 0. Fixed by injecting the property from the purl in the normalization step (sbom-tools PR #311). The alpine path had the same cause"],
       ["Second cause", "The pipeline produces a CycloneDX 1.7 BOM, but the internal Trivy decoded only up to 1.6, and the failure was swallowed as a warning. Fixed with 1.7 decoding (PR #325) and better failure visibility (PR #326)"],
-      ["Result", "On rescan, 42/42 (precision and recall 1.0), remediation 1.0"],
-      ["2026-10 round", "The ground truth grew to 65 (23 CVEs from 2026 confirmed with the Debian tracker were added); recall 65/65, precision 0.985. The 1 false positive is a Debian LTS advisory number (DLA-4792-1), not a CVE, and trivy with the same engine shows the same"],
+      ["Observed in round 2026-07", "On rescan, 42/42 (precision and recall 1.0), remediation 1.0"],
+      ["Observed in round 2026-10", "The ground truth grew to 65 (23 CVEs from 2026 confirmed with the Debian tracker were added); recall 65/65, precision 0.985. The 1 false positive is a Debian LTS advisory number (DLA-4792-1), not a CVE, and trivy with the same engine shows the same"],
       ["Implication", "An example where the principle of measuring the actual tool, even when the internal engine is the same, led to tool improvements. Details in docs/bomlens-os-vuln-issue.md"],
     ],
   },
@@ -427,33 +473,25 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
       ["osv-scanner", "Function-level verdicts from Go call analysis on source (--call-analysis=go). Correct on both source fixtures. Does not accept binary input"],
       ["grype", "Filters on binaries using symbols and linked packages. Correct on both binary fixtures, does not filter on source"],
       ["bomlens", "Runs govulncheck with --reachability, deciding by call graph for source and by symbols for binaries. Correct on all four fixtures (1.13.4; earlier versions had no verdict feature)"],
-      ["No verdict", "trivy reports everything it finds as affected. It did not find the Go module in this binary, so it also missed the called vulnerability"],
+      ["No verdict", "trivy reports everything it finds as affected"],
       ["Scoring rule", "To count an unreported vulnerability as filtered, the tool must have found that package (anything it did not see is a miss)"],
     ],
   },
   "aibom-pickle": {
-    title: "AI model files: the pickle family is where tools diverge",
-    summary: "Both tools read GGUF, safetensors and ONNX; the difference is in pickle and PyTorch files.",
+    title: "AI model files: tools diverge on telling dangerous serialization apart",
+    summary: "Both tools find all 6 files and identify the format; they differ on whether an ordinary pickle is marked dangerous.",
     points: [
-      ["cdxgen", "With the AI type (-t ai) it reads the format and metadata of GGUF, safetensors and ONNX accurately. It does not report pickle and PyTorch files as components, so model detection is 0.50"],
+      ["cdxgen", "With the AI type (-t ai) it finds all 6 files and identifies the format. It marks the 2 dangerous serialization files, but also marks the ordinary pickle as dangerous, so its precision on dangerous serialization is lower"],
       ["bomlens", "Identifies all 6 files with --model-file per file, and from picklescan results marks the 2 dangerous serialization files as unsafe and the ordinary pickle as clean"],
       ["Ground truth basis", "Being in pickle format alone is not treated as dangerous. A file is dangerous only if its content runs code when loaded"],
     ],
   },
   "syft-no-vuln": {
     title: "syft does not report vulnerabilities",
-    summary: "It is for SBOM generation only, so its vulnerability axis is always 0.",
+    summary: "It is for SBOM generation only, so its vulnerability axis is unsupported and left out of averages.",
     points: [
       ["Declaration", "produces = component, license"],
       ["Vulnerabilities", "The job of matchers such as trivy, grype, osv-scanner, dependency-check"],
-    ],
-  },
-  "cdxgen-npm-generic-dup": {
-    title: "cdxgen 13.4.0 reports npm install results a second time as entries without versions",
-    summary: "In an npm project without a lockfile, the same package appears twice.",
-    points: [
-      ["Symptom", "Besides normal entries such as pkg:npm/debug@4.3.1, it also reports 3 entries without versions such as pkg:generic/debug#node_modules/debug. Precision 0.5, F1 0.667 (13.2.0 scored 1.00)"],
-      ["Verdict", "These are duplicate representations of the same package, but they are components the tool reported, so they count as false positives"],
     ],
   },
   "non-cve-id": {
@@ -512,9 +550,9 @@ export const TEXT_EN: Record<string, { title: string; summary: string; points: S
     points: [
       ["Complete", "syft and trivy find apk 15/15. bomlens also finds 15/15 through its internal syft (confirmed by measurement that the integration has no problem)"],
       ["False positives", "cdxgen has recall 1. It also reports file entries in the image (type: file), but from this round they are not counted as components. The remaining 4 false positives are the original source packages of installed packages (openssl and others) reported as separate components, so precision is 0.79"],
-      ["Decomposition difference", "osv-scanner decomposes apk differently from syft (libc-dev versus libc-utils) and uses a non-standard purl (pkg:alpine:v3.18/), so 6/15. The adapter normalizes it to the standard pkg:apk/alpine/"],
+      ["Decomposition difference", "osv-scanner decomposes apk differently from syft (libc-dev versus libc-utils) and uses a non-standard purl (pkg:alpine:v3.18/), so it scored 6/15 in round 2026-07. After the adapter normalizes it to the standard pkg:apk/alpine/ it is 15/15"],
       ["Complete (additional)", "osv-scalibr also 15/15"],
-      ["By-product", "grype is a vulnerability matcher, so it reports only packages with vulnerabilities, 6/15"],
+      ["By-product", "grype is a vulnerability matcher, so it reports only packages with vulnerabilities (it is not scored on components)"],
       ["Not supported", "dependency-check and scancode do not support image input, so they are left out of this category"],
     ],
   },

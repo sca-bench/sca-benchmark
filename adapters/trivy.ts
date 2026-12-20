@@ -3,11 +3,12 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, which, saveRaw } from "./util.js";
+import { executionDiagnostics, exitInfo, cycloneDxIssues, logIssues, mergeDiagnostics } from "./diagnostics.js";
 import { trivyFreezeEnv, trivyFreezeArgs } from "./vulndb.js";
 
 export function trivyArgs(input: FixtureInput): string[] {
   // 동결 설정 시 DB 다운로드를 막는 인자를 더한다(미설정이면 빈 배열이라 현행대로).
-  const common = ["--format", "cyclonedx", "--scanners", "vuln,license", "--quiet", ...trivyFreezeArgs()];
+  const common = ["--format", "cyclonedx", "--scanners", "vuln,license", "--no-progress", ...trivyFreezeArgs()];
   switch (input.kind) {
     case "image":
       return ["image", ...common, input.path];
@@ -34,6 +35,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const parsed = parseCycloneDX(JSON.parse(rawContent));
   base.components = parsed.components;
   base.vulnerabilities = parsed.vulnerabilities;
+  base.diagnostics = mergeDiagnostics({ toolIssues: cycloneDxIssues(JSON.parse(rawContent)) }, undefined);
   return base;
 }
 
@@ -65,7 +67,10 @@ export const trivyAdapter: Adapter = {
       const parsed = parseRaw(r.stdout, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      // --quiet 를 쓰지 않는다. 로그를 끄면 경고가 남지 않는다(결과는 표준 출력이라 로그와 섞이지 않는다).
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, executionDiagnostics(r, logIssues(r.stderr, "stderr")));
     } catch (e) {
+      base.diagnostics = executionDiagnostics(exitInfo(e));
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     }
     return base;

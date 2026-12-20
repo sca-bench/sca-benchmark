@@ -11,14 +11,10 @@
 #   3. R8 mapping.txt 의 원본 클래스 이름과 각 아티팩트(JAR, AAR 의 classes.jar 와 libs/*.jar)의 클래스를
 #      교집합해 클래스가 하나라도 남은 아티팩트만 purl 로 출력한다.
 #
-# 이미지: 로컬 빌드 이미지 bomlens-android-sdk34(이미지 ID 아래 IMAGE). 레지스트리에 없으므로 ID 로 고정한다.
-#   다시 만들기: ~/.local/share/sca-benchmark/android-build/Dockerfile(BomLens docker/android/Dockerfile 과 같은 내용에
-#   사내 CA 신뢰 단계를 더한 것)로
-#     docker build --build-arg ANDROID_API=34 -t bomlens-android-sdk34 ~/.local/share/sca-benchmark/android-build
-#   기반 ghcr.io/cdxgen/cdxgen-temurin-java21:13.5.0@sha256:7c8d39f65c7e2c7a43692785ef50edbb5f6a1d4fd77b5aabae30e650c0ce4275,
-#   cmdline-tools 11076708, platforms;android-34, build-tools;34.0.0. 이미지에 구운 사내 CA 단계(COPY corp-ca.pem 부터
-#   ENV CURL_CA_BUNDLE 까지)는 빼도 된다. 연결 신뢰는 실행 시 truth/lib/ca.sh 의 묶음으로 넘긴다.
-#   다시 만들면 ID 가 바뀌므로 SCAB_ANDROID_IMAGE 로 넘긴다.
+# 이미지: truth/_lib/android-sdk34.Dockerfile 로 직접 빌드한다(Android SDK 는 약관상 이미지를 배포하지 않는다.
+#   빌드하면 SDK 라이선스에 동의하게 된다). 기본 태그는 scab-truth-android-sdk34 이고, 다른 이미지는
+#   SCAB_ANDROID_IMAGE 로 넘긴다. 이미지가 없으면 빌드 명령을 안내하고 끝난다. TLS 를 가로채는 프록시가
+#   있으면 CA 파일 경로를 SCAB_ANDROID_CA_FILE 에 두고 안내에 나오는 CA 빌드 명령을 쓴다.
 # 출력: stdout 에 pkg:maven/<group>/<artifact>@<version> 한 줄씩(정렬). 진행 기록은 stderr.
 set -eu
 
@@ -26,11 +22,22 @@ FIXTURE=$1
 TASK=$2
 CONFIG=$3
 VARIANT=$4
-IMAGE=${SCAB_ANDROID_IMAGE:-sha256:37bbb7484d71848054aeb8f368ad4d0bf1ccd5739196a77ed91dc1f41a80e804}
+IMAGE=${SCAB_ANDROID_IMAGE:-scab-truth-android-sdk34}
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SRC="$ROOT/fixtures/$FIXTURE"
 [ -d "$SRC" ] || { echo "fixture 없음: $SRC" >&2; exit 2; }
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  cat >&2 <<MSG
+Android 빌드 이미지가 없습니다: $IMAGE
+저장소 루트에서 빌드한 뒤 다시 실행하세요(Android SDK 라이선스에 동의하게 됩니다).
+  docker build -t scab-truth-android-sdk34 -f truth/_lib/android-sdk34.Dockerfile truth/_lib
+TLS 를 가로채는 프록시가 있으면 CA 파일 경로를 SCAB_ANDROID_CA_FILE 에 두고 다음으로 빌드하세요.
+  docker build -t scab-truth-android-sdk34 -f truth/_lib/android-sdk34.Dockerfile --build-arg CA_BASE64="\$(base64 < "\$SCAB_ANDROID_CA_FILE" | tr -d '\n')" truth/_lib
+이미 있는 다른 이미지를 쓰려면 SCAB_ANDROID_IMAGE=<이미지> 를 지정하세요.
+MSG
+  exit 2
+fi
 # 호스트가 신뢰하는 CA 묶음을 컨테이너에 넘긴다(사내 프록시의 TLS 가로채기 대비, 해석 결과에는 영향 없음).
 . "$ROOT/truth/lib/ca.sh"
 

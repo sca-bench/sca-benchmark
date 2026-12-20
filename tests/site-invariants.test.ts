@@ -3,12 +3,12 @@
 // 속성 테스트로 고정한다(둘이 어긋나면 표가 조용히 깨진다).
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, mkdtempSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, mkdtempSync, existsSync, copyFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import type { Axis } from "../core/schema.js";
 import { scoreAll } from "../core/score.js";
-import { buildSite, isSharedAccount, measured, overviewCell, inputUnsupported, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
+import { buildSite, isSharedAccount, measured, overviewCell, inputUnsupported, partialResult, ecoOf, OTHER_ECO, COL_REACH_KEPT, COL_REACH_FILTER, COL_COMP, COL_LIC, COL_VULN, microAverage, bootstrapInterval, columnStats, intervalsOverlap, pairedBootstrapDiff, pairedColumnDiff, pairSettled, adjacentGroups, type OutputRow } from "../runner/site.js";
 import { isUnsupportedInputError } from "../runner/rescore.js";
 import { isSubmissionKey, publicSubmissionKeys } from "../runner/submission.js";
 import type { Score, Expected } from "../core/schema.js";
@@ -123,6 +123,36 @@ test("입력 미지원: 0 은 평균에 남고, 표시는 탐지 실패와 구�
   assert.equal((indexKo.match(/class="tag noin"/g) ?? []).length, n, "한국어판 입력 미지원 태그 수가 오류 수와 다르다");
   assert.ok(index.includes("input unsupported n: fixtures counted as 0 in the average"), "입력 미지원 범례가 없다");
   assert.ok(indexKo.includes("입력 미지원 n: 도구가 받지 않는 입력이라 0 으로 평균에 넣은"), "한국어판 입력 미지원 범례가 없다");
+});
+
+test("부분 실패 표시: diagnostics.json 이 가리키는 칸에만 두 언어로 나온다", async () => {
+  // 공개 결과를 임시 디렉토리에 옮기고 diagnostics.json 만 바꿔, 표시가 그 파일에서 오는지 본다.
+  const read = <T>(name: string): T => JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, name), "utf8")) as T;
+  const tagged = (html: string): string[] => [...html.matchAll(/<tr class="trow"[^>]*><td class="tool">[\s\S]*?<\/td>/g)]
+    .map((m) => m[0]).filter((row) => row.includes('class="tag partial"'));
+  const build = async (diagnostics: unknown): Promise<string[]> => {
+    const results = mkdtempSync(path.join(os.tmpdir(), "scab-site-results-"));
+    for (const f of ["scores.json", "outputs.json", "run-info.json"]) copyFileSync(path.join(PUBLIC_RESULTS_DIR, f), path.join(results, f));
+    writeFileSync(path.join(results, "diagnostics.json"), JSON.stringify(diagnostics));
+    const out = mkdtempSync(path.join(os.tmpdir(), "scab-site-test-"));
+    await buildSite(false, out, undefined, { publicDir: results, privateDir: results });
+    return ["index.html", path.join("ko", "index.html")].map((f) => readFileSync(path.join(out, f), "utf8"));
+  };
+  const committed = read<(Pick<OutputRow, "tool" | "fixture" | "diagnostics">)[]>("diagnostics.json");
+  const scored = new Set(read<Score[]>("scores.json").map((s) => `${s.tool}|${s.fixture}`));
+  const marked = committed.filter((d) => scored.has(`${d.tool}|${d.fixture}`) && partialResult(d.tool, d.fixture, committed as OutputRow[]));
+  assert.ok(marked.length > 0, "커밋된 진단에 표시할 칸이 없다");
+  for (const html of [index, indexKo]) assert.equal(tagged(html).length, marked.length);
+
+  for (const html of await build([])) assert.equal(tagged(html).length, 0, "진단이 없는데 부분 실패 표시가 있다");
+  const pick = read<Score[]>("scores.json").find((s) => !isSubmissionKey(s.tool))!;
+  const [en, ko] = await build([{ tool: pick.tool, fixture: pick.fixture, diagnostics: { partial: true } }]);
+  for (const [html, label] of [[en!, "partial failure"], [ko!, "부분 실패"]] as const) {
+    const block = html.slice(html.indexOf(`id="fx-${pick.fixture}"`)).split("</details>")[0]!;
+    assert.equal(tagged(html).length, 1);
+    assert.ok(block.includes(`>${label}</span>`), `${pick.fixture} 블록에 표시가 없다`);
+    assert.ok(html.includes(`<span class="sym small">${label}</span></dt>`), "범례가 없다");
+  }
 });
 
 test("데이터 날짜: run-info 의 toolDataDates 가 머리말과 취약점 칸에 나온다", () => {

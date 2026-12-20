@@ -1,7 +1,7 @@
 #!/bin/sh
 # Gradle fixture 정답 재도출 공통 함수. derive.sh 가 `. "<경로>/_lib/gradle.sh"` 로 읽는다.
 #
-# 이미지(공식 eclipse-temurin 이미지, 다중 플랫폼 인덱스의 sha256 해시로 고정, 실행 기기의 기본 플랫폼 변형을 쓴다):
+# 이미지(공식 eclipse-temurin 이미지, 다중 플랫폼 인덱스의 sha256 해시로 고정, linux/amd64 변형을 쓴다):
 #   TEMURIN_IMAGE_11  eclipse-temurin:11-jdk  (Gradle 6.9.4 wrapper 용. Gradle 6 은 JDK 17 이상에서 스크립트 컴파일 실패)
 #   TEMURIN_IMAGE_17  eclipse-temurin:17-jdk
 #   TEMURIN_IMAGE_25  eclipse-temurin:25-jdk  (Java 25 툴체인 선언 빌드용)
@@ -63,7 +63,7 @@ scab_gradle_runtime() {
   _img=$1
   _proj=${2%:}
   log "./gradlew ${_proj}:dependencies, ${_proj}:scabTruth ($_img)"
-  docker run --rm --memory 3g --user "$(id -u):$(id -g)" \
+  docker run --rm --platform linux/amd64 --memory 3g --user "$(id -u):$(id -g)" \
     -v "$WORK:/w" -v "$HOME/.cache/scab-truth/gradle-home:/gradle-home" -w /w/src \
     -e HOME=/w/home -e GRADLE_USER_HOME=/gradle-home \
     -e GRADLE_OPTS="-Xmx256m -Duser.home=/w/home" \

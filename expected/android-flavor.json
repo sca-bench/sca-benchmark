@@ -2,7 +2,7 @@
   "fixture": "android-flavor",
   "lockfile": "absent",
   "purpose": "제품 플레이버가 있는 Android 앱에서 배포 대상 플레이버(free)의 release APK 구성만 내는지 측정한다.",
-  "derivation": {"method":"임시 사본에서 :app:assembleFreeRelease 로 free 플레이버의 R8 축소 release APK 를 빌드하고, freeReleaseRuntimeClasspath 해석 아티팩트의 클래스와 R8 mapping.txt 의 원본 클래스를 교집합해 클래스가 남은 라이브러리만 뽑는다.","environment":"로컬 빌드 이미지 bomlens-android-sdk34(이미지 ID sha256:37bbb7484d71848054aeb8f368ad4d0bf1ccd5739196a77ed91dc1f41a80e804, 기반 ghcr.io/cdxgen/cdxgen-temurin-java21:13.5.0@sha256:7c8d39f65c7e2c7a43692785ef50edbb5f6a1d4fd77b5aabae30e650c0ce4275, platforms;android-34, build-tools;34.0.0), fixture 의 Gradle wrapper","script":"truth/android-flavor/derive.sh","date":"2026-12-13"},
+  "derivation": {"method":"임시 사본에서 :app:assembleFreeRelease 로 free 플레이버의 R8 축소 release APK 를 빌드하고, freeReleaseRuntimeClasspath 해석 아티팩트의 클래스와 R8 mapping.txt 의 원본 클래스를 교집합해 클래스가 남은 라이브러리만 뽑는다.","environment":"truth/_lib/android-sdk34.Dockerfile 로 빌드하는 로컬 이미지 scab-truth-android-sdk34(최초 도출은 같은 구성에 사내 CA 단계를 더한 이미지로 했다. 기반 ghcr.io/cdxgen/cdxgen-temurin-java21:13.5.0@sha256:7c8d39f65c7e2c7a43692785ef50edbb5f6a1d4fd77b5aabae30e650c0ce4275, platforms;android-34, build-tools;34.0.0), fixture 의 Gradle wrapper","script":"truth/android-flavor/derive.sh","date":"2026-12-13"},
   "review": {"method":"independent-agent","by":"재도출 스크립트 대조(truth-check, 정답 작성과 분리된 에이전트가 작성)","date":"2026-12-13"},
   "category": "dependency",
   "input": {

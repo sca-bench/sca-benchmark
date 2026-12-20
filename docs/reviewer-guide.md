@@ -42,7 +42,7 @@ We suggest starting with `java-maven`, a small fixture with 13 components in its
    npx tsx runner/cli.ts truth-check java-maven
    ```
 
-   To see only the list produced by the build, run `sh truth/java-maven/derive.sh`. Both commands check components and versions only, not licenses or vulnerabilities.
+   To see only the list produced by the build, run `sh truth/java-maven/derive.sh`. Both commands check components and versions only, not licenses or vulnerabilities. Vulnerabilities are checked with `npx tsx runner/cli.ts truth-check --vulns java-maven --db <snapshot>`, which looks up the ground truth components in the round's frozen OSV DB. It checks only within those components and within OSV: a component missing from the ground truth, or a record outside OSV, is not caught by it. It needs that snapshot (see "Checking the vulnerability ground truth against the frozen OSV DB" in the methodology). The Android fixtures (`android-app`, `android-flavor`) need an SDK image that you build yourself; when it is missing, the command prints how to build it.
 
 ## Recording your review
 

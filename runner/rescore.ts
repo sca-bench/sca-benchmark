@@ -2,11 +2,13 @@
 // CLI(score 명령)와 테스트(골든 재채점 회귀)가 이 한 함수를 공유한다. 필터 규칙(tools 한정,
 // optIn, axes)이 두 곳에 복제되면 드리프트로 채점이 갈리므로 여기 한 곳에만 둔다.
 import os from "node:os";
-import { readFile, readdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { Expected, Score, ToolOutput } from "../core/schema.js";
+import type { Diagnostics, Expected, Score, ToolOutput } from "../core/schema.js";
 import type { Adapter } from "../adapters/types.js";
 import { scoreAll } from "../core/score.js";
+import { mergeDiagnostics, publicDiagnostics, sanitizeDiagnostics } from "../adapters/diagnostics.js";
 import { logger } from "../core/log.js";
 
 export interface OutRow {
@@ -27,6 +29,87 @@ export interface OutRow {
   // 실행 프로필과 결과에 영향을 준 실행 조건(ToolOutput 에서 그대로 옮긴다, 없으면 생략).
   profile?: ToolOutput["profile"];
   settings?: ToolOutput["settings"];
+  // 실행 진단. 메모리에서만 행에 붙어 있고, 파일에는 outputs.json 이 아니라 diagnostics.json 에 쓴다.
+  diagnostics?: Diagnostics;
+}
+
+export type DiagnosticsRow = Pick<OutRow, "tool" | "fixture"> & { diagnostics: Diagnostics };
+
+/** outputs.json 에 쓸 행(진단 제외). 게시 전 점검이 outputs.json 의 해시를 고정하므로 진단은 섞지 않는다. */
+export function withoutDiagnostics(rows: OutRow[]): OutRow[] {
+  return rows.map(({ diagnostics: _diagnostics, ...row }) => row);
+}
+
+/** scope 가 public 이면 공개해도 되는 값만 남긴다(publicDiagnostics). */
+export function diagnosticsRows(rows: Pick<OutRow, "tool" | "fixture" | "diagnostics">[], scope: "public" | "private" = "public"): DiagnosticsRow[] {
+  return rows
+    .flatMap((r) => {
+      const diagnostics = r.diagnostics && (scope === "public" ? publicDiagnostics(r.diagnostics) : r.diagnostics);
+      return diagnostics ? [{ tool: r.tool, fixture: r.fixture, diagnostics }] : [];
+    })
+    .sort((a, b) => a.fixture.localeCompare(b.fixture) || a.tool.localeCompare(b.tool));
+}
+
+/** 공개 진단 파일에 표준 오류 원문 키가 있는가. 공개 동기화(sync-public)가 이 경우 실패한다. */
+export function hasStderrTail(text: string): boolean {
+  return /"stderrTail"\s*:/.test(text);
+}
+
+export function attachDiagnostics<T extends { tool: string; fixture: string }>(rows: T[], diagnostics: DiagnosticsRow[]): (T & { diagnostics?: Diagnostics })[] {
+  const byKey = new Map(diagnostics.map((d) => [`${d.tool}|${d.fixture}`, d.diagnostics]));
+  return rows.map((r) => {
+    const d = byKey.get(`${r.tool}|${r.fixture}`);
+    return d ? { ...r, diagnostics: d } : r;
+  });
+}
+
+/** 진단 파일을 읽는다. 진단은 채점과 무관하므로, 읽지 못하거나 형식이 틀리면 경고하고 비운다(던지지 않는다). */
+export async function readDiagnostics(file: string): Promise<DiagnosticsRow[]> {
+  try {
+    const rows: unknown = JSON.parse(await readFile(file, "utf8"));
+    if (!Array.isArray(rows)) throw new Error("배열이 아니다");
+    return (rows as (Partial<DiagnosticsRow> | null)[]).flatMap((r) => {
+      const diagnostics = sanitizeDiagnostics(r?.diagnostics);
+      return r && typeof r.tool === "string" && typeof r.fixture === "string" && diagnostics ? [{ tool: r.tool, fixture: r.fixture, diagnostics }] : [];
+    });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") logger.warn(`진단 파일을 읽지 못해 진단을 비운다. 실행 진단은 다시 실행해야 복원된다(${file}: ${(e as Error).message})`);
+    return [];
+  }
+}
+
+/** 점수와 검출 요약을 읽고 진단을 붙인다. 점수 파일을 읽지 못하면 빈 결과다. 진단 파일의 문제는 점수에 영향이 없다. */
+export async function loadResults(dir: string, scoresFile = "scores.json", outputsFile = "outputs.json"): Promise<{ scores: Score[]; outputs: OutRow[] }> {
+  let scores: Score[];
+  let outputs: OutRow[];
+  try {
+    scores = JSON.parse(await readFile(path.join(dir, scoresFile), "utf8")) as Score[];
+    outputs = JSON.parse(await readFile(path.join(dir, outputsFile), "utf8")) as OutRow[];
+  } catch {
+    return { scores: [], outputs: [] };
+  }
+  return { scores, outputs: attachDiagnostics(outputs, await readDiagnostics(path.join(dir, outputsFile.replace("outputs", "diagnostics")))) };
+}
+
+/**
+ * 원시 출력의 해시. 공개 저장소로 옮길 때 홈 경로만 ~ 로 바뀌므로(scripts/sync-public.ts) 그 차이는 무시한다.
+ */
+export function rawHash(content: string): string {
+  return createHash("sha256").update(content.replace(/(?:\/Users|\/home)\/[^/"\n]+\//g, "~/")).digest("hex");
+}
+
+/** run 의 진단에 원시 출력 해시를 적는다. */
+export async function stampRawHash(out: ToolOutput): Promise<void> {
+  if (!out.diagnostics || !out.rawPath) return;
+  const content = await readFile(out.rawPath, "utf8").catch(() => undefined);
+  if (content !== undefined) out.diagnostics.rawSha256 = rawHash(content);
+}
+
+/** 진단을 쓴다. 남길 것이 없으면 옛 파일을 지운다. */
+export async function writeDiagnostics(file: string, rows: Pick<OutRow, "tool" | "fixture" | "diagnostics">[], scope: "public" | "private" = "public"): Promise<void> {
+  const d = diagnosticsRows(rows, scope);
+  if (d.length) await writeFile(file, JSON.stringify(d, null, 2));
+  else await rm(file, { force: true });
 }
 
 /** ToolOutput 을 검출 요약 행(OutRow)으로 만든다. run 과 score 가 공유한다. */
@@ -47,6 +130,7 @@ export function toOutRow(out: ToolOutput): OutRow {
     vulnerabilities: out.vulnerabilities.length,
     ...(out.profile ? { profile: out.profile } : {}),
     ...(out.settings && Object.keys(out.settings).length ? { settings: out.settings } : {}),
+    ...(out.diagnostics ? { diagnostics: out.diagnostics } : {}),
   };
 }
 
@@ -154,11 +238,18 @@ export async function rescoreRawDirs(
       // stale raw(예: py-pinned__scancode)가 끼어 점수를 오염시키지 않게 한다.
       if (ad.optIn && !exp.tools?.includes(tool)) continue;
       let out: ToolOutput;
+      let hash: string;
       try {
         const content = await readFile(path.join(dir, f), "utf8");
         out = ad.parseRaw(content, fx);
+        hash = rawHash(content);
       } catch (e) {
         logger.warn(`  ✗ ${fx} / ${tool}: raw 파싱 실패 ${stripAnsi((e as Error).message)}`);
+        continue;
+      }
+      // parseRaw 가 오류로 판정한 raw(네트워크 실패 보고서 등)는 채점하지 않는다. run 도 이런 raw 는 남기지 않는다.
+      if (out.error) {
+        logger.warn(`  ✗ ${fx} / ${tool}: raw 가 실행 오류를 담고 있어 재채점하지 않는다(${stripAnsi(out.error)})`);
         continue;
       }
       // raw 에 없는 실행 메타는 이전 결과에서 보존한다.
@@ -170,6 +261,8 @@ export async function rescoreRawDirs(
         // 실행 프로필과 실행 조건도 raw 에 없으므로 보존한다(재채점이 지우지 않게).
         if (po.profile) out.profile = po.profile;
         if (po.settings) out.settings = po.settings;
+        // 실행 진단은 그 실행이 만든 raw 에만 해당한다. raw 가 바뀌었으면 옛 실행의 오류를 버린다.
+        if (po.diagnostics?.rawSha256 === hash) out.diagnostics = mergeDiagnostics(out.diagnostics, po.diagnostics);
       }
       // 재채점은 parseRaw 복원 결과를 그대로 신뢰한다(모든 어댑터가 run 과 parseRaw 를 공유하고,
       // bomlens 도 합본 raw 로 복원 가능). 이전의 "빈 산출물 평가 항목은 기존 점수 보존" 안전장치는

@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "dependency-check",
+    "fixture": "app-bat",
+    "diagnostics": {
+      "toolIssues": [
+        {
+          "severity": "error",
+          "source": "analysisException",
+          "message": "Error parsing Directory.Build.props (org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.)",
+          "fromRaw": true
+        },
+        {
+          "severity": "error",
+          "source": "analysisException",
+          "message": "Error analyzing '~/.cache/scab-fixtures/app-bat@a1a7917e6bdc/src/tests/syntax-tests/highlighted/Go/go.mod'; Error parsing output from `go list -json -m all` (Invalid token=*** at (line no=1, column no",
+          "fromRaw": true
+        }
+      ],
+      "partial": true
+    }
+  }
+]

@@ -365,3 +365,42 @@ test("어댑터의 합성 구성요소(pkg:generic/<fixture>)는 프로젝트 �
                  { purl: "pkg:generic/fx@1.0.0", name: "fx", version: "1.0.0", licenses: ["MIT"], scope: "direct" as const }] };
   assert.equal(scoreComponents(exp, out).metrics.precision, 1);
 });
+
+test("scoreLicenses: 같은 컴포넌트의 AND, OR 구분은 도구가 낸 식 구조로 본다", () => {
+  const exp = mkExpected({
+    components: [
+      { purl: "pkg:cargo/a", version: "", licenses: ["MIT AND Apache-2.0"], scope: "direct" },
+      { purl: "pkg:cargo/b", version: "", licenses: ["MIT OR Apache-2.0"], scope: "direct" },
+      { purl: "pkg:cargo/c", version: "", licenses: ["AGPL-3.0-only"], scope: "direct" },
+    ],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:cargo/a@1.0.0", { licenses: ["MIT OR Apache-2.0"] }), // AND 정답에 OR 식: 오답
+      comp("pkg:cargo/b@1.0.0", { licenses: ["MIT"] }), // OR 정답의 선택지 하나: 정답
+      comp("pkg:cargo/c@1.0.0", { licenses: ["GPL-3.0-only"] }), // AGPL 정답에 GPL: 오답
+    ],
+  });
+  const s = scoreLicenses(exp, out);
+  assert.equal(s.metrics.evaluated, 3);
+  assert.equal(s.metrics.licenseMatchRate, 0.333);
+});
+
+test("scoreLicenses: 이중 라이선스를 값 여러 개로 나눠 낸 도구는 정답 OR 를 맞힌 것으로 본다(회귀)", () => {
+  const exp = mkExpected({
+    components: [
+      { purl: "pkg:cargo/hashbrown", version: "", licenses: ["MIT OR Apache-2.0"], scope: "direct" },
+      { purl: "pkg:composer/nette/utils", version: "", licenses: ["BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only"], scope: "direct" },
+      { purl: "pkg:cargo/both", version: "", licenses: ["MIT OR Apache-2.0"], scope: "direct" },
+    ],
+  });
+  const out = mkOut({
+    components: [
+      comp("pkg:cargo/hashbrown@0.14.5", { licenses: ["MIT", "Apache-2.0"] }),
+      comp("pkg:composer/nette/utils@v4.1.6", { licenses: ["BSD-3-Clause", "GPL-2.0-only", "GPL-3.0-only"] }),
+      comp("pkg:cargo/both@1.0.0", { licenses: ["MIT AND Apache-2.0"] }), // 한 값 안의 명시적 AND: 오답
+    ],
+  });
+  const s = scoreLicenses(exp, out);
+  assert.equal(s.metrics.licenseMatchRate, 0.667);
+});

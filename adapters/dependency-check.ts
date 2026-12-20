@@ -6,32 +6,33 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile, rm, mkdir, access } from "node:fs/promises";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
-import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
+import type { ToolOutput, NormalizedVuln, ToolIssue } from "../core/schema.js";
 import { runTolerant, which, saveRaw, errorSummary, errorDetail, requireJavaArchive } from "./util.js";
-import { dcDataDir } from "./vulndb.js";
+import { executionDiagnostics, formatIssue, issue, logIssues, mergeDiagnostics, rawIssue, safeIssues } from "./diagnostics.js";
+import { dcDataDir, isCertificateError } from "./vulndb.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // 동결 설정 시(SCAB_VULN_DB_DIR) 데이터 경로를 $DIR/dc 로 통일한다. 미설정이면 기존 SCAB_DC_DATA/.dc-data 유지.
 const DATA_DIR = dcDataDir(process.env.SCAB_DC_DATA ?? path.join(ROOT, ".dc-data"));
 
 /** Maven 프로젝트면 의존성 JAR 를 임시 디렉토리로 해석한다. dependency-check 는 매니페스트가 아니라
- *  실제 JAR 파일을 스캔해야 CVE 를 매칭하므로(홈그라운드인 Java도 pom.xml 만으론 못 찾음). 실패하면 null. */
-async function resolveMavenJars(srcDir: string, jarDir: string): Promise<boolean> {
+ *  실제 JAR 파일을 스캔해야 CVE 를 매칭하므로(홈그라운드인 Java도 pom.xml 만으론 못 찾음).
+ *  resolved 가 false 면 소스를 직접 스캔한다. 해석 실패는 issues 로 남긴다. */
+async function resolveMavenJars(srcDir: string, jarDir: string): Promise<{ resolved: boolean; issues: ToolIssue[] }> {
   try {
     await access(path.join(srcDir, "pom.xml"));
   } catch {
-    return false; // pom.xml 없음 — Maven 프로젝트 아님
+    return { resolved: false, issues: [] }; // pom.xml 없음 — Maven 프로젝트 아님
   }
-  if (!(await which("mvn"))) return false;
+  if (!(await which("mvn"))) return { resolved: false, issues: [issue("error", "prepare", "mvn 이 없어 의존성 JAR 대신 소스를 스캔했다")] };
   await mkdir(jarDir, { recursive: true });
-  await runTolerant("mvn", ["-q", "-f", path.join(srcDir, "pom.xml"), "dependency:copy-dependencies", `-DoutputDirectory=${jarDir}`, "-DincludeScope=runtime"], { timeoutMs: 10 * 60 * 1000 });
+  const r = await runTolerant("mvn", ["-q", "-f", path.join(srcDir, "pom.xml"), "dependency:copy-dependencies", `-DoutputDirectory=${jarDir}`, "-DincludeScope=runtime"], { timeoutMs: 10 * 60 * 1000 });
   // JAR 가 하나라도 받아졌는지 확인.
-  try {
-    const { readdir } = await import("node:fs/promises");
-    return (await readdir(jarDir)).some((f) => f.endsWith(".jar"));
-  } catch {
-    return false;
-  }
+  const { readdir } = await import("node:fs/promises");
+  const resolved = await readdir(jarDir).then((fs) => fs.some((f) => f.endsWith(".jar"))).catch(() => false);
+  if (r.exitCode === 0) return { resolved, issues: [] };
+  const what = resolved ? "일부 JAR 만 스캔했다" : "의존성 JAR 대신 소스를 스캔했다";
+  return { resolved, issues: [issue("error", "prepare", `mvn dependency:copy-dependencies 실패, ${what}`), ...logIssues(`${r.stdout}\n${r.stderr}`, "prepare")] };
 }
 
 interface DcException { message?: string; cause?: DcException }
@@ -46,6 +47,7 @@ interface DcDependency {
   relatedDependencies?: { fileName?: string; packageIds?: { id?: string }[]; packages?: { id?: string }[]; vulnerabilities?: DcVuln[] }[];
 }
 interface DcReport {
+  reportSchema?: string;
   scanInfo?: { analysisExceptions?: { exception?: DcException }[] };
   dependencies?: DcDependency[];
 }
@@ -53,16 +55,35 @@ interface DcReport {
 /** 온라인 분석기(NPM Audit 등)가 네트워크 실패로 꺼졌으면 그 사유를 돌려준다.
  *  dependency-check 는 분석기를 끄고도 정상 종료해, 그대로 채점하면 측정 환경의 실패가 도구의 미탐으로 기록된다. */
 export function networkAnalysisFailure(rawContent: string): string | undefined {
-  const j = JSON.parse(rawContent) as DcReport;
-  for (const x of j.scanInfo?.analysisExceptions ?? []) {
-    const msgs: string[] = [];
-    for (let e = x.exception; e; e = e.cause) msgs.push(e.message ?? "");
-    if (msgs.some((m) => /Could not connect|Download failed|Connection reset|UnknownHost|timed out/i.test(m))) {
+  for (const msgs of exceptionChains(JSON.parse(rawContent) as DcReport | null)) {
+    // 인증서 오류(사내망 TLS 가로채기 등)는 "Failed to connect to the NPM Audit API" 와 PKIX, SSLHandshakeException 으로 남는다.
+    if (msgs.some((m) => isCertificateError(m) || /Could not connect|Failed to connect|Unable to connect|No route to host|Download failed|Connection reset|UnknownHost|timed out/i.test(m))) {
       const first = msgs[0] ?? "", last = msgs[msgs.length - 1] ?? "";
       return `analyzer network failure: ${first.replace(/^.*AnalysisException:\s*/, "").slice(0, 120)} (${last.slice(0, 60)})`;
     }
   }
   return undefined;
+}
+
+/** analysisExceptions 의 원인 사슬별 메시지. 형식이 예상과 다른 항목은 건너뛴다. */
+function exceptionChains(j: DcReport | null): string[][] {
+  const list: unknown = j?.scanInfo?.analysisExceptions;
+  return (Array.isArray(list) ? (list as ({ exception?: DcException } | null)[]) : []).flatMap((x) => {
+    const msgs: string[] = [];
+    for (let e = x?.exception; e; e = e.cause) msgs.push(String(e.message ?? ""));
+    return msgs.length ? [msgs] : [];
+  });
+}
+
+/** 보고서의 analysisExceptions 전체. 분석기가 실패한 파일이 있으면 결과가 일부다. */
+export function analysisExceptionIssues(j: DcReport): ToolIssue[] {
+  const list: unknown = j.scanInfo?.analysisExceptions;
+  if (list !== undefined && !Array.isArray(list)) return [rawIssue("warning", "diagnostics", "analysisExceptions 가 배열이 아니다")];
+  return exceptionChains(j).map((chain) => {
+    const msgs = chain.map((m) => m.replace(/^(?:(?:[a-z]\w*\.)+\w*(?:Exception|Error):\s*)+/, ""));
+    const first = msgs[0] ?? "", last = msgs[msgs.length - 1] ?? "";
+    return rawIssue("error", "analysisException", last && last !== first ? `${first} (${last})` : first);
+  });
 }
 
 // raw(dependency-check json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
@@ -108,6 +129,10 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   }
   base.components = comps;
   base.vulnerabilities = vulns;
+  base.diagnostics = mergeDiagnostics({ toolIssues: safeIssues(() => [...formatIssue(Boolean(j.reportSchema || j.scanInfo), "reportSchema, scanInfo"), ...analysisExceptionIssues(j)]) }, undefined);
+  // 네트워크 실패로 분석기가 꺼진 보고서는 run 과 재채점 모두 오류로 본다.
+  const netFail = networkAnalysisFailure(rawContent);
+  if (netFail) base.error = netFail;
   return base;
 }
 
@@ -139,7 +164,8 @@ export const dependencyCheckAdapter: Adapter = {
       if (input.kind === "binary") requireJavaArchive("dependency-check", input.path);
       await mkdir(outDir, { recursive: true });
       // 바이너리(JAR)는 그대로, Maven 프로젝트면 JAR 로 해석해 그걸 스캔한다(아니면 소스 디렉토리 직접 스캔).
-      const scanPath = input.kind === "binary" ? input.path : (await resolveMavenJars(input.path, jarDir)) ? jarDir : input.path;
+      const prepared = input.kind === "binary" ? undefined : await resolveMavenJars(input.path, jarDir);
+      const scanPath = prepared?.resolved ? jarDir : input.path;
       const r = await runTolerant("dependency-check", [
         "--scan", scanPath,
         "--format", "JSON",
@@ -154,16 +180,17 @@ export const dependencyCheckAdapter: Adapter = {
         "--project", input.fixture,
       ]);
       base.durationMs = r.durationMs;
+      base.diagnostics = executionDiagnostics(r, [...(prepared?.issues ?? []), ...logIssues(`${r.stdout}\n${r.stderr}`)]);
       const content = await readFile(path.join(outDir, "dependency-check-report.json"), "utf8");
       // 네트워크 실패로 분석기가 꺼진 보고서는 일시 오류로 돌린다(점수를 남기지 않는다).
       // 이전 실행의 raw 가 남아 있으면 score 재채점이 그 점수를 되살리므로 지운다.
-      const netFail = networkAnalysisFailure(content);
-      if (netFail) {
+      const parsed = parseRaw(content, input.fixture);
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, base.diagnostics);
+      if (parsed.error) {
         await rm(path.join(ctx.rawDir, `${input.fixture}__dependency-check.rawbom.json`), { force: true });
-        throw new Error(netFail);
+        throw new Error(parsed.error);
       }
       base.rawPath = await saveRaw(ctx.rawDir, "dependency-check", input.fixture, content);
-      const parsed = parseRaw(content, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
     } catch (e) {

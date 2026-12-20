@@ -1,7 +1,7 @@
 #!/bin/sh
 # Maven fixture 정답 재도출 공통 함수. derive.sh 가 `. "<경로>/_lib/maven.sh"` 로 읽는다.
 #
-# 이미지(공식 maven 이미지, 다중 플랫폼 인덱스의 sha256 해시로 고정, 실행 기기의 기본 플랫폼 변형을 쓴다):
+# 이미지(공식 maven 이미지, 다중 플랫폼 인덱스의 sha256 해시로 고정, linux/amd64 변형을 쓴다):
 #   MAVEN_IMAGE_JDK21  maven:3.9.16-eclipse-temurin-21  (Maven 3.9.16, Temurin 21)
 #   MAVEN_IMAGE_JDK17  maven:3.9.16-eclipse-temurin-17  (Maven 3.9.16, Temurin 17)
 # maven-dependency-plugin 은 판을 명령에 적어 고정한다(MAVEN_DEP_PLUGIN).
@@ -35,7 +35,7 @@ scab_maven_work() {
 scab_maven_run() {
   _img=$1; shift
   # shellcheck disable=SC2086
-  docker run --rm --memory 2g --user "$(id -u):$(id -g)" ${SCAB_MAVEN_DOCKER_ARGS:-} \
+  docker run --rm --platform linux/amd64 --memory 2g --user "$(id -u):$(id -g)" ${SCAB_MAVEN_DOCKER_ARGS:-} \
     -v "$WORK:/w" -v "$HOME/.cache/scab-truth/m2:/m2" -w /w/src \
     -e HOME=/w/home -e MAVEN_CONFIG=/w/home/.m2 \
     -e MAVEN_OPTS="-Xmx1g -Duser.home=/w/home -Dmaven.repo.local=/m2" \

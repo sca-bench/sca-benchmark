@@ -19,7 +19,7 @@ import { parseCycloneDX, type ParsedSbom } from "../core/cyclonedx.js";
 import { isSpdxJson, parseSpdx } from "../core/spdx.js";
 import { scoreAll, expectedAxes } from "../core/score.js";
 import { logger } from "../core/log.js";
-import { toOutRow, isPub, type OutRow } from "./rescore.js";
+import { toOutRow, isPub, withoutDiagnostics, type OutRow } from "./rescore.js";
 import { ensureGitSource, archiveUrl } from "./fetch-source.js";
 
 export const SELF_REPORTED_SUFFIX = "@self-reported";
@@ -120,13 +120,15 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
   if (!str(x.runDate) || !DATE.test(x.runDate)) err("runDate must be YYYY-MM-DD");
   else {
     const today = ctx.today ?? new Date().toISOString().slice(0, 10);
-    if (x.runDate > today) err(`runDate ${x.runDate} is in the future`);
+    // UTC 날짜보다 앞선 지역(한국 등)의 오늘이 미래로 거절되지 않게 하루를 봐 준다.
+    const latest = new Date(Date.parse(`${today}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    if (x.runDate > latest) err(`runDate ${x.runDate} is in the future`);
     if (ctx.dbSnapshot && x.runDate < ctx.dbSnapshot) err(`runDate ${x.runDate} is before the round's vulnerability database freeze ${ctx.dbSnapshot}. Run on the round's inputs after the freeze`);
     if (ctx.submissionsClosed && today >= ctx.submissionsClosed) (ctx.allowLate ? warn : err)(`submissions for round ${String(x.round)} closed on ${ctx.submissionsClosed}, when the measurement of the next round started. Submit to the next round`);
   }
   if (!str(x.environment)) err("environment must summarize the run environment (OS, architecture, runtimes the tool needs)");
   if (!str(x.settings)) err("settings must give the exact command line or configuration used (one per input kind)");
-  if (x.singleConfiguration !== true) err("singleConfiguration must be true: one configuration for all fixtures of an input kind (per-fixture tuning is not accepted)");
+  if (x.singleConfiguration !== true) err("singleConfiguration must be true: confirm you used one configuration for all fixtures of an input kind (per-fixture tuning is not accepted), then set singleConfiguration to true");
   if (!Array.isArray(x.axes) || x.axes.length === 0 || !x.axes.every((a) => (SUBMISSION_AXES as readonly unknown[]).includes(a))) {
     err(`axes must be a non-empty subset of ${SUBMISSION_AXES.join(", ")}`);
   }
@@ -138,7 +140,7 @@ export function validateManifest(m: unknown, ctx: SubmissionContext): Problem[] 
   } else if (x.vulnDbDate !== undefined && !(str(x.vulnDbDate) && DATE.test(x.vulnDbDate))) err("vulnDbDate must be YYYY-MM-DD");
   if (!str(x.contact)) err("contact must name a person or team and how to reach them (e-mail or GitHub account)");
   if (x.homepage !== undefined && !(str(x.homepage) && /^https?:\/\//.test(x.homepage))) err("homepage must be an http(s) URL");
-  if (x.publicationConsent !== true) err("publicationConsent must be true: the manifest and raw outputs are published with the scores");
+  if (x.publicationConsent !== true) err("publicationConsent must be true: confirm that the scores, manifest and raw outputs may be published and that you have the right to allow it, then set publicationConsent to true");
   if (!Array.isArray(x.raws) || x.raws.length === 0) {
     err("raws must list one raw output per fixture");
     return p;
@@ -312,7 +314,9 @@ export function reportCheck(sub: LoadedSubmission, scored: { scores: Score[]; ou
     logger.info(`  average license match rate: ${avg("license", (m) => m.licenseMatchRate)}`);
     logger.info(`  average vulnerability recall: ${avg("vulnerability", (m) => m.recall)}`);
   }
-  logger.info(errs.length ? `\nFAILED: ${errs.length} errors, ${warns.length} warnings. Fix the errors before submitting.` : `\nOK: ${warns.length} warnings. Ready to submit.`);
+  const missing = warns.filter((p) => p.fixture).length;
+  const missingNote = missing === 0 ? "" : missing === 1 ? " 1 missing fixture will be published as 0." : ` ${missing} missing fixtures will be published as 0.`;
+  logger.info(errs.length ? `\nFAILED: ${errs.length} errors, ${warns.length} warnings. Fix the errors before submitting.` : `\nOK: ${warns.length} warnings. Ready to submit.${missingNote}`);
 }
 
 // ── 보관과 재채점 ───────────────────────────────────────────────
@@ -429,10 +433,10 @@ export async function refreshSubmissionResults(dirs: { publicDir: string; privat
   await mkdir(dirs.privateDir, { recursive: true });
   await mkdir(dirs.publicDir, { recursive: true });
   await writeFile(path.join(dirs.privateDir, "scores.json"), JSON.stringify(scores, null, 2));
-  await writeFile(path.join(dirs.privateDir, "outputs.json"), JSON.stringify(outputs, null, 2));
+  await writeFile(path.join(dirs.privateDir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs), null, 2));
   const pubScores = scores.filter((s) => pub(s.grade, s.tool));
   await writeFile(path.join(dirs.publicDir, "scores.json"), JSON.stringify(pubScores, null, 2));
-  await writeFile(path.join(dirs.publicDir, "outputs.json"), JSON.stringify(outputs.filter((o) => pub(o.grade, o.tool)), null, 2));
+  await writeFile(path.join(dirs.publicDir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs.filter((o) => pub(o.grade, o.tool))), null, 2));
   return { total: scores.length, pub: pubScores.length, submissions: fresh.infos };
 }
 
@@ -446,8 +450,8 @@ export async function hashSubmission(dir: string): Promise<{ manifest: Record<st
   } catch {
     created = true;
     m = {
-      schema: 1, tool: "", version: "", round: "", runDate: "", environment: "", settings: "", singleConfiguration: true,
-      axes: ["component", "license"], inputKinds: ["source"], contact: "", publicationConsent: true, raws: [],
+      schema: 1, tool: "", version: "", round: "", runDate: "", environment: "", settings: "", singleConfiguration: false,
+      axes: ["component", "license"], inputKinds: ["source"], contact: "", publicationConsent: false, raws: [],
     };
   }
   let raws = Array.isArray(m.raws) ? (m.raws as SubmissionRaw[]) : [];

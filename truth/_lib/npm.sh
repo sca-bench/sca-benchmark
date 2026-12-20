@@ -1,7 +1,7 @@
 #!/bin/sh
 # npm 계열(npm, pnpm, Bun) fixture 정답 재도출 공통 함수. derive.sh 가 `. "$(dirname "$0")/../_lib/npm.sh"` 로 읽는다.
 #
-# 이미지(다중 플랫폼 인덱스의 sha256 해시로 고정, 실행 기기의 기본 플랫폼 변형을 쓴다):
+# 이미지(다중 플랫폼 인덱스의 sha256 해시로 고정, linux/amd64 변형을 쓴다):
 #   NODE_IMAGE  node:22-alpine     (node v22.24.0, npm 10.9.9). pnpm 은 이 이미지에 npm 으로 판을 고정해 설치한다.
 #   BUN_IMAGE   oven/bun:1-alpine  (bun 1.4.5)
 #
@@ -68,7 +68,7 @@ JS
 scab_npm_run() {
   _img=$1; _cmd=$2
   # shellcheck disable=SC2086
-  docker run --rm --memory 1g --user "$(id -u):$(id -g)" \
+  docker run --rm --platform linux/amd64 --memory 1g --user "$(id -u):$(id -g)" \
     -v "$WORK:/w" -w /w/src $SCAB_CA_DOCKER_ARGS \
     -e HOME=/w/home -e npm_config_cache=/w/home/.npm -e npm_config_update_notifier=false \
     -e npm_config_fund=false -e npm_config_audit=false \

@@ -9,7 +9,8 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { normalizeLicense } from "../core/normalize.js";
-import { run, which, saveRaw, errorSummary, errorDetail } from "./util.js";
+import { run, which, saveRaw, errorSummary, errorDetail, type RunResult } from "./util.js";
+import { combineDiagnostics, executionDiagnostics, exitInfo, cycloneDxIssues, logIssues, mergeDiagnostics, rawIssue, safeIssues } from "./diagnostics.js";
 import { bomlensFreezeEnv } from "./vulndb.js";
 import { runProfile, type Profile } from "./profile.js";
 
@@ -127,7 +128,7 @@ async function resolveBash(): Promise<string> {
 }
 
 // scan-sbom.sh 를 실행한다. Windows 는 bash.exe 경유, 그 외(macOS/Linux)는 직접 실행(기존과 동일).
-async function runScan(args: string[], opts: { cwd?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number }): Promise<void> {
+async function runScan(args: string[], opts: { cwd?: string; env?: NodeJS.ProcessEnv; timeoutMs?: number }): Promise<RunResult> {
   if (IS_WIN) {
     const bash = await resolveBash();
     // Git bash 는 정슬래시 경로를 받는다(백슬래시는 이스케이프로 오인될 수 있어 정규화).
@@ -135,10 +136,9 @@ async function runScan(args: string[], opts: { cwd?: string; env?: NodeJS.Proces
     // 백슬래시가 없어 무영향이므로 인자 전체에 일괄 적용해도 안전하다. cwd 는 문자열로 bash 에 전달되지 않고
     // Node spawn 이 OS 레벨에서 처리하므로(Windows 는 정/백슬래시 모두 허용) 원형을 유지한다.
     const norm = (s: string): string => s.replace(/\\/g, "/");
-    await run(bash, [norm(SCAN_SH), ...args.map(norm)], opts);
-    return;
+    return run(bash, [norm(SCAN_SH), ...args.map(norm)], opts);
   }
-  await run(SCAN_SH, args, opts);
+  return run(SCAN_SH, args, opts);
 }
 
 // 측정할 BomLens 릴리스. SCAB_BOMLENS_TAG(예: 1.13.2)를 주면 본 이미지와 opt-in 이미지(펌웨어, deep-license)를
@@ -218,7 +218,28 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
     const lic = scancodeLicenses(JSON.stringify(j.scancode));
     if (lic.length) base.components.push({ purl: `pkg:generic/${fixture}@1.0.0`, name: fixture, version: "1.0.0", licenses: lic, scope: "direct" });
   }
+  // 요청한 보조 결과가 없거나 깨졌으면 run 이 auxiliary 에 적는다. 정상 실행의 raw 에는 이 키가 없다.
+  const aux = (j as { auxiliary?: unknown } | null)?.auxiliary;
+  base.diagnostics = mergeDiagnostics({
+    toolIssues: safeIssues(() => [
+      ...cycloneDxIssues(bom),
+      ...Object.entries(aux && typeof aux === "object" && !Array.isArray(aux) ? aux : {})
+        .filter(([, state]) => state === "missing" || state === "invalid")
+        .map(([name, state]) => rawIssue("error", "auxiliary", `${name} 결과 ${state === "invalid" ? "파싱 실패" : "누락"}`)),
+    ]),
+  }, undefined);
   return base;
+}
+
+/** 보조 결과를 읽는다. 파일이 없는 것(missing)과 JSON 이 깨진 것(invalid)을 구분한다. */
+export async function readAuxiliary(file: string): Promise<{ value: unknown; state?: "missing" | "invalid" }> {
+  const text = await readFile(file, "utf8").catch(() => undefined);
+  if (text === undefined) return { value: null, state: "missing" };
+  try {
+    return { value: JSON.parse(text) };
+  } catch {
+    return { value: null, state: "invalid" };
+  }
 }
 
 export const bomlensAdapter: Adapter = {
@@ -251,6 +272,13 @@ export const bomlensAdapter: Adapter = {
     const work = path.join(WORK, `${input.fixture}-${Date.now()}`);
     const src = path.join(work, "src");
     const out = path.join(work, "out");
+    // 스캔 실행의 로그. 뒤의 파일이나 단계가 실패해도 앞선 실행의 경고를 남기려고 밖에 둔다.
+    const logs = { stdout: "", stderr: "" };
+    const record = (r: RunResult): void => {
+      logs.stdout += `${r.stdout}\n`;
+      logs.stderr += `${r.stderr}\n`;
+    };
+    const logDiagnostics = () => executionDiagnostics({ stderr: logs.stderr }, logIssues(`${logs.stdout}\n${logs.stderr}`));
     try {
       await mkdir(out, { recursive: true });
       const started = Date.now();
@@ -288,7 +316,8 @@ export const bomlensAdapter: Adapter = {
         let merged: { bomFormat: string; specVersion: string; metadata?: Record<string, unknown>; components: unknown[]; dependencies: unknown[] } | undefined;
         for (const f of files) {
           const proj = `${input.fixture}-${f.replace(/[^A-Za-z0-9]+/g, "-")}`;
-          await runScan(["--model-file", path.join(input.path, f), "--project", proj, "--version", VERSION, "--generate-only", "--output-dir", out], { env, timeoutMs: 10 * 60 * 1000 });
+          const r = await runScan(["--model-file", path.join(input.path, f), "--project", proj, "--version", VERSION, "--generate-only", "--output-dir", out], { env, timeoutMs: 10 * 60 * 1000 });
+          record(r);
           const one = JSON.parse(await readFile(path.join(out, `${proj}_${VERSION}`, `${proj}_${VERSION}_bom.json`), "utf8")) as { specVersion?: string; metadata?: Record<string, unknown>; components?: unknown[]; dependencies?: unknown[] };
           if (!merged) {
             const { component: _root, ...metadata } = one.metadata ?? {};
@@ -304,34 +333,31 @@ export const bomlensAdapter: Adapter = {
         const parsed = parseRaw(combined, input.fixture);
         base.components = parsed.components;
         base.models = parsed.models;
+        base.diagnostics = mergeDiagnostics(parsed.diagnostics, logDiagnostics());
         return base;
       }
       if (input.kind === "image" || input.kind === "binary" || input.kind === "firmware") {
         // 이미지·바이너리·펌웨어: --target <path>. image=post-process syft, binary(ELF)=BINARY 모드,
         // firmware(.squashfs 등)=FIRMWARE 모드(scan-sbom.sh 가 is_firmware 로 자동 진입, unblob+cve-bin-tool opt-in SBOM_FIRMWARE_IMAGE). 사본 불필요.
-        await runScan(["--target", input.path, ...common], { env, timeoutMs: 25 * 60 * 1000 });
+        record(await runScan(["--target", input.path, ...common], { env, timeoutMs: 25 * 60 * 1000 }));
       } else {
         // 소스: --target 없이 SOURCE 모드(build-prep + cdxgen). build-prep 가 소스에 부산물을 만들어 사본에서 돈다.
         await cp(input.path, src, { recursive: true });
-        await runScan(common, { cwd: src, env, timeoutMs: 25 * 60 * 1000 });
+        record(await runScan(common, { cwd: src, env, timeoutMs: 25 * 60 * 1000 }));
       }
       base.durationMs = Date.now() - started;
       const dir = path.join(out, `${input.fixture}_${VERSION}`);
       const content = await readFile(path.join(dir, `${input.fixture}_${VERSION}_bom.json`), "utf8");
       const bom = JSON.parse(content);
       // 보안 리포트(--security)와 파일 라이선스(_scancode.json, opt-in 이미지)를 함께 읽어 raw 에 합본 저장한다.
-      let security: unknown = null;
-      try {
-        security = JSON.parse(await readFile(path.join(dir, `${input.fixture}_${VERSION}_security.json`), "utf8"));
-      } catch {
-        /* 보안 리포트 없음 */
-      }
-      let scancode: unknown = null;
-      try {
-        scancode = JSON.parse(await readFile(path.join(dir, `${input.fixture}_${VERSION}_scancode.json`), "utf8"));
-      } catch {
-        /* 파일 라이선스 없음(opt-in 이미지 아니거나 미검출) */
-      }
+      const auxiliary: Record<string, string> = {};
+      const sec = await readAuxiliary(path.join(dir, `${input.fixture}_${VERSION}_security.json`));
+      const security = sec.value;
+      if (sec.state) auxiliary.security = sec.state; // --security 를 늘 주므로 없으면 문제다.
+      const sc = await readAuxiliary(path.join(dir, `${input.fixture}_${VERSION}_scancode.json`));
+      const scancode = sc.value;
+      // 파일 라이선스는 --deep-license 를 준 때만 있어야 한다.
+      if (sc.state === "invalid" || (sc.state === "missing" && deepLicense.length)) auxiliary.scancode = sc.state;
       // 해석 품질 정보: 점수 변동의 원인(정적/빌드 경로, 실패한 단계, 결과 완전성 등급)을 가를 수 있게 raw 에 함께 둔다.
       // 1.15.2 부터 {P}_{V}_scan.log 가 생긴다. 오류 메시지는 마지막 세 줄뿐이라 로그 끝부분을 보존한다.
       let completeness: unknown = null;
@@ -346,12 +372,15 @@ export const bomlensAdapter: Adapter = {
       } catch {
         /* 스캔 로그 없음(옛 판) */
       }
-      const combined = JSON.stringify({ bom, security, scancode, completeness, scanLogTail });
+      const combined = JSON.stringify({ bom, security, scancode, completeness, scanLogTail, ...(Object.keys(auxiliary).length ? { auxiliary } : {}) });
       base.rawPath = await saveRaw(ctx.rawDir, "bomlens", input.fixture, combined);
       const parsed = parseRaw(combined, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      base.models = parsed.models;
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, logDiagnostics());
     } catch (e) {
+      base.diagnostics = combineDiagnostics(logDiagnostics(), executionDiagnostics(exitInfo(e)));
       base.error = errorSummary(e);
       base.errorDetail = errorDetail(e);
     } finally {

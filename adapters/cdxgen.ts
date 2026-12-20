@@ -7,6 +7,7 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, which, saveRaw, parseCdxgenVersion, errorSummary, errorDetail, requireJavaArchive } from "./util.js";
+import { executionDiagnostics, exitInfo, cycloneDxIssues, logIssues, mergeDiagnostics } from "./diagnostics.js";
 import { runProfile, requiredJdk, CDXGEN_JDK_IMAGES, type Profile } from "./profile.js";
 
 // 사본 작업 디렉토리(원본 보존). bomlens 와 동일 방침.
@@ -53,6 +54,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const parsed = parseCycloneDX(JSON.parse(rawContent));
   base.components = parsed.components;
   base.models = parsed.models;
+  base.diagnostics = mergeDiagnostics({ toolIssues: cycloneDxIssues(JSON.parse(rawContent)) }, undefined);
   return base;
 }
 
@@ -102,23 +104,29 @@ export const cdxgenAdapter: Adapter = {
       // recommended 프로필: 빌드가 요구하는 JDK 를 담은 공식 이미지에서 돈다(sha256 고정, 같은 cdxgen 13.9.0).
       const jdk = await cdxgenJdkImage(input);
       let content: string;
+      let logs: { stdout: string; stderr: string };
       if (jdk) {
         base.settings = { image: jdk.image, jdk: String(jdk.jdk), why: jdk.why };
         await mkdir(path.join(work, "out"), { recursive: true });
         const r = await run("docker", cdxgenDockerArgs(jdk.image, work), { timeoutMs: 30 * 60 * 1000 });
         base.durationMs = r.durationMs;
+        logs = r;
         content = await readFile(path.join(work, "out", "bom.json"), "utf8");
       } else {
         // 라이선스는 가져온다. maven 등에선 cdxgen 이 빌드를 유발하므로 사본에서 돈다.
         const r = await run("cdxgen", scanArgs, { env: { ...process.env, FETCH_LICENSE: "true", CDXGEN_DEBUG_MODE: "quiet" } });
         base.durationMs = r.durationMs;
+        logs = r;
         content = await readFile(outFile, "utf8");
       }
       base.rawPath = await saveRaw(ctx.rawDir, "cdxgen", input.fixture, content);
       const parsedRaw = parseRaw(content, input.fixture);
       base.components = parsedRaw.components;
       base.models = parsedRaw.models;
+      // cdxgen 은 SBOM 을 파일로 쓰므로 경고는 표준 출력과 표준 오류 어디에나 나올 수 있다.
+      base.diagnostics = mergeDiagnostics(parsedRaw.diagnostics, executionDiagnostics({ stderr: logs.stderr }, logIssues(`${logs.stdout}\n${logs.stderr}`)));
     } catch (e) {
+      base.diagnostics = executionDiagnostics(exitInfo(e));
       base.error = errorSummary(e);
       base.errorDetail = errorDetail(e);
     } finally {

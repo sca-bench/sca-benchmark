@@ -16,9 +16,10 @@ import { fileURLToPath } from "node:url";
 import { cp, rm, mkdir, readFile, writeFile, access } from "node:fs/promises";
 import { constants as FS } from "node:fs";
 import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
-import type { ToolOutput } from "../core/schema.js";
+import type { ToolOutput, ToolIssue } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, runTolerant, saveRaw, toolsBin, which, errorDetail } from "./util.js";
+import { combineDiagnostics, executionDiagnostics, exitInfo, cycloneDxIssues, issue, mergeDiagnostics } from "./diagnostics.js";
 import { runProfile, requiredJdk, ortRepositoryConfig, type Profile } from "./profile.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -100,7 +101,32 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const parsed = parseCycloneDX(JSON.parse(rawContent));
   base.components = parsed.components;
   base.vulnerabilities = parsed.vulnerabilities;
+  base.diagnostics = mergeDiagnostics({ toolIssues: cycloneDxIssues(JSON.parse(rawContent)) }, undefined);
   return base;
+}
+
+/**
+ * analyzer-result.json 의 issues 요약. 위치(프로젝트, 패키지, 의존성 그래프)가 판마다 달라 issues 키를 모두 찾는다.
+ * severity 가 없으면 ORT 의 기본값 ERROR 로 본다. HINT 는 뺀다.
+ */
+export function ortResultIssues(result: unknown): ToolIssue[] {
+  const out: ToolIssue[] = [];
+  const add = (v: unknown): void => {
+    if (Array.isArray(v)) return v.forEach(add);
+    if (!v || typeof v !== "object") return;
+    const o = v as { message?: unknown; severity?: unknown; source?: unknown };
+    if (typeof o.message !== "string") return Object.values(v).forEach(add);
+    const severity = String(o.severity ?? "ERROR").toUpperCase();
+    if (severity === "HINT") return;
+    // 예외 전문이 붙은 메시지는 첫 줄만 남긴다.
+    out.push(issue(severity === "WARNING" ? "warning" : "error", "analyzer", `${typeof o.source === "string" ? `${o.source}: ` : ""}${o.message.split("\n")[0]}`));
+  };
+  const walk = (v: unknown): void => {
+    if (!v || typeof v !== "object") return;
+    for (const [k, child] of Object.entries(v)) (k === "issues" ? add : walk)(child);
+  };
+  walk(result);
+  return out;
 }
 
 /** ORT 가 이슈 때문에 종료 코드 2 로 끝났는가(실행 자체의 실패와 구분한다). */
@@ -166,13 +192,21 @@ export const ortAdapter: Adapter = {
       }
       const analyze = await ortAnalyzeArgs(src, out, repoConfig);
       if (analyze.settings && Object.keys(analyze.settings).length) base.settings = analyze.settings;
+      let exit: ReturnType<typeof exitInfo> = {};
       try {
-        await run(ORT_BIN, analyze.args, { env, cwd: work, timeoutMs: 20 * 60 * 1000 });
+        exit = { stderr: (await run(ORT_BIN, analyze.args, { env, cwd: work, timeoutMs: 20 * 60 * 1000 })).stderr };
       } catch (e) {
+        exit = exitInfo(e);
         // 종료 코드 2 는 해석하지 못한 의존성 같은 이슈가 기준 심각도를 넘었다는 뜻이고, 결과 파일은 정상으로 쓴다.
         // 그 결과가 도구의 실제 출력이므로 채점한다(일부 의존성을 놓친 것은 미탐으로 드러난다).
         if (!(isOrtIssueExit(e) && existsSync(path.join(out, "analyzer-result.json")))) throw e;
       }
+      // 작업 디렉토리를 지우기 전에 analyzer 가 보고한 이슈를 읽는다(CycloneDX 리포트에는 없다).
+      const issues = await readFile(path.join(out, "analyzer-result.json"), "utf8")
+        .then((s) => ortResultIssues(JSON.parse(s)))
+        .catch(() => [issue("warning", "analyzer", "analyzer-result.json 의 issues 를 읽지 못했다")]);
+      // 종료 코드 2 는 이슈 요약이 대신하므로, 이슈를 못 읽은 때도 남도록 ERROR 로 둔다.
+      base.diagnostics = executionDiagnostics(exit, issues);
       // report: analyzer 결과를 CycloneDX 로 표현 → report/bom.cyclonedx.json
       await run(ORT_BIN, ["report", "-i", path.join(out, "analyzer-result.json"), "-o", rep, "-f", "CycloneDX"], { env, cwd: work, timeoutMs: 10 * 60 * 1000 });
       base.durationMs = Date.now() - started;
@@ -181,7 +215,10 @@ export const ortAdapter: Adapter = {
       const parsed = parseRaw(content, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, base.diagnostics);
     } catch (e) {
+      // analyze 의 이슈를 두고 실패한 단계(report 등)의 종료 상태를 더한다.
+      base.diagnostics = combineDiagnostics(base.diagnostics, executionDiagnostics(exitInfo(e)));
       base.error = ortErrorMessage(e);
       base.errorDetail = errorDetail(e);
     } finally {

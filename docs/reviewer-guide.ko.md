@@ -42,7 +42,7 @@ SCA Bench 의 외부 검토자가 하는 일과 첫 검토를 시작하는 방�
    npx tsx runner/cli.ts truth-check java-maven
    ```
 
-   빌드로 나온 목록만 보려면 `sh truth/java-maven/derive.sh` 를 실행한다. 두 명령은 컴포넌트와 버전만 확인하며, 라이선스와 취약점은 확인하지 않는다.
+   빌드로 나온 목록만 보려면 `sh truth/java-maven/derive.sh` 를 실행한다. 두 명령은 컴포넌트와 버전만 확인하며, 라이선스와 취약점은 확인하지 않는다. 취약점은 정답 컴포넌트를 회차의 동결 OSV DB 로 조회하는 `npx tsx runner/cli.ts truth-check --vulns java-maven --db <스냅샷>` 으로 확인한다. 이 명령은 정답 컴포넌트와 OSV 안에서만 확인하므로, 정답에서 빠진 컴포넌트나 OSV 밖의 기록은 잡지 못한다. 이 명령에는 그 스냅샷이 있어야 한다(방법론의 "동결 OSV DB 로 취약점 정답 대조하기" 절 참조). Android fixture(`android-app`, `android-flavor`)는 직접 빌드한 SDK 이미지가 필요하고, 이미지가 없으면 명령이 빌드 방법을 안내한다.
 
 ## 검토 의견 남기기
 

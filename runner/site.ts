@@ -8,7 +8,7 @@ import { readFile, writeFile, mkdir, readdir, rm, stat, cp } from "node:fs/promi
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Score, Grade, Axis, Expected } from "../core/schema.js";
+import type { Diagnostics, Score, Grade, Axis, Expected } from "../core/schema.js";
 import { componentKey, normalizeVulnId } from "../core/normalize.js";
 import { expectedAxes } from "../core/score.js";
 import { OSS_ADAPTERS, loadAdapters } from "./registry.js";
@@ -17,6 +17,7 @@ import { withPrivateTools } from "./expected-overlay.js";
 import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
+import { attachDiagnostics, readDiagnostics } from "./rescore.js";
 import { gateBlockReason, type GateReport } from "./gate.js";
 import { CATEGORY_NOTE_EN, FIXTURE_DESC_EN, TOOL_TRAITS_EN, GUIDE_EN, TEXT_EN } from "./site-en.js";
 import { activeSubmissions, isSubmissionKey, submissionKey, vulnDbOffsets, MANIFEST_FILE, type SubmissionManifest } from "./submission.js";
@@ -67,6 +68,14 @@ export interface OutputRow {
   transitive?: number;
   unknownScope?: number;
   vulnerabilities?: number;
+  // diagnostics.json 에서 붙인다. partialResult 가 참인 칸은 검증 대상 표에 표시한다.
+  diagnostics?: Diagnostics;
+}
+
+/** 도구가 실패를 보고해 결과가 일부일 수 있는 칸인가(화면 표시용 데이터). */
+export function partialResult(tool: string, fixture: string, outputs: OutputRow[]): boolean {
+  return outputs.some((o) => o.tool === tool && o.fixture === fixture && o.diagnostics !== undefined
+    && (o.diagnostics.partial === true || (o.diagnostics.toolIssues ?? []).some((i) => i.severity === "error")));
 }
 
 // ── 카테고리 모델 ───────────────────────────────────────────────
@@ -75,6 +84,10 @@ type CatKey = "source" | "dependency" | "image" | "firmware" | "reachability" | 
 // 퍼센트를 쓸 수밖에 없어, 그 퍼센트가 몇 개에서 나왔는지를 함께 보이려고 센다.
 // micro: 마이크로 평균을 낼 수 있는 열이면 그 방식(f1: 합산 개수로 F1, recall: 합산 재현율, match: 합산 일치율).
 export interface GlanceCol { axis: Axis; h: string; get: (m: Record<string, number>) => number | undefined; den: (e: Expected) => number; micro?: "f1" | "recall" | "match" }
+// 카테고리 표에는 종합(열 평균) 열을 두지 않는다. 의존성은 도구마다 값이 있는 열이 1~4개로 달라(생성 도구는 취약점 열이
+// 없고 매칭 도구는 라이선스 열이 없다) 열 평균이 도구 사이에 비교되지 않는다. 도달성과 AI 모델 파일은 성질이 다른 열을
+// 평균하게 되고, 열이 하나인 카테고리는 종합이 그 열과 같아 없애도 잃는 정보가 없다. 표는 첫 열(대표 지표)로 정렬하고
+// 표 위에 정렬 기준을 적는다.
 interface Category { key: CatKey; label: string; cols: GlanceCol[]; showFound: boolean }
 
 const nComp = (e: Expected): number => e.components.length;
@@ -108,6 +121,17 @@ const CATEGORIES: Category[] = [
   { key: "reachability", get label() { return L("Reachability (VEX verdicts)", "도달성 (VEX 판정)"); }, cols: [COL_REACH_KEPT, COL_REACH_FILTER], showFound: false },
   { key: "aibom", get label() { return L("AI model files (AIBOM)", "AI 모델 파일 (AIBOM)"); }, cols: [COL_AI_FOUND, COL_AI_FORMAT, COL_AI_DANGER], showFound: false },
 ];
+
+/** 카테고리 표 위에 적는 정렬 기준과 종합 열이 없는 이유. */
+function sortNote(cat: Category): string {
+  const by = cat.cols[0]!.h;
+  if (cat.cols.length === 1) return L(`Rows are sorted by ${by}. The category has one metric column, so there is no overall column.`, `행은 ${by} 순이다. 지표 열이 하나라 종합 열은 두지 않는다.`);
+  const why = cat.key === "dependency"
+    ? L("tools have values in different numbers of columns (a generator has no vulnerability column, a matcher has no license column), so an average of the columns would not be comparable between tools", "도구마다 값이 있는 열의 수가 달라(생성 도구는 취약점 열이 없고 매칭 도구는 라이선스 열이 없다) 열 평균이 도구 사이에 비교되지 않기 때문이다")
+    : L("the columns measure different things, and an average would hide the trade-off between them", "열마다 재는 성질이 달라 평균하면 열 사이의 차이가 가려지기 때문이다");
+  return L(`Rows are sorted by ${by}; click a column header to sort by another column. There is no overall column: ${why}. Read each column's ranking on its own.`,
+    `행은 ${by} 순이고, 열 머리글을 누르면 그 열로 다시 정렬한다. 종합 열은 두지 않는다. ${why}. 순위는 열마다 따로 읽는다.`);
+}
 
 // 라벨 붙인 항목형(개조식) 표시 — 카테고리, fixture, 분석 항목이 모두 같은 골격을 쓴다.
 // 라벨을 고정하면 항목이 많아도 같은 자리에서 같은 종류의 정보를 읽게 된다.
@@ -152,7 +176,7 @@ const CATEGORY_NOTE: Record<CatKey, Spec> = {
 
 // fixture 별 설명 — 각 fixture 블록 제목 아래에 둔다. 입력이 무엇이고(생태계, 빌드 시스템,
 // lockfile 유무), 정답을 무엇으로 잡았고, 무엇이 도구를 가르는지. 새 fixture 를 추가하면 여기에도 적는다.
-const FIXTURE_DESC: Record<string, Spec> = {
+export const FIXTURE_DESC: Record<string, Spec> = {
   "rust-cargo": [
     ["입력", "Rust 바이너리 프로젝트. Cargo.toml 에 의존성 선언, 버전을 고정한 Cargo.lock 은 일부러 뺐다"],
     ["정답", "crate 이름으로 매칭. Cargo.toml 의 semver 범위라 실제 버전은 드리프트한다"],
@@ -170,7 +194,7 @@ const FIXTURE_DESC: Record<string, Spec> = {
   ],
   "go-midsize": [
     ["입력", "실제 Go 프로그램(glow v3.1.0) 소스. go.mod 와 go.sum 에 버전까지 고정"],
-    ["정답", "빌드 타깃 linux/amd64 에 실제 링크되는 모듈 68개"],
+    ["정답", "빌드 타깃 linux/amd64 의 실행 파일에 코드가 남는 모듈 64개"],
     ["변별", "규모가 있을 때 빠짐없이 찾는지, go.sum 에만 있는 windows 전용, 테스트 의존성을 빼는지"],
   ],
   "app-caddy": [
@@ -182,6 +206,51 @@ const FIXTURE_DESC: Record<string, Spec> = {
     ["입력", "실제 애플리케이션 Saleor 3.23.54 소스(원격 소스, 커밋과 압축 파일 sha256 으로 고정). pyproject.toml 과 uv.lock 은 원 저장소 그대로"],
     ["정답", "빌드 타깃 linux/amd64, Python 3.12 에서 uv.lock 으로 운영 설치(--no-dev)한 배포판 151개"],
     ["변별", "실제 애플리케이션 규모에서 uv.lock 의 개발 그룹 83개, windows 전용 항목, 릴리스 도구용 npm lockfile 을 빼는지, 비표준 라이선스 메타데이터를 SPDX 로 내는지"],
+  ],
+  "app-bat": [
+    ["입력", "실제 애플리케이션 bat v0.27.0 소스(원격 소스, 커밋과 압축 파일 sha256 으로 고정). Cargo.toml 과 Cargo.lock 은 원 저장소 그대로"],
+    ["정답", "빌드 타깃 linux/amd64 의 release 실행 파일에 코드가 남는 crate 142개"],
+    ["변별", "실제 애플리케이션 규모에서 빠짐없이 찾는지, Cargo.lock 에만 있고 실행 파일에 들어가지 않는 crate(개발, 빌드 의존성, 다른 플랫폼 전용 등)를 빼는지"],
+  ],
+  "app-bookstack": [
+    ["입력", "실제 애플리케이션 BookStack v26.12 소스(원격 소스, 커밋과 압축 파일 sha256 으로 고정). composer.lock, package-lock.json 과 빌드해 커밋한 public/dist 는 원 저장소 그대로"],
+    ["정답", "운영 배포물의 제3자 코드 165개(Composer 패키지, 커밋된 JavaScript 묶음에 들어간 npm 패키지, 복사해 포함한 JavaScript)"],
+    ["변별", "개발 의존성을 빼는지, 커밋된 묶음과 복사해 포함한 코드를 찾는지"],
+  ],
+  "go-vuln-subpackage": [
+    ["입력", "Go 소스. github.com/jackc/pgx/v5 v5.5.1 의 하위 패키지 pgconn 만 import"],
+    ["정답", "링크되는 모듈 5개와 적용 권고 5건 전부(그중 1건은 CVE 별칭이 없는 GHSA)"],
+    ["변별", "CVE 가 없는 권고를 식별자로 잇는지, 같은 모듈의 하위 패키지별 권고를 구분하는지"],
+  ],
+  "gradle-samename-subproject": [
+    ["입력", "Gradle 프로젝트, lockfile 없음. 루트와 하위 프로젝트의 이름, group, version 이 같고 의존성은 하위 프로젝트에만 선언"],
+    ["정답", "하위 프로젝트의 runtimeClasspath(guava 와 전이 5개)"],
+    ["변별", "하위 프로젝트의 의존성을 빠뜨리지 않는지"],
+  ],
+  "gradle-distinct-subproject": [
+    ["입력", "gradle-samename-subproject 와 같고 루트 프로젝트 이름만 다르다"],
+    ["정답", "gradle-samename-subproject 와 같다"],
+    ["변별", "두 검증 대상의 차이가 이름이 같다는 조건의 영향이다"],
+  ],
+  "gradle-toolchain25": [
+    ["입력", "Gradle 프로젝트, lockfile 없음. Java 25 툴체인을 선언"],
+    ["정답", "JDK 25 로 해석한 runtimeClasspath"],
+    ["변별", "실행 환경에 툴체인 JDK 가 없어 해석이 실패하는지, 직접 의존성만 내는지"],
+  ],
+  "gradle-wrapper-legacy": [
+    ["입력", "Gradle 6.9.4 wrapper 프로젝트, lockfile 과 툴체인 선언 없음"],
+    ["정답", "JDK 11 로 해석한 runtimeClasspath"],
+    ["변별", "wrapper 버전에 맞는 JDK 를 골라 해석하는지(JDK 17 이상에서는 빌드 스크립트 컴파일이 실패)"],
+  ],
+  "maven-duplicate-dependency": [
+    ["입력", "Maven 프로젝트. 같은 test 의존성(junit)을 두 번 선언한 POM"],
+    ["정답", "Maven 3.9.16 이 해석한 runtime 의존성(guava 와 전이 5개)"],
+    ["변별", "해석에 실패해 POM 에 적힌 직접 의존성만 내지 않는지"],
+  ],
+  "maven-scope-mix": [
+    ["입력", "Maven war 프로젝트. compile, optional, provided, system, test 를 섞어 선언"],
+    ["정답", "war 의 WEB-INF/lib 에 들어간 JAR 5개"],
+    ["변별", "scope 와 optional 을 배포물 기준으로 구분하는지"],
   ],
   "java-maven": [
     ["입력", "Java Maven 프로젝트"],
@@ -464,18 +533,19 @@ function toolNameCell(tool: string): string {
 // 입력 유형별 참조 — "내 입력은 무엇인가"에서 출발하는 진입점. fixture 별 지표 블록으로 연결한다.
 // 분류 기준을 하나로 맞춘다: 소스는 언어 생태계, 그 외는 입력 형태. lockfile 유무처럼 같은 언어 안에서
 // 갈리는 조건은 행을 나누지 않고 변별점 열에 적는다(같은 언어를 쓰는 사람이 한 행에서 다 보게).
-const GUIDE: { group: string; situation: string; fixtures: string[]; note: string }[] = [
+export const GUIDE: { group: string; situation: string; fixtures: string[]; note: string }[] = [
   { group: "소스코드", situation: "Java (Maven, Gradle)", fixtures: ["java-maven", "gradle-lock", "gradle-nolock", "maven-vuln-pinned", "maven-shaded-dependency"], note: "빌드 해석 여부와 scope 구분, 의존성 JAR 안에 내장된 컴포넌트. lockfile 이 없으면 크게 갈린다" },
+  { group: "소스코드", situation: "Java 빌드 조건(하위 프로젝트, 툴체인, 옛 wrapper, 중복 선언, scope)", fixtures: ["gradle-samename-subproject", "gradle-distinct-subproject", "gradle-toolchain25", "gradle-wrapper-legacy", "maven-duplicate-dependency", "maven-scope-mix"], note: "빌드 설정 때문에 해석이 실패하거나 의존성이 빠지는지, 배포되지 않는 의존성을 빼는지" },
   { group: "소스코드", situation: "Android (Gradle)", fixtures: ["android-app", "android-flavor"], note: "배포본에 실제 포함되는 의존성만 가려내는지" },
   { group: "소스코드", situation: "Node.js (npm)", fixtures: ["node-lock", "npm-nolock", "npm-vuln-pinned", "npm-vuln-transitive"], note: "lockfile 이 있으면 도구가 수렴하고, 없으면 설치 해석에서 갈린다" },
   { group: "소스코드", situation: "Node.js (pnpm 워크스페이스, Bun)", fixtures: ["pnpm-workspace", "bun-lock"], note: "새 lockfile 형식을 읽는지, 개발 의존성을 빼는지" },
   { group: "소스코드", situation: "예제, 테스트 디렉터리가 섞인 저장소", fixtures: ["npm-nonshipped"], note: "배포되지 않는 매니페스트와 개발 의존성을 빼는지" },
   { group: "소스코드", situation: "Python (requirements.txt)", fixtures: ["py-pinned", "py-range", "py-vuln-pinned"], note: "간접 의존성과 버전 범위 해석, 취약점 판정" },
-  { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock", "license-metadata-hard"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지, 메타데이터가 부실한 라이선스를 판정하는지" },
-  { group: "소스코드", situation: "PHP, Ruby (lockfile 없음)", fixtures: ["php-nolock", "ruby-nolock"], note: "lockfile 없이 의존성을 해석하는지, 개발 의존성을 빼는지" },
-  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod", "go-midsize", "app-caddy"], note: "실제 링크와 선언 전체의 차이, 실제 프로그램과 애플리케이션 규모에서의 재현율" },
+  { group: "소스코드", situation: "Python (uv.lock)", fixtures: ["uv-lock", "license-metadata-hard", "app-saleor"], note: "uv lockfile 을 읽는지, 개발 의존성 그룹을 빼는지, 메타데이터가 부실한 라이선스를 판정하는지" },
+  { group: "소스코드", situation: "PHP, Ruby", fixtures: ["php-nolock", "ruby-nolock", "app-bookstack"], note: "lockfile 없이 의존성을 해석하는지, 개발 의존성을 빼는지, 커밋된 JavaScript 묶음까지 찾는지" },
+  { group: "소스코드", situation: "Go (go.mod)", fixtures: ["go-mod", "go-midsize", "app-caddy", "go-vuln-subpackage"], note: "실제 링크와 선언 전체의 차이, 실제 프로그램과 애플리케이션 규모에서의 재현율, 하위 패키지 단위 권고" },
   { group: "소스코드", situation: "C/C++ (Conan)", fixtures: ["cpp-conan"], note: "conanfile 을 읽는지, 전이 의존성을 찾는지, 빌드 도구를 빼는지" },
-  { group: "소스코드", situation: "Rust (Cargo.toml)", fixtures: ["rust-cargo"], note: "Cargo.lock 이 없어도 crate 를 잡는지" },
+  { group: "소스코드", situation: "Rust", fixtures: ["rust-cargo", "app-bat"], note: "Cargo.lock 이 없어도 crate 를 잡는지, 실행 파일에 들어가지 않는 crate 를 빼는지" },
   { group: "소스코드", situation: "패키지 파일 없는 소스", fixtures: ["src-licenses", "license-mix"], note: "파일 헤더의 라이선스 검출" },
   { group: "빌드 산출물", situation: "컨테이너 이미지", fixtures: ["container-image", "image-debian-backport", "image-log4shell"], note: "OS 패키지 검출, 백포트 반영, 앱 계층 취약점" },
   { group: "빌드 산출물", situation: "바이너리", fixtures: ["binary-busybox", "binary-go", "maven-uber-jar", "maven-uber-jar-bare", "maven-shade-relocated", "maven-patched-fork"], note: "파일 식별과 빌드 정보 읽기, 합쳐진 JAR 안 라이브러리 식별(메타데이터 유무, relocation, 수정을 백포트한 다시 빌드)" },
@@ -486,7 +556,7 @@ const GUIDE: { group: string; situation: string; fixtures: string[]; note: strin
 
 // 도구 구분 — 분류 기준을 하나로 맞춘다(도구가 무엇이고 결과가 어디서 왔나).
 // 재현 가능성은 이 구분에서 따라오는 성질이며 분석 탭에서 설명한다.
-const GRADE_LABEL = (): Record<number, string> => ({ 1: L("Open source", "오픈소스"), 2: L("Closed-source tool", "소스 비공개 도구"), 3: L("Vendor submission", "벤더 제출") });
+const GRADE_LABEL = (): Record<number, string> => ({ 1: L("Reproducible", "재현 가능"), 2: L("Closed-source tool", "소스 비공개 도구"), 3: L("Self-reported", "벤더 자체 보고") });
 const GRADE_CLASS: Record<number, string> = { 1: "g1", 2: "g2", 3: "g3" };
 
 const esc = (s: string): string =>
@@ -808,6 +878,25 @@ function noInputCount(tool: string, fxs: Expected[], col: GlanceCol, ctx: { scor
   return fxs.filter((e) => overviewCell(tool, e, col, ctx) === 0 && inputUnsupported(tool, e.fixture, ctx.outputs)).length;
 }
 
+/**
+ * 표에서 "입력 미지원"으로 0 이 된 칸((도구, fixture) 한 번씩). 도구가 실행되지 않은 칸과 입력 미지원 오류 칸을 모두 센다.
+ * 머리글 숫자와 목록이 표와 같은 기준을 쓰게 한다.
+ */
+export function noInputCells(scores: Score[], outputs: OutputRow[], expected: Expected[]): { tool: string; fixture: string; error?: string }[] {
+  const ctx = { scores, outputs };
+  const cells = new Map<string, { tool: string; fixture: string; error?: string }>();
+  for (const tool of new Set(scores.map((s) => s.tool))) {
+    for (const cat of CATEGORIES) {
+      for (const e of expected.filter((x) => categoryOf(x) === cat.key)) {
+        if (!cat.cols.some((c) => overviewCell(tool, e, c, ctx) === 0) || !inputUnsupported(tool, e.fixture, outputs)) continue;
+        const error = outputs.find((o) => o.tool === tool && o.fixture === e.fixture && o.error !== undefined)?.error;
+        cells.set(`${e.fixture}|${tool}`, { tool, fixture: e.fixture, ...(error ? { error } : {}) });
+      }
+    }
+  }
+  return [...cells.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v);
+}
+
 /** 재실행에서도 입력 미지원이 아닌 오류가 나 0 으로 평균에 넣은 칸인지(실행 오류 규칙). */
 export function runErrorZero(tool: string, fixture: string, outputs: OutputRow[]): boolean {
   return outputs.some((o) => o.tool === tool && o.fixture === fixture && o.errorPersistent === true);
@@ -854,7 +943,7 @@ function ecoMatrix(scores: Score[], outputs: OutputRow[], deps: Expected[]): { h
       const cells = ecos.map((eco) => {
         const c = collect(t, deps.filter((e) => ecoOf(e.fixture) === eco), p.col, ctx);
         if (c.state === "ok") return `<td class="${heatOf(c.avg!)}"><a class="why" href="#eco-${esc(eco)}">${fmt2(c.avg!)}</a>${noInputTag(c.noInput ?? 0, c.runError ?? 0)}</td>`;
-        if (c.state === "error") return `<td class="err" title="${L("Error in this run, excluded from the average", "이번 실행의 오류, 평균에서 뺌")}">⚠ ${L("run error", "실행 오류")}</td>`;
+        if (c.state === "error") return `<td class="err" title="${L("A run error left no score, excluded from the average", "실행 오류로 점수가 남지 않음, 평균에서 뺌")}">⚠ ${L("run error", "실행 오류")}</td>`;
         if (c.state === "unsupported") return `<td class="na unsup" title="${L("Not a run target or the tool does not produce this metric, excluded from the average", "실행 대상이 아니거나 이 지표를 내지 않음, 평균에서 뺌")}">${L("unsupported", "미지원")}</td>`;
         return `<td class="na" title="${L("Nothing to compare (for licenses: no ground-truth component was found), excluded from the average", "대조할 대상이 없음(라이선스는 정답 컴포넌트를 하나도 찾지 못한 경우), 평균에서 뺌")}">—</td>`;
       }).join("");
@@ -865,10 +954,10 @@ function ecoMatrix(scores: Score[], outputs: OutputRow[], deps: Expected[]): { h
   }).join("");
   const tabs = `<div class="tabs" role="tablist">${panes.map((p, i) => `<button type="button" role="tab" data-tab="${p.id}"${i ? "" : ' class="on" aria-selected="true"'}>${esc(p.label)}</button>`).join("")}</div>`;
   const legend = LANG === "en"
-    ? `<ul class="legend2"><li><i class="c4"></i>0.9 or higher</li><li><i class="c3"></i>0.8 or higher</li><li><i class="c2"></i>0.6 or higher</li><li><i class="c1"></i>below 0.6</li><li><i class="c0"></i>0, not found</li><li>input unsupported n: fixtures counted as 0 in the average because the tool does not accept that input</li><li><i class="hatch"></i>unsupported, excluded from the average</li><li>— nothing to compare (for licenses: no ground-truth component found), excluded from the average</li><li>⚠ error in this run, excluded from the average</li></ul>`
-    : `<ul class="legend2"><li><i class="c4"></i>0.9 이상</li><li><i class="c3"></i>0.8 이상</li><li><i class="c2"></i>0.6 이상</li><li><i class="c1"></i>0.6 미만</li><li><i class="c0"></i>0, 찾지 못함</li><li>입력 미지원 n: 도구가 받지 않는 입력이라 0 으로 평균에 넣은 검증 대상 수</li><li><i class="hatch"></i>미지원, 평균에서 뺌</li><li>— 대조 대상 없음(라이선스는 정답 컴포넌트를 하나도 찾지 못함), 평균에서 뺌</li><li>⚠ 이번 실행의 오류, 평균에서 뺌</li></ul>`;
+    ? `<ul class="legend2"><li><i class="c4"></i>0.9 or higher</li><li><i class="c3"></i>0.8 or higher</li><li><i class="c2"></i>0.6 or higher</li><li><i class="c1"></i>below 0.6</li><li><i class="c0"></i>0, not found</li><li>input unsupported n: fixtures counted as 0 in the average because the tool does not accept that input</li><li><i class="hatch"></i>unsupported, excluded from the average</li><li>— nothing to compare (for licenses: no ground-truth component found), excluded from the average</li><li>⚠ a run error left no score, excluded from the average</li><li>run error n: failed again when rerun, counted as 0 in the average</li></ul>`
+    : `<ul class="legend2"><li><i class="c4"></i>0.9 이상</li><li><i class="c3"></i>0.8 이상</li><li><i class="c2"></i>0.6 이상</li><li><i class="c1"></i>0.6 미만</li><li><i class="c0"></i>0, 찾지 못함</li><li>입력 미지원 n: 도구가 받지 않는 입력이라 0 으로 평균에 넣은 검증 대상 수</li><li><i class="hatch"></i>미지원, 평균에서 뺌</li><li>— 대조 대상 없음(라이선스는 정답 컴포넌트를 하나도 찾지 못함), 평균에서 뺌</li><li>⚠ 실행 오류로 점수가 남지 않음, 평균에서 뺌</li><li>실행 오류 n: 다시 실행해도 오류라 0 으로 평균에 넣음</li></ul>`;
   return {
-    html: `<h3 class="subh">${L("By ecosystem", "생태계별")}</h3><p class="meta">${L("Each cell is the average over that ecosystem's fixtures; the number under each header is the fixture count. Click a cell to jump to that ecosystem. Vulnerabilities have few fixtures with ground truth, so they are shown together in the overall metrics table below.", "칸은 그 생태계 fixture 의 평균이고, 머리글 아래 숫자는 fixture 수다. 칸을 누르면 그 생태계 구간으로 간다. 취약점은 정답이 있는 fixture 가 적어 아래 전체 지표 표에서 묶어 본다.")}</p>${tabs}${tables}${legend}`,
+    html: `<h3 class="subh">${L("By ecosystem", "생태계별")}</h3><p class="meta">${L("Each cell is the average over that ecosystem's fixtures; the number under each header is the fixture count. Click a cell to jump to that ecosystem. Vulnerabilities have few fixtures with ground truth, so they are shown together in the All metrics table below.", "칸은 그 생태계 fixture 의 평균이고, 머리글 아래 숫자는 fixture 수다. 칸을 누르면 그 생태계 구간으로 간다. 취약점은 정답이 있는 fixture 가 적어 아래 전체 지표 표에서 묶어 본다.")}</p>${tabs}${tables}${legend}`,
     ecoAvg: (tool: string) => ecoAvgByCol(tool, COL_COMP).avg,
   };
 }
@@ -923,7 +1012,43 @@ function categoryCards(scores: Score[], outputs: OutputRow[], expected: Expected
   return `<h2>${L("Category overview", "카테고리 개요")}</h2><p class="meta">${L("Each card ranks tools by the main metric of that category. Click a card to jump to its section.", "카드마다 그 카테고리의 대표 지표로 도구를 줄 세웠다. 카드를 누르면 해당 구간으로 간다.")}</p><div class="cards">${cards.join("")}</div>`;
 }
 
-function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expected[], fxBlocks: Map<string, string>, opts: { usePrivate: boolean; depMatrix?: string; toolDataDates?: Record<string, string> } = { usePrivate: false }): string {
+/** 개요 표 바로 위에 두는 한 줄. 빈 칸과 0 의 뜻, 평균에 넣는지를 범례와 같은 말로 적는다. */
+const glanceKey = (isDep: boolean, usePrivate: boolean): string => `<p class="meta">${L(
+  "Left out of the average: unsupported, the dash symbol <code>—</code> (not measured, or nothing to compare), ⚠ (a run error left no score). Counted as 0: 0 (not found), input unsupported n (inputs the tool does not accept), run error n (the tool failed again when rerun).",
+  "평균에서 뺌: 미지원, 대시(dash) 기호 <code>—</code>(측정 대상이 아니거나 대조할 대상이 없음), ⚠(실행 오류로 점수가 남지 않음). 0 으로 평균에 넣음: 0(찾지 못함), 입력 미지원 n(도구가 받지 않는 입력), 실행 오류 n(다시 실행해도 오류).",
+)}${isDep ? L(
+  " This table is the average over all fixtures; the ecosystem average on the cards and in the table by ecosystem gives each ecosystem the same weight, so the two differ.",
+  " 이 표는 검증 대상 전체 평균이다. 카드와 생태계별 표의 생태계 평균은 생태계마다 같은 비중을 두므로 값이 다르다.",
+) : ""}${usePrivate ? "" : L(
+  " All tools in this table are in the Reproducible grade (open-source tools run by the benchmark).",
+  " 이 표의 도구는 모두 재현 가능 등급(벤치마크가 직접 실행한 오픈소스 도구)이다.",
+)}</p>`;
+
+const versionBase = (v: string): string => v.replace(/\s*\(.*\)\s*$/, "");
+/** tools.lock 의 키가 도구 이름과 다른 것. */
+const LOCK_KEY: Record<string, string> = { "osv-scalibr": "scalibr" };
+
+/**
+ * 표에 적을 도구 판. 실행 기록(outputs)에서 고른다. tools.lock 판으로 돈 칸이 있으면 그 판, 없으면 가장 많이 돈 판이다.
+ * 다른 판으로 돈 fixture 는 others 로 함께 돌려 표에 드러낸다.
+ */
+export function toolVersionSummary(tool: string, outputs: OutputRow[], lock: Record<string, string> = {}): { version: string; others: Map<string, string[]> } {
+  const rows = outputs.filter((o) => o.tool === tool && !o.error && o.toolVersion && o.toolVersion !== "unknown");
+  const count = new Map<string, number>();
+  for (const o of rows) count.set(versionBase(o.toolVersion!), (count.get(versionBase(o.toolVersion!)) ?? 0) + 1);
+  const locked = lock[LOCK_KEY[tool] ?? tool];
+  const main = locked && count.has(locked) ? locked : [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+  const others = new Map<string, string[]>();
+  for (const o of rows) {
+    const v = versionBase(o.toolVersion!);
+    if (v !== main) others.set(v, [...(others.get(v) ?? []), o.fixture]);
+  }
+  // 괄호 안 부가 정보(이미지 해시 등)는 툴팁에 남기도록 대표 판의 전체 표기를 고른다.
+  const full = rows.find((o) => versionBase(o.toolVersion!) === main && o.toolVersion !== main)?.toolVersion ?? main;
+  return { version: full, others };
+}
+
+function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expected[], fxBlocks: Map<string, string>, opts: { usePrivate: boolean; depMatrix?: string; toolDataDates?: Record<string, string>; toolsLock?: Record<string, string> } = { usePrivate: false }): string {
   const toolUniverse = [...new Set(scores.map((s) => s.tool))];
   const toolMeta = new Map<string, { grade: Grade; version: string }>();
   for (const s of scores) if (!toolMeta.has(s.tool)) toolMeta.set(s.tool, { grade: s.grade, version: s.toolVersion });
@@ -946,10 +1071,8 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     const runError = used.filter((e) => cellValue(tool, e, col) === 0 && runErrorZero(tool, e.fixture, outputs)).length;
     return { avg: vs.reduce((a, b) => a + b, 0) / vs.length, n: vs.length, den: used.reduce((a, e) => a + col.den(e), 0), noInput, runError };
   };
-  const overall = (tool: string, cat: Category, fxs: Expected[]): number | null => {
-    const a = cat.cols.map((c) => colAvg(tool, fxs, c)).filter((x) => x !== null).map((x) => x.avg);
-    return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
-  };
+  // 표의 행 순서는 첫 열(대표 지표)의 평균이다. 첫 열 값이 없는 도구는 아래로 간다.
+  const sortKey = (tool: string, cat: Category, fxs: Expected[]): number | null => colAvg(tool, fxs, cat.cols[0]!)?.avg ?? null;
   const found = (tool: string, fxs: Set<string>, fixture?: string): { c: number; v: number; d: number; tr: number } => {
     const os = outputs.filter((o) => o.tool === tool && !o.error && fxs.has(o.fixture) && (!fixture || o.fixture === fixture));
     return {
@@ -971,21 +1094,21 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     const fxs = expected.filter((e) => categoryOf(e) === cat.key);
     if (fxs.length === 0) continue;
     const fxNames = new Set(fxs.map((e) => e.fixture));
-    // 평가 항목, 발견, 종합 열은 클릭 정렬 대상(sortable). 도구/버전/구분/시간은 제외.
+    // 평가 항목, 발견 열은 클릭 정렬 대상(sortable). 도구/버전/구분/시간은 제외.
     // 공개 화면은 모든 도구가 오픈소스라 구분 열이 정보를 주지 않는다. 비공개 화면에서만 둔다.
     const sortTh = (label: string): string => `<th class="sortable" tabindex="0" role="button" title="${L("Click to sort by this column", "클릭하면 이 열 기준으로 정렬")}">${esc(label)}</th>`;
     const head = [L("Tool", "도구"), L("Version", "버전"), ...(opts.usePrivate ? [L("Type", "구분")] : [])].map((h) => `<th>${esc(h)}</th>`).join("")
       + cat.cols.map((c) => sortTh(c.h)).join("")
       + (cat.showFound ? sortTh(L("Components found", "발견 컴포넌트")) + sortTh(L("Vulns found", "발견 취약점")) : "")
-      + sortTh(L("Overall", "종합")) + `<th>${L("Avg time", "평균 시간")}</th>`;
+      + `<th>${L("Avg time", "평균 시간")}</th>`;
 
     // 이 카테고리에서 어느 열에서도 측정되지 않은 도구(실행 대상이 아니거나 그 평가 항목을 내지 않음)는 행에서 뺀다.
     const ranked = toolUniverse
       .filter((t) => cat.cols.some((c) => colAvg(t, fxs, c) !== null))
-      .map((t) => ({ t, ov: overall(t, cat, fxs) }))
-      .sort((a, b) => (b.ov ?? -1) - (a.ov ?? -1));
+      .map((t) => ({ t, key: sortKey(t, cat, fxs) }))
+      .sort((a, b) => (b.key ?? -1) - (a.key ?? -1));
 
-    const groups = ranked.map(({ t, ov }) => {
+    const groups = ranked.map(({ t }) => {
       const meta = toolMeta.get(t);
       const outs = outputs.filter((o) => o.tool === t && !o.error && fxNames.has(o.fixture));
       const avgMs = outs.length ? outs.reduce((a, o) => a + o.durationMs, 0) / outs.length : 0;
@@ -998,12 +1121,14 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
       }).join("");
       const foundCells = cat.showFound ? `${foundCompCell(f)}<td>${f.v}</td>` : "";
       // 버전은 짧게(이미지 digest 등 괄호 안 부가 정보는 툴팁으로).
-      const ver = meta?.version ?? "";
+      const versions = toolVersionSummary(t, outputs, opts.toolsLock);
+      const ver = versions.version || (meta?.version ?? "");
+      const otherVers = [...versions.others].map(([v, f]) => `<span class="den2">${esc(v)}: ${esc(f.join(", "))}</span>`).join("");
       // 표에는 한 줄로 줄여 적고 전체는 툴팁으로 둔다: 괄호 안 부가 정보(이미지 sha256 해시 등)를 빼고,
       // 하위 패키지 버전을 나열한 경우(이름=버전 목록)는 첫 값만, 버전 대신 도구 이름이 기록된 경우는 "—".
       const base = ver.replace(/\s*\(.*\)\s*$/, "");
       const verShort = base === t || !base ? "—" : base.includes("=") ? (base.split(/\s+/)[0]!.split("=")[1] ?? base) : base;
-      const sum = `<tr class="sum"><td class="tool">${toolNameCell(t)}</td><td class="ver"${verShort !== ver ? ` title="${esc(ver)}"` : ""}>${esc(verShort)}</td>${opts.usePrivate ? `<td>${gradeBadge(meta?.grade ?? 1)}</td>` : ""}${axisCells}${foundCells}${ov === null ? '<td class="na">—</td>' : pctCell(ov)}<td class="ver">${outs.length ? fmtTime(avgMs) : "—"}</td></tr>`;
+      const sum = `<tr class="sum"><td class="tool">${toolNameCell(t)}</td><td class="ver"${verShort !== ver ? ` title="${esc(ver)}"` : ""}>${esc(verShort)}${otherVers}</td>${opts.usePrivate ? `<td>${gradeBadge(meta?.grade ?? 1)}</td>` : ""}${axisCells}${foundCells}<td class="ver">${outs.length ? fmtTime(avgMs) : "—"}</td></tr>`;
       return `<tbody class="grp">${sum}</tbody>`;
     }).join("");
 
@@ -1071,7 +1196,9 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     const blocks = isDep ? ecoSections(fxs, fxBlocks) : fxs.map((e) => fxBlocks.get(e.fixture) ?? "").filter(Boolean).join("");
     sections.push(`<section id="cat-${cat.key}"><h2>${esc(cat.label)}</h2>${specList(catNote(cat.key), "spec cat-note")}`
       + (isDep && opts.depMatrix ? opts.depMatrix : "")
-      + `<h3 class="subh">${isDep ? L("All metrics (ecosystems combined)", "전체 지표 (생태계 묶음)") : L("Overview", "개요")}</h3><div class="tscroll"><table class="glance"><thead><tr>${head}</tr></thead>${groups}</table></div>`
+      + `<h3 class="subh">${isDep ? L("All metrics (average over all fixtures)", "전체 지표 (검증 대상 전체 평균)") : L("Overview", "개요")}</h3>`
+      + `<p class="meta sortnote">${esc(sortNote(cat))}</p>`
+      + `${glanceKey(isDep, opts.usePrivate)}<div class="tscroll"><table class="glance"><thead><tr>${head}</tr></thead>${groups}</table></div>`
       + statsBlock
       + pairBlock
       + (blocks ? `<h3 class="subh">${isDep ? L("Fixtures by ecosystem", "생태계별 검증 대상") : L("Metrics and evidence by fixture", "검증 대상별 지표와 근거")}</h3>`
@@ -1117,17 +1244,17 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
     ["Licenses", "matched/compared", "Compared components whose license matches the ground-truth license"],
     ["Vulnerabilities", "correct/all ground truth", "Ground-truth vulnerabilities the tool found"],
     ["Remediation", "offered/fixable", "Ground-truth vulnerabilities with a fixed version for which the tool offered a fixed version"],
-    ["Type", "tool and result source", "Open source, closed-source tool, or vendor submission"],
+    ["Type", "tool and result source", "Reproducible, closed-source tool, or Self-reported"],
     ["Time", "this fixture run", "Time taken to scan this fixture"],
   ] : [
     ["도구", "", ""],
     ["컴포넌트 정밀", "맞은 검출/전체 검출", "도구가 낸 컴포넌트 중 정답과 맞는 개수. 분모는 도구가 낸 전체"],
-    ["재현", "맞은 검출/전체 정답", "정답 컴포넌트 중 도구가 찾은 개수. 분자는 정밀도와 같은 맞은 검출 수, 분모만 정답 전체로 다르다"],
+    ["재현율", "맞은 검출/전체 정답", "정답 컴포넌트 중 도구가 찾은 개수. 분자는 정밀도와 같은 맞은 검출 수, 분모만 정답 전체로 다르다"],
     ["F1", "정밀과 재현의 종합, 비교 기준", "정밀도와 재현율의 조화평균. 둘 다 높아야 높다. 표는 이 값으로 정렬"],
     ["라이선스", "일치/대조한 것", "라이선스를 대조한 컴포넌트 중 정답 라이선스와 맞는 개수"],
     ["취약점", "맞은 검출/전체 정답", "정답 취약점 중 도구가 찾은 개수"],
     ["대응", "제시/고칠 수 있는 것", "고칠 버전이 있는 정답 취약점 중 도구가 고칠 버전을 제시한 개수"],
-    ["구분", "도구와 결과 출처", "오픈소스, 소스 비공개 도구, 벤더 제출 중 어디에 해당하는지"],
+    ["구분", "도구와 결과 출처", "재현 가능, 소스 비공개 도구, 벤더 자체 보고 중 어디에 해당하는지"],
     ["시간", "이 대상 실행", "이 검증 대상을 스캔하는 데 걸린 시간"],
   ];
   const head = COLDEF.map(([h, sub, t]) =>
@@ -1189,6 +1316,9 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
       const err = outputs.find((o) => o.tool === tool && o.fixture === fixture && o.error !== undefined && isUnsupportedInputError(o.error))?.error;
       return err ? ` <span class="tag noin" title="${esc(err)}">${L("input unsupported", "입력 미지원")}</span>` : "";
     };
+    // 도구가 실패를 보고한 칸(diagnostics.json)은 결과가 일부일 수 있음을 이름 옆에 적는다. 점수는 바꾸지 않는다.
+    const partialTag = (tool: string): string => partialResult(tool, fixture, outputs)
+      ? ` <span class="tag partial" title="${L("The tool reported a failure during this scan, so its result may be incomplete. The score is computed from what it reported and is not changed by this mark", "도구가 이번 스캔 중 실패를 보고해 결과가 일부일 수 있다. 점수는 도구가 낸 결과로 계산했고 이 표시로 바뀌지 않는다")}">${L("partial failure", "부분 실패")}</span>` : "";
     const detailByTool = new Map<string, string>();
     for (const [tool, ss] of byTool) {
       const inner = ss.map((s) => {
@@ -1247,7 +1377,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
       const remNum = remDen !== undefined && remRate !== undefined ? Math.round(remRate * remDen) : undefined;
       const rem = countCell(remRate, remNum, remDen);
       const dur = outputs.find((x) => x.tool === r.t && x.fixture === fixture && !x.error)?.durationMs;
-      const metricsRow = `<tr class="trow" tabindex="0" role="button" title="${L("Click to expand matches, false negatives and false positives for this tool", "클릭하면 이 도구의 검출/미탐/과탐을 펼칩니다")}"><td class="tool"><span class="caret">▸</span>${esc(r.t)}${noInputErr(r.t)}</td>${compPrec}${compRec}${pct(r.comp?.metrics.f1, "f1")}${licCell}${vulnRec}${rem}<td>${gradeBadge(r.grade)}</td><td class="ver">${dur !== undefined ? fmtTime(dur) : "—"}</td></tr>`;
+      const metricsRow = `<tr class="trow" tabindex="0" role="button" title="${L("Click to expand matches, false negatives and false positives for this tool", "클릭하면 이 도구의 검출/미탐/과탐을 펼칩니다")}"><td class="tool"><span class="caret">▸</span>${esc(r.t)}${noInputErr(r.t)}${partialTag(r.t)}</td>${compPrec}${compRec}${pct(r.comp?.metrics.f1, "f1")}${licCell}${vulnRec}${rem}<td>${gradeBadge(r.grade)}</td><td class="ver">${dur !== undefined ? fmtTime(dur) : "—"}</td></tr>`;
       const detailRow = `<tr class="dd-row" hidden><td colspan="${COLDEF.length}">${detailByTool.get(r.t) ?? ""}</td></tr>`;
       return metricsRow + detailRow;
     }).join("");
@@ -1383,7 +1513,7 @@ const RULES: { id: string; title: string; summary: string; points: Spec }[] = [
     id: "ground-truth", title: "정답 기준", summary: "정답은 배포물의 실제 빌드 결과다.",
     points: [
       ["근거", "SBOM 의 목적이 배포한 소프트웨어에 실제로 무엇이 들어있는지 알아 취약점에 대응하는 것"],
-      ["큐레이션", "빌드 타깃의 실제 링크와 설치 결과를 사람이 확인해 작성. 플랫폼 조건부로 링크되지 않는 것은 제외"],
+      ["작성과 검증", "AI 에이전트가 빌드 타깃의 실제 링크와 설치 결과에서 도출해 작성하고, 정답 작성과 분리된 에이전트가 재도출 스크립트로 검증했다. 사람이 검토한 기록은 아직 없다. 플랫폼 조건부로 링크되지 않는 것은 제외"],
       ["낮은 정밀도", "선언만 되고 실제 빌드에 안 들어가는 것까지 내면 정밀도가 낮아진다. 도구 결함이 아니라 소스에 적힌 대로 낸 것이며, 목적 기준으로는 정당한 평가다"],
       ["취약점 정밀도", "정답이 그 검증 대상의 적용 CVE 를 전부 담을 때만 채점한다(vulnComplete). 아니면 재현율만 본다"],
     ],
@@ -1391,21 +1521,21 @@ const RULES: { id: string; title: string; summary: string; points: Spec }[] = [
   {
     id: "grade-tiers", title: "도구 구분과 재현성", summary: "도구가 무엇이고 결과가 어디서 왔는지로 셋으로 나눈다. 재현 가능성은 여기서 따라온다.",
     points: [
-      ["오픈소스", "우리가 직접 실행한다. 누구나 같은 버전으로 재현할 수 있고, 공개 리더보드에는 이것만 싣는다"],
+      ["재현 가능", "오픈소스 도구를 우리가 직접 실행한다. 누구나 같은 버전으로 재현할 수 있고, 공개 리더보드의 순위 표에는 이것만 싣는다"],
       ["소스 비공개 도구", "소스가 공개되지 않은 도구(상용 제품, 무료로 제공되지만 소스가 닫힌 서비스). 계정이나 라이선스 보유자가 자기 환경에서 실행한다. 외부 재현이 어렵고 결과는 공개하지 않는다"],
-      ["벤더 제출", "벤더가 제출한 원시 출력을 벤치마크 코드로 재채점한다. 도구 자체는 오픈소스여도 실행을 우리가 하지 않아 독립 재현은 안 된다"],
+      ["벤더 자체 보고", "벤더가 제출한 원시 출력을 벤치마크 코드로 재채점한다. 도구 자체는 오픈소스여도 실행을 우리가 하지 않아 독립 재현은 안 된다"],
     ],
   },
   {
     id: "notation", title: "표기", summary: "개수를 주 표시로 쓰고, 개수로 적을 수 없는 자리에만 퍼센트를 쓴다.",
     points: [
-      ["개수를 쓰는 이유", "정답이 1~3개인 검증 대상이 20개 중 11개다. 퍼센트로 적으면 표본 크기가 지워져 '1개 중 1개'가 100% 로 읽히고, 도구가 일반적으로 완벽하다는 인상을 준다"],
+      ["개수를 쓰는 이유", "정답이 1~3개인 검증 대상이 많다. 퍼센트로 적으면 표본 크기가 지워져 '1개 중 1개'가 100% 로 읽히고, 도구가 일반적으로 완벽하다는 인상을 준다"],
       ["검증 대상별 표", "맞은 개수/전체 개수로 적는다. F1 만 퍼센트다 — 정밀도와 재현율을 합친 파생 지표라 개수로 표현할 수 없다"],
       ["카테고리 표", "여러 검증 대상을 합치는 자리라 퍼센트를 쓰되, 그 퍼센트가 걸친 정답 개수를 함께 적는다"],
       ["0%", "측정 대상인데 결과가 없음"],
       ["—", "측정 대상이 아니거나 잴 대상이 없음(검출 0건의 정밀도 등)"],
-      ["⚠", "실행 오류로 점수를 내지 못함. 평균에서 제외"],
-      ["종합", "평가 항목 평균들의 평균. 평가 항목마다 검증 대상 수가 달라도 평가 항목을 동일 가중한다. 검증 대상 수는 벤치마크 커버리지의 속성이지 도구 품질이 아니다"],
+      ["⚠", "실행 오류로 점수가 남지 않음. 평균에서 제외. 다시 실행해도 오류면 0 으로 평균에 넣고 실행 오류 n 으로 표시"],
+      ["종합 없음", "카테고리 표에는 평가 항목을 평균한 종합 열이 없다. 의존성은 도구마다 값이 있는 평가 항목 수가 달라 평균이 도구 사이에 비교되지 않고, 도달성과 AI 모델 파일은 성질이 다른 열을 섞게 되며, 열이 하나인 카테고리는 종합이 그 열과 같다. 표는 첫 열로 정렬하고 순위는 열마다 읽는다. SBOM 품질 표의 종합은 정답 대조가 아닌 항목 충족률의 평균이다"],
     ],
   },
 ];
@@ -1450,7 +1580,7 @@ const REASONS: Reason[] = [
     points: [
       ["정답", "cobra, pflag. mousetrap 은 cobra 가 windows 에서만 import 하는 전용 간접 의존성이라 제외"],
       ["검증", "GOOS=linux go list -deps 로 확인하고, windows 빌드에는 포함됨을 대조"],
-      ["결과", "go.sum 선언에는 mousetrap 이 있어 매니페스트 파서가 과포함(syft, osv-scanner 정밀도 0.667, trivy 0.5). 빌드를 해석하는 cdxgen, bomlens 는 정밀도와 재현율 모두 1"],
+      ["결과", "go.sum 선언에는 mousetrap 이 있어 매니페스트 파서가 과포함(syft, trivy, osv-scanner 등). 빌드를 해석하는 cdxgen, bomlens 는 과포함하지 않는다"],
       ["함의", "SBOM 의 목적이 배포물 구성이므로 후자가 옳다. 목적 기준 채점의 변별이 드러나는 자리"],
     ],
   },
@@ -1466,10 +1596,10 @@ const REASONS: Reason[] = [
     id: "gradle-bom", applies: { fixtures: ["gradle-lock", "gradle-nolock"] },
     title: "gradle BOM constraint 과탐 (jackson-bom)", summary: "의존성 관리용 메타데이터를 실제 컴포넌트로 올리는 과탐이다.",
     points: [
-      ["관찰", "빌드형 도구가 jackson-bom 을 컴포넌트로 내 정밀도가 0.75 로 하락"],
+      ["관찰", "jackson-bom 을 컴포넌트로 내는 도구(ORT, lockfile 을 읽는 도구 등)는 그만큼 정밀도가 낮아진다. bomlens, cdxgen 은 내지 않는다"],
       ["원인", "Gradle 의존성 그래프에 BOM(Bill of Materials) constraint 가 들어 있다"],
       ["정답", "BOM 은 의존성 관리 메타데이터로 보고 제외"],
-      ["범위", "gradle fixture 의 빌드형 도구 공통"],
+      ["범위", "gradle-lock, gradle-nolock"],
     ],
   },
   {
@@ -1477,7 +1607,7 @@ const REASONS: Reason[] = [
     title: "grype 의 컴포넌트는 취약점 매칭의 부산물", summary: "grype 는 SBOM 생성기가 아니라 취약점 매처다.",
     points: [
       ["원인", "출력에 전체 artifacts 가 없고 matches(취약점)만 있어, 어댑터가 취약점 매칭된 패키지만 컴포넌트로 잡는다"],
-      ["결과", "container-image 에서 syft, trivy 는 15/15 를 내지만 grype 는 6/15"],
+      ["결과", "container-image 에서 syft, trivy 는 패키지 전체를 내지만 grype 는 취약한 것만 낸다"],
       ["채점", "전체 구성 목록이 아니므로 컴포넌트 평가 항목에서는 채점하지 않고 취약점 평가 항목만 채점한다"],
     ],
   },
@@ -1487,18 +1617,18 @@ const REASONS: Reason[] = [
     points: [
       ["갈림", "배포판 보안 데이터베이스를 따르는 도구는 백포트를 반영해 정확하고, 상위 버전 범위로 매칭하는 도구는 이미 고쳐진 CVE 까지 보고해 과탐한다"],
       ["Alpine", "container-image 에서 trivy 0건 대 grype 14건. 이 차이를 처음 관찰한 자리"],
-      ["Debian", "image-debian-backport 에서는 둘 다 tracker 계열 데이터를 써 trivy 와 grype 모두 42/42(정밀도, 재현율 1.0). 대응까지 백포트 리비전(3.0.20-1~deb12u2)으로 정확히 제시"],
+      ["Debian", "image-debian-backport 에서는 둘 다 tracker 계열 데이터를 써 정답 CVE 를 모두 찾고, 대응도 백포트 리비전으로 제시한다. 정밀도는 리더보드 표를 본다"],
     ],
   },
   {
     id: "osv-debian-offline", applies: { fixtures: ["image-debian-backport"], tools: ["osv-scanner"] },
-    title: "osv-scanner 의 Debian 측정: 캐시 한계에서 만점으로", summary: "1회차에는 측정 자체가 불가능했고, 2회차 동결에서 만점이 됐다.",
+    title: "osv-scanner 의 Debian 측정: 캐시 한계로 못 재던 것을 재게 되기까지", summary: "1회차에는 측정 자체가 불가능했고, 2회차 동결에서 측정할 수 있게 됐다.",
     points: [
       ["1회차", "2026-06-30 스냅샷에서는 오프라인 캐시에 Debian 생태계가 없어 측정 불가. 도구 결함이 아니라 동결 캐시의 한계"],
       ["2회차", "2026-07-03 동결에서 refresh 가 image fixture 생태계까지 적재하도록 개선"],
       ["정규화", "배포판 레코드 식별자(DEBIAN-CVE-*, DSA 의 상위 프로젝트 연결)를 CVE 로 환원"],
-      ["결과", "취약점 정밀도와 재현율 1.0, 대응 1.0 으로 배포판 보안 데이터베이스 계열과 나란하다. 컴포넌트는 소스 패키지 이름 보고 특성으로 0.667"],
-      ["2026-10 회차", "65건 정답에서도 정밀도와 재현율 1.0. OSV 가 서로 다른 GHSA 를 별칭으로 묶는 경우가 생겨, 어댑터가 레코드 별칭의 CVE 를 모두 반영하도록 고쳤다"],
+      ["2026-07 회차 관찰", "취약점 정밀도와 재현율 1.0, 대응 1.0 으로 배포판 보안 데이터베이스 계열과 나란했다. 컴포넌트는 소스 패키지 이름 보고 특성으로 0.667 이었다"],
+      ["2026-10 회차 관찰", "65건 정답에서도 정밀도와 재현율 1.0. OSV 가 서로 다른 GHSA 를 별칭으로 묶는 경우가 생겨, 어댑터가 레코드 별칭의 CVE 를 모두 반영하도록 고쳤다"],
     ],
   },
   {
@@ -1508,8 +1638,8 @@ const REASONS: Reason[] = [
       ["최초 관찰", "image-debian-backport 에서 bomlens 취약점 0. 독립 실행한 trivy 는 42건"],
       ["1차 원인", "Trivy 가 배포판 보안 권고 조회용 소스 패키지 이름을 자기 SBOM 전용 속성(aquasecurity:trivy:SrcName)에서만 읽어 syft 계열 SBOM 재스캔이 조용히 0건. 정규화 단계에서 purl 로부터 속성을 주입해 수정(sbom-tools PR #311). alpine 경로도 같은 원인"],
       ["2차 원인", "파이프라인이 만드는 BOM 이 CycloneDX 1.7 인데 내부 Trivy 가 1.6 까지만 디코드해 실패가 경고로 삼켜짐. 1.7 디코드(PR #325)와 실패 가시성 개선(PR #326)으로 수정"],
-      ["결과", "재스캔에서 42/42(정밀도, 재현율 1.0), 대응 1.0"],
-      ["2026-10 회차", "정답이 65건으로 늘었고(Debian 추적기로 확인한 2026 CVE 23건 추가) 65/65 재현, 정밀도 0.985. 과탐 1건은 CVE 가 아닌 Debian LTS 권고 번호(DLA-4792-1)로, 같은 엔진의 trivy 도 같다"],
+      ["2026-07 회차 관찰", "재스캔에서 42/42(정밀도, 재현율 1.0), 대응 1.0"],
+      ["2026-10 회차 관찰", "정답이 65건으로 늘었고(Debian 추적기로 확인한 2026 CVE 23건 추가) 65/65 재현, 정밀도 0.985. 과탐 1건은 CVE 가 아닌 Debian LTS 권고 번호(DLA-4792-1)로, 같은 엔진의 trivy 도 같다"],
       ["함의", "내부 엔진이 같아도 실제 도구로 측정하는 원칙이 도구 개선으로 이어진 사례. 상세는 docs/bomlens-os-vuln-issue.md"],
     ],
   },
@@ -1520,33 +1650,25 @@ const REASONS: Reason[] = [
       ["osv-scanner", "소스에서 Go 호출 분석(--call-analysis=go)으로 함수 단위 판정. 소스 두 fixture 모두 맞힘. 바이너리 입력은 받지 않는다"],
       ["grype", "바이너리에서 심볼과 링크된 패키지로 거른다. 바이너리 두 fixture 는 맞히고, 소스에서는 거르지 않는다"],
       ["bomlens", "--reachability 로 govulncheck 를 돌려, 소스는 호출 그래프로, 바이너리는 심볼로 판정한다. 네 fixture 모두 맞힘(1.13.4, 그 전 판은 판정 기능이 없었다)"],
-      ["판정 없음", "trivy 는 보고한 것을 모두 영향 있음으로 낸다. 이 바이너리에서 Go 모듈을 찾지 못해 호출되는 취약점도 놓쳤다"],
+      ["판정 없음", "trivy 는 보고한 것을 모두 영향 있음으로 낸다"],
       ["채점 규칙", "보고하지 않은 것을 거른 것으로 인정하려면 그 패키지를 찾았어야 한다(못 본 것은 미검출)"],
     ],
   },
   {
     id: "aibom-pickle", applies: { fixtures: ["aibom-model-files"] },
-    title: "AI 모델 파일: pickle 계열에서 갈린다", summary: "GGUF, safetensors, ONNX 는 두 도구가 모두 읽고, pickle 과 PyTorch 파일에서 차이가 난다.",
+    title: "AI 모델 파일: 위험 직렬화 구분에서 갈린다", summary: "두 도구 모두 6종을 찾고 형식을 맞히며, 일반 pickle 을 위험으로 표시하는지에서 차이가 난다.",
     points: [
-      ["cdxgen", "AI 유형(-t ai)에서 GGUF, safetensors, ONNX 의 형식과 메타데이터를 정확히 읽는다. pickle 과 PyTorch 파일은 구성요소로 내지 않아 모델 검출 0.50"],
+      ["cdxgen", "AI 유형(-t ai)에서 6종을 모두 찾고 형식을 맞힌다. 위험 직렬화 2개는 표시하지만 일반 pickle 도 위험으로 표시해 위험 직렬화 정밀도가 낮다"],
       ["bomlens", "파일마다 --model-file 로 6종을 모두 식별하고, picklescan 결과로 위험 직렬화 2개를 unsafe, 일반 pickle 을 clean 으로 구분한다"],
       ["정답 기준", "형식이 pickle 이라는 사실만으로는 위험으로 보지 않는다. 로드할 때 코드가 실행되는 내용이 있어야 위험이다"],
     ],
   },
   {
     id: "syft-no-vuln", applies: { tools: ["syft"] },
-    title: "syft 는 취약점을 내지 않는다", summary: "SBOM 생성 전용이라 취약점 평가 항목은 항상 0 이다.",
+    title: "syft 는 취약점을 내지 않는다", summary: "SBOM 생성 전용이라 취약점 평가 항목은 미지원이며 평균에서 빠진다.",
     points: [
       ["선언", "produces = component, license"],
       ["취약점", "trivy, grype, osv-scanner, dependency-check 등 매처의 몫"],
-    ],
-  },
-  {
-    id: "cdxgen-npm-generic-dup", applies: { fixtures: ["npm-nolock"], tools: ["cdxgen"] },
-    title: "cdxgen 13.4.0 은 npm 설치 결과를 버전 없는 항목으로 한 번 더 낸다", summary: "lockfile 없는 npm 프로젝트에서 같은 패키지가 두 번 나온다.",
-    points: [
-      ["현상", "pkg:npm/debug@4.3.1 같은 정상 항목에 더해 pkg:generic/debug#node_modules/debug 처럼 버전 없는 항목 3개를 함께 낸다. 정밀도 0.5, F1 0.667(13.2.0 은 1.00)"],
-      ["판정", "같은 패키지의 중복 표현이지만 도구가 낸 컴포넌트이므로 과탐으로 센다"],
     ],
   },
   {
@@ -1604,9 +1726,9 @@ const REASONS: Reason[] = [
     points: [
       ["완전", "syft, trivy 가 apk 15/15. bomlens 는 내부 syft 로 동일하게 15/15(통합 이상 없음을 실측으로 확인)"],
       ["과탐", "cdxgen 은 재현율 1 이다. 이미지의 파일 항목(type: file)도 내지만 이번 회차부터 컴포넌트로 세지 않는다. 남은 과탐 4개는 설치된 패키지의 원본 소스 패키지(openssl 등)를 별도 구성요소로 낸 것이라 정밀도 0.79"],
-      ["분해 차이", "osv-scanner 는 apk 를 syft 와 다르게 분해하고(libc-dev 대 libc-utils) purl 도 비표준(pkg:alpine:v3.18/)이라 6/15. 어댑터에서 표준 pkg:apk/alpine/ 로 정규화"],
+      ["분해 차이", "osv-scanner 는 apk 를 syft 와 다르게 분해하고(libc-dev 대 libc-utils) purl 도 비표준(pkg:alpine:v3.18/)이라 2026-07 회차에는 6/15 였다. 어댑터에서 표준 pkg:apk/alpine/ 로 정규화한 뒤에는 15/15"],
       ["완전(추가)", "osv-scalibr 도 15/15"],
-      ["부산물", "grype 는 취약점 매처라 취약점 있는 패키지만 6/15"],
+      ["부산물", "grype 는 취약점 매처라 취약점 있는 패키지만 낸다(컴포넌트는 채점하지 않음)"],
       ["미지원", "dependency-check, scancode 는 이미지 입력을 지원하지 않아 이 카테고리에서 빠진다"],
     ],
   },
@@ -1616,6 +1738,11 @@ const REASONS: Reason[] = [
 const COI = (): string => LANG === "en"
   ? `<p class="coi"><b>Operator's conflict of interest</b> The operator is a maintainer of OWASP BomLens, one of the measured tools. To keep results from leaning toward it, scoring axes are taken from public standards, every round measures the public releases of all tools under the same conditions, ground truth comes from actual build results rather than tool output, and all raw outputs behind the scores are published. The operator also uses the public fixtures to fix BomLens; the results summary of each round shows every tool's average on existing fixtures next to its average on new ones.</p><p class="coi"><b>How to read and cite</b> Results describe the listed tool versions on these fixtures under this round's conditions, not a general ranking for choosing a product. When citing a number, give the round and the tool version, and do not compare numbers across rounds directly, because fixtures, ground truth and tools change between rounds. Ground truth and scores are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; credit them as "SCA Bench (sca-bench), round, tool and version, https://sca-bench.github.io/leaderboard/, CC BY 4.0". Raw tool outputs are not covered and keep the terms of each tool and its data sources (<a href="${docHref("results/public/README.md")}" target="_blank" rel="noopener">details</a>).</p>`
   : `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 결과가 기울지 않도록 평가 항목은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다. 운영자는 공개 fixture 를 BomLens 를 고치는 데도 쓰므로, 회차마다 결과 요약에 도구별로 기존 fixture 평균과 새 fixture 평균을 함께 공개한다.</p><p class="coi"><b>읽는 법과 인용</b> 결과는 이 회차의 조건에서 이 fixture 들에 대해 표시된 도구 버전이 낸 값이며, 제품을 고르기 위한 일반 순위가 아니다. 수치를 인용할 때는 회차와 도구 버전을 함께 밝히고, 회차가 바뀌면 fixture, 정답, 도구가 달라지므로 회차 간 수치를 직접 비교하지 않는다. 정답과 점수는 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a> 을 따르며, "SCA Bench (sca-bench), 회차, 도구와 버전, https://sca-bench.github.io/leaderboard/, CC BY 4.0" 형식으로 출처를 표시한다. 도구의 원시 출력은 이 라이선스 대상이 아니고 각 도구와 데이터 출처의 조건을 따른다(<a href="${REPO_URL}/blob/main/results/public/README.md#공개-결과" target="_blank" rel="noopener">자세히</a>).</p>`;
+
+/** 첫 화면에 밝히는 측정 범위와 한계. 종합 점수 설명은 여기 두지 않는다. */
+const LIMITS = (): string => LANG === "en"
+  ? `<p class="coi"><b>Scope and limits</b> AI agents wrote the ground truth from actual build results and separate agents verified it; no ground truth file is recorded as reviewed by a person yet. ORT results come from its analyzer and CycloneDX reporter only, without an .ort.yml file (no scanner, advisor or evaluator), so some cells are low, such as Go licenses. A tool that does not accept an input is averaged as 0, except where the fixture lists the tools to run (some binary fixtures, firmware, AI model files, reachability and file-level licenses) and leaves it out; that cell is excluded. The operator sets each list per fixture, with any recorded reason in the notes of the ground truth file: binary fixtures list tools whose documentation covers the input, file-level license fixtures list tools that read files directly. No reason is recorded for the reachability lists, so there is no settled criterion for them.</p>`
+  : `<p class="coi"><b>측정 범위와 한계</b> 정답은 AI 에이전트가 실제 빌드 결과에서 작성하고 분리된 에이전트가 검증했으며, 사람이 검토했다고 기록한 정답은 아직 없다. ORT 결과는 .ort.yml 없이 analyzer 와 CycloneDX 리포터만 실행한 것이다(scanner, advisor, evaluator 미실행). 그래서 Go 라이선스처럼 낮은 칸이 있다. 도구가 받지 않는 입력은 0 으로 평균에 넣는다. 다만 검증 대상이 실행 도구 목록을 정한 경우(일부 바이너리, 펌웨어, AI 모델 파일, 도달성, 파일 단위 라이선스)에 목록에 없는 도구는 그 칸을 평균에서 뺀다. 목록은 운영자가 fixture 마다 정하며, 기록한 근거는 각 정답 파일의 notes 에 있다. 바이너리 fixture 는 문서상 그 입력을 다루는 도구를, 파일 단위 라이선스 fixture 는 파일을 직접 읽는 도구를 넣었다. 도달성 목록은 근거를 기록하지 않아 기준이 정해지지 않았다.</p>`;
 
 const reasonSection = (r0: { id: string; title: string; summary: string; points: Spec }): string => {
   const r = localized(r0);
@@ -1725,6 +1852,7 @@ td.heat{font-weight:600;text-align:center} .heat.hi{background:var(--c4)} .heat.
 td.cnt{font-weight:600} td.cnt .den{font-size:12px;font-weight:400;color:var(--muted)}
 .den2{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}
 span.tag.noin{font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:2em;padding:0 6px;white-space:nowrap}
+span.tag.partial{font-size:11px;font-weight:500;color:var(--warn);border:1px solid var(--line);border-radius:2em;padding:0 6px;white-space:nowrap}
 a.why{color:inherit;text-decoration:none;display:inline-block} a.why:hover{text-decoration:underline dotted}
 .eco{border:1px solid var(--line);border-radius:6px;margin:16px 0;background:var(--surface);overflow:hidden;scroll-margin-top:72px}
 .eco-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--side);border-bottom:1px solid var(--line)} .eco-h b{font-size:14px} .eco-h span{color:var(--muted);font-size:12px}
@@ -1935,7 +2063,7 @@ function qualitySection(rows: QualityRow[]): string {
   const metaRows = META_FIELDS.map((f) => `<tr><td class="l">${esc(QUALITY_LABEL[f] ?? f)}</td>${tools.map((t) => cell(avgOf(t.rs.map((r) => (r.meta[f] ? 1 : 0))))).join("")}</tr>`).join("");
   const compRows = COMPONENT_FIELDS.map((f) => `<tr><td class="l">${esc(QUALITY_LABEL[f] ?? f)}</td>${tools.map((t) => cell(avgOf(t.rs.map((r) => r.component[f])))).join("")}</tr>`).join("");
   return `<section id="sbom-quality"><h2>${L("SBOM quality (CISA 2026 minimum elements coverage)", "SBOM 품질 (CISA 2026 최소 요소 충족률)")}</h2>
-<p class="meta">${L("Separate from accuracy: how fully each tool's CycloneDX output fills the data fields of the CISA 2026 minimum elements. Values are averages over per-fixture raw outputs; outputs without components are excluded. Only presence is checked, not correctness. Field definitions are in", "정확도와 별개로, 도구가 낸 CycloneDX 가 CISA 2026 최소 요소의 데이터 필드를 얼마나 채우는지 본다. 검증 대상별 원시 출력의 평균이고, 구성요소가 없는 출력은 뺀다. 채웠는지만 보고 값의 정확도는 보지 않는다. 항목 정의는")} <a href="analysis.html#sbom-quality">${L("Analysis", "분석")}</a>.</p>
+<p class="meta">${L("Separate from accuracy: how fully each tool's CycloneDX output fills the data fields of the CISA 2026 minimum elements. Values are averages over per-fixture raw outputs; outputs without components are excluded. Only presence is checked, not correctness. The overall row is the average of 16 field items, not a ground-truth score. Field definitions are in", "정확도와 별개로, 도구가 낸 CycloneDX 가 CISA 2026 최소 요소의 데이터 필드를 얼마나 채우는지 본다. 검증 대상별 원시 출력의 평균이고, 구성요소가 없는 출력은 뺀다. 채웠는지만 보고 값의 정확도는 보지 않는다. 종합 행은 16개 항목의 평균이며 정답 대조 점수가 아니다. 항목 정의는")} <a href="analysis.html#sbom-quality">${L("Analysis", "분석")}</a>.</p>
 <div class="tscroll"><table class="quality"><thead>${headRow(L("Tool", "도구"))}</thead><tbody>${summary}</tbody></table></div>
 <div class="two"><div class="tscroll"><table class="quality"><thead>${headRow(L("Metadata fields", "메타 항목"))}</thead><tbody>${metaRows}</tbody></table></div>
 <div class="tscroll"><table class="quality"><thead>${headRow(L("Component fields", "구성요소 항목"))}</thead><tbody>${compRows}</tbody></table></div></div></section>`;
@@ -2026,7 +2154,7 @@ function selfReportedSection(subs: SiteSubmission[], subScores: Score[], subOutp
 }
 
 /**
- * 정의된 음성이 있는 fixture 의 Youden 지수(재현율 - 음성 보고 비율) 표. 분석 페이지에만 싣고 종합 순위에는 넣지 않는다.
+ * 정의된 음성이 있는 fixture 의 Youden 지수(재현율 - 음성 보고 비율) 표. 분석 페이지에만 싣고 컴포넌트 순위에는 넣지 않는다.
  * 음성은 정답 파일의 negatives(배포물에 없어 내면 안 되는 컴포넌트)이고, 지표는 core/score.ts 의 negativeMetrics 가 낸다.
  */
 export function youdenSection(scores: Score[]): string {
@@ -2049,8 +2177,8 @@ export function youdenSection(scores: Score[]): string {
   }).join("");
   return `<section id="youden"><h2>${L("Youden index on fixtures with defined negatives", "정의된 음성이 있는 검증 대상의 Youden 지수")}</h2>
 <p class="meta">${L(
-    "Some fixtures list components that are declared in or resolved from the input but are not in the shipped artifact (test, provided and development scope, platform-only modules, modules whose code is removed by the build). These are the defined negatives. For each fixture: true positive rate (TPR) = component recall, false positive rate (FPR) = negatives the tool reported / all negatives, Youden index J = TPR - FPR. J is 1 when the tool finds everything shipped and reports no negative, 0 when it is no better than reporting everything or nothing, and negative when it reports more negatives than it finds positives. OWASP Benchmark scores test categories in the same way. The value in brackets is negatives reported / negatives. Negatives are matched by name, as transitive components are. Image fixtures are not included, because their excluded entries describe naming differences rather than unshipped components. This table is supplementary and is not part of the overall ranking, which uses F1.",
-    "일부 검증 대상은 입력에 선언되거나 해석되지만 배포물에는 없는 컴포넌트(test, provided, 개발 의존성, 다른 플랫폼 전용 모듈, 빌드에서 코드가 모두 지워지는 모듈)를 따로 적어 둔다. 이것을 정의된 음성이라 한다. 검증 대상마다 참 양성 비율(TPR)은 컴포넌트 재현율, 거짓 양성 비율(FPR)은 도구가 낸 음성 수를 전체 음성 수로 나눈 값이고, Youden 지수 J 는 TPR 에서 FPR 을 뺀 값이다. 배포물을 다 찾고 음성을 하나도 내지 않으면 1, 전부 내거나 아무것도 내지 않는 것과 차이가 없으면 0, 찾은 양성보다 낸 음성의 비율이 크면 음수다. OWASP Benchmark 가 시험 범주를 같은 방식으로 채점한다. 괄호 안은 낸 음성 수와 전체 음성 수다. 음성은 전이 컴포넌트처럼 이름으로 매칭한다. 이미지 검증 대상은 제외 항목이 배포되지 않는 컴포넌트가 아니라 이름 표기 차이를 설명하므로 넣지 않았다. 이 표는 보조 지표이고, F1 을 쓰는 종합 순위에는 들어가지 않는다.",
+    "Some fixtures list components that are declared in or resolved from the input but are not in the shipped artifact (test, provided and development scope, platform-only modules, modules whose code is removed by the build). These are the defined negatives. For each fixture: true positive rate (TPR) = component recall, false positive rate (FPR) = negatives the tool reported / all negatives, Youden index J = TPR - FPR. J is 1 when the tool finds everything shipped and reports no negative, 0 when it is no better than reporting everything or nothing, and negative when it reports more negatives than it finds positives. OWASP Benchmark scores test categories in the same way. The value in brackets is negatives reported / negatives. Negatives are matched by name, as transitive components are. Image fixtures are not included, because their excluded entries describe naming differences rather than unshipped components. This table is supplementary and does not change the component ranking, which uses F1.",
+    "일부 검증 대상은 입력에 선언되거나 해석되지만 배포물에는 없는 컴포넌트(test, provided, 개발 의존성, 다른 플랫폼 전용 모듈, 빌드에서 코드가 모두 지워지는 모듈)를 따로 적어 둔다. 이것을 정의된 음성이라 한다. 검증 대상마다 참 양성 비율(TPR)은 컴포넌트 재현율, 거짓 양성 비율(FPR)은 도구가 낸 음성 수를 전체 음성 수로 나눈 값이고, Youden 지수 J 는 TPR 에서 FPR 을 뺀 값이다. 배포물을 다 찾고 음성을 하나도 내지 않으면 1, 전부 내거나 아무것도 내지 않는 것과 차이가 없으면 0, 찾은 양성보다 낸 음성의 비율이 크면 음수다. OWASP Benchmark 가 시험 범주를 같은 방식으로 채점한다. 괄호 안은 낸 음성 수와 전체 음성 수다. 음성은 전이 컴포넌트처럼 이름으로 매칭한다. 이미지 검증 대상은 제외 항목이 배포되지 않는 컴포넌트가 아니라 이름 표기 차이를 설명하므로 넣지 않았다. 이 표는 보조 지표이고, F1 을 쓰는 컴포넌트 순위를 바꾸지 않는다.",
   )}</p>
 <div class="tscroll"><table class="quality"><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
 }
@@ -2069,6 +2197,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   } catch {
     /* outputs 없으면 개요 생략 */
   }
+  allOutputs = attachDiagnostics(allOutputs, await readDiagnostics(path.join(dir, "diagnostics.json")));
   // 자체 보고 제출(grade 3) 행은 재현 가능 등급과 섞어 순위를 매기지 않는다. 본 표에서 빼고 별도 구간에 둔다.
   const scores = allScores.filter((s) => !isSubmissionKey(s.tool));
   const outputs = allOutputs.filter((o) => !isSubmissionKey(o.tool));
@@ -2105,7 +2234,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   const fixtures = [...new Set(scores.map((s) => s.fixture))];
   const errors = outputs.filter((o) => o.error);
   const generatedAt = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
-  let runInfo: { generatedAt?: string; dbSnapshot?: string | null; toolDataDates?: Record<string, string> } = {};
+  let runInfo: { generatedAt?: string; dbSnapshot?: string | null; toolDataDates?: Record<string, string>; toolsLock?: Record<string, string> | null } = {};
   try {
     runInfo = JSON.parse(await readFile(path.join(publicResults, "run-info.json"), "utf8")) as typeof runInfo;
   } catch {
@@ -2132,9 +2261,15 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
       runMeta = `${L("Tools run", "도구 실행")} ${String(runInfo.generatedAt).slice(0, 10)}${runInfo.dbSnapshot ? `, ${L("vulnerability database snapshot", "취약점 데이터베이스 스냅샷")} ${runInfo.dbSnapshot}${exceptions ? `(${exceptions})` : ""}` : ""}`;
     }
 
-    const errBlock = errors.length
-      ? `<section id="errors"><h2>${L("Run errors", "실행 오류")}</h2><ul class="err">${errors.map((e) => `<li>${esc(e.fixture)} / ${esc(e.tool)}: ${esc(e.error ?? "")}</li>`).join("")}</ul></section>`
-      : "";
+    // 입력 미지원(0점)과 실행 오류는 처리 방식이 달라 목록을 나눈다.
+    const noInputRows = noInputCells(scores, outputs, expected);
+    const runErrorRows = errors.filter((e) => !isUnsupportedInputError(e.error ?? ""));
+    const errItem = (e: OutputRow, note: string): string => `<li>${esc(e.fixture)} / ${esc(e.tool)}: ${esc(e.error ?? "")}${note}</li>`;
+    const errBlock = (noInputRows.length
+      ? `<section id="noinput"><h2>${L("Input unsupported", "입력 미지원")}</h2><p class="meta">${L("The tool does not accept the input. Counted as 0 in the average. These are not run errors.", "도구가 그 입력을 받지 않는다. 0 으로 평균에 넣으며 실행 오류가 아니다.")}</p><ul class="err">${noInputRows.map((c) => `<li>${esc(c.fixture)} / ${esc(c.tool)}: ${esc(c.error ?? L("not run, the tool does not accept this input", "실행하지 않음, 도구가 이 입력을 받지 않음"))}</li>`).join("")}</ul></section>`
+      : "") + (runErrorRows.length
+      ? `<section id="errors"><h2>${L("Run errors", "실행 오류")}</h2><ul class="err">${runErrorRows.map((e) => errItem(e, e.errorPersistent ? L(" (failed again when rerun, counted as 0)", " (다시 실행해도 오류, 0 으로 채점)") : L(" (no score)", " (점수 없음)"))).join("")}</ul></section>`
+      : "");
     const fxBlocks = fixtureBlocks(scores, outputs, byName, usePrivate);
 
     // 입력 유형별 참조 — 분석 페이지로 옮긴다(첫 화면은 결론부터). 링크는 리더보드의 해당 블록으로 간다.
@@ -2143,7 +2278,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
     const guideAll = GUIDE.map((g, i) => (LANG === "en" && GUIDE_EN[i] ? { ...g, ...GUIDE_EN[i] } : g));
     const guideRows = guideAll.filter((g) => g.fixtures.some(shown));
     let lastGroup = "";
-    const guide = `<section id="guide"><h2>${L("Reference by input type", "입력 유형별 참조")}</h2><p class="meta">${L("Results on fixtures like your own input are a better basis for a decision than the overall ranking.", "자기 입력과 같은 검증 대상의 결과가 종합 순위보다 정확한 판단 근거다.")}</p><div class="tscroll"><table class="guide"><thead><tr><th>${L("Input", "입력")}</th><th>${L("Fixtures", "검증 대상")}</th><th>${L("What differentiates tools", "변별점")}</th></tr></thead><tbody>${
+    const guide = `<section id="guide"><h2>${L("Reference by input type", "입력 유형별 참조")}</h2><p class="meta">${L("Results on fixtures like your own input are a better basis for a decision than the category rankings.", "자기 입력과 같은 검증 대상의 결과가 카테고리 순위보다 정확한 판단 근거다.")}</p><div class="tscroll"><table class="guide"><thead><tr><th>${L("Input", "입력")}</th><th>${L("Fixtures", "검증 대상")}</th><th>${L("What differentiates tools", "변별점")}</th></tr></thead><tbody>${
       guideRows.map((g) => {
         const links = g.fixtures.filter(shown).map((f) => `<a href="index.html#fx-${esc(f)}">${esc(f)}</a>`).join(", ");
         const groupRow = g.group !== lastGroup ? `<tr class="ggrp"><td colspan="3">${esc(g.group)}</td></tr>` : "";
@@ -2174,14 +2309,16 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
 
     const sw = (cls: string): string => `<i class="sw ${cls}"></i>`;
     const howto = LANG === "en"
-      ? `<details class="howto"><summary><span class="chev" aria-hidden="true"></span>How to read the tables</summary><div class="howto-grid">`
+      ? `<details class="howto" open><summary><span class="chev" aria-hidden="true"></span>How to read the tables</summary><div class="howto-grid">`
         + `<div><h4>Colors and symbols</h4><dl>`
         + `<dt>${sw("c4")}${sw("c3")}${sw("c2")}${sw("c1")}</dt><dd>0.9 or higher, 0.8 or higher, 0.6 or higher, below 0.6</dd>`
         + `<dt>${sw("c0")}</dt><dd>0. A measured target that the tool did not find. Inputs the tool cannot handle are also averaged in as 0 (to avoid overstating)</dd>`
         + `<dt>${sw("hatch")}</dt><dd>Unsupported. Not a run target for that fixture, or the tool does not produce the metric. Excluded from the average</dd>`
         + `<dt><span class="sym">—</span></dt><dd>Not measured, or nothing to compare. Excluded from the average</dd>`
-        + `<dt><span class="sym warn">⚠</span></dt><dd>Run error. Not scored and excluded from the average</dd>`
+        + `<dt><span class="sym warn">⚠</span></dt><dd>Run error that left no score. Excluded from the average</dd>`
+        + `<dt><span class="sym small">run error n</span></dt><dd>Fixtures counted as 0 because the tool failed again when rerun</dd>`
         + `<dt><span class="sym small">input unsupported n</span></dt><dd>Fixtures counted as 0 because the tool does not accept that input</dd>`
+        + `<dt><span class="sym small">partial failure</span></dt><dd>The tool reported a failure during the scan, so its result may be incomplete. The score is unchanged</dd>`
         + `<dt><span class="sym small">data date</span></dt><dd>Measured with data from a date other than the vulnerability database snapshot</dd>`
         + `</dl></div>`
         + `<div><h4>Reading the numbers</h4><dl>`
@@ -2200,14 +2337,16 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
         + `<dt>Tool name</dt><dd>Opens the repository or product page. Hover to see the tool's traits</dd>`
         + `</dl><p class="meta">Metric definitions, scoring rules and why scores are below 100% are in <a href="analysis.html">Analysis</a>.</p></div>`
         + `</div></details>`
-      : `<details class="howto"><summary><span class="chev" aria-hidden="true"></span>표 읽는 법</summary><div class="howto-grid">`
+      : `<details class="howto" open><summary><span class="chev" aria-hidden="true"></span>표 읽는 법</summary><div class="howto-grid">`
         + `<div><h4>색과 기호</h4><dl>`
         + `<dt>${sw("c4")}${sw("c3")}${sw("c2")}${sw("c1")}</dt><dd>0.9 이상, 0.8 이상, 0.6 이상, 0.6 미만</dd>`
         + `<dt>${sw("c0")}</dt><dd>0. 측정 대상인데 찾지 못함. 도구가 다루지 못하는 입력도 0 으로 평균에 넣는다(과대평가 방지)</dd>`
         + `<dt>${sw("hatch")}</dt><dd>미지원. 그 검증 대상의 실행 대상이 아니거나 도구가 그 지표를 내지 않음. 평균에서 뺀다</dd>`
         + `<dt><span class="sym">—</span></dt><dd>측정 대상이 아니거나 대조할 대상이 없음. 평균에서 뺀다</dd>`
-        + `<dt><span class="sym warn">⚠</span></dt><dd>실행 오류. 점수를 매기지 않고 평균에서 뺀다</dd>`
+        + `<dt><span class="sym warn">⚠</span></dt><dd>실행 오류로 점수가 남지 않음. 평균에서 뺀다</dd>`
+        + `<dt><span class="sym small">실행 오류 n</span></dt><dd>다시 실행해도 오류라 0 으로 넣은 검증 대상 수</dd>`
         + `<dt><span class="sym small">입력 미지원 n</span></dt><dd>도구가 받지 않는 입력이라 0 으로 넣은 검증 대상 수</dd>`
+        + `<dt><span class="sym small">부분 실패</span></dt><dd>도구가 스캔 중 실패를 보고해 결과가 일부일 수 있음. 점수는 그대로다</dd>`
         + `<dt><span class="sym small">데이터 날짜</span></dt><dd>취약점 데이터베이스 스냅샷과 다른 날짜의 데이터로 측정함</dd>`
         + `</dl></div>`
         + `<div><h4>숫자 읽기</h4><dl>`
@@ -2236,14 +2375,16 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
       : `<a href="${REPO_URL}/tree/main/results/public/raw" target="_blank" rel="noopener">${rawL}</a><a href="${runHref()}" target="_blank" rel="noopener">${reproL}</a><a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">${disputeL}</a>`;
     const roundChip = round ? `<span class="chip">${esc(L(`Round ${round}`, `${round} 회차`))}</span>` : "";
     const counts = L(`${tools.length} tools, ${fixtures.length} fixtures`, `도구 ${tools.length}종, 검증 대상 ${fixtures.length}종`);
-    const errLink = errors.length ? `, <a href="#errors">${L(`${errors.length} run errors`, `실행 오류 ${errors.length}건`)}</a>` : "";
+    const errLink = (noInputRows.length ? `, <a href="#noinput">${L(`${noInputRows.length} input unsupported cells`, `입력 미지원 ${noInputRows.length}칸`)}</a>` : "")
+      + (runErrorRows.length ? `, <a href="#errors">${L(`${runErrorRows.length} run errors`, `실행 오류 ${runErrorRows.length}건`)}</a>` : "");
     const indexBody = `<div class="phead"><h1>${L("Leaderboard", "리더보드")}${roundChip}</h1><div class="pact">${actions}</div></div>
 <p class="sub">${esc(runMeta)}${runMeta ? ", " : ""}${counts}${errLink}</p>
 ${COI()}
+${LIMITS()}
 ${highlights}
 ${categoryCards(scores, outputs, expected, quality, dep?.ecoAvg)}
 ${howto}
-${categoryTables(scores, outputs, expected, fxBlocks, { usePrivate, depMatrix: dep?.html, toolDataDates })}${selfReportedSection(submissions, subScores, subOutputs, expected)}
+${categoryTables(scores, outputs, expected, fxBlocks, { usePrivate, depMatrix: dep?.html, toolDataDates, toolsLock: runInfo.toolsLock ?? {} })}${selfReportedSection(submissions, subScores, subOutputs, expected)}
 ${qualitySection(quality)}
 ${holdoutSection(scores, holdoutScores, byName, holdoutByName)}
 ${errBlock}`;

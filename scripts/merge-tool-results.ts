@@ -10,7 +10,7 @@ import { existsSync } from "node:fs";
 import { copyFile, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Score } from "../core/schema.js";
-import { countTransientErrors, type OutRow } from "../runner/rescore.js";
+import { countTransientErrors, readDiagnostics, writeDiagnostics, type OutRow } from "../runner/rescore.js";
 import { logger } from "../core/log.js";
 
 const PREFIX = "results-";
@@ -37,6 +37,7 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
   const baseRaw = path.join(baseDir, "raw");
   let outputs = JSON.parse(await readFile(path.join(baseDir, "outputs.json"), "utf8")) as OutRow[];
   let scores = JSON.parse(await readFile(path.join(baseDir, "scores.json"), "utf8")) as Score[];
+  let diagnostics = await readDiagnostics(path.join(baseDir, "diagnostics.json"));
   const summary: MergeSummary = { tools: [], rows: {}, scores: {}, rawFiles: {} };
 
   for (const d of dirs) {
@@ -48,6 +49,8 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
     outputs = outputs.filter((r) => r.tool !== tool).concat(rows);
     const theirScores = (JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[]).filter((s) => s.tool === tool);
     scores = scores.filter((s) => s.tool !== tool).concat(theirScores);
+    const theirDiagnostics = (await readDiagnostics(path.join(dir, "diagnostics.json"))).filter((x) => x.tool === tool);
+    diagnostics = diagnostics.filter((x) => x.tool !== tool).concat(theirDiagnostics);
 
     // 이 도구의 옛 raw 와 오류 기록을 지우고 새것으로 바꾼다(이번에 없는 fixture 의 옛 파일이 남지 않게).
     for (const f of existsSync(baseRaw) ? await readdir(baseRaw) : []) {
@@ -75,6 +78,7 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
 
   outputs.sort((a, b) => a.fixture.localeCompare(b.fixture) || a.tool.localeCompare(b.tool));
   await writeFile(path.join(baseDir, "outputs.json"), JSON.stringify(outputs, null, 2));
+  await writeDiagnostics(path.join(baseDir, "diagnostics.json"), diagnostics);
   scores.sort((a, b) => a.fixture.localeCompare(b.fixture) || a.tool.localeCompare(b.tool) || a.axis.localeCompare(b.axis));
   await writeFile(path.join(baseDir, "scores.json"), JSON.stringify(scores, null, 2));
   // 실행 기록은 모든 작업이 같은 tools.lock 과 스냅샷을 쓰므로 첫 결과물의 것을 쓰되,
@@ -86,6 +90,15 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
     if (info.toolsLock) break;
     info.toolsLock = (JSON.parse(await readFile(path.join(artifactsRoot, d, "run-info.json"), "utf8")) as { toolsLock?: unknown }).toolsLock ?? null;
   }
+  // 호스트 도구 판은 작업마다 다르므로 각 결과물에서 자기 도구 것만 모은다.
+  const hostTools: Record<string, unknown> = {};
+  for (const d of dirs) {
+    const tool = d.slice(PREFIX.length);
+    const theirs = JSON.parse(await readFile(path.join(artifactsRoot, d, "run-info.json"), "utf8")) as { hostTools?: Record<string, unknown> };
+    if (theirs.hostTools?.[tool]) hostTools[tool] = theirs.hostTools[tool];
+  }
+  if (Object.keys(hostTools).length) info.hostTools = hostTools;
+  else delete info.hostTools;
   await writeFile(path.join(baseDir, "run-info.json"), JSON.stringify(info, null, 2));
   return summary;
 }

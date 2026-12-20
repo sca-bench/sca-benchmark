@@ -95,3 +95,13 @@ export async function bomlensFreezeEnv(workDir: string): Promise<Record<string, 
   if (existsSync(goZip)) env.SBOM_GO_VULNDB = goZip;
   return env;
 }
+
+/** 다운로드 로그에 인증서나 TLS 오류가 있는가(사내망 TLS 가로채기 등). 종료 코드를 무시하는 도구의 실패를 잡는다. */
+export function isCertificateError(log: string): boolean {
+  return /x509:|certificate (verify|signed|has expired|is not)|CERTIFICATE_VERIFY_FAILED|self[- ]signed certificate|unable to (get local issuer|verify the first) certificate|SSLHandshakeException|PKIX path building failed|tls: failed to verify/i.test(log);
+}
+
+/** 설치돼 있는데 DB 를 적재하지 못한 도구. 하나라도 있으면 vuln-db refresh 는 실패로 끝낸다. */
+export function vulnDbFailures(tools: Record<string, { loaded: boolean; error?: string }>): string[] {
+  return Object.entries(tools).filter(([, t]) => !t.loaded && t.error !== "미설치").map(([name]) => name);
+}

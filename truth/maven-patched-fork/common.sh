@@ -50,7 +50,7 @@ pf_app_run() {
   mkdir -p "$PF_APP_M2"
   rm -rf "$PF_APP_M2/org/apache/commons/commons-text"
   # shellcheck disable=SC2086
-  docker run --rm --memory 2g --user "$(id -u):$(id -g)" ${SCAB_MAVEN_DOCKER_ARGS:-} \
+  docker run --rm --platform linux/amd64 --memory 2g --user "$(id -u):$(id -g)" ${SCAB_MAVEN_DOCKER_ARGS:-} \
     -v "$WORK:/w" -v "$PF_APP_M2:/m2" -w /w/src \
     -e HOME=/w/home -e MAVEN_CONFIG=/w/home/.m2 \
     -e MAVEN_OPTS="-Xmx1g -Duser.home=/w/home -Dmaven.repo.local=/m2" \

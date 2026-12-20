@@ -4,6 +4,18 @@
 
 라이선스나 계정 조건 때문에 우리가 직접 돌리기 어려운 도구가 리더보드에 오르는 경로다. 벤더가 회차의 공개 fixture 에 도구를 직접 돌려 원시 출력을 제출하면, 벤치마크 코드가 채점한다. 개발사나 개발사의 허락을 받은 사람만 제출할 수 있다. 결과는 "벤더 자체 보고, 독립 재현 안 됨" 표기와 함께 별도 등급(grade 3)으로 게시되고, 재현 가능(grade 1) 도구와 함께 순위를 매기지 않는다.
 
+## 시작하기 전에
+
+Git, Node.js 20 이상, 네트워크가 필요하다.
+
+```bash
+git clone https://github.com/sca-bench/sca-benchmark.git
+cd sca-benchmark
+npm install
+```
+
+회사망에서 `npm install` 이 인증서 오류로 실패하면 `NODE_EXTRA_CA_CERTS` 에 회사 CA 인증서 파일을 지정해 다시 실행한다. 그래도 실패하면 npm 의 `cafile` 설정(`npm config set cafile /path/to/ca.pem`)도 시도한다. `submission prepare` 는 원격 소스를 내려받으므로 네트워크를 쓰고, 중간 출력 없이 수 분 걸릴 수 있다. 컨테이너 이미지 입력은 `image-ref.txt` 로만 두므로, 스캔하기 전에 Docker 로 그 참조의 이미지를 받는다(`docker pull "$(cat image-ref.txt)"`).
+
 ## 어느 회차, 어느 fixture 인가
 
 제출은 측정 회차 하나(예: `2026-12`)를 대상으로 한다. 회차의 fixture 집합은 그 회차에 측정한 공개 fixture 이고, 회차마다 취약점 DB 를 한 날짜로 동결한다(DB 동결일, 리더보드의 취약점 데이터베이스 스냅샷).
@@ -16,11 +28,35 @@
 
 ## 제출물
 
-`submission.json`(매니페스트)과 fixture 마다 원시 출력 파일 하나를 담은 디렉토리다. 매니페스트 예시와 필드는 [영문 문서](vendor-submission.md#what-to-submit)와 같다.
+`submission.json`(매니페스트)과 fixture 마다 원시 출력 파일 하나를 담은 디렉토리다.
+
+```json
+{
+  "schema": 1,
+  "tool": "example-scanner",
+  "version": "4.2.1",
+  "round": "2026-12",
+  "runDate": "YYYY-MM-DD",
+  "environment": "Ubuntu 24.04 x86_64, JDK 21, Node 22",
+  "settings": "example-scanner scan <input> --format cyclonedx-json --offline",
+  "singleConfiguration": true,
+  "axes": ["component", "license", "vulnerability"],
+  "inputKinds": ["source", "image"],
+  "vulnDbDate": "2026-12-19",
+  "contact": "Jane Doe <jane@example.com>",
+  "homepage": "https://example.com/scanner",
+  "reproduction": "how a license holder reproduces the run",
+  "publicationConsent": true,
+  "raws": [
+    { "fixture": "node-lock", "file": "raw/node-lock.cdx.json", "format": "cyclonedx-json", "sha256": "..." }
+  ]
+}
+```
 
 - 형식은 CycloneDX JSON 또는 SPDX 2.x JSON 이다. SPDX 는 `purl` 외부 참조가 있는 패키지를 컴포넌트로 보고, 라이선스는 `licenseConcluded` 를, 비었거나 NOASSERTION 이면 `licenseDeclared` 를 쓴다. 취약점은 CycloneDX 에서만 읽으므로 `axes` 에 `vulnerability` 가 있으면 모든 fixture 를 CycloneDX 로 낸다(VEX `analysis.state` 가 `not_affected` 면 도달성 판정으로 본다).
 - 입력 종류가 같은 fixture 에는 모두 같은 설정을 쓴다. `settings` 에 적고 `singleConfiguration: true` 로 확인한다. 소스 폴더와 JAR 처럼 입력 종류가 다르면 명령이 달라도 된다(우리가 돌리는 도구와 같은 규칙). fixture 마다 설정을 바꾼 결과는 받지 않는다.
 - `inputKinds` 에는 도구가 지원하는 입력 종류를 적는다. 적은 종류의 fixture 에 raw 가 없으면 0 점이다(우리가 돌리는 도구와 같은 규칙). 전문 도구용 fixture(파일 단위 라이선스, 도달성, AI 모델 파일)는 raw 를 낸 경우에만 채점한다.
+- `runDate` 는 도구를 실행한 날이며 `YYYY-MM-DD` 로 적는다.
 - 취약점 평가 항목을 내면 `vulnDbDate` 가 필요하다. 리더보드는 이 날짜와 각 fixture 스냅샷의 차이를 함께 보인다.
 - 매니페스트에 raw 마다 sha256 을 적는다. `submission hash <dir>` 이 채운다(매니페스트가 없으면 `raw/<fixture>.<임의>.json` 목록으로 틀을 만든다).
 

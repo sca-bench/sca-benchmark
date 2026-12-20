@@ -1,4 +1,4 @@
-# 회차 공식 측정. 표준 러너(ubuntu-latest)에서 공개 도구 10종을 공개 fixture 전체에 돌린다.
+# 회차 공식 측정. 표준 러너(ubuntu-24.04)에서 공개 도구 10종을 공개 fixture 전체에 돌린다.
 # 2026-12 의 시험 9회(ci-trial/standard-runner)로 러너 환경을 맞췄고, 2026-12-16 부터 이 결과가 공식 기준이다.
 #
 # 단계: (1) 취약점 DB 스냅샷 동결 (2) 도구별 측정 (3) 결과 합치기 (4) 게시 전 점검(gate)과 골든 재채점 검사.
@@ -34,7 +34,7 @@ env:
 jobs:
   snapshot:
     if: inputs.snapshot_run_id == ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
   measure:
     needs: snapshot
     if: always() && (needs.snapshot.result == 'success' || needs.snapshot.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
       fail-fast: false
@@ -144,14 +144,11 @@ jobs:
               pipx install --python python3.11 python-inspector==0.15.4
               pipx inject python-inspector setuptools==84.2.1
               pipx install conan==2.35.0
-              python3.11 -m venv "$GITHUB_WORKSPACE/.tools-venv"
-              "$GITHUB_WORKSPACE/.tools-venv/bin/pip" install -q "scancode-toolkit[licenses]==33.0.0"
+              sh scripts/install-tools.sh scancode
               npm install -g pnpm@10.34.9
               echo "SCAB_ORT_JAVA_HOME=$JAVA_HOME_25_X64" >> "$GITHUB_ENV"
               echo "SCAB_ORT_GRADLE_JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV" ;;
-            scancode)
-              python3.11 -m venv "$GITHUB_WORKSPACE/.tools-venv"
-              "$GITHUB_WORKSPACE/.tools-venv/bin/pip" install -q "scancode-toolkit[licenses]==33.0.0" ;;
+            scancode) sh scripts/install-tools.sh scancode ;;
             dependency-check) sh scripts/install-tools.sh dependency-check ;;
             bomlens)
               v=$(sed -n 's/^bomlens=//p' tools.lock)
@@ -216,7 +213,7 @@ jobs:
   combine:
     needs: measure
     if: always() && needs.measure.result != 'cancelled'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:

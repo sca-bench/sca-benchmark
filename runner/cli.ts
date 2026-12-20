@@ -15,10 +15,11 @@ import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { buildSite, deploySite } from "./site.js";
 import { loadAdapters } from "./registry.js";
-import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, type OutRow } from "./rescore.js";
+import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, loadResults, stampRawHash, writeDiagnostics, withoutDiagnostics, type OutRow } from "./rescore.js";
 import { run, runTolerant, which, toolsBin } from "../adapters/util.js";
-import { vulnDbRoot, vulnDbDate } from "../adapters/vulndb.js";
+import { vulnDbRoot, vulnDbDate, isCertificateError, vulnDbFailures } from "../adapters/vulndb.js";
 import { collectQuality, writeQuality } from "./quality.js";
+import { collectHostTools, mergeHostTools, type HostTools } from "./host-tools.js";
 import { ensureGitSource, ArchiveHashMismatch } from "./fetch-source.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
 import { buildHoldoutHashes, verifyTransition, type PublicList } from "./holdout-hashes.js";
@@ -120,9 +121,11 @@ async function inputOf(exp: Expected): Promise<FixtureInput> {
 }
 
 async function writeResults(dir: string, scores: Score[], outputs: OutRow[]): Promise<void> {
+  const scope = dir === PUBLIC_DIR ? "public" : "private";
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "scores.json"), JSON.stringify(scores, null, 2));
-  await writeFile(path.join(dir, "outputs.json"), JSON.stringify(outputs, null, 2));
+  await writeFile(path.join(dir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs), null, 2));
+  await writeDiagnostics(path.join(dir, "diagnostics.json"), outputs, scope);
 }
 
 /** 기존 결과(전체=private)를 읽는다. 없으면 빈 결과. */
@@ -130,13 +133,7 @@ async function loadPrevResults(scoresFile = "scores.json", outputsFile = "output
   // 전체 결과(비공개)가 없는 공개 클론에서는 공개 결과에 병합한다. 빈 목록에서 시작하면 부분 실행이 다른 도구의 점수를 지운다.
   // 비공개 검증 결과는 공개 쪽에 없으므로 대신 읽을 것이 없다.
   const dir = !existsSync(path.join(PRIVATE_DIR, scoresFile)) && scoresFile === "scores.json" ? PUBLIC_DIR : PRIVATE_DIR;
-  try {
-    const scores = JSON.parse(await readFile(path.join(dir, scoresFile), "utf8")) as Score[];
-    const outputs = JSON.parse(await readFile(path.join(dir, outputsFile), "utf8")) as OutRow[];
-    return { scores, outputs };
-  } catch {
-    return { scores: [], outputs: [] };
-  }
+  return loadResults(dir, scoresFile, outputsFile);
 }
 
 /**
@@ -211,6 +208,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
         persistent = out.error !== undefined && !isUnsupportedInputError(out.error);
       }
       out.profile = PROFILE;
+      await stampRawHash(out);
       // 오류 전문은 원시 출력 옆에 따로 남긴다(outputs.json 의 error 는 짧은 요약). 홈 경로는 ~ 로 바꾼다.
       const errLog = path.join(rawDir, `${exp.fixture}__${ad.tool}.error.log`);
       if (out.error && out.errorDetail) await writeFile(errLog, redactHome(stripAnsi(out.errorDetail)) + "\n");
@@ -256,7 +254,8 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
     // 비공개 검증 점수는 공개 리더보드에 올리지 않는다 — 비공개 별도 파일로만.
     await mkdir(PRIVATE_DIR, { recursive: true });
     await writeFile(path.join(PRIVATE_DIR, "holdout-scores.json"), JSON.stringify(mergedScores, null, 2));
-    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(mergedOutputs, null, 2));
+    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
+    await writeDiagnostics(path.join(PRIVATE_DIR, "holdout-diagnostics.json"), mergedOutputs, "private");
     logger.info(`비공개 검증(holdout): ${mergedScores.length}건 → results/private/holdout-scores.json`);
     return;
   }
@@ -274,8 +273,14 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   await writeResults(PUBLIC_DIR, pubScores, pubOutputs);
   await refreshQuality();
 
+  const runInfoPath = path.join(PUBLIC_DIR, "run-info.json");
+  const prevHostTools = merge
+    ? await readFile(runInfoPath, "utf8").then((t) => (JSON.parse(t) as { hostTools?: Record<string, HostTools> }).hostTools).catch(() => undefined)
+    : undefined;
+  const hostTools = mergeHostTools(prevHostTools, [...new Set(allOutputs.filter((o) => pub2(o.grade, o.tool)).map((o) => o.tool))], await collectHostTools());
+
   // 실행 기록(투명성): 언제, 어떤 취약점 DB 스냅샷으로 실행했는지 공개 결과에 남긴다(도구별 버전은 outputs.json).
-  await writeFile(path.join(PUBLIC_DIR, "run-info.json"), JSON.stringify({
+  await writeFile(runInfoPath, JSON.stringify({
     generatedAt: new Date().toISOString(),
     // 실행 프로필(default 또는 recommended). 설정 내용은 docs/tool-settings.md, 행별 설정은 outputs.json 의 settings.
     profile: PROFILE,
@@ -284,6 +289,8 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
     nodeVersion: process.version,
     // 고정 버전 도구를 썼는지와 그 목록(실제 실행 버전은 outputs.json 의 toolVersion).
     toolsLock: TOOLS_BIN ? await readToolsLock() : null,
+    // 도구별로, 그 도구를 돌린 환경의 호스트 도구 판(JDK, Maven, Gradle 등).
+    hostTools,
     // 스냅샷 날짜와 다른 데이터를 쓴 도구(예: NVD 갱신 없이 재사용한 dependency-check)의 실제 데이터 날짜.
     toolDataDates: await readToolDataDates(),
     // 공개 결과에서 점수 없이 빠진 일시 오류 셀 수(투명성). 0 이 아니면 해당 셀은 미측정이다.
@@ -406,7 +413,8 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
   if (holdout) {
     await mkdir(PRIVATE_DIR, { recursive: true });
     await writeFile(path.join(PRIVATE_DIR, "holdout-scores.json"), JSON.stringify(mergedScores, null, 2));
-    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(mergedOutputs, null, 2));
+    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
+    await writeDiagnostics(path.join(PRIVATE_DIR, "holdout-diagnostics.json"), mergedOutputs, "private");
     logger.info(`\n비공개 검증 재채점: raw ${rescored}건 · ${mergedScores.length}건(비공개)`);
     return;
   }
@@ -481,7 +489,7 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
       await run("trivy", ["fs", "--download-db-only", "--cache-dir", trivyDir, tmp]);
       // 이미지 안 jar(예: log4j-core) 를 매칭하려면 java-db 도 필요하다(image-log4shell fixture).
       // vuln DB 와 함께 동결해, 스캔 시 --skip-java-db-update 로도 재현되게 한다.
-      await run("trivy", ["image", "--download-java-db-only", "--cache-dir", trivyDir]).catch(() => {});
+      await run("trivy", ["image", "--download-java-db-only", "--cache-dir", trivyDir]);
       let meta: unknown;
       try {
         meta = JSON.parse(await readFile(path.join(trivyDir, "db", "metadata.json"), "utf8"));
@@ -523,23 +531,33 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
     try {
       // 다운로드만이 목적이라 발견(exit 1)도 정상으로 본다 — runTolerant.
       const osvEnv = { ...process.env, OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY: osvDir };
-      await runTolerant("osv-scanner", ["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", osvTarget], { env: osvEnv });
+      // 종료 코드 1(발견)과 128(패키지 없음) 밖의 실패와 인증서 오류는 적재 실패다. 종료 코드만으로는 가려지지 않는다.
+      const download = async (args: string[]): Promise<boolean> => {
+        const r = await runTolerant("osv-scanner", args, { env: osvEnv });
+        if (isCertificateError(r.stderr)) throw new Error(`인증서 오류로 DB 를 받지 못했다: ${r.stderr.trim().split("\n").slice(-2).join(" ")}`);
+        return r.exitCode === 0 || r.exitCode === 1 || r.exitCode === 128;
+      };
+      if (!(await download(["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", osvTarget]))) throw new Error("소스 생태계 DB 다운로드가 실패했다");
+      const failed: string[] = [];
       const imageRefs = (await loadExpected()).filter((e) => e.input.kind === "image").map((e) => e.input.ref);
       // 원격 소스 fixture 는 fixtures/ 아래에 코드가 없으므로 받은 사본도 훑어 그 생태계 DB 를 적재한다.
       for (const e of (await loadExpected()).filter((x) => x.input.git)) {
         const src = await ensureGitSource(e.fixture, e.input.git!).catch(() => undefined);
-        if (src) await runTolerant("osv-scanner", ["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", src], { env: osvEnv }).catch(() => undefined);
+        if (src && !(await download(["scan", "source", "--offline-vulnerabilities", "--download-offline-databases", "-r", src]))) failed.push(e.fixture);
       }
       for (const ref of imageRefs) {
-        await runTolerant("osv-scanner", ["scan", "image", "--offline-vulnerabilities", "--download-offline-databases", ref], { env: osvEnv })
-          .catch(() => logger.warn(`  · osv-scanner image 생태계 적재 실패(계속): ${ref}`));
+        // 이미지를 받지 못하는 환경이 있어 이미지별 실패는 기록만 한다.
+        if (!(await download(["scan", "image", "--offline-vulnerabilities", "--download-offline-databases", ref]))) {
+          failed.push(ref);
+          logger.warn(`  · osv-scanner 생태계 적재 실패(계속): ${ref}`);
+        }
       }
-      // 다운로드 실패(네트워크, 프록시)도 runTolerant 가 삼키므로, 소스 생태계 DB 가 실제로 있는지 확인한다.
+      // 다운로드 실패(네트워크, 프록시)가 정상 종료로 보일 수 있어, 소스 생태계 DB 가 실제로 있는지 확인한다.
       const { readdir } = await import("node:fs/promises");
       const ecos = await readdir(path.join(osvDir, "osv-scalibr")).catch(() => [] as string[]);
       const missing = ["npm", "PyPI", "Maven", "Go"].filter((e) => !ecos.includes(e));
       if (missing.length) throw new Error(`소스 생태계 DB 가 없다(${missing.join(", ")}). 네트워크나 프록시를 확인한다`);
-      tools.osv = { loaded: true, meta: { imageRefs, ecosystems: ecos } };
+      tools.osv = { loaded: true, meta: { imageRefs, ecosystems: ecos, ...(failed.length ? { failed } : {}) } };
       logger.info(`  ✓ osv-scanner DB 적재(이미지 생태계 ${imageRefs.length}건 포함) → ${osvDir}`);
     } catch (e) {
       tools.osv = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
@@ -586,7 +604,10 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
       } else {
         logger.warn("  · NVD_API_KEY 없음: dependency-check 갱신이 몇 시간 걸리거나 실패할 수 있다");
       }
-      await runTolerant("dependency-check", args, { timeoutMs: 60 * 60 * 1000 });
+      const update = await runTolerant("dependency-check", args, { timeoutMs: 60 * 60 * 1000 });
+      if (update.exitCode !== 0 || isCertificateError(`${update.stdout}\n${update.stderr}`)) {
+        throw new Error(`NVD 갱신이 실패했다(${update.timedOut ? "시간 초과" : `종료 코드 ${update.exitCode ?? update.signal}`}). NVD 접속, 인증서, API 키를 확인한다`);
+      }
       // 갱신이 실패해도(NVD 접속 불가, 인증서 오류 등) 빈 DB 파일이 남고 종료 코드를 무시하므로, 크기로 확인한다.
       // NVD 전체를 담은 DB 는 수백 MB 이고, 빈 DB 는 수십 KB 다.
       const { stat } = await import("node:fs/promises");
@@ -615,10 +636,13 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
       await mkdir(cbtHome, { recursive: true });
       const disable = process.env.SCAB_CBT_DISABLE?.trim() || "OSV,CURL,EPSS,GAD,PURL2CPE";
       // NVD 1.1 JSON 피드가 폐기돼 미러(json-mirror)가 비어 있다. NVD API 2.0 을 쓰고, 키(NVD_API_KEY 환경변수)가 있으면 빨라진다.
-      await runTolerant("cve-bin-tool", ["-u", "now", "-n", "api2", "-d", disable, "--disable-version-check", empty], {
+      const update = await runTolerant("cve-bin-tool", ["-u", "now", "-n", "api2", "-d", disable, "--disable-version-check", empty], {
         env: { ...process.env, HOME: cbtHome },
         timeoutMs: 2 * 60 * 60 * 1000,
       });
+      if (update.exitCode !== 0 || isCertificateError(`${update.stdout}\n${update.stderr}`)) {
+        throw new Error(`DB 갱신이 실패했다(${update.timedOut ? "시간 초과" : `종료 코드 ${update.exitCode ?? update.signal}`}). 접속과 인증서를 확인한다`);
+      }
       const { stat } = await import("node:fs/promises");
       const dbSize = await stat(path.join(cbtHome, ".cache", "cve-bin-tool", "cve.db")).then((s) => s.size).catch(() => 0);
       // Red Hat 데이터만 들어가도 70MB 남짓이라, NVD 까지 들어갔는지 보려면 기준을 높게 둔다.
@@ -636,6 +660,13 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
   const snapshot = { date, generatedAt: new Date().toISOString(), root, tools };
   await writeFile(path.join(root, "snapshot.json"), JSON.stringify(snapshot, null, 2));
   const ok = Object.values(tools).filter((t) => t.loaded).length;
+  const failures = vulnDbFailures(tools);
+  if (failures.length) {
+    // snapshot.json 은 남기되 명령은 실패로 끝낸다. 일부 DB 가 빠진 채 측정이 이어지지 않게 한다.
+    logger.error(`\n동결 실패: ${date} · 적재하지 못한 DB ${failures.join(", ")} · ${path.join(root, "snapshot.json")}`);
+    process.exitCode = 1;
+    return;
+  }
   logger.info(`\n동결 완료: ${date} · 적재 성공 ${ok}/${Object.keys(tools).length} · ${path.join(root, "snapshot.json")}`);
   logger.info("스캔 시 같은 SCAB_VULN_DB_DIR 을 설정하면 네 도구가 이 스냅샷을 쓴다.");
 }
@@ -859,6 +890,21 @@ if (cmd === "run") {
   await buildSite(usePrivate);
 } else if (cmd === "gate") {
   await gateCommand(rest);
+} else if (cmd === "truth-check" && rest.includes("--vulns")) {
+  // 취약점 정답 재검증: 정답 컴포넌트를 동결 OSV DB 로 전수 조회해 정답의 CVE 목록과 비교한다.
+  // DB 는 --db <동결 루트> 또는 SCAB_VULN_DB_DIR. --json <파일> 이면 결과 전체를 JSON 으로 쓴다. 차이가 있거나 조회하지 못한 컴포넌트가 있으면 종료 코드 1.
+  const valueOf = (flag: string) => { const i = rest.indexOf(flag); return i >= 0 ? rest[i + 1] : undefined; };
+  const target = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--db" && rest[i - 1] !== "--json");
+  const dbRoot = valueOf("--db") ?? vulnDbRoot();
+  if (!dbRoot) { logger.error("동결 DB 루트가 없습니다. --db <dir> 또는 SCAB_VULN_DB_DIR 을 주세요."); process.exit(1); }
+  const { vulnRecheck, hasDiff } = await import("./vuln-truth.js");
+  const res = await vulnRecheck(ROOT, holdoutFlag ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR, path.resolve(dbRoot), target);
+  const jsonOut = valueOf("--json");
+  if (jsonOut) await writeFile(jsonOut, JSON.stringify(res, null, 2) + "\n");
+  const diff = res.filter(hasDiff);
+  const failed = res.filter((r) => r.skipped.length);
+  logger.info(`truth-check --vulns: fixture ${res.length}, 차이 있음 ${diff.length}(vulnComplete ${diff.filter((r) => r.vulnComplete).length}), 조회 못한 컴포넌트가 있음 ${failed.length}(vulnComplete ${failed.filter((r) => r.vulnComplete).length})`);
+  if (diff.length || failed.length) process.exit(1);
 } else if (cmd === "truth-check") {
   // 정답 재도출 대조. 불일치나 스크립트 실패가 하나라도 있으면 종료 코드 1.
   const { truthCheck } = await import("./truth.js");

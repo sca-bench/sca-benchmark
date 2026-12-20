@@ -52,6 +52,20 @@ test("merge: 각 결과물에서 자기 도구의 행과 raw 만 가져온다", 
   assert.deepEqual(scores.map((r: { tool: string; fixture: string; metrics: { f1: number } }) => `${r.fixture}/${r.tool}/${r.metrics.f1}`), ["a/grype/5", "a/syft/2"]);
 });
 
+test("merge: 호스트 도구 판은 각 결과물의 자기 도구 것만 모은다", async () => {
+  const { base, art } = await setup();
+  const g = path.join(art, "results-grype");
+  await mkdir(g, { recursive: true });
+  await writeFile(path.join(g, "outputs.json"), JSON.stringify([row("grype", "a", 5)]));
+  await writeFile(path.join(g, "scores.json"), JSON.stringify([sc("grype", "a", 5)]));
+  // 결과물에는 커밋돼 있던 다른 도구의 기록도 남아 있을 수 있다.
+  await writeFile(path.join(g, "run-info.json"), JSON.stringify({ hostTools: { grype: { go: "1.0" }, syft: { go: "stale" } } }));
+  await writeFile(path.join(art, "results-syft", "run-info.json"), JSON.stringify({ hostTools: { syft: { go: "2.0" }, grype: { go: "stale" } } }));
+  await mergeToolResults(art, base);
+  const info = JSON.parse(await readFile(path.join(base, "run-info.json"), "utf8"));
+  assert.deepEqual(info.hostTools, { grype: { go: "1.0" }, syft: { go: "2.0" } });
+});
+
 test("merge: 도구 행이 없는 결과물은 실패한다", async () => {
   const { base, art } = await setup();
   await writeFile(path.join(art, "results-syft", "outputs.json"), JSON.stringify([row("grype", "a", 1)]));

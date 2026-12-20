@@ -3,10 +3,11 @@
 # 러너는 $SCAB_TOOLS_HOME/bin 을 PATH 앞에 두므로, 전역에 설치된 다른 버전과 섞이지 않는다.
 #
 #   sh scripts/install-tools.sh            # 전체 설치(이미 있으면 건너뜀)
+#   sh scripts/install-tools.sh scancode   # ScanCode Toolkit(이름을 줘야 설치한다. Python 필요)
 #   sh scripts/install-tools.sh syft trivy # 일부만
 #
 # 버전은 tools.lock 이 단일 원천이다. 측정 회차를 바꿀 때 tools.lock 만 고친다.
-# 필요: curl, tar, unzip, go(scalibr). ORT 94 이상은 Java 25 가 필요하다(SCAB_ORT_JAVA_HOME). macOS 와 Linux(amd64/arm64)를 지원한다.
+# 필요: curl, tar, unzip, go(scalibr), python3(scancode. SCAB_PYTHON 으로 실행 파일 지정). ORT 94 이상은 Java 25 가 필요하다(SCAB_ORT_JAVA_HOME). macOS 와 Linux(amd64/arm64)를 지원한다.
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -117,6 +118,19 @@ install_dependency_check() {
   link "$TOOLS_HOME/$dir/bin/dependency-check.sh" dependency-check
 }
 
+# 실행 파일이 아니라 저장소 루트의 파이썬 가상 환경에 설치한다(adapters/scancode.ts 가 그 경로를 읽는다).
+VENV_BIN=${SCAB_TOOLS_VENV:-"$ROOT/.tools-venv/bin"}
+install_scancode() {
+  v=$(lock scancode)
+  # licensedcode-data 는 [licenses] extra 로 들어오는 패키지다. 없으면 m.version 이 실패해 다시 설치한다.
+  "$VENV_BIN/python" -c "import importlib.metadata as m, sys; m.version('licensedcode-data'); sys.exit(m.version('scancode-toolkit') != '$v')" 2>/dev/null && return 0
+  py=${SCAB_PYTHON:-$(command -v python3.11 || command -v python3 || true)}
+  [ -n "$py" ] || { echo "[ERROR] scancode 설치에는 python3 가 필요합니다." >&2; exit 1; }
+  [ -x "$VENV_BIN/python" ] || "$py" -m venv "${VENV_BIN%/bin}"
+  # 33.0.0 부터 라이선스 데이터가 별도 패키지라 [licenses] 없이 설치하면 모든 스캔이 실패한다.
+  "$VENV_BIN/pip" install -q "scancode-toolkit[licenses]==$v"
+}
+
 ALL="syft grype trivy osv-scanner scalibr cdxgen ort dependency-check"
 for t in ${*:-$ALL}; do
   case "$t" in
@@ -127,8 +141,10 @@ for t in ${*:-$ALL}; do
     cdxgen) install_cdxgen ;;
     ort) install_ort ;;
     dependency-check) install_dependency_check ;;
-    *) echo "[ERROR] 모르는 도구: $t (가능: $ALL)" >&2; exit 1 ;;
+    scancode) install_scancode ;;
+    *) echo "[ERROR] 모르는 도구: $t (가능: $ALL scancode)" >&2; exit 1 ;;
   esac
-  echo "  ✓ $t $(lock "$t") → $BIN/$t"
+  dest="$BIN/$t"; [ "$t" = scancode ] && dest="$VENV_BIN/scancode"
+  echo "  ✓ $t $(lock "$t") → $dest"
 done
 echo "설치 경로: $TOOLS_HOME (러너가 $BIN 을 PATH 앞에 둔다)"

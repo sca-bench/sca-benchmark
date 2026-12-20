@@ -73,7 +73,7 @@ Serena Cofano, Giacomo Benedetti, Matteo Dell'Amico. IEEE TrustCom 2024, DOI [10
 
 저자들은 실제 대형 프로젝트로는 믿을 만한 정답을 만들 수 없다고 보고, 프런트엔드 5종과 백엔드 5종을 조합하고 의존성 6개를 넣은 합성 Python 프로젝트 12개를 만들었다. 오류 원인을 생태계 쪽(예: Python 표준 lockfile 부재)과 도구 쪽(예: Syft 와 Trivy 가 버전을 고정하지 않은 의존성을 버림, Syft 가 범위를 정확한 버전으로 바꿈, 대부분 도구가 `pyproject.toml` 을 무시함)으로 나눈다. 스캔 시점에 버전을 해석하는 도구는 나중의 설치 결과와 어긋날 수 있다는 점도 지적한다.
 
-우리와의 비교: 우리 py-range fixture 가 두 번째 점을 보여 준다. 스캔 시점에 해석한 범위 버전이 고정된 정답과 맞지 않아 모든 도구의 정밀도가 0 이다. 해석 시점에 대한 지적은 lockfile 없는 우리 fixture 에도 해당하며, 그래서 회차를 시작할 때마다 정답을 다시 도출한다.
+우리와의 비교: 우리 py-range fixture 가 두 번째 점을 보여 준다. 버전 범위는 해석 시점에 따라 전이 의존성 집합이 바뀌므로, 정답을 버전 없이 직접 의존성 4개의 이름으로 한정하고 재현율만 채점한다. 범위를 해석하지 않는 도구(syft, trivy)는 하나도 찾지 못한다. 해석 시점에 대한 지적은 lockfile 없는 우리 fixture 에도 해당하며, 그래서 회차를 시작할 때마다 정답을 다시 도출한다.
 
 ### Poking Around in the Dark: Why a Shared Understanding of Components Matters (사전 공개 2026)
 
@@ -127,7 +127,7 @@ Chengjie Wang, Jingzheng Wu, Hao Lyu 외(중국과학원 소프트웨어연구�
 
 도구 6종이 저장소 3,287개에 대해 1년 간격의 두 단계(2024년 10월, 2025년 10월)에 걸쳐 SBOM 55,444개를 만들었고, 단계마다 도구 버전을 새로 썼다. 명세와 NTIA 최소 요소 대비 필드 존재, 도구 간 일치도, 같은 도구의 두 버전 간 일치도, 그리고 Python 저장소 100개(패키지 660개)에서의 정확도를 잰다. 이 정확도 정답은 선언된 의존성과 import 를 합친 것이고 저자 2명이 점검했다. 도구 간 패키지 일치도는 평균 약 8~13% 로 낮고, 같은 도구의 두 버전도 패키지의 절반 정도만 일치하며, 라이선스 정확도는 모든 도구가 23% 미만이다. 명세의 필수 필드는 모든 도구가 채운다. 도구는 각 문서가 권장하는 옵션으로 실행했다.
 
-우리와의 비교: 도구 버전 사이의 변화는 회차마다 버전을 고정하는 근거가 되고, 동시에 우리 결과가 `tools.lock` 에 적힌 버전에 대한 것이지 도구의 변하지 않는 성질이 아니라는 뜻이기도 하다. 이 연구의 정답은 빌드에 들어가지 않는 선언 의존성도 포함하며, 우리 정답은 이를 뺀다. 우리 라이선스 평가 항목의 일치율은 훨씬 높은데(평균 cdxgen 1.00, BomLens 0.97, ORT 0.89), 주로 도구가 찾은 컴포넌트에 한해 라이선스를 채점하고 fixture 의 라이선스 메타데이터를 큐레이션했기 때문이다. 두 수치는 직접 비교할 수 없다.
+우리와의 비교: 도구 버전 사이의 변화는 회차마다 버전을 고정하는 근거가 되고, 동시에 우리 결과가 `tools.lock` 에 적힌 버전에 대한 것이지 도구의 변하지 않는 성질이 아니라는 뜻이기도 하다. 이 연구의 정답은 빌드에 들어가지 않는 선언 의존성도 포함하며, 우리 정답은 이를 뺀다. 우리 라이선스 평가 항목의 일치율은 훨씬 높은데(리더보드의 라이선스 열 참조), 주로 도구가 찾은 컴포넌트에 한해 라이선스를 채점하고 fixture 의 라이선스 메타데이터를 큐레이션했기 때문이다. 두 수치는 직접 비교할 수 없다.
 
 ### Mind the Gap: How SBOM Specification Ambiguities Lead to Divergent SBOMs (사전 공개 2026)
 
@@ -145,7 +145,7 @@ Nasif Imtiaz, Seaver Thorn, Laurie Williams. ESEM 2021, DOI [10.1145/3475716.347
 
 SCA 도구 9종으로 애플리케이션 하나(OpenMRS, Maven 과 npm 프로젝트가 든 저장소 44개)를 스캔한다. 상용 도구는 라이선스 조건 때문에 이름을 가렸다. 정답은 없고, 정답에 필요한 것(실제로 쓰이는 의존성, 정확한 취약점 데이터, 악용 가능성)을 저자들이 정리했다. 보고된 취약 의존성 수는 Maven 에서 17~332개, npm 에서 32~239개로 갈리며, OWASP Dependency-Check 가 가장 많이 보고했다. 원인으로 취약점 DB 와 영향 버전 범위의 차이, 하나의 CVE 를 관련 패키지 여럿에 퍼뜨리는 CPE 기반 매칭, 거부되거나 이의가 제기된 CVE, CVE 가 아닌 식별자를 든다. DB 를 비교할 수 있도록 모든 도구를 같은 달에 실행했다. Eclipse Steady 의 도달성 분석으로는 경고 대부분이 실행되지 않는 코드에 관한 것이었다.
 
-우리와의 비교: 모든 취약점 DB 를 같은 날짜로 동결하는 것과 식별자 별칭을 인정하는 것, 두 가지 선택을 이 논문이 뒷받침한다. "완전한" CVE 목록이 쓰는 DB 에 따라 달라진다는 경고도 있는데, 그래서 우리의 완전한 목록은 스냅샷 날짜에 묶여 있고 회차마다 다시 확인한다. 우리 Dependency-Check 결과는 논문과 다르다. CVE 목록이 완전한 fixture 에서 실행된 곳마다 오탐이 없었고, 재현율은 고르지 않다(예: py-vuln-pinned 와 lockfile 없는 Gradle, npm fixture 에서 0 이며, 이 둘에서는 빌드가 해석하는 컴포넌트도 놓친다). 두 결과 사이에는 5년의 도구와 DB 변화가 있다.
+우리와의 비교: 모든 취약점 DB 를 같은 날짜로 동결하는 것과 식별자 별칭을 인정하는 것, 두 가지 선택을 이 논문이 뒷받침한다. "완전한" CVE 목록이 쓰는 DB 에 따라 달라진다는 경고도 있는데, 그래서 우리의 완전한 목록은 스냅샷 날짜에 묶여 있고 회차마다 다시 확인한다. 우리 Dependency-Check 결과는 논문과 다르다. CVE 목록이 완전한 fixture 대부분에서 오탐이 없었지만 일부(npm-vuln-transitive, maven-patched-fork)에는 있었고, 재현율은 고르지 않다(예: py-vuln-pinned 와 lockfile 없는 Gradle, npm fixture 에서 0 이며, 이 둘에서는 빌드가 해석하는 컴포넌트도 놓친다). 두 결과 사이에는 5년의 도구와 DB 변화가 있다.
 
 ### The Impact of SBOM Generators on Vulnerability Assessment in Python (ACNS 2025)
 
@@ -161,7 +161,7 @@ Li Zhou, Marc Dacier, Charalambos Konstantinou. DOI [10.1145/3800506.3803490](ht
 
 lockfile 이 있는 Python, Rust, Ruby, PHP 저장소 2,414개에서 Syft 와 Trivy 는 lockfile 항목을 모두 담은 같은 컴포넌트 목록(Jaccard 1.0)을 낸다. 이어서 Grype 와 Trivy 가 각각 약 5,600건의 취약점을 보고했다. 저장소 16개를 수작업 검토한 결과 보고된 113건 중 9건만 확인되어 오탐률이 92% 였는데, 여기서 "참"은 취약 함수에 도달할 수 있어야 한다는 뜻이다. 함수 단위 호출 분석으로 오탐의 62% 가 걸러졌다. 논문은 입력에 항상 lockfile 을 써야 하고, lockfile 없이 한 연구는 도구가 아니라 모호한 입력을 재는 것이라고 주장한다. 취약점 DB 는 고정하지 않았다.
 
-우리와의 비교: lockfile 이 있을 때의 수렴은 우리 node-lock, gradle-lock 결과와 같고, 그래서 우리 컴포넌트 fixture 는 lockfile 없는 입력에 집중한다. 그 fixture 의 목적에 대해서는 의견이 다르다. 실제 프로젝트 상당수(Maven, lock 모드를 쓰지 않는 Gradle, 빌드 전의 Go, Python requirements 파일)는 완전한 lockfile 이 없고, 그 경우를 도구가 어떻게 처리하는지가 사용자가 실제로 받는 결과다. 논문의 92% 는 도달할 수 없는 취약점을 거짓으로 센 값이다. 우리 취약점 평가 항목은 배포된 버전에 적용되는 CVE 를 모두 참으로 세고 도달성은 별도 평가 항목으로 다루므로, 우리 정밀도(CVE 목록이 완전한 fixture 에서 0.50~1.00)는 다른 질문에 대한 답이다.
+우리와의 비교: lockfile 이 있을 때의 수렴은 우리 node-lock, gradle-lock 결과와 같고, 그래서 우리 컴포넌트 fixture 는 lockfile 없는 입력에 집중한다. 그 fixture 의 목적에 대해서는 의견이 다르다. 실제 프로젝트 상당수(Maven, lock 모드를 쓰지 않는 Gradle, 빌드 전의 Go, Python requirements 파일)는 완전한 lockfile 이 없고, 그 경우를 도구가 어떻게 처리하는지가 사용자가 실제로 받는 결과다. 논문의 92% 는 도달할 수 없는 취약점을 거짓으로 센 값이다. 우리 취약점 평가 항목은 배포된 버전에 적용되는 CVE 를 모두 참으로 세고 도달성은 별도 평가 항목으로 다루므로, CVE 목록이 완전한 fixture 의 우리 정밀도(리더보드 참조)는 다른 질문에 대한 답이다.
 
 ### Identifying Challenges for OSS Vulnerability Scanners: A Study and Test Suite (IEEE TSE 2021, Achilles)
 

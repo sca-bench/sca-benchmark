@@ -71,4 +71,6 @@ CycloneDX 를 내지 않거나 특별한 빌드 준비가 필요한 도구만 �
 
 ## 채점 코드·정답 변경 시 점수 재생성
 
+문서에 점수를 적을 때는 수치 옆에 관찰한 회차(YYYY-MM 회차)를 적거나 리더보드를 가리킨다. `tests/doc-checks.test.ts` 는 도구와 fixture 를 문장에서 알 수 있는 수치만 현재 결과와 대조한다. 회차가 바뀌면 `tests/doc-number-exceptions.json` 도 함께 정리한다. 더는 해당하지 않는 항목이 있으면 테스트가 실패한다.
+
 채점 로직(`core/`)이나 정답(`expected/`)을 바꾸는 PR 은 같은 PR 에서 `npm run score` 로 `results/public/{scores,outputs}.json` 을 재생성해 함께 커밋한다. CI 의 골든 재채점 테스트가 "보존된 raw 재채점 == 커밋된 점수"를 검사하므로, 재생성을 빠뜨리면 테스트가 실패한다.

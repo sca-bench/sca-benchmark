@@ -3,6 +3,7 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput } from "../core/schema.js";
 import { parseCycloneDX } from "../core/cyclonedx.js";
 import { run, which, saveRaw } from "./util.js";
+import { executionDiagnostics, exitInfo, cycloneDxIssues, logIssues, mergeDiagnostics } from "./diagnostics.js";
 import { runProfile, type Profile } from "./profile.js";
 
 function syftTarget(input: FixtureInput): string {
@@ -41,6 +42,7 @@ function parseRaw(rawContent: string, fixture: string): ToolOutput {
   const parsed = parseCycloneDX(JSON.parse(rawContent));
   base.components = parsed.components;
   base.vulnerabilities = parsed.vulnerabilities;
+  base.diagnostics = mergeDiagnostics({ toolIssues: cycloneDxIssues(JSON.parse(rawContent)) }, undefined);
   return base;
 }
 
@@ -77,7 +79,9 @@ export const syftAdapter: Adapter = {
       const parsed = parseRaw(r.stdout, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
+      base.diagnostics = mergeDiagnostics(parsed.diagnostics, executionDiagnostics(r, logIssues(r.stderr, "stderr")));
     } catch (e) {
+      base.diagnostics = executionDiagnostics(exitInfo(e));
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     }
     return base;

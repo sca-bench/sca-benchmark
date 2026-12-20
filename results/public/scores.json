@@ -24033,7 +24033,7 @@
       ],
       "falsePositives": [],
       "falseNegatives": [
-        "pkg:pypi/chardet@5.2.0 기대[LGPL-2.1-or-later] 실제[lgpl-2]",
+        "pkg:pypi/chardet@5.2.0 기대[LGPL-2.1-or-later] 실제[lgpl-2.0]",
         "pkg:pypi/simplejson@3.19.2 기대[MIT OR AFL-2.1] 실제[academic free license (afl)]"
       ]
     }

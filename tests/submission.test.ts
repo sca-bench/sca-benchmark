@@ -14,8 +14,9 @@ import { parseCycloneDX } from "../core/cyclonedx.js";
 import { buildSite } from "../runner/site.js";
 import {
   loadSubmission, scoreSubmission, importSubmission, refreshSubmissionResults, hashSubmission, activeSubmissions,
-  fixtureInputs, submissionKey, parseSubmissionRaw, roundExpecteds, MANIFEST_FILE,
+  fixtureInputs, submissionKey, parseSubmissionRaw, roundExpecteds, validateManifest, reportCheck, MANIFEST_FILE,
 } from "../runner/submission.js";
+import { logger } from "../core/log.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
 import { readdirSync } from "node:fs";
 
@@ -209,6 +210,59 @@ test("사이트: 자체 보고 구간에 배지, 실행일, 취약점 DB 날짜 
   // 본 표(카테고리 개요)의 도구 행에는 제출 키가 없다.
   const glance = pubHtml.split('<section id="self-reported">')[0]!;
   assert.ok(!glance.includes("@self-reported"), "제출 행이 재현 가능 등급 표에 섞였다");
+});
+
+test("check: UTC 날짜보다 하루 앞선 지역 날짜는 통과하고, 그보다 뒤는 미래로 거절한다", () => {
+  const manifest = {
+    schema: 1, tool: "example-scanner", version: "1.0.0", round: ROUND, runDate: "2026-12-20",
+    environment: "Ubuntu 24.04 x86_64", settings: "scan", singleConfiguration: true, axes: ["component"],
+    inputKinds: ["source"], contact: "test@example.org", publicationConsent: true,
+    raws: [{ fixture: "java-maven", file: "raw/java-maven.json", sha256: "a".repeat(64) }],
+  };
+  // UTC 2026-12-19 23:54 이면 today 는 2026-12-19 이고, 한국 등에서는 이미 2026-12-20 이다.
+  const utcEvening = { expecteds, round: ROUND, dbSnapshot: FREEZE, today: "2026-12-19" };
+  assert.deepEqual(validateManifest(manifest, utcEvening).filter((p) => p.level === "error" && /runDate/.test(p.message)), []);
+  const later = validateManifest({ ...manifest, runDate: "2026-12-21" }, utcEvening).filter((p) => p.level === "error").map((p) => p.message).join("\n");
+  assert.match(later, /runDate 2026-12-21 is in the future/);
+});
+
+test("hash: 새 틀은 singleConfiguration 과 publicationConsent 를 false 로 두고, check 는 확인할 내용과 true 로 바꾸라고 안내한다", async () => {
+  const dir = path.join(tmp, "hash-empty");
+  mkdirSync(path.join(dir, "raw"), { recursive: true });
+  const hashed = await hashSubmission(dir);
+  assert.equal(hashed.created, true);
+  assert.equal(hashed.manifest.singleConfiguration, false);
+  assert.equal(hashed.manifest.publicationConsent, false);
+  const filled = {
+    ...hashed.manifest, tool: "example-scanner", version: "1.0.0", round: ROUND, runDate: RUN_DATE,
+    environment: "Ubuntu 24.04 x86_64", settings: "scan", contact: "test@example.org",
+    raws: [{ fixture: "java-maven", file: "raw/java-maven.json", sha256: "a".repeat(64) }],
+  };
+  const msgs = validateManifest(filled, ctx()).filter((p) => p.level === "error").map((p) => p.message).join("\n");
+  assert.match(msgs, /singleConfiguration must be true: confirm you used one configuration/);
+  assert.match(msgs, /set singleConfiguration to true/);
+  assert.match(msgs, /publicationConsent must be true: confirm that the scores, manifest and raw outputs may be published/);
+  assert.match(msgs, /set publicationConsent to true/);
+});
+
+test("check: 경고만 있고 통과하면 빠진 fixture 가 0 점으로 게시된다고 알린다", async () => {
+  const sub = await loadSubmission(subA, ctx());
+  const missing = sub.problems.filter((p) => p.level === "warning" && p.fixture).length;
+  assert.ok(missing > 0);
+  const chunks: string[] = [];
+  const info = logger.info, warn = logger.warn, error = logger.error;
+  logger.info = (msg) => { chunks.push(msg); };
+  logger.warn = (msg) => { chunks.push(msg); };
+  logger.error = (msg) => { chunks.push(msg); };
+  try {
+    reportCheck(sub, scoreSubmission(sub, expecteds));
+  } finally {
+    logger.info = info;
+    logger.warn = warn;
+    logger.error = error;
+  }
+  const note = missing === 1 ? "1 missing fixture will be published as 0." : `${missing} missing fixtures will be published as 0.`;
+  assert.match(chunks.join("\n"), new RegExp(`OK: \\d+ warnings\\. Ready to submit\\. ${note.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
 });
 
 test("입력 목록: 모든 공개 fixture 를 담고, 저장소 안 입력은 sha256, 원격 소스는 커밋과 압축 해시, 이미지는 sha256 해시를 적는다", async () => {

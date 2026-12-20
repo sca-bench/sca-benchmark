@@ -8,8 +8,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import type { Score } from "../core/schema.js";
-import { rescoreRawDirs, countTransientErrors, type OutRow } from "../runner/rescore.js";
+import type { Diagnostics, Score } from "../core/schema.js";
+import { rescoreRawDirs, countTransientErrors, diagnosticsRows, readDiagnostics, type OutRow } from "../runner/rescore.js";
 import { loadPublicAdapters } from "../runner/registry.js";
 import { validateExpected } from "../core/validate.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR } from "./helpers.js";
@@ -107,4 +107,17 @@ test("골든 재채점(자체 보고): 공개 쪽에 보관된 제출을 다시 
     committed.map((s) => ({ k: key(s), metrics: s.metrics, detail: s.detail, grade: s.grade })).sort((a, b) => a.k.localeCompare(b.k)),
     "보관된 제출의 재채점과 scores.json 이 다르다. npm run score 로 재생성해 같이 커밋한다",
   );
+});
+
+test("골든 재채점(진단): 공개 raw 에서 읽은 진단이 diagnostics.json 에 있고, 진단 파일의 원시 출력 항목은 raw 로 재현된다", async () => {
+  const committed = await readDiagnostics(path.join(PUBLIC_RESULTS_DIR, "diagnostics.json"));
+  const { outputs } = await rescoreRawDirs([RAW_DIR], loadAllExpected(), await loadPublicAdapters(), { quiet: true });
+  const fromRaw = (rows: { tool: string; fixture: string; diagnostics?: Diagnostics }[]) => rows
+    .flatMap((r) => (r.diagnostics?.toolIssues ?? []).filter((i) => i.fromRaw).map((i) => `${r.tool}|${r.fixture}|${i.severity}|${i.source}|${i.message}`))
+    .sort();
+  // 커밋된 파일은 공개 진단이다. raw 에서 다시 뽑은 것도 같은 함수(항목 선별, 정리 규칙, 길이 제한)를 거쳐 비교한다.
+  const regenerated = fromRaw(diagnosticsRows(outputs, "public"));
+  assert.ok(regenerated.length > 0, "공개 raw 에 진단이 있는 항목이 하나는 있어야 비교가 의미 있다");
+  assert.deepEqual(fromRaw(committed), regenerated, "npm run score 로 diagnostics.json 을 다시 만들어 커밋한다");
+  assert.ok(loadCommitted().outputs.every((o) => !("diagnostics" in o)), "outputs.json 에는 진단을 섞지 않는다");
 });

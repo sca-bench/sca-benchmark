@@ -8,6 +8,8 @@ import {
   licenseFamily,
   splitLicenseExpression,
   licenseSatisfied,
+  parseLicenseExpression,
+  familyMatches,
   matchSets,
   normalizeVulnId,
 } from "../core/normalize.js";
@@ -132,4 +134,157 @@ test("licenseSatisfied: OR 는 한 항, AND 는 모든 항이 있어야 한다",
   assert.equal(licenseSatisfied("MIT OR Apache-2.0", new Set(["mit"])), true);
   assert.equal(licenseSatisfied("MIT AND Apache-2.0", new Set(["mit"])), false);
   assert.equal(licenseSatisfied("MIT AND Apache-2.0", new Set(["mit", "apache"])), true);
+});
+
+// 도구 라이선스 문자열 목록으로 판정한다(채점과 같은 경로).
+const sat = (expected: string, tool: string[]): boolean => licenseSatisfied(expected, tool);
+
+test("licenseFamily: AGPL 은 GPL 과 다른 패밀리이고 LGPL 과도 섞이지 않는다", () => {
+  assert.equal(licenseFamily("AGPL-3.0-only"), "agpl-3.0");
+  assert.equal(licenseFamily("AGPL-3.0-or-later"), "agpl-3.0");
+  assert.equal(licenseFamily("GNU Affero General Public License v3"), "agpl-3.0");
+  assert.notEqual(licenseFamily("AGPL-3.0-only"), licenseFamily("GPL-3.0-only"));
+  assert.notEqual(licenseFamily("AGPL-3.0-only"), licenseFamily("LGPL-3.0-only"));
+  assert.notEqual(licenseFamily("LGPL-3.0-only"), licenseFamily("GPL-3.0-only"));
+  assert.equal(licenseFamily("GPL-3.0-only"), "gpl-3.0");
+  assert.equal(licenseFamily("LGPL-2.1-or-later"), "lgpl-2.1");
+});
+
+test("licenseSatisfied: AGPL 정답에 GPL, LGPL 출력은 맞지 않고 반대도 같다", () => {
+  assert.equal(sat("AGPL-3.0-only", ["GPL-3.0-only"]), false);
+  assert.equal(sat("GPL-3.0-only", ["AGPL-3.0-only"]), false);
+  assert.equal(sat("AGPL-3.0-only", ["LGPL-3.0-only"]), false);
+  assert.equal(sat("LGPL-3.0-only", ["AGPL-3.0-only"]), false);
+  assert.equal(sat("AGPL-3.0-only", ["AGPL-3.0-or-later"]), true);
+});
+
+test("parseLicenseExpression: 우선순위(WITH, AND, OR)와 괄호를 따른다", () => {
+  assert.deepEqual(parseLicenseExpression("MIT"), { kind: "leaf", id: "MIT" });
+  assert.deepEqual(parseLicenseExpression("BSD License"), { kind: "leaf", id: "BSD License" });
+  assert.deepEqual(parseLicenseExpression("MIT OR Apache-2.0 AND BSD-3-Clause"), {
+    kind: "or", children: [{ kind: "leaf", id: "MIT" }, { kind: "and", children: [{ kind: "leaf", id: "Apache-2.0" }, { kind: "leaf", id: "BSD-3-Clause" }] }],
+  });
+  assert.deepEqual(parseLicenseExpression("(MIT OR Apache-2.0) AND BSD-3-Clause"), {
+    kind: "and", children: [{ kind: "or", children: [{ kind: "leaf", id: "MIT" }, { kind: "leaf", id: "Apache-2.0" }] }, { kind: "leaf", id: "BSD-3-Clause" }],
+  });
+  assert.deepEqual(parseLicenseExpression("A OR B OR C"), {
+    kind: "or", children: [{ kind: "leaf", id: "A" }, { kind: "leaf", id: "B" }, { kind: "leaf", id: "C" }],
+  });
+  assert.deepEqual(parseLicenseExpression("GPL-2.0-only WITH Classpath-exception-2.0 OR MIT"), {
+    kind: "or", children: [{ kind: "leaf", id: "GPL-2.0-only" }, { kind: "leaf", id: "MIT" }],
+  });
+  assert.deepEqual(parseLicenseExpression("(LicenseRef-X)"), { kind: "leaf", id: "LicenseRef-X" });
+  assert.deepEqual(parseLicenseExpression("Zlib WITH LLVM-exception"), { kind: "leaf", id: "Zlib" });
+  assert.deepEqual(parseLicenseExpression("DocumentRef-A:LicenseRef-X OR MIT"), {
+    kind: "or", children: [{ kind: "leaf", id: "DocumentRef-A:LicenseRef-X" }, { kind: "leaf", id: "MIT" }],
+  });
+  // SPDX 식으로 읽을 수 없으면 null(이전 규칙으로 판정): 괄호 불일치, 슬래시, 쉼표, 소문자 연산자, 식별자가 아닌 토큰.
+  assert.equal(parseLicenseExpression("(MIT OR Apache-2.0"), null);
+  assert.equal(parseLicenseExpression("MIT/Apache-2.0"), null);
+  assert.equal(parseLicenseExpression("MIT, Apache-2.0"), null);
+  assert.equal(parseLicenseExpression("MIT or Apache-2.0"), null);
+  assert.equal(parseLicenseExpression("Apache License 2.0 OR MIT"), null);
+  // URL 의 슬래시는 구분자가 아니다.
+  assert.deepEqual(parseLicenseExpression("https://opensource.org/licenses/MIT"), { kind: "leaf", id: "https://opensource.org/licenses/MIT" });
+});
+
+test("licenseSatisfied: 정답이 AND 이면 도구의 OR 식을 인정하지 않는다", () => {
+  assert.equal(sat("MIT AND Apache-2.0", ["MIT OR Apache-2.0"]), false);
+  assert.equal(sat("MIT AND Apache-2.0", ["MIT AND Apache-2.0"]), true);
+  assert.equal(sat("MIT AND Apache-2.0", ["Apache-2.0 AND MIT"]), true);
+  assert.equal(sat("MIT AND Apache-2.0", ["MIT", "Apache-2.0"]), true); // 따로 낸 두 값은 둘 다 적용
+  assert.equal(sat("MIT AND Apache-2.0", ["MIT"]), false);
+});
+
+test("licenseSatisfied: 정답이 OR 이면 도구의 AND 식을 인정하지 않는다", () => {
+  assert.equal(sat("MIT OR Apache-2.0", ["MIT AND Apache-2.0"]), false);
+  assert.equal(sat("MIT OR Apache-2.0", ["Apache-2.0 OR MIT"]), true);
+  assert.equal(sat("MIT OR Apache-2.0", ["MIT"]), true); // 선택지 하나를 단독으로 낸 것은 인정(현행 유지)
+  assert.equal(sat("MIT OR Apache-2.0", ["BSD-3-Clause OR MIT"]), false); // 도구 선택지에 정답에 없는 BSD 가 있다
+  assert.equal(sat("MIT OR Apache-2.0", ["MIT", "Apache-2.0"]), true); // 값을 나눠 낸 것은 AND 로 단정하지 않는다
+  assert.equal(sat("MIT OR Apache-2.0", ["BSD-3-Clause"]), false);
+});
+
+test("licenseSatisfied: 단일 정답에 도구의 OR 식은 인정하지 않고 AND 식은 인정한다", () => {
+  assert.equal(sat("MIT", ["MIT OR Apache-2.0"]), false);
+  assert.equal(sat("MIT", ["MIT"]), true);
+  assert.equal(sat("MIT", ["MIT AND BSD-3-Clause"]), true); // 남는 라이선스는 감점하지 않는다(다음 회차 검토 대상)
+  assert.equal(sat("MIT", ["The MIT License"]), true);
+});
+
+test("licenseSatisfied: 괄호로 섞인 식은 구조대로 판정한다", () => {
+  const e = "MPL-2.0 AND (Apache-2.0 OR MIT)";
+  assert.equal(sat(e, ["MPL-2.0 AND (Apache-2.0 OR MIT)"]), true);
+  assert.equal(sat(e, ["(MIT OR Apache-2.0) AND MPL-2.0"]), true);
+  assert.equal(sat(e, ["MPL-2.0", "MIT"]), true);
+  assert.equal(sat(e, ["MPL-2.0 OR MIT"]), false); // MPL 을 선택지로만 냈다
+  assert.equal(sat(e, ["MPL-2.0 AND Apache-2.0 AND MIT"]), false); // OR 자리를 AND 로 냈다
+  assert.equal(sat("Apache-2.0 AND BSD-3-Clause", ["(Apache-2.0 OR MIT) AND BSD-3-Clause"]), false);
+});
+
+test("licenseSatisfied: WITH 예외는 패밀리를 바꾸지 않는다", () => {
+  assert.equal(sat("Apache-2.0 WITH LLVM-exception", ["Apache-2.0"]), true);
+  assert.equal(sat("Apache-2.0", ["Apache-2.0 WITH LLVM-exception"]), true);
+  assert.equal(sat("GPL-2.0-only WITH Classpath-exception-2.0", ["GPL-2.0-only"]), true);
+  assert.equal(sat("Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT", ["MIT"]), true);
+  assert.equal(sat("GPL-2.0-only WITH Classpath-exception-2.0 AND MIT", ["GPL-2.0-only WITH Classpath-exception-2.0 OR MIT"]), false);
+});
+
+test("licenseSatisfied: 중첩 식은 논리합 표준형의 가지로 판정한다", () => {
+  // 도구가 고를 수 있는 가지(Apache-2.0)가 단일 정답 MIT 와 다르면, 단일 정답에 OR 식을 인정하지 않는 규칙과 같이 오답이다.
+  assert.equal(sat("MIT", ["(MIT AND ISC) OR Apache-2.0"]), false);
+  assert.equal(sat("MIT", ["(MIT AND ISC) OR (MIT AND BSD-3-Clause)"]), true); // 모든 가지에 MIT 가 있다
+  assert.equal(sat("MIT AND Apache-2.0", ["(MIT AND ISC) OR (Apache-2.0 AND BSD-3-Clause)"]), false);
+  assert.equal(sat("MIT AND Apache-2.0", ["(MIT AND Apache-2.0) OR (MIT AND Apache-2.0 AND ISC)"]), true);
+  assert.equal(sat("MIT OR Apache-2.0", ["(MIT AND ISC) OR Apache-2.0"]), true); // 가지마다 정답의 한 선택지를 담는다
+  assert.equal(sat("(MIT AND ISC) OR Apache-2.0", ["MIT"]), false);
+  assert.equal(sat("(MIT AND ISC) OR Apache-2.0", ["ISC AND MIT"]), true);
+  assert.equal(sat("(MIT AND ISC) OR Apache-2.0", ["MIT", "ISC"]), true);
+});
+
+test("licenseSatisfied: 단독 WITH 식과 괄호만 싼 식별자는 자기 자신과 맞는다", () => {
+  assert.equal(sat("Zlib WITH LLVM-exception", ["Zlib WITH LLVM-exception"]), true);
+  assert.equal(sat("Zlib WITH LLVM-exception", ["Zlib WITH LLVM-exception AND MIT"]), true);
+  assert.equal(sat("(LicenseRef-X)", ["(LicenseRef-X)"]), true);
+  assert.equal(sat("LicenseRef-X", ["(LicenseRef-X)"]), true);
+  assert.equal(sat("DocumentRef-A:LicenseRef-X", ["DocumentRef-A:LicenseRef-X"]), true);
+  assert.equal(sat("DocumentRef-A:LicenseRef-X", ["DocumentRef-B:LicenseRef-X"]), false);
+});
+
+test("licenseSatisfied: SPDX 식으로 읽을 수 없는 값은 이전 규칙(항 집합, 연산자 무시)으로 판정한다", () => {
+  assert.equal(sat("MIT", ["(MIT OR Apache-2.0"]), true); // 괄호 불일치: 이전처럼 1점
+  assert.equal(sat("MIT", ["MIT/Apache-2.0"]), true);
+  assert.equal(sat("Apache-2.0", ["MIT/Apache-2.0"]), true);
+  assert.equal(sat("MIT", ["MIT, Apache-2.0"]), true);
+  assert.equal(sat("MIT AND Apache-2.0", ["MIT/Apache-2.0"]), true);
+  assert.equal(sat("MIT OR Apache-2.0", ["MIT/Apache-2.0"]), true);
+  assert.equal(sat("MIT", ["https://opensource.org/licenses/MIT"]), true);
+  // 소문자 or 는 분류자 문구의 일부일 수 있어 나누지 않는다(이전과 같다).
+  assert.equal(sat("LGPL-2.0-or-later", ["GNU Lesser General Public License v2 or later (LGPLv2+)"]), true);
+  // 정답 쪽이 비표준이어도 같다.
+  assert.equal(sat("MIT/Apache-2.0", ["MIT"]), false);
+  assert.equal(sat("MIT/Apache-2.0", ["MIT", "Apache-2.0"]), true);
+});
+
+test("licenseFamily: + 는 or-later 와 같은 패밀리다(-only 와 -or-later 는 구분하지 않는다)", () => {
+  assert.equal(licenseFamily("GPL-2.0+"), "gpl-2.0");
+  assert.equal(licenseFamily("GPL-2.0+"), licenseFamily("GPL-2.0-or-later"));
+  assert.equal(sat("GPL-2.0-or-later", ["GPL-2.0+"]), true);
+  assert.equal(sat("GPL-2.0+ OR MIT", ["GPL-2.0-or-later"]), true);
+});
+
+test("licenseFamily: AGPL, GPL 의 주 버전 표기와 버전 없는 표기", () => {
+  assert.equal(licenseFamily("GNU Affero General Public License v3"), "agpl-3.0");
+  assert.equal(licenseFamily("AGPL"), "agpl-");
+  assert.equal(licenseFamily("GNU Affero"), "agpl-");
+  assert.equal(licenseFamily("GPLv2+"), "gpl-2.0");
+  assert.equal(familyMatches("agpl-", "agpl-3.0"), true);
+  assert.equal(familyMatches("agpl-3.0", "agpl-1.0"), false);
+  assert.equal(familyMatches("agpl-", "gpl-3.0"), false);
+  assert.equal(familyMatches("lgpl-", "gpl-"), false);
+  assert.equal(sat("AGPL-3.0-only", ["GNU Affero General Public License v3"]), true);
+  assert.equal(sat("AGPL-3.0-only", ["AGPL"]), true);
+  assert.equal(sat("AGPL-3.0-only", ["GNU Affero"]), true);
+  assert.equal(sat("AGPL-3.0-only", ["GPL"]), false);
+  assert.equal(sat("GPL-3.0-only", ["GPL"]), true);
 });

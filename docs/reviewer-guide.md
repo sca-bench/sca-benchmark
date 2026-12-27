@@ -38,7 +38,7 @@ We suggest starting with `java-maven`, a small fixture with 13 components in its
    ```bash
    git clone https://github.com/sca-bench/sca-benchmark.git
    cd sca-benchmark
-   npm install
+   npm ci
    npx tsx runner/cli.ts truth-check java-maven
    ```
 

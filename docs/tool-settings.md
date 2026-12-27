@@ -90,7 +90,7 @@ Rescoring rebuilds the items that come from raw outputs and keeps what only the 
 
 Official results come from the [measure workflow](../.github/workflows/measure.yml). Installing the tools is not enough: each tool needs the preparation below, and if one step is missing a score can drop without any error. The workflow file is the authority when this table and the file differ.
 
-Common to all tools: an `ubuntu-24.04` runner (linux/amd64), Node.js 22, `npm ci`, Temurin JDK 17 and 25, the round's frozen vulnerability database in `SCAB_VULN_DB_DIR` with its date in `SCAB_VULN_DB_DATE`, and `npx tsx runner/cli.ts run --only <tool> --no-merge`. Tool versions come from `tools.lock`.
+Common to all tools: an `ubuntu-24.04` runner (linux/amd64), Node.js 22, `npm ci`, Temurin JDK 17 and 25, the round's frozen vulnerability database in `SCAB_VULN_DB_DIR` with its date in `SCAB_VULN_DB_DATE`, and `npx tsx runner/cli.ts run --only <tool> --no-merge`. That command is for the workflow only: `--no-merge` replaces all results with this run, and the workflow joins the per-tool jobs afterwards. On your own computer leave `--no-merge` out and follow [Reproducing the published results](reproduce.md). Tool versions come from `tools.lock`.
 
 | Tool | Preparation | Settings |
 |---|---|---|
@@ -108,7 +108,8 @@ The host tool versions seen by each tool's run (JDK, Maven, Gradle, Python, pnpm
 
 Limits of rerunning:
 
-- The frozen database is a CI artifact of the measurement run. It can be downloaded with a GitHub login and expires after 90 days. A past day's database cannot be rebuilt (see [methodology](methodology.md#vulnerability-db-snapshot)).
+- The frozen database is a CI artifact of the measurement run. It can be downloaded with a GitHub login and expires after 90 days. A past day's database cannot be rebuilt; `vuln-db restore` brings back the ones that can still be obtained (the upstream providers must still keep them, the OSV files are a selection without Debian, and the same tool versions must be installed) (see [methodology](methodology.md#restoring-a-rounds-databases)).
+- A partial run (some fixtures or tools) keeps the run record of the round in `run-info.json` and lists what it measured again under `partialRuns`.
 - Two paths read live data even with a frozen database: dependency-check's NPM Audit analyzer and osv-scanner's transitive dependency resolution. Results on the affected fixtures can change over time.
 - Rescoring the published raw outputs with `npm run score` needs none of the above and is always possible.
 

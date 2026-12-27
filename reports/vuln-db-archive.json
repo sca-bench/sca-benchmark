@@ -1,0 +1,72 @@
+{
+  "rounds": {
+    "2026-12": {
+      "dbSnapshot": "2026-12-16",
+      "bundles": [
+        {
+          "file": "sca-bench-vuln-db-2026-12-osv.zip",
+          "url": "https://github.com/sca-bench/sca-benchmark/releases/download/round-2026-12/sca-bench-vuln-db-2026-12-osv.zip",
+          "sha256": "150e4776cc0b27e1164896dea9832800c58bb2aef4373b92a62a3c0730bc6c36",
+          "bytes": 305929045,
+          "license": "per source, see NOTICE"
+        },
+        {
+          "file": "sca-bench-vuln-db-2026-12-osv-alpine-cc-by-sa.zip",
+          "url": "https://github.com/sca-bench/sca-benchmark/releases/download/round-2026-12/sca-bench-vuln-db-2026-12-osv-alpine-cc-by-sa.zip",
+          "sha256": "9f446aea92889f764df8446aade02f5428f02de0fc1a121c67a8b0f9887eafb0",
+          "bytes": 10322174,
+          "license": "CC-BY-SA 4.0"
+        }
+      ],
+      "withheld": [
+        {
+          "db": "osv-debian",
+          "path": "osv/osv-scalibr/Debian/all.zip",
+          "sha256": "3195d11fd8c379d5ecdece6e4d3cdf641cb49a814f508c572ec34501a6f93def",
+          "tools": [
+            "osv-scanner"
+          ],
+          "fixtures": [
+            "image-debian-backport"
+          ],
+          "reason": "The redistribution terms of the original Debian data have not been confirmed, so the OSV Debian file (DEBIAN-CVE, DSA, DLA, DTSA and the rest) is not distributed"
+        }
+      ],
+      "grype": {
+        "file": "vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst",
+        "url": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst",
+        "sha256": "b652f900ed9d0be778d34dd788c8fbb4f0f4930feb44163492fee811181e3170"
+      },
+      "trivy": {
+        "db": {
+          "ref": "ghcr.io/aquasecurity/trivy-db@sha256:272d8b99ba29bf76c8b2d2cba0c1b6be2e81b7d3189a61d8683eb585edd37039",
+          "path": "trivy/db/trivy.db",
+          "sha256": "43705a1f8aca30fcb776ed96d5b20406ac3cad094c2ad90ee3731784c4f24705",
+          "metadataSha256": "aad89f427dd8fd001f14b9b68ab8ae42f5995ddd9172ae1b0b375648cb4eaa5c"
+        },
+        "javaDb": {
+          "ref": "ghcr.io/aquasecurity/trivy-java-db@sha256:c0e93f34bc3fafa75e615bc60fcee949bb47efb1d5ef1fa2fa479c1b6b77546b",
+          "path": "trivy/java-db/trivy-java.db",
+          "sha256": "b59dc5e063cc4fa368d0e3acf427a53a09a4e4f50d01444e1fe01e3b7427d16e",
+          "metadataSha256": "317e32876580f68a596cfe6765be00184b803551b71c490e1f384eb7fef7feb5"
+        }
+      },
+      "unavailable": [
+        {
+          "db": "dc",
+          "tools": [
+            "dependency-check"
+          ],
+          "reason": "Not distributed because the redistribution terms of its original data (NVD and others) have not been confirmed, and the NVD API cannot return the state of a past date. A rebuilt database can give different results. The saved raw output can still be rescored",
+          "files": {
+            "dc/jsrepository.json": "b005aca059f889c16841d596c1cd0e158f8ab8fde2461146010669e0e6c0945c",
+            "dc/jsrepository.json.properties": "81224820c5e393b84d929d268027ee5e1953f6736da629ae8bdb4acaba8cd279",
+            "dc/odc.mv.db": "a96e017b35b56c35fde0cad8f9eddfa0d4fa9175767ad9bbd8071b4824a85a0a",
+            "dc/publishedSuppressions.xml": "ca8251d45bf93a4d433fe9df2677119cae93428fd8bb9892184b238a83d91230",
+            "dc/publishedSuppressions.xml.properties": "b1e1ddeead021788b484eb18231a4a0683544c9d23c7b58aebeebd7f5d563a1d"
+          }
+        }
+      ]
+    }
+  }
+}

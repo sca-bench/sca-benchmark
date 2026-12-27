@@ -88,9 +88,10 @@ export function parseSpdx(doc: unknown): ParsedSpdx {
     if (!p.SPDXID || roots.has(p.SPDXID) || notShipped.has(p.SPDXID)) continue;
     const purl = (p.externalRefs ?? []).find((r) => (r.referenceType ?? "").toLowerCase() === "purl")?.referenceLocator;
     if (!purl) continue;
-    const lic = licenseValue(p.licenseConcluded) ?? licenseValue(p.licenseDeclared);
+    const licRaw = [p.licenseConcluded, p.licenseDeclared].find((v) => licenseValue(v) !== undefined)?.trim();
+    const lic = licenseValue(licRaw);
     const scope: Scope = hasGraph ? (direct.has(p.SPDXID) ? "direct" : "transitive") : "unknown";
-    components.push({ purl, name: p.name ?? "", version: p.versionInfo ?? "", licenses: lic ? [lic] : [], scope });
+    components.push({ purl, name: p.name ?? "", version: p.versionInfo ?? "", licenses: lic ? [lic] : [], ...(licRaw && licRaw !== lic ? { licensesRaw: [licRaw] } : {}), scope });
   }
 
   const fileLicenses = new Set<string>();

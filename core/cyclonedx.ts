@@ -23,7 +23,7 @@ interface CdxDep {
 }
 interface CdxVuln {
   id?: string;
-  affects?: { ref?: string }[];
+  affects?: ({ ref?: string } | null)[];
   recommendation?: string;
   ratings?: { severity?: string }[];
 }
@@ -43,6 +43,12 @@ function extractLicenses(ls?: CdxLicense[]): string[] {
     else if (l.license?.name) out.push(normalizeLicense(l.license.name));
   }
   return [...new Set(out)];
+}
+
+/** 별칭 정규화 전의 표기(정규화가 바꾼 값이 있을 때만). */
+function rawLicenses(ls?: CdxLicense[]): string[] | undefined {
+  const raw = (ls ?? []).map((l) => (l.expression ?? l.license?.id ?? l.license?.name ?? "").trim()).filter(Boolean);
+  return raw.some((r) => normalizeLicense(r) !== r) ? [...new Set(raw)] : undefined;
 }
 
 export interface ParsedSbom {
@@ -115,11 +121,13 @@ export function parseCycloneDX(bom: unknown): ParsedSbom {
       const isRoot = isProjectRoot({ ref, purlKey, name: c.name ?? "", version: c.version ?? "" });
       let scope: Scope = "unknown";
       if (hasGraph && !isRoot) scope = directRefs.has(ref) || directRefs.has(purlKey) ? "direct" : "transitive";
+      const licensesRaw = rawLicenses(c.licenses);
       return {
         purl: c.purl!,
         name: c.name ?? "",
         version: c.version ?? "",
         licenses: extractLicenses(c.licenses),
+        ...(licensesRaw ? { licensesRaw } : {}),
         scope,
         ...(c.scope === "optional" ? { optional: true } : {}),
         isRoot,
@@ -129,14 +137,22 @@ export function parseCycloneDX(bom: unknown): ParsedSbom {
     .filter((c) => !c.isRoot)
     .map(({ isRoot: _isRoot, ...c }) => c);
 
+  // affects 의 ref 는 bom-ref 다. purl 을 bom-ref 로 쓰지 않는 도구도 있어 컴포넌트의 purl 로 푼다. 풀지 못한 값은 그대로 둔다.
+  const purlByRef = new Map(comps.flatMap((c) => (c["bom-ref"] && c.purl ? [[c["bom-ref"], c.purl] as const] : [])));
   const vulnerabilities: NormalizedVuln[] = (b.vulnerabilities ?? [])
     .filter((v) => v.id)
-    .map((v) => ({
-      cve: v.id!,
-      affectedPurl: v.affects?.[0]?.ref,
-      fixedVersion: fixedFromRecommendation(v.recommendation),
-      severity: v.ratings?.[0]?.severity,
-    }));
+    .map((v) => {
+      const affectedPurl = v.affects?.[0]?.ref;
+      const refs = (Array.isArray(v.affects) ? v.affects : []).map((a) => a?.ref).filter((r): r is string => typeof r === "string" && r !== "");
+      const purls = refs.map((r) => purlByRef.get(r) ?? r);
+      return {
+        cve: v.id!,
+        affectedPurl,
+        ...(purls.length && (purls.length > 1 || purls[0] !== affectedPurl) ? { affectedPurls: purls } : {}),
+        fixedVersion: fixedFromRecommendation(v.recommendation),
+        severity: v.ratings?.[0]?.severity,
+      };
+    });
 
   return { components, vulnerabilities, models: parseModels(comps) };
 }

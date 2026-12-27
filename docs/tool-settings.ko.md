@@ -90,7 +90,7 @@ TLS 가로채기 프록시 뒤에서 cdxgen 이미지를 돌릴 때는 `NODE_EXT
 
 공식 결과는 [측정 워크플로](../.github/workflows/measure.yml)에서 나온다. 도구를 설치하는 것만으로는 부족하고 도구마다 아래 준비가 필요하며, 하나라도 빠지면 오류 없이 점수가 떨어질 수 있다. 이 표와 워크플로 파일이 다르면 워크플로 파일이 기준이다.
 
-모든 도구에 공통인 것은 `ubuntu-24.04` 러너(linux/amd64), Node.js 22, `npm ci`, Temurin JDK 17 과 25, 회차의 동결 취약점 DB(`SCAB_VULN_DB_DIR`, 동결일은 `SCAB_VULN_DB_DATE`), 실행 명령 `npx tsx runner/cli.ts run --only <도구> --no-merge` 다. 도구 판은 `tools.lock` 을 따른다.
+모든 도구에 공통인 것은 `ubuntu-24.04` 러너(linux/amd64), Node.js 22, `npm ci`, Temurin JDK 17 과 25, 회차의 동결 취약점 DB(`SCAB_VULN_DB_DIR`, 동결일은 `SCAB_VULN_DB_DATE`), 실행 명령 `npx tsx runner/cli.ts run --only <도구> --no-merge` 다. 이 명령은 워크플로 전용이다. `--no-merge` 는 모든 결과를 이번 실행분으로 바꾸며, 워크플로는 도구별 작업의 결과를 나중에 합친다. 자기 컴퓨터에서는 `--no-merge` 를 빼고 [공개 결과 재현하기](reproduce.ko.md)를 따른다. 도구 판은 `tools.lock` 을 따른다.
 
 | 도구 | 준비 | 설정 |
 |---|---|---|
@@ -108,7 +108,8 @@ TLS 가로채기 프록시 뒤에서 cdxgen 이미지를 돌릴 때는 `NODE_EXT
 
 다시 실행할 때의 한계는 다음과 같다.
 
-- 동결 DB 는 측정 실행의 CI artifact 로, GitHub 로그인으로 받을 수 있고 90일 뒤 만료된다. 지난 날짜의 DB 는 다시 만들 수 없다([방법론](methodology.ko.md#취약점-db-스냅샷) 참조).
+- 동결 DB 는 측정 실행의 CI artifact 로, GitHub 로그인으로 받을 수 있고 90일 뒤 만료된다. 지난 날짜의 DB 는 다시 만들 수 없고, 아직 구할 수 있는 것만 `vuln-db restore` 로 복원한다. 원 배포처가 보존하고 있어야 하고, OSV 파일은 Debian 을 뺀 선별본이며, 같은 판의 도구를 설치해야 한다([방법론](methodology.ko.md#회차의-db-복원하기) 참조).
+- 부분 실행(일부 fixture 나 도구)은 `run-info.json` 의 회차 실행 기록을 그대로 두고, 다시 잰 것을 `partialRuns` 에 적는다.
 - DB 를 동결해도 실시간 데이터를 읽는 경로가 둘 있다. dependency-check 의 NPM Audit 분석기와 osv-scanner 의 전이 의존성 해석이다. 해당 fixture 의 결과는 시간이 지나면 달라질 수 있다.
 - 공개한 원시 출력을 `npm run score` 로 다시 채점하는 것은 위 준비 없이 언제든 할 수 있다.
 

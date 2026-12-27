@@ -27,6 +27,16 @@ The round id is the one already used in `reports/highlights.json` and on the lea
 | `RELEASE_NOTES.md` | used as the release description |
 | `zenodo-metadata.json` | values to enter in the Zenodo upload form |
 
+## Vulnerability database bundles
+
+The release script does not include vulnerability databases. `reports/vuln-db-archive.json` (in the data archive) lists, per round, the two archive bundles with their sha256, the upstream addresses and digests for grype and trivy, and what cannot be restored. An outsider can measure again only under conditions: the upstream providers still keep the grype and trivy files, the same tool versions are installed, and the OSV files are a selection without Debian (no osv-scanner rerun on `image-debian-backport`, none for dependency-check). See [methodology](methodology.md#restoring-a-rounds-databases).
+
+For a new round, after the freeze:
+
+1. Build the bundles from the frozen snapshot with `npx tsx scripts/make-vuln-db-bundle.ts <snapshot> <out> <YYYY-MM>`. It takes only the OSV and Go databases and reports the records it leaves out.
+2. Add the round to the list: bundle sha256, the grype address and checksum from `snapshot.json` (`From:`), the trivy digests (`tools.trivy.oci`) and file hashes.
+3. Check the licenses in each `NOTICE` and decide whether to distribute. If so, set `url` to the address the file will have in the release (`https://github.com/sca-bench/sca-benchmark/releases/download/<tag>/<file>`) before tagging, and attach the bundles to the draft release. A published release cannot take more files. Otherwise leave `url` empty. A correction release keeps the addresses of the first one.
+
 ## Making a release
 
 Run the script on a full (not shallow) checkout of the public repository, with tags fetched. It reads only committed content and does not tag, publish or upload anything.
@@ -49,7 +59,7 @@ The release notes have this form, in English followed by Korean: round, first pu
 
 Records are uploaded directly in the Zenodo web form, not through the GitHub integration.
 
-- The same files and hashes are on GitHub and Zenodo. Zenodo's documentation does not say that the integration archives release assets.
+- The files listed in `SHA256SUMS` are the same on GitHub and Zenodo. The vulnerability database bundles are on GitHub only. Zenodo's documentation does not say that the integration archives release assets.
 - The integration ingests only releases made after it is enabled, and it reads metadata from the tagged commit.
 - A DOI can be reserved before publishing, and the resource type and two licenses (`apache-2.0`, `cc-by-4.0`) can be set in the form.
 

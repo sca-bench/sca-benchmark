@@ -19,7 +19,7 @@ import { parseCycloneDX, type ParsedSbom } from "../core/cyclonedx.js";
 import { isSpdxJson, parseSpdx } from "../core/spdx.js";
 import { scoreAll, expectedAxes } from "../core/score.js";
 import { logger } from "../core/log.js";
-import { toOutRow, isPub, withoutDiagnostics, type OutRow } from "./rescore.js";
+import { toOutRow, isPub, withoutDiagnostics, sortScores, sortOutputs, type OutRow } from "./rescore.js";
 import { ensureGitSource, archiveUrl } from "./fetch-source.js";
 
 export const SELF_REPORTED_SUFFIX = "@self-reported";
@@ -432,11 +432,11 @@ export async function refreshSubmissionResults(dirs: { publicDir: string; privat
   const pub = (g: number, t: string): boolean => isPub(g, t, privTools, fresh.publicKeys);
   await mkdir(dirs.privateDir, { recursive: true });
   await mkdir(dirs.publicDir, { recursive: true });
-  await writeFile(path.join(dirs.privateDir, "scores.json"), JSON.stringify(scores, null, 2));
-  await writeFile(path.join(dirs.privateDir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs), null, 2));
+  await writeFile(path.join(dirs.privateDir, "scores.json"), JSON.stringify(sortScores(scores), null, 2));
+  await writeFile(path.join(dirs.privateDir, "outputs.json"), JSON.stringify(withoutDiagnostics(sortOutputs(outputs)), null, 2));
   const pubScores = scores.filter((s) => pub(s.grade, s.tool));
-  await writeFile(path.join(dirs.publicDir, "scores.json"), JSON.stringify(pubScores, null, 2));
-  await writeFile(path.join(dirs.publicDir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs.filter((o) => pub(o.grade, o.tool))), null, 2));
+  await writeFile(path.join(dirs.publicDir, "scores.json"), JSON.stringify(sortScores(pubScores), null, 2));
+  await writeFile(path.join(dirs.publicDir, "outputs.json"), JSON.stringify(withoutDiagnostics(sortOutputs(outputs.filter((o) => pub(o.grade, o.tool)))), null, 2));
   return { total: scores.length, pub: pubScores.length, submissions: fresh.infos };
 }
 

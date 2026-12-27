@@ -27,6 +27,16 @@
 | `RELEASE_NOTES.md` | 릴리스 설명에 쓴다 |
 | `zenodo-metadata.json` | Zenodo 업로드 화면에 옮겨 적는 값 |
 
+## 취약점 DB 묶음
+
+릴리스 스크립트는 취약점 DB 를 넣지 않는다. 데이터 압축 파일에 든 `reports/vuln-db-archive.json` 에 회차별로 보관 묶음 두 개의 sha256, grype 와 trivy 의 원 배포처 주소와 해시, 복원할 수 없는 것을 적는다. 외부에서 다시 측정하는 데는 조건이 있다. 원 배포처가 grype 와 trivy 파일을 보존하고 있어야 하고, 같은 판의 도구를 설치해야 하며, OSV 파일은 Debian 을 뺀 선별본이다(osv-scanner 는 `image-debian-backport` 를, dependency-check 는 전체를 다시 측정할 수 없다). [방법론](methodology.ko.md#회차의-db-복원하기)을 본다.
+
+새 회차에는 동결한 뒤 다음을 한다.
+
+1. `npx tsx scripts/make-vuln-db-bundle.ts <스냅샷> <출력> <YYYY-MM>` 로 묶음을 만든다. OSV 와 Go DB 만 담고, 뺀 항목을 알려 준다.
+2. 목록에 회차를 더한다. 묶음 sha256, `snapshot.json` 의 grype 주소와 해시(`From:`), trivy 해시(`tools.trivy.oci`)와 파일 해시를 적는다.
+3. 각 `NOTICE` 의 라이선스를 확인하고 배포할지 정한다. 배포하면 태그를 만들기 전에 릴리스에서 쓰일 주소(`https://github.com/sca-bench/sca-benchmark/releases/download/<태그>/<파일>`)를 `url` 에 적고, 초안 릴리스에 묶음을 첨부한다. 게시한 릴리스에는 파일을 더할 수 없다. 배포하지 않으면 `url` 을 비워 둔다. 정정 릴리스는 첫 릴리스의 주소를 그대로 쓴다.
+
 ## 릴리스 만들기
 
 태그까지 받은 공개 저장소의 전체(얕지 않은) 체크아웃에서 실행한다. 스크립트는 커밋된 내용만 읽고, 태그나 게시, 업로드를 하지 않는다.
@@ -49,7 +59,7 @@ npx tsx scripts/make-release.ts --out /tmp/release --commit <커밋>
 
 GitHub 연동이 아니라 Zenodo 웹 화면에서 직접 올린다.
 
-- GitHub 와 Zenodo 에 같은 파일과 해시가 남는다. Zenodo 문서에는 연동이 릴리스 첨부 파일을 보관한다는 설명이 없다.
+- `SHA256SUMS` 에 적힌 파일은 GitHub 와 Zenodo 에서 같다. 취약점 DB 묶음은 GitHub 에만 둔다. Zenodo 문서에는 연동이 릴리스 첨부 파일을 보관한다는 설명이 없다.
 - 연동은 켠 뒤에 만든 릴리스만 가져오고, 메타데이터는 태그 커밋에서 읽는다.
 - 게시 전에 DOI 를 예약할 수 있고, 화면에서 자료 유형과 두 라이선스(`apache-2.0`, `cc-by-4.0`)를 지정할 수 있다.
 

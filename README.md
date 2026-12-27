@@ -8,15 +8,15 @@ SCA Bench is a neutral benchmark that measures how accurate SCA (Software Compos
 
 ## Evaluate your own tool
 
-Score the SCA tool you use, commercial or open source, on your own computer and compare it with the published tools. The benchmark sends nothing out. You need Node.js 20 or later and access to the npm registry. Docker is needed only if you scan the container image inputs, and you do not need `scripts/install-tools.sh`.
+Score the SCA tool you use, commercial or open source, on your own computer and compare it with the published tools. Tools are compared through the SBOM (software bill of materials, the list of components in a piece of software) they produce; CycloneDX is one standard SBOM format. The benchmark sends nothing out. You need Node.js 20 or later and access to the npm registry. Docker is needed only if you scan the container image inputs, and you do not need `scripts/install-tools.sh`.
 
 ```bash
-npm install
+npm ci
 npm run try -- "my-tool scan {src} --format cyclonedx-json -o {out}"   # a tool with a command line
 npm run try                                                            # a tool with only a web page: follow the printed steps
 ```
 
-Replace `my-tool scan ...` with your tool's own command; `{src}` is the input folder and `{out}` is the result file. If `npm install` fails with a certificate error on a company network (such as `SELF_SIGNED_CERT_IN_CHAIN`), point Node.js at your company CA certificate: `NODE_EXTRA_CA_CERTS=/path/to/ca.pem npm install`. If it still fails, also try npm's own `cafile` setting (`npm config set cafile /path/to/ca.pem`).
+Replace `my-tool scan ...` with your tool's own command; `{src}` is the input folder and `{out}` is the result file. If `npm ci` fails with a certificate error on a company network (such as `SELF_SIGNED_CERT_IN_CHAIN`), point Node.js at your company CA certificate: `NODE_EXTRA_CA_CERTS=/path/to/ca.pem npm ci`. If it still fails, also try npm's own `cafile` setting (`npm config set cafile /path/to/ca.pem`). Other tools need their own variables: see [networks that intercept TLS](docs/reproduce.md#networks-that-intercept-tls).
 
 Result formats and how to get a tool listed: https://sca-bench.github.io/docs/evaluate. To submit results of a tool you run yourself (self-reported), see [docs/vendor-submission.md](docs/vendor-submission.md).
 
@@ -24,7 +24,7 @@ Result formats and how to get a tool listed: https://sca-bench.github.io/docs/ev
 
 A fixture is a project under test, with its own ground truth. An axis is one thing that is measured, such as components, licenses or vulnerabilities. A round is one dated measurement of the tools (for example `2026-12`) with the tool versions and the vulnerability database frozen. The grade says where a result came from (see Reproducibility below). An AIBOM is a bill of materials for AI models.
 
-F1 (precision and recall combined) is the basis for comparing tools. It is a value from 0 to 1. The leaderboard's summary cards and its tables by ecosystem show it as a decimal (0.95), and the All metrics tables show it as a percentage (95%). The leaderboard marks cells that are not ordinary scores as follows.
+F1 is the basis for comparing tools. It combines precision (the share of reported items that are correct) and recall (the share of ground truth items that were found). It is a value from 0 to 1. The leaderboard's summary cards and its tables by ecosystem show it as a decimal (0.95), and the All metrics tables show it as a percentage (95%). The leaderboard marks cells that are not ordinary scores as follows.
 
 | On the leaderboard | Meaning | In the average |
 |---|---|---|
@@ -77,10 +77,10 @@ docs/       Methodology, governance, reproduction procedure
 
 ## Running
 
-This section reproduces the published results by running the open-source tools, which needs much more than scoring your own tool (above). You need Node.js 20 or later, network access, and Docker (container image fixtures and BomLens). `scripts/install-tools.sh` also needs curl, tar, unzip, Go (for osv-scalibr) and Java 25 (for ORT). To check only the ground truth of a fixture, see [docs/reviewer-guide.md](docs/reviewer-guide.md).
+To reproduce the published results, follow [docs/reproduce.md](docs/reproduce.md): rescoring the published raw outputs needs only Node.js, and measuring again needs the round's vulnerability databases and tool versions. The commands below run the open-source tools with whatever databases are current on that day, so their results are a new measurement, not a reproduction. You need Node.js 20 or later, network access, and Docker (container image fixtures and BomLens). `scripts/install-tools.sh` also needs curl, tar, unzip, Go (for osv-scalibr) and Java 25 (for ORT). To check only the ground truth of a fixture, see [docs/reviewer-guide.md](docs/reviewer-guide.md).
 
 ```bash
-npm install
+npm ci
 sh scripts/install-tools.sh           # Install measurement tools at the pinned versions in tools.lock (separate from global installs)
 sh scripts/install-tools.sh scancode  # ScanCode Toolkit, only for the file-level license fixtures (needs Python)
 npx tsx runner/cli.ts run [fixture]   # Run tools + score + generate leaderboard
@@ -92,7 +92,7 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <name>  # Bu
 
 ## Reproducibility
 
-- Reproducible: anyone can rerun the same version of the tool (OSS tools). With the same versions and the same round's vulnerability database snapshot, the results should be the same, except where a tool reads live data. The snapshot is a CI artifact that can be downloaded with a GitHub login and expires after 90 days, so vulnerability results from a later rerun can differ. Rescoring the published raw outputs (`npm run score`) is always possible. See [reproducing a round's measurement](docs/tool-settings.md#reproducing-a-rounds-measurement). The ranked tables on the public leaderboard include only this grade.
+- Reproducible: anyone can rerun the same version of the tool (OSS tools). With the same versions and the same round's vulnerability database snapshot, the results should be the same, except where a tool reads live data. The snapshot is a CI artifact that can be downloaded with a GitHub login and expires after 90 days. After that, `vuln-db restore` brings back part of them ([methodology](docs/methodology.md#restoring-a-rounds-databases)): grype and trivy only while their upstream providers keep the files, OSV as a selection without the Debian file, and nothing for dependency-check. It also needs the same tool versions installed, so results from a later rerun can differ. Rescoring the published raw outputs (`npm run score`) is always possible. The steps are in [docs/reproduce.md](docs/reproduce.md). The ranked tables on the public leaderboard include only this grade.
 - Self-reported: the vendor runs the tool and submits the results, and it is stated when independent reproduction is not possible. These results (grade 3) are shown in a separate section of the leaderboard and are not ranked together with the reproducible ones.
 
 ## Public scope

@@ -1,6 +1,8 @@
 // 채점 엔진 — 정답 데이터(Expected)와 도구 출력(ToolOutput)을 받아 평가 항목별 지표를 낸다.
 import type { Expected, ToolOutput, Score, Axis } from "./schema.js";
-import { matchSets, componentKey, licenseFamily, licenseSatisfied, splitLicenseExpression, normalizeVulnId, type MatchResult } from "./normalize.js";
+import { matchSets, componentKey, licenseFamily, licenseSatisfied, splitLicenseExpression, normalizeVulnId, parsePurl, type MatchResult } from "./normalize.js";
+import { distinctLicenses, expectedChoices, extraTerms, joinVersionComma, PRECISE_ACCEPT, PRECISE_STRICT } from "./license-precise.js";
+import { ADVISORY_PACKAGES, DISTRO_SOURCE, PINNED_TRANSITIVE, type ScoringRules } from "./scoring-rules.js";
 
 function prf(tp: number, fp: number, fn: number): { precision: number; recall: number; f1: number } {
   const precision = tp + fp === 0 ? 1 : tp / (tp + fp);
@@ -13,6 +15,16 @@ const round = (n: number): number => Math.round(n * 1000) / 1000;
 /** purl 에 버전이 없으면 version 으로 보강한다. */
 function ensurePurlVersion(purl: string, version: string): string {
   return purl.includes("@") || !version ? purl : `${purl}@${version}`;
+}
+
+/**
+ * purl 에 버전이 없고 version 필드에 있으면 한정자 앞에 넣는다(npm 범위의 @ 는 버전이 아니다). 채점 규칙 옵션만 쓴다.
+ * 기본 규칙의 직접 의존성 대조는 도구가 낸 purl 을 그대로 본다.
+ */
+function withVersion(c: { purl: string; version: string }): string {
+  const at = c.purl.search(/[?#]/);
+  const path = at < 0 ? c.purl : c.purl.slice(0, at);
+  return !c.version || /[^/]@/.test(path) ? c.purl : `${path}@${encodeURIComponent(c.version)}${c.purl.slice(path.length)}`;
 }
 
 /** 바이너리 OSS 매칭 키 — purl type·namespace 를 무시하고 name@version 으로 본다.
@@ -28,7 +40,8 @@ export function binaryKey(purl: string, version?: string): string | null {
 
 // 하이브리드 매칭: 직접 의존성은 버전까지, 전이는 이름만 본다. 전이 버전은 핀되지 않아(예: requirements.txt
 // 가 직접만 핀) 최신으로 드리프트하므로, "그 패키지를 찾았나"만 보는 게 맞다. 직접 버전 정확도는 그대로 본다.
-function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["components"], binaryMode = false): MatchResult {
+function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["components"], binaryMode = false, pinnedTransitive = false, uniqueFp = false): MatchResult {
+  const fpPurls = (cs: ToolOutput["components"]): string[] => (uniqueFp ? uniqueComponents(cs, binaryMode) : cs).map((c) => c.purl);
   if (binaryMode) {
     // 바이너리: purl type·namespace·버전 형식이 도구마다 달라 name@version(정규화)으로 매칭한다.
     const actKeys = new Set(act.map((c) => binaryKey(c.purl, c.version)).filter((k): k is string => !!k));
@@ -39,8 +52,8 @@ function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["comp
       const k = binaryKey(c.purl, c.version);
       (k && actKeys.has(k) ? tp : fn).push(c.purl);
     }
-    const fp = act.filter((c) => { const k = binaryKey(c.purl, c.version); return !(k && expKeys.has(k)); }).map((c) => c.purl);
-    return { truePositives: tp, falsePositives: fp, falseNegatives: fn };
+    const fp = act.filter((c) => { const k = binaryKey(c.purl, c.version); return !(k && expKeys.has(k)); });
+    return { truePositives: tp, falsePositives: fpPurls(fp), falseNegatives: fn };
   }
   const actFull = new Set<string>();
   const actName = new Set<string>();
@@ -50,6 +63,12 @@ function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["comp
     const nk = componentKey(c.purl, { ignoreVersion: true });
     if (nk) actName.add(nk);
   }
+  // 전이 버전 대조에서만 쓰는 키. PEP 440 은 3.22 와 3.22.0 을 같은 버전으로 보므로 pypi 는 릴리스 부분(1.0rc1 의
+  // 1.0, 1.0+build.0 의 1.0) 끝의 .0 을 떼고 비교한다.
+  const pinnedKey = (c: { purl: string; version: string }): string | null =>
+    componentKey(withVersion(c))?.replace(/^(pypi\/[^@]*@(?:\d+!)?\d+(?:\.\d+)*?)(?:\.0)+(?!\.?\d)/, "$1") ?? null;
+  const actPinned = new Set(pinnedTransitive ? act.map(pinnedKey) : []);
+  const expPinned = new Set<string>();
   const expDirectFull = new Set<string>();
   const expTransName = new Set<string>();
   const tp: string[] = [];
@@ -57,7 +76,12 @@ function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["comp
   for (const c of exp) {
     const purl = ensurePurlVersion(c.purl, c.version);
     // 전이거나, 직접이라도 정답에 버전이 없으면(추상 범위 fixture: 버전이 설치 시점에 드리프트) 이름만 매칭한다.
-    if (c.scope === "transitive" || !c.version) {
+    // 전이 버전 대조 규칙을 켜면 버전이 결정적인 fixture 의 전이는 직접과 같이 버전까지 본다.
+    if (c.scope === "transitive" && pinnedTransitive && c.version) {
+      const pk = pinnedKey(c);
+      if (pk) expPinned.add(pk);
+      (pk && actPinned.has(pk) ? tp : fn).push(c.purl);
+    } else if (c.scope === "transitive" || !c.version) {
       const nk = componentKey(purl, { ignoreVersion: true });
       if (nk) expTransName.add(nk);
       (nk && actName.has(nk) ? tp : fn).push(c.purl);
@@ -67,14 +91,14 @@ function hybridComponentMatch(exp: Expected["components"], act: ToolOutput["comp
       (fk && actFull.has(fk) ? tp : fn).push(c.purl);
     }
   }
-  const fp: string[] = [];
+  const fp: ToolOutput["components"] = [];
   for (const c of act) {
     const fk = componentKey(c.purl);
     const nk = componentKey(c.purl, { ignoreVersion: true });
-    const matched = (fk !== null && expDirectFull.has(fk)) || (nk !== null && expTransName.has(nk));
-    if (!matched) fp.push(c.purl);
+    const matched = (fk !== null && expDirectFull.has(fk)) || (nk !== null && expTransName.has(nk)) || (pinnedTransitive && expPinned.has(pinnedKey(c) ?? ""));
+    if (!matched) fp.push(c);
   }
-  return { truePositives: tp, falsePositives: fp, falseNegatives: fn };
+  return { truePositives: tp, falsePositives: fpPurls(fp), falseNegatives: fn };
 }
 
 /** 스캔 대상 프로젝트 자기 자신(rootPurls)을 도구 출력에서 걸러낸다 — 이름 단위(버전 무시).
@@ -120,10 +144,21 @@ function isSubjectImage(purl: string, digest: string): boolean {
   return version === digest;
 }
 
-export function scoreComponents(exp: Expected, out: ToolOutput): Score {
+/** 같은 컴포넌트를 여러 번 낸 과탐을 한 번만 남긴다. 버전이 다르면 둘 다 남는다(버전이 version 필드에만 있어도). */
+function uniqueComponents(comps: ToolOutput["components"], binaryMode: boolean): ToolOutput["components"] {
+  const seen = new Set<string>();
+  return comps.filter((c) => {
+    const k = (binaryMode ? binaryKey(c.purl, c.version) : componentKey(withVersion(c))) ?? c.purl;
+    return !seen.has(k) && !!seen.add(k);
+  });
+}
+
+export function scoreComponents(exp: Expected, out: ToolOutput, rules: ScoringRules = {}): Score {
   // 바이너리·펌웨어(firmware 카테고리)는 name@version 매칭으로 도구별 purl type 차이를 흡수한다.
   const comps = excludeRoots(exp, out.components);
-  const m = hybridComponentMatch(exp.components, comps, exp.category === "firmware");
+  const binaryMode = exp.category === "firmware";
+  const pinned = rules.pinnedTransitive === true && PINNED_TRANSITIVE[exp.fixture]?.compare === true;
+  const m = hybridComponentMatch(exp.components, comps, binaryMode, pinned, rules.uniqueFalsePositives);
   // scope 오표시: 정답(배포물 구성)에서 찾은 구성요소(TP)에 도구가 scope: optional 을 붙인 수.
   // 매칭과 별개로 센다(optional 도 검출로 인정한다). excluded 는 파싱에서 빠져 미탐(FN)으로 이미 드러난다.
   const optionalNames = new Set(comps.filter((c) => c.optional).map((c) => componentKey(c.purl, { ignoreVersion: true })).filter((k): k is string => !!k));
@@ -165,7 +200,34 @@ export function negativeMetrics(exp: Expected, comps: ToolOutput["components"], 
   return { negatives: keys.length, negativesReported: hit, fpr, youden: round(recall - fpr) };
 }
 
-export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
+/**
+ * 정답 컴포넌트마다 도구가 더 낸 라이선스를 찾는다(all 은 도구가 낸 라이선스 전부, 둘 다 같은 라이선스는 한 번).
+ * 라이선스는 이름으로 모아 대조하지만, 같은 이름의 정답이 여러 버전이면 다른 버전으로 확인된 도구 항목은 뺀다. 한 버전에만 남는
+ * 라이선스를 다른 버전에서 또 감점하지 않기 위해서다. 버전이 같은 항목은 그 버전의 정답과, 버전을 알 수 없거나 정답에 없는 버전이면
+ * 같은 이름의 정답 전부와 비교한다.
+ */
+function extraLicenseFinder(exp: Expected, out: ToolOutput, precise: boolean): (c: Expected["components"][number]) => { all: string[]; extra: string[] } {
+  const nameKey = (purl: string): string => componentKey(purl, { ignoreVersion: true }) ?? purl;
+  const fullKey = (c: { purl: string; version: string }): string => componentKey(withVersion(c)) ?? c.purl;
+  const choices = new Map<string, string[][]>();
+  for (const c of exp.components) {
+    for (const k of new Set([nameKey(c.purl), fullKey(c)])) choices.set(k, [...(choices.get(k) ?? []), ...expectedChoices(c.licenses)]);
+  }
+  const tool = new Map<string, ToolOutput["components"]>();
+  for (const a of out.components) tool.set(nameKey(a.purl), [...(tool.get(nameKey(a.purl)) ?? []), a]);
+  return (c) => {
+    const [name, full] = [nameKey(c.purl), fullKey(c)];
+    const found = (tool.get(name) ?? []).flatMap((a) => {
+      const k = fullKey(a);
+      if (k !== full && k !== name && choices.has(k)) return []; // 정답의 다른 버전
+      return (a.licensesRaw ?? a.licenses).map((l) => extraTerms(l, choices.get(k === full ? full : name)!, precise));
+    });
+    const extra = distinctLicenses(found.flatMap((x) => x.extra), precise);
+    return { all: distinctLicenses(found.flatMap((x) => x.terms), precise), extra };
+  };
+}
+
+export function scoreLicenses(exp: Expected, out: ToolOutput, rules: ScoringRules = {}): Score {
   // 도구가 찾은 컴포넌트에 한해, 기대 라이선스가 실제 출력에 들어 있는지 본다(패밀리 일치).
   // 찾지 못한 컴포넌트는 컴포넌트 평가 항목에서 이미 감점되므로 분모에 넣지 않는다(평가 항목마다 변수 하나만 잰다).
   // 찾은 것이 하나도 없으면 판정할 대상이 없어 licenseMatchRate 를 내지 않는다(평균에서 빠진다).
@@ -175,6 +237,8 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
   const actByKey = new Map<string, Set<string>>();
   // 같은 컴포넌트의 라이선스 값을 원문 그대로도 모은다. 판정은 이쪽으로 하고(식 구조를 본다) 위 집합은 표시용이다.
   const licByKey = new Map<string, string[]>();
+  // 채점 규칙 옵션은 별칭으로 바꾸기 전의 표기를 본다. 이름 속 쉼표("Apache License, Version 2.0")도 먼저 정리한다.
+  const rawByKey = new Map<string, string[]>();
   for (const c of out.components) {
     // 라이선스는 패키지 단위라 버전을 무시하고 이름으로 매칭한다(추상 범위 fixture 의 version="" 도 매칭).
     const k = componentKey(c.purl, { ignoreVersion: true });
@@ -183,7 +247,12 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     for (const l of c.licenses) for (const t of splitLicenseExpression(l)) set.add(licenseFamily(t));
     actByKey.set(k, set);
     licByKey.set(k, [...(licByKey.get(k) ?? []), ...c.licenses]);
+    rawByKey.set(k, [...(rawByKey.get(k) ?? []), ...(c.licensesRaw ?? c.licenses).map(joinVersionComma)]);
   }
+  const { extraLicense, preciseLicense } = rules;
+  const extraOf = extraLicense ? extraLicenseFinder(exp, out, preciseLicense !== undefined) : undefined;
+  let extraCount = 0;
+  let unspecified = 0;
   let expectedTotal = 0;
   let denom = 0;
   let correct = 0;
@@ -200,17 +269,42 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
     const act = found ?? new Set<string>();
     denom++;
     const lics = (k ? licByKey.get(k) : undefined) ?? [];
-    const ok = c.licenses.every((l) => licenseSatisfied(l, lics));
+    let ok = c.licenses.every((l) => licenseSatisfied(l, lics));
+    let note = "";
+    let credit = 1;
+    if (preciseLicense) {
+      // 정밀 키로 직접 판정한다. 패밀리 규칙이 읽지 못하는 이름("GNU General Public License v2 only")도 키가 같으면 맞다.
+      const raw = (k ? rawByKey.get(k) : undefined) ?? [];
+      const accepted = c.licenses.every((l) => licenseSatisfied(l, raw, PRECISE_ACCEPT));
+      const exact = c.licenses.every((l) => licenseSatisfied(l, raw, PRECISE_STRICT));
+      if (!accepted) note = ok ? ` 구분 불일치[${raw.join(",")}]` : "";
+      else if (!exact) {
+        unspecified++;
+        note = ` 특정 안 함[${raw.join(",")}]`;
+      }
+      ok = preciseLicense === "strict" ? exact : accepted;
+    }
+    if (ok && extraOf) {
+      const { all, extra } = extraOf(c);
+      if (extra.length) {
+        extraCount++;
+        note = ` 남는 라이선스[${extra.join(",")}]`;
+        if (extraLicense === "wrong") ok = false;
+        else credit = (all.length - extra.length) / all.length;
+      }
+    }
     if (ok) {
-      correct++;
-      truePositives.push(`${c.purl} [${c.licenses.join(",")}]`);
+      correct += credit;
+      truePositives.push(`${c.purl} [${c.licenses.join(",")}]${note}`);
     } else {
       if (act.size === 0) missing++;
-      falseNegatives.push(`${c.purl} 기대[${c.licenses.join(",")}] 실제[${[...act].join(",") || "없음"}]`);
+      falseNegatives.push(`${c.purl} 기대[${c.licenses.join(",")}] 실제[${[...act].join(",") || "없음"}]${note}`);
     }
   }
   // 정답에 라이선스가 하나도 없으면 잴 것이 없어 1, 정답은 있는데 찾은 것이 없으면 지표를 내지 않는다.
   const metrics: Record<string, number> = { evaluated: denom, expected: expectedTotal, licenseMissing: missing };
+  if (extraLicense) metrics.licenseExtra = extraCount;
+  if (preciseLicense) metrics.licenseUnspecified = unspecified;
   if (expectedTotal === 0) metrics.licenseMatchRate = 1;
   else if (denom > 0) metrics.licenseMatchRate = round(correct / denom);
   return mkScore(out, "license", metrics, {
@@ -220,8 +314,58 @@ export function scoreLicenses(exp: Expected, out: ToolOutput): Score {
   });
 }
 
-export function scoreVulns(exp: Expected, out: ToolOutput): Score {
-  // v1: CVE 식별자 단위로 정밀도/재현율(작은 정답 집합 기준). purl 페어링은 후속.
+/**
+ * CVE 를 붙인 패키지를 대조할 키(버전 무시). 도구가 배포판 소스 패키지를 밝히면(purl 의 upstream, source 한정자) 그 이름도 낸다.
+ * dependency-check 는 저장소에 들어 있는 JavaScript 파일을 pkg:javascript/<이름> 으로 낸다. npm 패키지와 같은 것으로 본다.
+ */
+export function vulnPackageKeys(purl: string): string[] {
+  const npmPurl = purl.replace(/^pkg:javascript\//i, "pkg:npm/");
+  const p = parsePurl(npmPurl);
+  const base = componentKey(npmPurl, { ignoreVersion: true });
+  if (!p || !base) return [];
+  // npm 의 옛 대문자 이름과 배포판 네임스페이스 차이가 대조를 가르지 않게 소문자로 맞추고, 배포판 패키지는 이름만 쓴다.
+  if (!["deb", "rpm", "apk"].includes(p.type)) return [base.toLowerCase()];
+  const src = purl.match(/[?&](?:upstream|source)=([^&#]+)/)?.[1];
+  const source = src ? decodeURIComponent(src).split("@")[0]! : DISTRO_SOURCE[p.name];
+  return [`${p.type}/${p.name}`, ...(source ? [`${p.type}-source/${source}`] : []), `${p.type}-source/${p.name}`].map((x) => x.toLowerCase());
+}
+
+/**
+ * CVE 를 패키지와 함께 대조하는 규칙을 켰을 때, 정답 패키지에 붙은 보고만 남긴다. 정답에 없는 CVE 는 그대로 둔다(과탐 판정은
+ * 식별자로 충분하다). 정답 CVE 인데 다른 패키지에만 붙었거나 패키지를 알 수 없으면 찾은 것으로 세지 않고 과탐에 넣는다.
+ * 재현율, 정밀도, 대응 제시율이 모두 이 결과를 쓴다. 버전은 보지 않는다.
+ */
+function matchVulnPackages(exp: Expected, out: ToolOutput, canon: (id: string) => string, mode: NonNullable<ScoringRules["vulnPackage"]>) {
+  const keysOf = (purl: string): string[] => (mode === "exact" ? [componentKey(purl, { ignoreVersion: true }) ?? purl] : vulnPackageKeys(purl));
+  const allowed = new Map<string, Set<string>>();
+  for (const v of exp.vulnerabilities) {
+    const c = normalizeVulnId(v.cve);
+    const also = mode === "exact" ? [] : ADVISORY_PACKAGES[exp.fixture]?.[v.cve] ?? [];
+    const set = allowed.get(c) ?? new Set<string>();
+    for (const p of [v.affectedPurl, ...also]) for (const k of keysOf(p)) set.add(k);
+    allowed.set(c, set);
+  }
+  let unknown = 0;
+  const placed: ToolOutput["vulnerabilities"] = [];
+  const misplaced = new Map<string, string>();
+  for (const v of out.vulnerabilities) {
+    const want = allowed.get(canon(v.cve));
+    if (!want) continue;
+    const purls = v.affectedPurls ?? (v.affectedPurl ? [v.affectedPurl] : []);
+    const ok = purls.filter((p) => keysOf(p).some((k) => want.has(k)));
+    if (ok.length) placed.push(...ok.map((p) => ({ ...v, affectedPurl: p })));
+    else {
+      // purl 이 아닌 값은 컴포넌트로 풀지 못한 참조다.
+      if (!purls.some((p) => parsePurl(p))) unknown++;
+      misplaced.set(canon(v.cve), purls.join(", ") || "패키지 없음");
+    }
+  }
+  for (const v of placed) misplaced.delete(canon(v.cve));
+  return { placed, misplaced, unknown };
+}
+
+export function scoreVulns(exp: Expected, out: ToolOutput, rules: ScoringRules = {}): Score {
+  // 기본은 CVE 식별자 단위로 정밀도/재현율(작은 정답 집합 기준). 패키지까지 대조하는 것은 rules.vulnPackage 다.
   // 별칭(aliases, 정답 작성 시 기록): 같은 취약점의 다른 식별자(GHSA 등)로 보고해도 같은 취약점을
   // 찾은 것이므로 대표 CVE 로 환원해 TP 로 인정한다. 식별자 체계 차이를 미탐+과탐으로
   // 이중 벌점하지 않는다(목적 기준: 취약점 대응은 별칭으로도 가능하다).
@@ -236,9 +380,11 @@ export function scoreVulns(exp: Expected, out: ToolOutput): Score {
   };
   const expCves = new Set(exp.vulnerabilities.map((v) => normalizeVulnId(v.cve)));
   const actCves = new Set(out.vulnerabilities.map((v) => canon(v.cve)));
-  const tp = [...expCves].filter((c) => actCves.has(c));
-  const fn = [...expCves].filter((c) => !actCves.has(c));
-  const fp = [...actCves].filter((c) => !expCves.has(c));
+  const pkg = rules.vulnPackage ? matchVulnPackages(exp, out, canon, rules.vulnPackage) : undefined;
+  const found = pkg ? new Set(pkg.placed.map((v) => canon(v.cve))) : actCves;
+  const tp = [...expCves].filter((c) => found.has(c));
+  const fn = [...expCves].filter((c) => !found.has(c)).map((c) => (pkg?.misplaced.has(c) ? `${c} (다른 패키지: ${pkg.misplaced.get(c)})` : c));
+  const fp = [...actCves].filter((c) => !expCves.has(c) || pkg?.misplaced.has(c));
   // 정답이 완전할 때만 precision/F1 을 채점한다(완전하지 않으면 실제 CVE가 오탐으로 잡혀 무의미).
   let metrics: Record<string, number>;
   let detailFp: string[];
@@ -255,9 +401,10 @@ export function scoreVulns(exp: Expected, out: ToolOutput): Score {
   // 대응율의 상한을 왜곡하지 않게 한다(백포트 fixture 처럼 unfixed 가 섞인 정답에서 중요).
   const fixable = new Set(exp.vulnerabilities.filter((v) => v.fixedVersion).map((v) => normalizeVulnId(v.cve)));
   const withFix = new Set(
-    out.vulnerabilities.filter((v) => v.fixedVersion && fixable.has(canon(v.cve))).map((v) => canon(v.cve)),
+    (pkg?.placed ?? out.vulnerabilities).filter((v) => v.fixedVersion && fixable.has(canon(v.cve))).map((v) => canon(v.cve)),
   );
   metrics.remediationRate = fixable.size === 0 ? 1 : round(withFix.size / fixable.size);
+  if (pkg) metrics.vulnPackageUnknown = pkg.unknown;
   return mkScore(out, "vulnerability", metrics, {
     truePositives: tp,
     falsePositives: detailFp,
@@ -411,15 +558,15 @@ export function scoredAxes(exp: Expected): Axis[] {
  * 정답 데이터가 담은 평가 항목과 도구가 기여하는 평가 항목(produces)의 교집합만 채점한다.
  * 생성 도구(syft 등)를 취약점 평가 항목에서 채점하지 않도록 막는다.
  */
-export function scoreAll(exp: Expected, out: ToolOutput, produces: Axis[]): Score[] {
+export function scoreAll(exp: Expected, out: ToolOutput, produces: Axis[], rules: ScoringRules = {}): Score[] {
   const can = new Set(produces);
   const has = new Set(expectedAxes(exp));
   const scores: Score[] = [];
   if (has.has("component") && (can.has("component") || can.has("binary-firmware"))) {
-    scores.push(scoreComponents(exp, out));
+    scores.push(scoreComponents(exp, out, rules));
   }
-  if (has.has("license") && can.has("license")) scores.push(scoreLicenses(exp, out));
-  if (has.has("vulnerability") && can.has("vulnerability")) scores.push(scoreVulns(exp, out));
+  if (has.has("license") && can.has("license")) scores.push(scoreLicenses(exp, out, rules));
+  if (has.has("vulnerability") && can.has("vulnerability")) scores.push(scoreVulns(exp, out, rules));
   // 도달성은 취약점을 내는 모든 도구를 같은 규칙으로 잰다. 판정 기능이 없는 도구는 보고한 것을 모두
   // "영향 있음"으로 보므로 안전 100%, 노이즈 감소 0% 로 드러난다(미지원을 따로 표시하지 않는다).
   if (has.has("reachability") && can.has("vulnerability")) scores.push(scoreReachability(exp, out));

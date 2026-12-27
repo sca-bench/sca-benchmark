@@ -8,6 +8,7 @@ import path from "node:path";
 import type { Diagnostics, Expected, Score, ToolOutput } from "../core/schema.js";
 import type { Adapter } from "../adapters/types.js";
 import { scoreAll } from "../core/score.js";
+import type { ScoringRules } from "../core/scoring-rules.js";
 import { mergeDiagnostics, publicDiagnostics, sanitizeDiagnostics } from "../adapters/diagnostics.js";
 import { logger } from "../core/log.js";
 
@@ -31,6 +32,18 @@ export interface OutRow {
   settings?: ToolOutput["settings"];
   // 실행 진단. 메모리에서만 행에 붙어 있고, 파일에는 outputs.json 이 아니라 diagnostics.json 에 쓴다.
   diagnostics?: Diagnostics;
+}
+
+// 결과 파일의 행 순서. 재채점, 전체 측정, 병합이 같은 순서로 써야 값이 같을 때 파일도 같다.
+// 로캘에 좌우되지 않게 코드 값으로 비교한다.
+const byCode = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+export function sortScores<T extends { fixture: string; tool: string; axis: string }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => byCode(a.fixture, b.fixture) || byCode(a.tool, b.tool) || byCode(a.axis, b.axis));
+}
+
+export function sortOutputs<T extends { fixture: string; tool: string }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => byCode(a.fixture, b.fixture) || byCode(a.tool, b.tool));
 }
 
 export type DiagnosticsRow = Pick<OutRow, "tool" | "fixture"> & { diagnostics: Diagnostics };
@@ -202,6 +215,8 @@ export interface RescoreOptions {
   prevOutputs?: OutRow[];
   /** 건별 성공 로그를 끈다(테스트용). 경고는 항상 남긴다. */
   quiet?: boolean;
+  /** 채점 규칙 옵션. 없으면 현행 규칙이다. */
+  rules?: ScoringRules;
 }
 
 export interface RescoreOutcome {
@@ -292,7 +307,7 @@ export async function rescoreRawDirs(
       // 정당한 빈 출력(도구가 실제 0건)까지 옛 점수로 고착시켜, expected 나 채점 로직 변경이
       // 그 셀에 영원히 반영되지 않았다(채점 감사에서 stale 2건 실측). 대신 0 이 아니던 점수가
       // 0 으로 떨어지면 경고를 남겨 구형 raw 회귀를 눈에 띄게 한다.
-      const scores = scoreAll(exp, out, ad.produces).filter((s) => !exp.axes || exp.axes.includes(s.axis));
+      const scores = scoreAll(exp, out, ad.produces, opts.rules).filter((s) => !exp.axes || exp.axes.includes(s.axis));
       const found = (m: Record<string, number>): boolean =>
         (m.recall ?? 0) > 0 || (m.f1 ?? 0) > 0 || (m.licenseMatchRate ?? 0) > 0;
       for (const s of scores) {

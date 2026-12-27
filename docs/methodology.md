@@ -144,13 +144,36 @@ export SCAB_VULN_DB_DATE=2026-06-29
 npx tsx runner/cli.ts vuln-db refresh           # or vuln-db refresh /path/to/vuln-db
 ```
 
-`refresh` loads the four tool caches into per-tool directories and writes the freeze date and each tool's load result (DB build time metadata where available: grype `db status`, trivy `metadata.json` and so on) to `$SCAB_VULN_DB_DIR/snapshot.json`. If loading one tool fails, the rest continue loading, and failures are recorded individually.
+`refresh` loads the four tool caches into per-tool directories and writes the freeze date and each tool's load result (DB build time metadata where available: grype `db status`, trivy `metadata.json` and so on) to `$SCAB_VULN_DB_DIR/snapshot.json`. It also records the sha256 of every database file (`tools.<tool>.files`) and, for the trivy and Java databases, the OCI manifest digest they were downloaded by (`tools.trivy.oci`; `null` when the digest could not be resolved and the default repository was used). If loading one tool fails, the rest continue loading, and failures are recorded individually.
 
 After that, scanning with the same `SCAB_VULN_DB_DIR` set makes the four tools use that snapshot.
 
 ```bash
 npx tsx runner/cli.ts run npm-vuln-pinned
 ```
+
+### Restoring a round's databases
+
+```bash
+npx tsx runner/cli.ts vuln-db restore 2026-12 [dir] [--from <folder>]
+```
+
+The command reads `reports/vuln-db-archive.json`, downloads what can be downloaded, checks the hashes and places each database where the tool expects it (default `.vuln-db-<freeze date>`). Files already in `--from` are used instead of downloading. It never overwrites a different existing database. If one database fails, the others are still restored and the command ends with a failure. After an interruption, run it again. grype and trivy must be installed for their databases. Behind a proxy that intercepts TLS, set `NODE_EXTRA_CA_CERTS` (other variables: [reproducing](reproduce.md#networks-that-intercept-tls)). Restore into an empty folder that only you use: symbolic links planted in a shared folder and concurrent runs are not handled.
+
+| Database | Used by | Same data available to an outsider? (round 2026-12) | Source |
+|---|---|---|---|
+| OSV ecosystem files except Debian | osv-scanner | A selection of the frozen files: the records listed below are removed | SCA Bench archive bundles |
+| OSV Debian file | osv-scanner | No. Not distributed. Only someone who holds the original file can restore it (hash checked) | Not distributed |
+| Go vulnerability database | BomLens (from the 2027 round) | Yes, as frozen | SCA Bench archive bundles |
+| grype DB | grype | Yes, while Anchore keeps the file. The archive matches its sha256; `grype db import` rebuilds indexes, so the file differs in bytes while its table contents are the same | Anchore's dated download address |
+| trivy DB and Java DB | trivy, BomLens | Yes, while the registry keeps the build. The database files are byte-identical; `metadata.json` differs only in the download time | `ghcr.io/aquasecurity`, by OCI digest |
+| dependency-check data | dependency-check | No. Only rescoring of the saved raw output | Not distributed |
+
+Measuring again with these databases needs all of the following: the upstream providers still keep the files (neither Anchore nor GitHub Container Registry promises how long), the same tool versions are installed, and the differences of the selected OSV files are accepted. The trivy digests of round 2026-12 were not recorded at freeze time; they were found afterwards in the registry's version list and confirmed by file hash.
+
+Without the Debian file osv-scanner cannot be measured again on the Debian image fixture `image-debian-backport`. The adapter reports this as a failed run when `SCAB_VULN_DB_DIR` is set, instead of an empty result. trivy and BomLens read their own database and are not affected.
+
+The archive bundles hold only data whose redistribution terms were checked: GHSA, PyPI, Go, RustSec, OpenSSF Malicious Packages and Alpine records. Debian data is not included because the terms of its original data have not been confirmed. A record is kept only when every affected entry names a reviewed source. Alpine (CC-BY-SA 4.0) is a separate file. Each bundle has a `NOTICE` with sources, licenses and attribution (the bundle with OpenSSF data also carries the Apache-2.0 text). Outside the Debian file, 972 records from other sources are left out and listed in `EXCLUDED.txt`: Drupal (925), Gradle (32), OSS-Fuzz (13), GSD (1) and the Erlang Ecosystem Foundation (1). None of their ids appears in the published raw outputs or the ground truth of round 2026-12. The bundles are built with `npx tsx scripts/make-vuln-db-bundle.ts <snapshot> <out> <round>`, which checks the inputs against the hashes taken at freeze time when the snapshot has them (`snapshot.json` or `FILES.sha256`), and the same input gives the same bytes. Their download addresses are the `url` values in the list. While one is empty, that bundle cannot be downloaded and a copy of it has to be in the `--from` folder. The steps for an outside reader are in [Reproducing the published results](reproduce.md).
 
 ### Round operation (snapshot update procedure)
 
@@ -180,7 +203,7 @@ Vulnerability DBs keep growing, so the snapshot is updated periodically (once pe
 - Components with an empty version in the ground truth, and purl types whose ecosystem is not in the snapshot, are listed as not looked up.
 - What it does not check: it starts from the ground truth components, so a component missing from the ground truth is not caught here (that is what `truth-check` without `--vulns` is for), and records that exist only outside OSV (for example NVD alone, or the Debian tracker alone before it reaches OSV) are not seen. A result of "no missing CVE" therefore holds only within the ground truth components looked up in the frozen OSV DB.
 
-To get the frozen DB of a published round, download the `vuln-db` artifact of that round's measurement workflow run (`gh run download <run-id> -R sca-bench/sca-benchmark -n vuln-db -D vuln-db-<date>`, needs a GitHub login). Artifacts are kept for 90 days. After that, the same snapshot cannot be rebuilt, and `vuln-db refresh` freezes only today's data. For round 2026-12 the snapshot is the artifact of run 49754780186, which the published run 49776238302 reused.
+To get the frozen DB of a published round, use `vuln-db restore` (see "Restoring a round's databases" above).
 
 Scoring rule changes within the 2026-12 round (2026-12-20, no remeasurement; these rule changes changed no score): the overall column was removed from the category tables, because tools have values in different numbers of columns and an average of the columns is not comparable between tools; the license rules now distinguish `AND` from `OR` and separate AGPL from GPL (see "License match rate and scope labels").
 
@@ -200,7 +223,7 @@ Ground truth checking is not a one-time audit; it is part of the round procedure
 
 - Rebuilding for an arbitrary past date is not possible. Freezing means "share that cache from now on", not "go back to that day's DB".
 - osv-scanner's offline DB download is limited to the ecosystems that appear in the scan targets. `refresh` targets all of `fixtures/` and the image fixture references, so it covers the benchmark ecosystems, but it does not download DBs for ecosystems not in the targets.
-- The frozen caches themselves are in per-tool formats and are not committed to the repository (`SCAB_VULN_DB_DIR` is an external path). The official measurement workflow keeps them as a CI artifact that can be downloaded with a GitHub login and expires after 90 days. `refresh` downloads the databases as they are on the day it runs, so running it later does not give the round's database. The published raw outputs can be rescored at any time (`npm run score`).
+- The frozen caches themselves are in per-tool formats and are not committed to the repository (`SCAB_VULN_DB_DIR` is an external path). The official measurement workflow keeps them as a CI artifact that can be downloaded with a GitHub login and expires after 90 days (`gh run download <run-id> -R sca-bench/sca-benchmark -n vuln-db`; for round 2026-12 the artifact of run 49754780186, which the published run 49776238302 reused). After that, only what "Restoring a round's databases" lists can be obtained again. `refresh` downloads the databases as they are on the day it runs, so running it later does not give the round's database. The published raw outputs can be rescored at any time (`npm run score`).
 
 ## Tool version pinning
 
@@ -282,6 +305,10 @@ Checking whether two separately computed intervals overlap is a conservative way
 - Adjacent tools that are not distinguished share a group number. Groups link adjacent pairs only, so the first and last tools of a long group may still differ.
 
 The difference shown is computed on common fixtures only, so it can differ from the gap between the two averages in the table. The comparison only adds a display; it does not change the scores (scores.json) or the order of the tables.
+
+### Tools with the same value
+
+Tools are ordered by the value of the column, and tools with the same value are listed by name. That order is not a ranking. The summary cards give tools with the same value the same rank number and show every tool tied at fourth place or better, so that a name that sorts early does not decide which tools appear on a card. Result files (`scores.json`, `outputs.json`) are written in the order fixture, tool, axis, and the order of their rows does not affect the pages.
 
 ## Interpretation guidelines
 

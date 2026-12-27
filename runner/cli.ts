@@ -15,11 +15,14 @@ import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { buildSite, deploySite } from "./site.js";
 import { loadAdapters } from "./registry.js";
-import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, loadResults, mergePrevResults, stampRawHash, writeDiagnostics, withoutDiagnostics, type OutRow } from "./rescore.js";
+import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, sortScores, sortOutputs, isUnsupportedInputError, loadResults, mergePrevResults, stampRawHash, writeDiagnostics, withoutDiagnostics, type OutRow } from "./rescore.js";
 import { run, runTolerant, which, toolsBin } from "../adapters/util.js";
-import { vulnDbRoot, vulnDbDate, isCertificateError, vulnDbFailures } from "../adapters/vulndb.js";
+import { vulnDbRoot, vulnDbDate, isCertificateError, vulnDbFailures, downloadTrivyDb, recordFileHashes } from "../adapters/vulndb.js";
+import { loadArchiveList, restoreRound } from "./vuln-db-archive.js";
 import { collectQuality, writeQuality } from "./quality.js";
-import { collectHostTools, mergeHostTools, type HostTools } from "./host-tools.js";
+import { collectHostTools, mergeHostTools } from "./host-tools.js";
+import { mergeRunInfo, type RunInfo } from "./run-info.js";
+import { compareScores, loadBaseline, reportCompare } from "./compare.js";
 import { ensureGitSource, ArchiveHashMismatch } from "./fetch-source.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
 import { buildHoldoutHashes, verifyTransition, type PublicList } from "./holdout-hashes.js";
@@ -128,8 +131,9 @@ async function inputOf(exp: Expected): Promise<FixtureInput> {
 async function writeResults(dir: string, scores: Score[], outputs: OutRow[]): Promise<void> {
   const scope = dir === PUBLIC_DIR ? "public" : "private";
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, "scores.json"), JSON.stringify(scores, null, 2));
-  await writeFile(path.join(dir, "outputs.json"), JSON.stringify(withoutDiagnostics(outputs), null, 2));
+  // 커밋된 scores.json 은 줄바꿈으로 끝난다. 같은 값이면 같은 바이트가 되게 맞춘다.
+  await writeFile(path.join(dir, "scores.json"), `${JSON.stringify(sortScores(scores), null, 2)}\n`);
+  await writeFile(path.join(dir, "outputs.json"), JSON.stringify(withoutDiagnostics(sortOutputs(outputs)), null, 2));
   await writeDiagnostics(path.join(dir, "diagnostics.json"), outputs, scope);
 }
 
@@ -261,8 +265,8 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, set: 
     // 비공개 검증과 다음 회차 fixture 의 점수는 공개 리더보드에 올리지 않는다. 별도 파일로만 쓴다.
     const file = (name: string): string => path.join(aside.dir, `${aside.prefix}${name}`);
     await mkdir(aside.dir, { recursive: true });
-    await writeFile(file("scores.json"), JSON.stringify(mergedScores, null, 2));
-    await writeFile(file("outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
+    await writeFile(file("scores.json"), JSON.stringify(sortScores(mergedScores), null, 2));
+    await writeFile(file("outputs.json"), JSON.stringify(withoutDiagnostics(sortOutputs(mergedOutputs)), null, 2));
     await writeDiagnostics(file("diagnostics.json"), mergedOutputs, "private");
     logger.info(`${aside.label}: ${mergedScores.length}건 → ${path.relative(ROOT, file("scores.json"))}`);
     return;
@@ -282,13 +286,14 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, set: 
   await refreshQuality();
 
   const runInfoPath = path.join(PUBLIC_DIR, "run-info.json");
-  const prevHostTools = merge
-    ? await readFile(runInfoPath, "utf8").then((t) => (JSON.parse(t) as { hostTools?: Record<string, HostTools> }).hostTools).catch(() => undefined)
-    : undefined;
-  const hostTools = mergeHostTools(prevHostTools, [...new Set(allOutputs.filter((o) => pub2(o.grade, o.tool)).map((o) => o.tool))], await collectHostTools());
+  const prevRunInfo = await readFile(runInfoPath, "utf8").then((t) => JSON.parse(t) as RunInfo).catch(() => undefined);
+  // 이번에 실제로 돌린 공개 행. 비공개 도구의 이름은 공개 기록에 남기지 않는다.
+  const ranPublic = allOutputs.filter((o) => pub2(o.grade, o.tool));
+  const hostTools = mergeHostTools(undefined, [...new Set(ranPublic.map((o) => o.tool))], await collectHostTools());
 
   // 실행 기록(투명성): 언제, 어떤 취약점 DB 스냅샷으로 실행했는지 공개 결과에 남긴다(도구별 버전은 outputs.json).
-  await writeFile(runInfoPath, JSON.stringify({
+  // 부분 실행(병합)은 앞 기록을 덮어쓰지 않고 partialRuns 에 따로 적는다(runner/run-info.ts).
+  await writeFile(runInfoPath, JSON.stringify(mergeRunInfo(prevRunInfo, {
     generatedAt: new Date().toISOString(),
     // 실행 프로필(default 또는 recommended). 설정 내용은 docs/tool-settings.md, 행별 설정은 outputs.json 의 settings.
     profile: PROFILE,
@@ -306,7 +311,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, set: 
     transientErrors: countTransientErrors(pubScores, pubOutputs),
     // 회차 시작 때 공개한 비공개 검증 fixture 해시 목록(results/public/holdout-hashes.json)의 sha256. 없으면 null.
     holdoutHashes: await holdoutHashesDigest(),
-  }, null, 2));
+  }, ranPublic.map((o) => `${o.fixture}|${o.tool}`), merge), null, 2));
   if (transientErrors > 0) {
     logger.warn(`주의: 일시 오류 ${transientErrors}건 — 해당 (도구, fixture) 셀은 점수 없이 빠졌다(리더보드에 ⚠ 표시). 재실행으로 채우는 것을 권장.`);
   }
@@ -389,7 +394,7 @@ async function runDeterminism(fixtureArg: string | undefined, only: Set<string> 
  * results/{public,private}/raw 의 *.rawbom.json 을 순회해 어댑터의 parseRaw 로 ToolOutput 을 복원하고,
  * expected 와 대조해 점수와 리더보드를 갱신한다. 무거운 도구 실행(서버 처리가 긴 도구 등)을 피한다.
  */
-async function scoreFromRaw(fixture?: string, holdout = false, strict = false): Promise<void> {
+async function scoreFromRaw(fixture?: string, holdout = false, strict = false, compare?: { base: string; only?: Set<string> }): Promise<void> {
   const expecteds = await loadExpected(undefined, holdout ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR);
   // 본 채점은 비공개 검증 fixture(holdout) 의 raw 를 조용히 건너뛰고, holdout 채점은 그것만 본다.
   const holdoutSet = holdout ? new Set<string>() : await holdoutNames();
@@ -406,6 +411,7 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
     skipFixtures: holdoutSet,
     prevScores: prev.scores,
     prevOutputs: prev.outputs,
+    quiet: compare !== undefined,
   });
   // --strict(운영 재채점용): 0 하락(구형 raw 회귀 신호)이 있으면 결과를 쓰지 않고 실패한다.
   if (strict && zeroDrops > 0) {
@@ -420,8 +426,8 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
 
   if (holdout) {
     await mkdir(PRIVATE_DIR, { recursive: true });
-    await writeFile(path.join(PRIVATE_DIR, "holdout-scores.json"), JSON.stringify(mergedScores, null, 2));
-    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
+    await writeFile(path.join(PRIVATE_DIR, "holdout-scores.json"), JSON.stringify(sortScores(mergedScores), null, 2));
+    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(withoutDiagnostics(sortOutputs(mergedOutputs)), null, 2));
     await writeDiagnostics(path.join(PRIVATE_DIR, "holdout-diagnostics.json"), mergedOutputs, "private");
     logger.info(`\n비공개 검증 재채점: raw ${rescored}건 · ${mergedScores.length}건(비공개)`);
     return;
@@ -434,6 +440,27 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
   const pub2 = (grade: number, tool: string): boolean => isPub(grade, tool, privTools, subs.publicKeys);
   const pubScores = mergedScores.filter((s) => pub2(s.grade, s.tool));
   const pubOutputs = mergedOutputs.filter((o) => pub2(o.grade, o.tool));
+  if (compare) {
+    // --compare: 아무것도 쓰지 않고 방금 계산한 공개 점수를 기준과 대조한다.
+    const picked = <T extends { fixture: string; tool: string }>(rows: T[]): T[] =>
+      rows.filter((r) => (!fixture || r.fixture === fixture) && (!compare.only || compare.only.has(r.tool)));
+    const base = await loadBaseline(ROOT, compare.base, path.relative(ROOT, PUBLIC_DIR)).catch((e: Error) => {
+      logger.error(e.message);
+      process.exit(1);
+    });
+    const onDisk = await loadResults(PUBLIC_DIR);
+    const raw = new Set(allScores.map((s) => `${s.fixture}|${s.tool}|${s.axis}`));
+    const result = compareScores(picked(base.scores), picked(pubScores));
+    const before = new Map(base.outputs.map((o) => [`${o.fixture}|${o.tool}`, o.durationMs]));
+    reportCompare(result, {
+      base: compare.base,
+      fromRaw: picked(pubScores).filter((s) => raw.has(`${s.fixture}|${s.tool}|${s.axis}`)).length,
+      // 실행 시간은 다시 측정할 때마다 달라진다. 값이 같은 행은 이 사본에서 다시 재지 않은 것으로 본다.
+      remeasured: base.outputs.length ? picked(onDisk.outputs).filter((o) => before.get(`${o.fixture}|${o.tool}`) !== o.durationMs).length : undefined,
+    });
+    if (result.different.length || result.same === 0) process.exitCode = 1;
+    return;
+  }
   await writeResults(PRIVATE_DIR, mergedScores, mergedOutputs);
   await writeResults(PUBLIC_DIR, pubScores, pubOutputs);
   await refreshQuality();
@@ -466,7 +493,7 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
   // 벤치마크에 등장하는 생태계를 최대한 덮는다(한계: 대상에 없는 생태계 DB 는 받지 않는다).
   const osvTarget = path.join(ROOT, "fixtures");
 
-  interface ToolMeta { loaded: boolean; error?: string; meta?: unknown }
+  interface ToolMeta { loaded: boolean; error?: string; meta?: unknown; oci?: unknown; files?: Record<string, string> }
   const tools: Record<string, ToolMeta> = {};
 
   // grype: 동결 캐시에 DB 를 받고(db update), db status 로 빌드 시각을 읽는다.
@@ -493,16 +520,18 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
   // 적재 후 cache/db/metadata.json 의 UpdatedAt 을 빌드 시각 메타로 읽는다.
   if (await which("trivy")) {
     const tmp = await mkdtempSafe();
+    const oci: Record<string, unknown> = {};
     try {
-      await run("trivy", ["fs", "--download-db-only", "--cache-dir", trivyDir, tmp]);
+      // OCI 해시를 먼저 알아내 그 해시로 받는다. 나중에 같은 판을 다시 받는 데 쓴다(docs/methodology.md).
+      oci.db = await downloadTrivyDb("db", trivyDir, (ref) => run("trivy", ["fs", "--download-db-only", "--cache-dir", trivyDir, ...ref, tmp]));
       // 이미지 안 jar(예: log4j-core) 를 매칭하려면 java-db 도 필요하다(image-log4shell fixture).
       // vuln DB 와 함께 동결해, 스캔 시 --skip-java-db-update 로도 재현되게 한다.
-      await run("trivy", ["image", "--download-java-db-only", "--cache-dir", trivyDir]);
+      oci.javaDb = await downloadTrivyDb("javaDb", trivyDir, (ref) => run("trivy", ["image", "--download-java-db-only", "--cache-dir", trivyDir, ...ref]));
       let meta: unknown;
       try {
         meta = JSON.parse(await readFile(path.join(trivyDir, "db", "metadata.json"), "utf8"));
       } catch { /* 메타 없음/형식 변경 — 무시 */ }
-      tools.trivy = { loaded: true, meta };
+      tools.trivy = { loaded: true, meta, oci };
       logger.info(`  ✓ trivy DB 적재 → ${trivyDir}`);
     } catch (e) {
       tools.trivy = { loaded: false, error: stripAnsi((e as Error).message).slice(0, 300) };
@@ -665,6 +694,9 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
     }
   }
 
+  // 도구별 DB 파일의 해시. 복원한 DB 가 같은 것인지 대조하는 데 쓴다.
+  await recordFileHashes(root, tools);
+
   const snapshot = { date, generatedAt: new Date().toISOString(), root, tools };
   await writeFile(path.join(root, "snapshot.json"), JSON.stringify(snapshot, null, 2));
   const ok = Object.values(tools).filter((t) => t.loaded).length;
@@ -677,6 +709,37 @@ async function refreshVulnDb(targetArg?: string): Promise<void> {
   }
   logger.info(`\n동결 완료: ${date} · 적재 성공 ${ok}/${Object.keys(tools).length} · ${path.join(root, "snapshot.json")}`);
   logger.info("스캔 시 같은 SCAB_VULN_DB_DIR 을 설정하면 네 도구가 이 스냅샷을 쓴다.");
+}
+
+/** 공개 목록(reports/vuln-db-archive.json)에 따라 한 회차의 취약점 DB 를 복원한다. */
+async function restoreVulnDb(args: string[]): Promise<void> {
+  const fromAt = args.indexOf("--from");
+  const from = fromAt >= 0 ? args[fromAt + 1] : undefined;
+  const [round, dir] = args.filter((a, i) => !a.startsWith("--") && (fromAt < 0 || i !== fromAt + 1));
+  if (!round || (fromAt >= 0 && !from)) {
+    logger.error("usage: scab vuln-db restore <YYYY-MM> [dir] [--from <dir>]");
+    process.exit(1);
+  }
+  try {
+    const list = await loadArchiveList(path.join(ROOT, "reports", "vuln-db-archive.json"));
+    const target = path.resolve(dir ?? path.join(ROOT, `.vuln-db-${list[round]?.dbSnapshot ?? round}`));
+    const report = await restoreRound(list, round, target, { from: from ? path.resolve(from) : undefined });
+    logger.info(`\nRestored into: ${target}`);
+    for (const r of report.restored) logger.info(`  ✓ restored: ${r.db} (used by ${r.tools.join(", ")})`);
+    const note = (m: { db: string; reason: string; tools: string[] }): string => `${m.db}: ${m.reason}. Cannot be measured again with the round's database: ${m.tools.join(", ")}`;
+    const excluded = report.missing.filter((m) => m.excluded);
+    const skipped = report.missing.filter((m) => !m.excluded);
+    for (const m of excluded) logger.info(`  - not distributed (expected): ${note(m)}`);
+    for (const m of skipped) logger.warn(`  ! skipped: ${note(m)}`);
+    for (const f of report.failed) logger.error(`  ✗ failed: ${f.db}: ${f.reason}`);
+    if (report.failed.length) process.exitCode = 1;
+    const status = report.failed.length ? `FAILED (${report.failed.length} database(s) failed)` : skipped.length ? `INCOMPLETE (${skipped.length} database(s) skipped)` : "OK";
+    logger.info(`Result: ${status}. ${report.restored.length} restored, ${excluded.length} not distributed by design.`);
+    logger.info(`To measure, set SCAB_VULN_DB_DIR=${target} SCAB_VULN_DB_DATE=${list[round]!.dbSnapshot}`);
+  } catch (e) {
+    logger.error((e as Error).message);
+    process.exitCode = 1;
+  }
 }
 
 /** 임시 빈 디렉토리를 만든다(trivy --download-db-only 의 대상용). */
@@ -859,7 +922,9 @@ const onlyVal = onlyIdx >= 0 ? rest[onlyIdx + 1] : undefined;
 const only = onlyVal ? new Set(onlyVal.split(",").map((s) => s.trim())) : undefined;
 const holdoutFlag = rest.includes("--holdout");
 const nextFlag = rest.includes("--next");
-const fixture = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--only");
+const compareIdx = rest.indexOf("--compare");
+const compareVal = compareIdx >= 0 ? rest[compareIdx + 1] : undefined;
+const fixture = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--only" && rest[i - 1] !== "--compare");
 // 부분 실행(fixture 지정 또는 --only)은 병합이 기본이다 — 아니면 scores.json 이 그 실행분만으로
 // 덮여 다른 fixture·도구 점수가 조용히 사라진다(score 명령은 원래 항상 병합이라 이제 대칭).
 // 전체 실행은 기존대로 전체 교체. --no-merge 로 부분 실행에서도 교체를 강제할 수 있다.
@@ -900,6 +965,12 @@ if (cmd === "run") {
   if (!Number.isInteger(repeat) || repeat < 2) { logger.error("--repeat 는 2 이상의 정수여야 합니다"); process.exit(1); }
   const fx = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--only" && rest[i - 1] !== "--repeat");
   await runDeterminism(fx, only, repeat);
+} else if (cmd === "score" && compareIdx >= 0) {
+  if (!compareVal || compareVal.startsWith("--") || holdoutFlag) {
+    logger.error("usage: scab score [fixture] [--only tool,tool] --compare <folder|git ref> (not with --holdout)");
+    process.exit(1);
+  }
+  await scoreFromRaw(fixture, false, false, { base: compareVal, only });
 } else if (cmd === "score") {
   await scoreFromRaw(fixture, holdoutFlag, rest.includes("--strict"));
   if (!holdoutFlag) await buildSite(usePrivate);
@@ -970,7 +1041,9 @@ if (cmd === "run") {
   // 동결 대상 디렉토리는 'refresh' 뒤의 첫 비플래그 인자(없으면 SCAB_VULN_DB_DIR).
   const target = rest.slice(1).find((a) => !a.startsWith("--"));
   await refreshVulnDb(target);
+} else if (cmd === "vuln-db" && rest[0] === "restore") {
+  await restoreVulnDb(rest.slice(1));
 } else {
-  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout|--next]|next <list|promote [name...]>|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|determinism [fixture,fixture] [--only tool,tool] [--repeat N]|gate [--baseline-ref <ref>|--baseline <file>]|truth-check [fixture] [--next]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|holdout-hashes [--out file] [--round YYYY-MM]|holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
+  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout|--next]|next <list|promote [name...]>|score [fixture] [--private] [--holdout] [--strict] [--only tool,tool --compare <folder|ref>]|quality [--private]|site [--private]|determinism [fixture,fixture] [--only tool,tool] [--repeat N]|gate [--baseline-ref <ref>|--baseline <file>]|truth-check [fixture] [--next]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|holdout-hashes [--out file] [--round YYYY-MM]|holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]|vuln-db refresh [dir]|vuln-db restore <YYYY-MM> [dir] [--from <dir>]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
   process.exit(1);
 }

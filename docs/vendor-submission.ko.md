@@ -11,10 +11,10 @@ Git, Node.js 20 이상, 네트워크가 필요하다.
 ```bash
 git clone https://github.com/sca-bench/sca-benchmark.git
 cd sca-benchmark
-npm install
+npm ci
 ```
 
-회사망에서 `npm install` 이 인증서 오류로 실패하면 `NODE_EXTRA_CA_CERTS` 에 회사 CA 인증서 파일을 지정해 다시 실행한다. 그래도 실패하면 npm 의 `cafile` 설정(`npm config set cafile /path/to/ca.pem`)도 시도한다. `submission prepare` 는 원격 소스를 내려받으므로 네트워크를 쓰고, 중간 출력 없이 수 분 걸릴 수 있다. 컨테이너 이미지 입력은 `image-ref.txt` 로만 두므로, 스캔하기 전에 Docker 로 그 참조의 이미지를 받는다(`docker pull "$(cat image-ref.txt)"`).
+회사망에서 `npm ci` 이 인증서 오류로 실패하면 `NODE_EXTRA_CA_CERTS` 에 회사 CA 인증서 파일을 지정해 다시 실행한다. 그래도 실패하면 npm 의 `cafile` 설정(`npm config set cafile /path/to/ca.pem`)도 시도한다. `submission prepare` 는 원격 소스를 내려받으므로 네트워크를 쓰고, 중간 출력 없이 수 분 걸릴 수 있다. 컨테이너 이미지 입력은 `image-ref.txt` 로만 두므로, 스캔하기 전에 Docker 로 그 참조의 이미지를 받는다(`docker pull "$(cat image-ref.txt)"`).
 
 ## 어느 회차, 어느 fixture 인가
 

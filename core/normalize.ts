@@ -149,6 +149,13 @@ export function familyMatches(a: string, b: string): boolean {
   return !!x && !!y && x[1] === y[1] && (!x[2] || !y[2]);
 }
 
+/** 라이선스 하나를 대조 키로 바꾸는 방법과 키끼리의 대조. 기본은 패밀리다. */
+export interface LicenseMatcher {
+  key: (lic: string) => string;
+  matches: (a: string, b: string) => boolean;
+}
+export const FAMILY_MATCHER: LicenseMatcher = { key: licenseFamily, matches: familyMatches };
+
 /** SPDX 식의 구조. 잎은 라이선스 하나이고, "X WITH 예외" 는 예외를 떼고 X 잎으로 둔다(예외는 패밀리를 바꾸지 않는다). */
 export type LicenseNode = { kind: "leaf"; id: string } | { kind: "and" | "or"; children: LicenseNode[] };
 
@@ -236,9 +243,9 @@ function legacyTerms(lic: string): string[] {
 const MAX_BRANCHES = 256;
 
 /** 식을 논리합 표준형으로 펼친다. 가지마다 AND 로 묶인 패밀리 집합이다. 상한을 넘으면 null. */
-function toBranches(node: LicenseNode): string[][] | null {
-  if (node.kind === "leaf") return [[licenseFamily(node.id)]];
-  const parts = node.children.map(toBranches);
+function toBranches(node: LicenseNode, m: LicenseMatcher): string[][] | null {
+  if (node.kind === "leaf") return [[m.key(node.id)]];
+  const parts = node.children.map((c) => toBranches(c, m));
   if (parts.some((p) => p === null)) return null;
   const ps = parts as string[][][];
   if (node.kind === "or") {
@@ -255,12 +262,12 @@ function toBranches(node: LicenseNode): string[][] | null {
   return acc;
 }
 
-const subsetOf = (small: string[], big: string[]): boolean => small.every((x) => big.some((y) => familyMatches(x, y)));
+const subsetOf = (small: string[], big: string[], m: LicenseMatcher): boolean => small.every((x) => big.some((y) => m.matches(x, y)));
 
 /** 이전 규칙: 연산자를 버린 항 집합으로 본다. 정답에 OR 가 있으면 한 항, 아니면 모든 항이 있어야 한다. */
-function legacySatisfied(expected: string, actual: string[]): boolean {
-  const terms = legacyTerms(expected).map(licenseFamily);
-  const has = (t: string): boolean => actual.some((a) => familyMatches(t, a));
+function legacySatisfied(expected: string, actual: string[], m: LicenseMatcher): boolean {
+  const terms = legacyTerms(expected).map(m.key);
+  const has = (t: string): boolean => actual.some((a) => m.matches(t, a));
   return /\sOR\s/.test(expected) ? terms.some(has) : terms.every(has);
 }
 
@@ -274,25 +281,43 @@ function legacySatisfied(expected: string, actual: string[]): boolean {
  * 정답이나 도구 값 중 SPDX 식으로 읽을 수 없는 것이 있으면 이전 규칙(항 집합, 연산자 무시)으로 판정해 이전보다 엄격해지지 않게 한다.
  * Set 을 넘기면 이미 패밀리로 바꾼 항 집합으로 보고 이전 규칙으로 판정한다.
  */
-export function licenseSatisfied(expected: string, actual: string[] | Set<string>): boolean {
-  if (actual instanceof Set) return legacySatisfied(expected, [...actual]);
+export function licenseSatisfied(expected: string, actual: string[] | Set<string>, m: LicenseMatcher = FAMILY_MATCHER): boolean {
+  if (actual instanceof Set) return legacySatisfied(expected, [...actual], m);
   if (actual.length === 0) return false;
-  const legacy = (): boolean => legacySatisfied(expected, actual.flatMap(legacyTerms).map(licenseFamily));
+  const legacy = (): boolean => legacySatisfied(expected, actual.flatMap(legacyTerms).map(m.key), m);
   const expNode = parseLicenseExpression(expected);
   const toolNodes = actual.map(parseLicenseExpression);
   if (!expNode || toolNodes.some((n) => n === null)) return legacy();
-  const expBranches = toBranches(expNode);
-  const perValue = (toolNodes as LicenseNode[]).map(toBranches);
-  const toolBranches = toBranches({ kind: "and", children: toolNodes as LicenseNode[] });
+  const expBranches = toBranches(expNode, m);
+  const perValue = (toolNodes as LicenseNode[]).map((n) => toBranches(n, m));
+  const toolBranches = toBranches({ kind: "and", children: toolNodes as LicenseNode[] }, m);
   if (!expBranches || !toolBranches || perValue.some((b) => b === null)) return legacy();
   // 정답의 서로 다른 OR 선택지를 한 가지에 함께 담았는지. 도구가 한 값 안에서 AND 로 이은 경우만 본다. 값을 여러 개로 나눠 낸 것은
   // 도구마다 뜻이 달라(이중 라이선스의 선택지를 항목별로 나열하는 도구가 많다) AND 로 단정하지 않는다.
   const mixesChoices = (b: string[]): boolean => {
-    const inside = expBranches.filter((e) => subsetOf(e, b));
-    return inside.length > 1 && !inside.some((e) => inside.every((o) => subsetOf(o, e)));
+    const inside = expBranches.filter((e) => subsetOf(e, b, m));
+    return inside.length > 1 && !inside.some((e) => inside.every((o) => subsetOf(o, e, m)));
   };
   if ((perValue as string[][][]).some((bs) => bs.some(mixesChoices))) return false;
-  return toolBranches.every((t) => expBranches.some((e) => subsetOf(e, t)));
+  return toolBranches.every((t) => expBranches.some((e) => subsetOf(e, t, m)));
+}
+
+/** 라이선스 값에 든 라이선스 항 전부(연산자, 괄호, WITH 예외는 뺀다). 남는 라이선스를 가려낼 때 쓴다. */
+export function licenseTerms(lic: string): string[] {
+  const node = parseLicenseExpression(lic);
+  if (!node) return legacyTerms(lic);
+  const leaves = (n: LicenseNode): string[] => (n.kind === "leaf" ? [n.id] : n.children.flatMap(leaves));
+  return leaves(node);
+}
+
+/**
+ * 라이선스 값들을 모두 적용할 때(AND) 고를 수 있는 선택지. 선택지마다 함께 적용되는 라이선스 항 전부를 담는다.
+ * SPDX 식으로 읽을 수 없는 값이 있으면 null 이다.
+ */
+export function licenseChoices(lics: string[]): string[][] | null {
+  const nodes = lics.map(parseLicenseExpression);
+  if (nodes.some((n) => n === null)) return null;
+  return toBranches({ kind: "and", children: nodes as LicenseNode[] }, { key: (l) => l, matches: (a, b) => a === b });
 }
 
 export interface MatchResult {

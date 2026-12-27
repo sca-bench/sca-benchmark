@@ -65,6 +65,7 @@ a.ccard:hover{border-color:var(--primary);text-decoration:none}
 .cs{font-size:12px;color:var(--muted);margin:2px 0 12px}
 .bar{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(36px,1fr) 34px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
 .bb{height:8px;border-radius:6px;background:var(--na1);overflow:hidden} .bb i{display:block;height:100%;background:var(--bar);border-radius:6px} .bb i.lo{background:var(--bar2)}
+.rk{color:var(--muted);font-variant-numeric:tabular-nums}
 .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)} .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm{display:inline-block;font-size:12px;margin-top:8px;color:var(--primary)}
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:12px 0 0;overflow-x:auto}
@@ -190,7 +191,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 <a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1f27"/><rect x="7" y="17" width="4.5" height="8" rx="2.25" fill="#0f9d8a"/><rect x="13.75" y="12" width="4.5" height="13" rx="2.25" fill="#0f9d8a"/><rect x="20.5" y="7" width="4.5" height="18" rx="2.25" fill="#66c9b8"/></svg>SCA Bench</a><span class="crumb">/ <b>도구별 결과</b></span><span class="tb-org">sca-bench</span><a class="lang" href="../tools.html" hreflang="en" lang="en">English</a></header>
 <div class="app"><aside class="side" id="side"><nav><a href="index.html">리더보드</a><div class="ngrp">정확도</div><a href="index.html#cat-dependency">의존성<span>36</span></a><a href="index.html#cat-image">컨테이너 이미지<span>3</span></a><a href="index.html#cat-firmware">바이너리와 펌웨어<span>8</span></a><a href="index.html#cat-source">파일 라이선스<span>2</span></a><div class="ngrp">판정</div><a href="index.html#cat-reachability">도달성<span>4</span></a><a href="index.html#cat-aibom">AI 모델 파일<span>1</span></a><div class="ngrp">품질</div><a href="index.html#sbom-quality">SBOM 품질</a>
 <div class="ngrp">참고</div><a href="analysis.html">분석</a><a href="tools.html" class="on">도구별 결과</a><a href="https://github.com/sca-bench/sca-benchmark/blob/main/docs/methodology.ko.md" target="_blank" rel="noopener">방법론 ↗</a><a href="https://github.com/sca-bench/sca-benchmark/blob/main/CONTRIBUTING.ko.md" target="_blank" rel="noopener">도구 추가하기 ↗</a></nav>
-<div class="sfoot"><span>도구 실행 <b class="nw">2026-12-18</b></span><span>취약점 데이터베이스 스냅샷 <b class="nw">2026-12-16</b></span><span>생성 2026-12-27 09:31 UTC</span><div><div class="theme" role="group" aria-label="화면 모드"><button type="button" data-mode="light">라이트</button><button type="button" data-mode="dark">다크</button></div></div></div></aside><main>
+<div class="sfoot"><span>도구 실행 <b class="nw">2026-12-18</b></span><span>취약점 데이터베이스 스냅샷 <b class="nw">2026-12-16</b></span><span>생성 2026-12-27 11:18 UTC</span><div><div class="theme" role="group" aria-label="화면 모드"><button type="button" data-mode="light">라이트</button><button type="button" data-mode="dark">다크</button></div></div></div></aside><main>
 
 <div class="phead"><h1>도구별 결과</h1></div>
 <p class="sub"><a href="#tool-bomlens">bomlens</a>, <a href="#tool-cdxgen">cdxgen</a>, <a href="#tool-dependency-check">dependency-check</a>, <a href="#tool-grype">grype</a>, <a href="#tool-ort">ort</a>, <a href="#tool-osv-scalibr">osv-scalibr</a>, <a href="#tool-osv-scanner">osv-scanner</a>, <a href="#tool-scancode">scancode</a>, <a href="#tool-syft">syft</a>, <a href="#tool-trivy">trivy</a></p>
@@ -229,8 +230,9 @@ document.querySelectorAll('table.glance th.sortable').forEach(function(th){
   var sortBy=function(){
     var tbl=th.closest('table');var i=[].indexOf.call(th.parentElement.children,th);
     var val=function(g){var td=g.querySelector('.sum').children[i];var m=(td.textContent||'').match(/-?\d+/);return m?parseInt(m[0],10):-1;};
+    var name=function(g){return g.querySelector('.sum').children[0].textContent||'';};
     var asc=th.dataset.asc==='1';th.dataset.asc=asc?'0':'1';
-    [].slice.call(tbl.querySelectorAll('tbody.grp')).sort(function(a,b){return (asc?1:-1)*(val(b)-val(a));}).forEach(function(g){tbl.appendChild(g);});
+    [].slice.call(tbl.querySelectorAll('tbody.grp')).sort(function(a,b){return (asc?1:-1)*(val(b)-val(a))||name(a).localeCompare(name(b),'en');}).forEach(function(g){tbl.appendChild(g);});
   };
   th.addEventListener('click',sortBy);
   th.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sortBy();}});

@@ -10,6 +10,9 @@ export interface NormalizedComponent {
   name: string;
   version: string;
   licenses: string[]; // 정규화된 SPDX 식별자 또는 표현식
+  // 별칭 정규화 전의 표기. 정규화가 값을 바꿨을 때만 있다. "BSD" 를 BSD-3-Clause 로 바꾸는 것처럼 도구가 적지 않은 내용을
+  // 더하는 별칭이 있어, 라이선스 구분 강화 규칙(core/scoring-rules.ts)은 이 표기를 본다.
+  licensesRaw?: string[];
   scope: Scope;
   // 도구가 CycloneDX scope: optional(런타임에 필요 없음)로 표시했는가. 배포물에 실제로 들어가는 구성요소에
   // 이 표시가 붙으면 그것을 거르는 소비자(라이선스 고지, 취약점 게이트)가 실제 의존성을 놓친다.
@@ -19,6 +22,9 @@ export interface NormalizedComponent {
 export interface NormalizedVuln {
   cve: string; // CVE-YYYY-NNNN 또는 GHSA-... 등 상위 식별자
   affectedPurl?: string;
+  // 도구가 취약점에 붙인 패키지 전부(bom-ref 는 컴포넌트의 purl 로 푼 값). affectedPurl(첫 번째 참조 그대로)과 다를 때만 있다.
+  // 패키지 대조 규칙(vulnPackage)이 본다.
+  affectedPurls?: string[];
   fixedVersion?: string;
   severity?: string;
   // 도달성 판정. false 면 도구가 "보고는 하되 호출되지 않는다"고 표시한 것. 없으면 판정 없음(보고 = 영향 있음으로 본다).

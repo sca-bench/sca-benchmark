@@ -62,6 +62,7 @@ test("릴리스 묶음: 같은 커밋은 같은 바이트, 정정은 새 태그�
     put("tools.lock", "# c\nsyft=1.0.0\n");
     put("expected/f.json", JSON.stringify({ vulnComplete: true }));
     results(0.5);
+    put("reports/vuln-db-archive.json", JSON.stringify({ rounds: { "2030-01": { bundles: [{ file: "a.zip", url: "https://example.org/a.zip", sha256: "aa" }, { file: "b.zip", url: "", sha256: "bb" }] } } }));
     cff("2030-01");
     commit("publish");
 
@@ -92,6 +93,9 @@ test("릴리스 묶음: 같은 커밋은 같은 바이트, 정정은 새 태그�
     assert.equal(e.tag, "round-2030-01.1");
     const notes = readFileSync(path.join(tmp, "e", "RELEASE_NOTES.md"), "utf8");
     assert.match(notes, /Changes since round-2030-01\n/);
+    // 주소가 있는 DB 묶음만 적는다.
+    assert.match(notes, /https:\/\/example\.org\/a\.zip/);
+    assert.doesNotMatch(notes, /b\.zip/);
     assert.match(notes, /Fix a scoring error \(1 score rows changed\)/);
 
     put("tools.lock", "syft=2.0.0\n");

@@ -10,7 +10,7 @@ import { existsSync } from "node:fs";
 import { copyFile, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Score } from "../core/schema.js";
-import { countTransientErrors, readDiagnostics, writeDiagnostics, type OutRow } from "../runner/rescore.js";
+import { countTransientErrors, readDiagnostics, writeDiagnostics, sortScores, sortOutputs, type OutRow } from "../runner/rescore.js";
 import { logger } from "../core/log.js";
 
 const PREFIX = "results-";
@@ -76,15 +76,15 @@ export async function mergeToolResults(artifactsRoot: string, baseDir: string): 
     summary.rawFiles[tool] = n;
   }
 
-  outputs.sort((a, b) => a.fixture.localeCompare(b.fixture) || a.tool.localeCompare(b.tool));
-  await writeFile(path.join(baseDir, "outputs.json"), JSON.stringify(outputs, null, 2));
+  await writeFile(path.join(baseDir, "outputs.json"), JSON.stringify(sortOutputs(outputs), null, 2));
   await writeDiagnostics(path.join(baseDir, "diagnostics.json"), diagnostics);
-  scores.sort((a, b) => a.fixture.localeCompare(b.fixture) || a.tool.localeCompare(b.tool) || a.axis.localeCompare(b.axis));
-  await writeFile(path.join(baseDir, "scores.json"), JSON.stringify(scores, null, 2));
+  await writeFile(path.join(baseDir, "scores.json"), JSON.stringify(sortScores(scores), null, 2));
   // 실행 기록은 모든 작업이 같은 tools.lock 과 스냅샷을 쓰므로 첫 결과물의 것을 쓰되,
   // 오류 셀 수는 그 작업 하나의 것이므로 합친 결과로 다시 센다.
   const info = JSON.parse(await readFile(path.join(artifactsRoot, dirs[0]!, "run-info.json"), "utf8")) as Record<string, unknown>;
   info.transientErrors = countTransientErrors(scores, outputs);
+  // 작업 안에서 나눠 돌린 기록(BomLens 의 추가 실행)은 같은 회차 측정의 일부라 합친 기록에는 두지 않는다.
+  delete info.partialRuns;
   // BomLens, ScanCode 작업은 tools.lock 의 실행 파일을 설치하지 않아 toolsLock 이 null 이다. 기록이 있는 작업의 값을 쓴다.
   for (const d of dirs) {
     if (info.toolsLock) break;

@@ -38,7 +38,7 @@ SCA Bench 의 외부 검토자가 하는 일과 첫 검토를 시작하는 방�
    ```bash
    git clone https://github.com/sca-bench/sca-benchmark.git
    cd sca-benchmark
-   npm install
+   npm ci
    npx tsx runner/cli.ts truth-check java-maven
    ```
 

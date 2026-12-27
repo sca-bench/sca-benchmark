@@ -17,7 +17,8 @@ import { withPrivateTools } from "./expected-overlay.js";
 import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { runProfile, resultsDirName } from "../adapters/profile.js";
-import { attachDiagnostics, readDiagnostics } from "./rescore.js";
+import type { PartialRun } from "./run-info.js";
+import { attachDiagnostics, readDiagnostics, sortScores, sortOutputs } from "./rescore.js";
 import { gateBlockReason, type GateReport } from "./gate.js";
 import { CATEGORY_NOTE_EN, FIXTURE_DESC_EN, TOOL_TRAITS_EN, GUIDE_EN, TEXT_EN } from "./site-en.js";
 import { activeSubmissions, isSubmissionKey, submissionKey, vulnDbOffsets, MANIFEST_FILE, type SubmissionManifest } from "./submission.js";
@@ -79,7 +80,7 @@ export function partialResult(tool: string, fixture: string, outputs: OutputRow[
 }
 
 // ── 카테고리 모델 ───────────────────────────────────────────────
-type CatKey = "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom";
+export type CatKey = "source" | "dependency" | "image" | "firmware" | "reachability" | "aibom";
 // den: 이 열이 그 fixture 에서 몇 개의 정답을 대상으로 하는지. 카테고리 표는 fixture 를 합치느라
 // 퍼센트를 쓸 수밖에 없어, 그 퍼센트가 몇 개에서 나왔는지를 함께 보이려고 센다.
 // micro: 마이크로 평균을 낼 수 있는 열이면 그 방식(f1: 합산 개수로 F1, recall: 합산 재현율, match: 합산 일치율).
@@ -88,7 +89,7 @@ export interface GlanceCol { axis: Axis; h: string; get: (m: Record<string, numb
 // 없고 매칭 도구는 라이선스 열이 없다) 열 평균이 도구 사이에 비교되지 않는다. 도달성과 AI 모델 파일은 성질이 다른 열을
 // 평균하게 되고, 열이 하나인 카테고리는 종합이 그 열과 같아 없애도 잃는 정보가 없다. 표는 첫 열(대표 지표)로 정렬하고
 // 표 위에 정렬 기준을 적는다.
-interface Category { key: CatKey; label: string; cols: GlanceCol[]; showFound: boolean }
+export interface Category { key: CatKey; label: string; cols: GlanceCol[]; showFound: boolean }
 
 const nComp = (e: Expected): number => e.components.length;
 const nLic = (e: Expected): number => e.components.filter((c) => (c.licenses ?? []).length > 0).length;
@@ -113,7 +114,7 @@ const COL_AI_FORMAT: GlanceCol = { axis: "aibom", get h() { return L("Format ide
 const COL_AI_DANGER: GlanceCol = { axis: "aibom", get h() { return L("Dangerous serialization flagged", "위험 직렬화 탐지"); }, get: (m) => m.dangerousRecall, den: nDangerous };
 const COL_COMP_BF: GlanceCol = { axis: "component", get h() { return L("Components", "컴포넌트"); }, get: (m) => m.f1 ?? m.recall, den: nComp, micro: "f1" };
 
-const CATEGORIES: Category[] = [
+export const CATEGORIES: Category[] = [
   { key: "dependency", get label() { return L("Dependencies", "의존성"); }, cols: [COL_COMP, COL_LIC, COL_VULN, COL_REM], showFound: true },
   { key: "image", get label() { return L("Container images", "컨테이너 이미지"); }, cols: [COL_COMP], showFound: true },
   { key: "firmware", get label() { return L("Binaries and firmware", "바이너리와 펌웨어"); }, cols: [COL_COMP_BF], showFound: true },
@@ -125,12 +126,12 @@ const CATEGORIES: Category[] = [
 /** 카테고리 표 위에 적는 정렬 기준과 종합 열이 없는 이유. */
 function sortNote(cat: Category): string {
   const by = cat.cols[0]!.h;
-  if (cat.cols.length === 1) return L(`Rows are sorted by ${by}. The category has one metric column, so there is no overall column.`, `행은 ${by} 순이다. 지표 열이 하나라 종합 열은 두지 않는다.`);
+  if (cat.cols.length === 1) return L(`Rows are sorted by ${by}; tools with the same value are listed by name, which is not a ranking. The category has one metric column, so there is no overall column.`, `행은 ${by} 순이고, 값이 같은 도구는 이름순이며 순위가 아니다. 지표 열이 하나라 종합 열은 두지 않는다.`);
   const why = cat.key === "dependency"
     ? L("tools have values in different numbers of columns (a generator has no vulnerability column, a matcher has no license column), so an average of the columns would not be comparable between tools", "도구마다 값이 있는 열의 수가 달라(생성 도구는 취약점 열이 없고 매칭 도구는 라이선스 열이 없다) 열 평균이 도구 사이에 비교되지 않기 때문이다")
     : L("the columns measure different things, and an average would hide the trade-off between them", "열마다 재는 성질이 달라 평균하면 열 사이의 차이가 가려지기 때문이다");
-  return L(`Rows are sorted by ${by}; click a column header to sort by another column. There is no overall column: ${why}. Read each column's ranking on its own.`,
-    `행은 ${by} 순이고, 열 머리글을 누르면 그 열로 다시 정렬한다. 종합 열은 두지 않는다. ${why}. 순위는 열마다 따로 읽는다.`);
+  return L(`Rows are sorted by ${by}; click a column header to sort by another column. Tools with the same value are listed by name, which is not a ranking. There is no overall column: ${why}. Read each column's ranking on its own.`,
+    `행은 ${by} 순이고, 열 머리글을 누르면 그 열로 다시 정렬한다. 값이 같은 도구는 이름순이며 순위가 아니다. 종합 열은 두지 않는다. ${why}. 순위는 열마다 따로 읽는다.`);
 }
 
 // 라벨 붙인 항목형(개조식) 표시 — 카테고리, fixture, 분석 항목이 모두 같은 골격을 쓴다.
@@ -864,6 +865,11 @@ const fmt2 = (v: number): string => (v === 0 ? "0" : v.toFixed(2));
 const heatOf = (v: number): string => (v >= 0.9 ? "c4" : v >= 0.8 ? "c3" : v >= 0.6 ? "c2" : v > 0 ? "c1" : "c0");
 const avgOf = (xs: number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
 
+/** 도구 이름 목록. 값이 같은 도구는 이 이름순으로 놓인다(Array.sort 는 안정 정렬). 입력 행 순서와 무관하다. */
+const toolNames = (rows: { tool: string }[]): string[] => [...new Set(rows.map((r) => r.tool))].sort((a, b) => a.localeCompare(b, "en"));
+/** 평균의 부동소수점 잡음이 동점의 순서를 가르지 않게 자릿수를 맞춘다. */
+const tieKey = (v: number): number => Math.round(v * 1e9);
+
 /**
  * 0 인 칸이 "찾지 못함"이 아니라 입력 미지원인지 — 도구가 그 입력 종류를 받지 않아 실행되지 않았거나
  * 입력 미지원 오류로 끝났다. 평균에는 0 으로 넣되(과대평가 방지) 표시는 탐지 실패와 구분한다.
@@ -924,7 +930,7 @@ function collect(tool: string, fxs: Expected[], col: GlanceCol, ctx: { scores: S
 function ecoMatrix(scores: Score[], outputs: OutputRow[], deps: Expected[]): { html: string; ecoAvg: (tool: string) => number | undefined } {
   const ctx = { scores, outputs };
   const ecos = ECO_ORDER.filter((eco) => deps.some((e) => ecoOf(e.fixture) === eco));
-  const tools = [...new Set(scores.map((s) => s.tool))];
+  const tools = toolNames(scores);
   const panes: { id: string; label: string; col: GlanceCol }[] = [
     { id: "comp", label: L("Component F1", "컴포넌트 F1"), col: COL_COMP },
     { id: "lic", label: L("Licenses", "라이선스"), col: COL_LIC },
@@ -937,7 +943,7 @@ function ecoMatrix(scores: Score[], outputs: OutputRow[], deps: Expected[]): { h
     const rows = tools
       .map((t) => ({ t, all: ecoAvgByCol(t, p.col) }))
       .filter((r) => r.all.avg !== undefined)
-      .sort((a, b) => b.all.avg! - a.all.avg!);
+      .sort((a, b) => tieKey(b.all.avg!) - tieKey(a.all.avg!));
     const head = `<th class="l">${L("Tool", "도구")}</th>${ecos.map((eco) => `<th>${esc(eco)}<small>${deps.filter((e) => ecoOf(e.fixture) === eco).length}</small></th>`).join("")}<th class="sumh">${L("Ecosystem average", "생태계 평균")}<small>${L("equal weight", "같은 비중")}</small></th>`;
     const body = rows.map(({ t, all }) => {
       const cells = ecos.map((eco) => {
@@ -980,12 +986,15 @@ function ecoSections(deps: Expected[], fxBlocks: Map<string, string>): string {
 /** 첫 화면의 카테고리 카드. 대표 지표로 도구를 줄 세운 막대(상위 4개). */
 function categoryCards(scores: Score[], outputs: OutputRow[], expected: Expected[], quality: QualityRow[], depEcoAvg?: (tool: string) => number | undefined): string {
   const ctx = { scores, outputs };
-  const tools = [...new Set(scores.map((s) => s.tool))];
+  const tools = toolNames(scores);
   const cards: string[] = [];
   const card = (id: string, title: string, metric: string, sub: string, vals: { t: string; v: number }[]): string => {
-    const top = vals.sort((a, b) => b.v - a.v);
-    const rows = top.slice(0, 4).map(({ t, v }) => `<div class="bar"><span class="bt">${esc(t)}</span><span class="bb"><i class="${v >= 0.8 ? "" : "lo"}" style="width:${Math.round(v * 100)}%"></i></span><span class="bv">${fmt2(v)}</span></div>`).join("");
-    const more = top.length > 4 ? L(`View all ${top.length} tools →`, `${top.length}개 도구 모두 보기 →`) : L(`View results for ${top.length} tools →`, `${top.length}개 도구 결과 보기 →`);
+    // 값이 같으면 같은 순위 번호를 주고 이름순으로 놓는다. 4위와 동점인 도구는 모두 보여, 이름이 앞선 도구만 카드에 남지 않게 한다.
+    const top = vals.sort((a, b) => tieKey(b.v) - tieKey(a.v) || a.t.localeCompare(b.t, "en"));
+    const rank = (v: number): number => 1 + top.filter((x) => tieKey(x.v) > tieKey(v)).length;
+    const shown = top.filter((x) => rank(x.v) <= 4);
+    const rows = shown.map(({ t, v }) => `<div class="bar"><span class="bt"><span class="rk">${rank(v)}</span> ${esc(t)}</span><span class="bb"><i class="${v >= 0.8 ? "" : "lo"}" style="width:${Math.round(v * 100)}%"></i></span><span class="bv">${fmt2(v)}</span></div>`).join("");
+    const more = top.length > shown.length ? L(`View all ${top.length} tools →`, `${top.length}개 도구 모두 보기 →`) : L(`View results for ${top.length} tools →`, `${top.length}개 도구 결과 보기 →`);
     return `<a class="ccard" href="#${id}"><div class="ct"><span>${esc(title)}</span><small>${esc(metric)}</small></div><div class="cs">${esc(sub)}</div>${rows}<span class="cm">${more}</span></a>`;
   };
   for (const cat of CATEGORIES) {
@@ -1009,7 +1018,7 @@ function categoryCards(scores: Score[], outputs: OutputRow[], expected: Expected
     for (const r of quality) by.set(r.tool, [...(by.get(r.tool) ?? []), r.overall]);
     cards.push(card("sbom-quality", L("SBOM quality", "SBOM 품질"), L("CISA 2026 coverage", "CISA 2026 충족률"), L("Checks presence only", "채웠는지만 본다"), [...by].map(([t, v]) => ({ t, v: avgOf(v) }))));
   }
-  return `<h2>${L("Category overview", "카테고리 개요")}</h2><p class="meta">${L("Each card ranks tools by the main metric of that category. Click a card to jump to its section.", "카드마다 그 카테고리의 대표 지표로 도구를 줄 세웠다. 카드를 누르면 해당 구간으로 간다.")}</p><div class="cards">${cards.join("")}</div>`;
+  return `<h2>${L("Category overview", "카테고리 개요")}</h2><p class="meta">${L("Each card ranks tools by the main metric of that category. Tools with the same value share a rank number and are listed by name. Click a card to jump to its section.", "카드마다 그 카테고리의 대표 지표로 도구를 줄 세웠다. 값이 같은 도구는 순위 번호가 같고 이름순으로 놓는다. 카드를 누르면 해당 구간으로 간다.")}</p><div class="cards">${cards.join("")}</div>`;
 }
 
 /** 개요 표 바로 위에 두는 한 줄. 빈 칸과 0 의 뜻, 평균에 넣는지를 범례와 같은 말로 적는다. */
@@ -1049,7 +1058,7 @@ export function toolVersionSummary(tool: string, outputs: OutputRow[], lock: Rec
 }
 
 function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expected[], fxBlocks: Map<string, string>, opts: { usePrivate: boolean; depMatrix?: string; toolDataDates?: Record<string, string>; toolsLock?: Record<string, string> } = { usePrivate: false }): string {
-  const toolUniverse = [...new Set(scores.map((s) => s.tool))];
+  const toolUniverse = toolNames(scores);
   const toolMeta = new Map<string, { grade: Grade; version: string }>();
   for (const s of scores) if (!toolMeta.has(s.tool)) toolMeta.set(s.tool, { grade: s.grade, version: s.toolVersion });
 
@@ -1106,7 +1115,7 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     const ranked = toolUniverse
       .filter((t) => cat.cols.some((c) => colAvg(t, fxs, c) !== null))
       .map((t) => ({ t, key: sortKey(t, cat, fxs) }))
-      .sort((a, b) => (b.key ?? -1) - (a.key ?? -1));
+      .sort((a, b) => tieKey(b.key ?? -1) - tieKey(a.key ?? -1));
 
     const groups = ranked.map(({ t }) => {
       const meta = toolMeta.get(t);
@@ -1169,7 +1178,7 @@ function categoryTables(scores: Score[], outputs: OutputRow[], expected: Expecte
     const pairTables = cat.cols.map((c) => {
       const order = ranked.map(({ t }, i) => ({ t, i, st: columnStats(t, fxs, c, statsCtx) }))
         .filter((x): x is { t: string; i: number; st: ColumnStats } => x.st !== null)
-        .sort((x, y) => y.st.macro - x.st.macro || x.i - y.i);
+        .sort((x, y) => tieKey(y.st.macro) - tieKey(x.st.macro) || x.i - y.i);
       if (order.length < 2) return "";
       const macro = new Map(order.map((x) => [x.t, x.st.macro]));
       const rows = adjacentGroups(order.map((x) => x.t), fxs, c, statsCtx).map(({ tool, group, next }, i, all) => {
@@ -1281,7 +1290,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
     };
 
     // (1) 지표 표 — 도구별 컴포넌트/라이선스/취약점 지표. 도구 이름은 아래 근거 블록으로 링크.
-    const tools = [...new Set(arr.map((s) => s.tool))];
+    const tools = toolNames(arr);
     const rowData = tools.map((t) => {
       const comp = arr.find((s) => s.tool === t && s.axis === "component");
       const lic = arr.find((s) => s.tool === t && s.axis === "license");
@@ -1289,7 +1298,7 @@ function fixtureBlocks(scores: Score[], outputs: OutputRow[], byName: Map<string
       const grade = comp?.grade ?? lic?.grade ?? vuln?.grade ?? 1;
       const sortKey = comp?.metrics.f1 ?? comp?.metrics.recall ?? lic?.metrics.licenseMatchRate ?? vuln?.metrics.recall ?? 0;
       return { t, comp, lic, vuln, grade, sortKey };
-    }).sort((a, b) => b.sortKey - a.sortKey);
+    }).sort((a, b) => tieKey(b.sortKey) - tieKey(a.sortKey));
     // 도구별 상세(검출/미탐/과탐 + 관련 분석)를 미리 만든다. 각 지표 행 아래의 접이식 상세 행에 넣는다.
     const byTool = new Map<string, Score[]>();
     for (const s of arr) byTool.set(s.tool, [...(byTool.get(s.tool) ?? []), s]);
@@ -1876,6 +1885,7 @@ a.ccard:hover{border-color:var(--primary);text-decoration:none}
 .cs{font-size:12px;color:var(--muted);margin:2px 0 12px}
 .bar{display:grid;grid-template-columns:minmax(92px,1.3fr) minmax(36px,1fr) 34px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
 .bb{height:8px;border-radius:6px;background:var(--na1);overflow:hidden} .bb i{display:block;height:100%;background:var(--bar);border-radius:6px} .bb i.lo{background:var(--bar2)}
+.rk{color:var(--muted);font-variant-numeric:tabular-nums}
 .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)} .bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm{display:inline-block;font-size:12px;margin-top:8px;color:var(--primary)}
 .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:12px 0 0;overflow-x:auto}
@@ -2066,8 +2076,9 @@ document.querySelectorAll('table.glance th.sortable').forEach(function(th){
   var sortBy=function(){
     var tbl=th.closest('table');var i=[].indexOf.call(th.parentElement.children,th);
     var val=function(g){var td=g.querySelector('.sum').children[i];var m=(td.textContent||'').match(/-?\\d+/);return m?parseInt(m[0],10):-1;};
+    var name=function(g){return g.querySelector('.sum').children[0].textContent||'';};
     var asc=th.dataset.asc==='1';th.dataset.asc=asc?'0':'1';
-    [].slice.call(tbl.querySelectorAll('tbody.grp')).sort(function(a,b){return (asc?1:-1)*(val(b)-val(a));}).forEach(function(g){tbl.appendChild(g);});
+    [].slice.call(tbl.querySelectorAll('tbody.grp')).sort(function(a,b){return (asc?1:-1)*(val(b)-val(a))||name(a).localeCompare(name(b),'en');}).forEach(function(g){tbl.appendChild(g);});
   };
   th.addEventListener('click',sortBy);
   th.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sortBy();}});
@@ -2108,7 +2119,7 @@ function qualitySection(rows: QualityRow[]): string {
   for (const r of rows) byTool.set(r.tool, [...(byTool.get(r.tool) ?? []), r]);
   const tools = [...byTool.entries()]
     .map(([tool, rs]) => ({ tool, rs, overall: avgOf(rs.map((r) => r.overall)) }))
-    .sort((a, b) => b.overall - a.overall);
+    .sort((a, b) => tieKey(b.overall) - tieKey(a.overall) || a.tool.localeCompare(b.tool, "en"));
   const cell = (v: number): string => `<td class="${heatOf(v)}">${Math.round(v * 100)}%</td>`;
   const QUALITY_LABEL = LANG === "en" ? QUALITY_LABEL_EN : QUALITY_LABEL_KO;
   const headRow = (label: string): string => `<tr><th class="l">${esc(label)}</th>${tools.map((t) => `<th>${esc(t.tool)}</th>`).join("")}</tr>`;
@@ -2243,14 +2254,14 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   const publicResults = resultsOverride?.publicDir ?? PUBLIC_RESULTS;
   const privateResults = resultsOverride?.privateDir ?? PRIVATE_RESULTS;
   const dir = usePrivate ? privateResults : publicResults;
-  const allScores = JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[];
+  const allScores = sortScores(JSON.parse(await readFile(path.join(dir, "scores.json"), "utf8")) as Score[]);
   let allOutputs: OutputRow[] = [];
   try {
     allOutputs = JSON.parse(await readFile(path.join(dir, "outputs.json"), "utf8")) as OutputRow[];
   } catch {
     /* outputs 없으면 개요 생략 */
   }
-  allOutputs = attachDiagnostics(allOutputs, await readDiagnostics(path.join(dir, "diagnostics.json")));
+  allOutputs = attachDiagnostics(sortOutputs(allOutputs), await readDiagnostics(path.join(dir, "diagnostics.json")));
   // 자체 보고 제출(grade 3) 행은 재현 가능 등급과 섞어 순위를 매기지 않는다. 본 표에서 빼고 별도 구간에 둔다.
   const scores = allScores.filter((s) => !isSubmissionKey(s.tool));
   const outputs = allOutputs.filter((o) => !isSubmissionKey(o.tool));
@@ -2287,7 +2298,7 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
   const fixtures = [...new Set(scores.map((s) => s.fixture))];
   const errors = outputs.filter((o) => o.error);
   const generatedAt = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
-  let runInfo: { generatedAt?: string; dbSnapshot?: string | null; toolDataDates?: Record<string, string>; toolsLock?: Record<string, string> | null } = {};
+  let runInfo: { generatedAt?: string; dbSnapshot?: string | null; toolDataDates?: Record<string, string>; toolsLock?: Record<string, string> | null; partialRuns?: PartialRun[] } = {};
   try {
     runInfo = JSON.parse(await readFile(path.join(publicResults, "run-info.json"), "utf8")) as typeof runInfo;
   } catch {
@@ -2312,6 +2323,14 @@ export async function buildSite(usePrivate = false, outDirOverride?: string, dep
     const exceptions = Object.entries(toolDataDates).map(([t, d]) => L(`${t} uses ${d} data`, `${t} 는 ${d} 데이터`)).join(", ");
     if (runInfo.generatedAt) {
       runMeta = `${L("Tools run", "도구 실행")} ${String(runInfo.generatedAt).slice(0, 10)}${runInfo.dbSnapshot ? `, ${L("vulnerability database snapshot", "취약점 데이터베이스 스냅샷")} ${runInfo.dbSnapshot}${exceptions ? `(${exceptions})` : ""}` : ""}`;
+    }
+
+    // 부분 실행으로 다시 잰 결과가 있으면 머리말의 날짜가 그 행에는 해당하지 않음을 알린다.
+    const partial = runInfo.partialRuns ?? [];
+    if (runMeta && partial.length) {
+      const n = partial.reduce((a, p) => a + p.rows.length, 0);
+      const last = partial.map((p) => p.generatedAt).sort().at(-1)!.slice(0, 10);
+      runMeta += L(`; ${n} tool runs measured again later (last ${last})`, `, 이후 다시 잰 실행 ${n}건(마지막 ${last})`);
     }
 
     // 입력 미지원(0점)과 실행 오류는 처리 방식이 달라 목록을 나눈다.

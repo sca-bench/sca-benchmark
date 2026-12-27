@@ -4,7 +4,7 @@ import type { Adapter, FixtureInput, AdapterCtx, InputKind } from "./types.js";
 import type { ToolOutput, NormalizedVuln, ToolIssue } from "../core/schema.js";
 import { runTolerant, which, saveRaw, isJavaArchive, isGoBinary } from "./util.js";
 import { executionDiagnostics, formatIssue, issue, mergeDiagnostics } from "./diagnostics.js";
-import { osvFreezeEnv, osvFreezeArgs } from "./vulndb.js";
+import { osvFreezeEnv, osvFreezeArgs, isFrozen } from "./vulndb.js";
 
 // OSV 생태계명을 purl 타입으로.
 const ECO: Record<string, string> = { PyPI: "pypi", npm: "npm", Go: "golang", Maven: "maven", "crates.io": "cargo", RubyGems: "gem", NuGet: "nuget", Packagist: "composer", Pub: "pub", Hex: "hex" };
@@ -68,6 +68,16 @@ export async function hostGoVersion(): Promise<string> {
 export function osvStderrIssues(stderr: string): ToolIssue[] {
   return stderr.split("\n").map((l) => l.trim()).filter((l) => /fail|error|warn/i.test(l))
     .map((l) => issue(/failed( to)? resol|resolution failed|\bERROR\b/i.test(l) ? "error" : "warning", "stderr", l));
+}
+
+/**
+ * 동결 DB 에 Debian 생태계 파일이 없으면 osv-scanner 는 Debian 패키지만 취약점 없이 내고 나머지 결과를 그대로 쓴다.
+ * 공개 보관 묶음에서 복원한 DB 가 그런 상태라(Debian 제외), 빈 결과가 점수가 되지 않게 실패로 돌린다.
+ */
+export function missingDebianDb(stderr: string): string | undefined {
+  return /could not load db for Debian\b/i.test(stderr)
+    ? "동결 DB 에 Debian 생태계 파일이 없어 Debian 패키지를 매칭하지 못했다(docs/methodology.md, Restoring a round's databases)"
+    : undefined;
 }
 
 // raw(osv-scanner json)에서 ToolOutput 을 복원한다. run 과 score 가 공유한다.
@@ -180,12 +190,21 @@ export const osvAdapter: Adapter = {
       base.durationMs = r.durationMs;
       // 종료 코드 1 은 취약점 발견, 128 은 패키지 없음(아래에서 오류나 빈 출력으로 드러난다)이라 정상으로 본다.
       base.diagnostics = executionDiagnostics(r, osvStderrIssues(r.stderr), [0, 1, 128]);
+      // 이미지 스캔은 docker pull, docker save 를 부른다. docker 가 없으면 빈 결과나 모호한 오류가 되므로 이유를 먼저 적는다.
+      if (input.kind === "image" && ![0, 1].includes(r.exitCode ?? -1) && !(await which("docker"))) {
+        throw new Error("osv-scanner image scan needs the docker command (it runs docker pull and docker save), and docker was not found on PATH");
+      }
       if (!r.stdout.trim()) throw new Error(r.stderr.split("\n").slice(-2).join(" ").slice(0, 200) || "빈 출력");
       base.rawPath = await saveRaw(ctx.rawDir, "osv-scanner", input.fixture, r.stdout);
       const parsed = parseRaw(r.stdout, input.fixture);
       base.components = parsed.components;
       base.vulnerabilities = parsed.vulnerabilities;
       base.diagnostics = mergeDiagnostics(parsed.diagnostics, base.diagnostics);
+      const missing = isFrozen() ? missingDebianDb(r.stderr) : undefined;
+      if (missing) {
+        base.vulnerabilities = [];
+        base.error = missing;
+      }
     } catch (e) {
       base.error = (e as Error).message.split("\n").slice(-3).join(" ").slice(0, 200);
     }

@@ -11,10 +11,10 @@ You need Git, Node.js 20 or later and network access.
 ```bash
 git clone https://github.com/sca-bench/sca-benchmark.git
 cd sca-benchmark
-npm install
+npm ci
 ```
 
-If `npm install` fails with a certificate error on a company network, set `NODE_EXTRA_CA_CERTS` to your company CA certificate file and run it again. If it still fails, also try npm's own `cafile` setting (`npm config set cafile /path/to/ca.pem`). `submission prepare` downloads remote sources, so it uses the network and can take several minutes with little output. Container image inputs are written only as `image-ref.txt`: pull the image named there with Docker (`docker pull "$(cat image-ref.txt)"`) before scanning it.
+If `npm ci` fails with a certificate error on a company network, set `NODE_EXTRA_CA_CERTS` to your company CA certificate file and run it again. If it still fails, also try npm's own `cafile` setting (`npm config set cafile /path/to/ca.pem`). `submission prepare` downloads remote sources, so it uses the network and can take several minutes with little output. Container image inputs are written only as `image-ref.txt`: pull the image named there with Docker (`docker pull "$(cat image-ref.txt)"`) before scanning it.
 
 ## Which round and which fixtures
 

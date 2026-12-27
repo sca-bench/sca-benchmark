@@ -19,7 +19,7 @@ const LEADERBOARD = "https://sca-bench.github.io/leaderboard/";
 /** 데이터 묶음에 넣는 경로. 커밋에 없는 것은 건너뛴다. */
 const DATA_PATHS = [
   "CITATION.cff", "LICENSE", "NOTICE", "README.md", "README.ko.md", "GOVERNANCE.md", "GOVERNANCE.ko.md", "tools.lock",
-  "docs/methodology.md", "docs/methodology.ko.md", "docs/tool-settings.md", "docs/tool-settings.ko.md",
+  "docs/methodology.md", "docs/methodology.ko.md", "docs/reproduce.md", "docs/reproduce.ko.md", "docs/tool-settings.md", "docs/tool-settings.ko.md",
   "expected", "reports", "results/public",
 ];
 /** 정정 이력으로 보는 경로: 정답, 채점, 어댑터, 게시 점수. */
@@ -142,6 +142,11 @@ export function makeRelease(opts: { repo: string; commit: string; out: string })
     : lang === "en" ? "None." : "없음.";
   const bullets = (items?: string[]): string => (items ?? []).map((i) => `- ${i}`).join("\n");
   const blob = (p: string): string => `${REPO_URL}/blob/${tag}/${p}`;
+  // 취약점 DB 묶음은 이 스크립트가 만들지 않는다. 목록에 주소가 있는 것만 노트에 적는다.
+  const archived = has("reports/vuln-db-archive.json")
+    ? json<{ rounds: Record<string, { bundles?: { file: string; url: string; sha256: string; license?: string }[] }> }>("reports/vuln-db-archive.json").rounds[hl.round]?.bundles ?? []
+    : [];
+  const bundles = archived.filter((b) => b.url).map((b) => `- [\`${b.file}\`](${b.url}): part of the frozen vulnerability databases, for measuring again ([steps](${blob("docs/reproduce.md")})). License: ${b.license ?? "see NOTICE"}. Not listed in \`SHA256SUMS\`; sha256 \`${b.sha256}\`.\n`).join("");
   const notes = `# SCA Bench ${tag}
 
 Results of round ${hl.round}. First published ${hl.published}. Commit [\`${commit.slice(0, 7)}\`](${REPO_URL}/commit/${commit}).
@@ -174,10 +179,10 @@ ${changeList("en")}
 - \`${name}-source.tar.gz\`: the whole repository at this commit.
 - \`FILES.sha256\`: hash of every file in the data archive. Run \`shasum -a 256 -c FILES.sha256\` after extracting it.
 - \`SHA256SUMS\`: hashes of the files above. Run \`shasum -a 256 -c SHA256SUMS\`.
-
+${bundles}
 ## Licenses and citation
 
-Code: Apache-2.0. Ground truth (\`expected/\`) and \`scores.json\`, \`outputs.json\`, \`quality.json\`, \`run-info.json\` in \`results/public/\`: CC BY 4.0. Raw tool outputs and third-party fixtures keep their own terms ([NOTICE](${blob("NOTICE")})).
+Code: Apache-2.0. Ground truth (\`expected/\`) and \`scores.json\`, \`outputs.json\`, \`quality.json\`, \`run-info.json\` in \`results/public/\`: CC BY 4.0. Raw tool outputs, third-party fixtures and vulnerability database bundles keep their own terms ([NOTICE](${blob("NOTICE")})).
 
 Cite a number as:
 

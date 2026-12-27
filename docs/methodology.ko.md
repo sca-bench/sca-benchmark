@@ -144,13 +144,36 @@ export SCAB_VULN_DB_DATE=2026-06-29
 npx tsx runner/cli.ts vuln-db refresh           # 또는 vuln-db refresh /path/to/vuln-db
 ```
 
-`refresh` 는 네 도구 캐시를 도구별 디렉토리에 적재하고, `$SCAB_VULN_DB_DIR/snapshot.json` 에 동결 날짜와 각 도구의 적재 결과(가능하면 DB 빌드 시각 메타: grype `db status`, trivy `metadata.json` 등)를 남긴다. 한 도구 적재가 실패해도 나머지는 계속 적재하고, 실패는 개별로 기록한다.
+`refresh` 는 네 도구 캐시를 도구별 디렉토리에 적재하고, `$SCAB_VULN_DB_DIR/snapshot.json` 에 동결 날짜와 각 도구의 적재 결과(가능하면 DB 빌드 시각 메타: grype `db status`, trivy `metadata.json` 등)를 남긴다. 한 도구 적재가 실패해도 나머지는 계속 적재하고, 실패는 개별로 기록한다. DB 파일별 sha256(`tools.<도구>.files`)과, trivy DB 와 Java DB 를 받을 때 쓴 OCI 매니페스트 해시(`tools.trivy.oci`, 해시를 알아내지 못해 기본 저장소에서 받았으면 `null`)도 기록한다.
 
 이후 같은 `SCAB_VULN_DB_DIR` 을 설정한 채 스캔하면 네 도구가 그 스냅샷을 쓴다.
 
 ```bash
 npx tsx runner/cli.ts run npm-vuln-pinned
 ```
+
+### 회차의 DB 복원하기
+
+```bash
+npx tsx runner/cli.ts vuln-db restore 2026-12 [폴더] [--from <폴더>]
+```
+
+`reports/vuln-db-archive.json` 을 읽어 받을 수 있는 것을 받고, 해시를 대조한 뒤 각 도구가 기대하는 위치에 놓는다(기본 `.vuln-db-<동결 날짜>`). `--from` 폴더에 있는 파일은 내려받지 않고 그것을 쓴다. 내용이 다른 DB 가 이미 있으면 덮어쓰지 않는다. 한 DB 가 실패해도 나머지는 복원하고 명령은 실패로 끝난다. 중간에 끊기면 다시 실행한다. grype 와 trivy 의 DB 는 그 도구가 설치돼 있어야 한다. TLS 를 가로채는 프록시에서는 `NODE_EXTRA_CA_CERTS` 를 준다(다른 변수는 [재현 문서](reproduce.ko.md#tls-를-가로채는-망)). 본인만 쓰는 빈 폴더에 복원한다. 공유 폴더에 심어 둔 심볼릭 링크와 동시 실행은 다루지 않는다.
+
+| DB | 쓰는 도구 | 외부에서 같은 데이터를 구할 수 있나(2026-12 회차) | 받는 곳 |
+|---|---|---|---|
+| Debian 을 뺀 OSV 생태계 파일 | osv-scanner | 동결본의 선별본. 아래의 뺀 항목이 없다 | SCA Bench 보관 묶음 |
+| OSV 의 Debian 파일 | osv-scanner | 불가. 배포하지 않는다. 원본 파일을 가진 사람만 해시를 대조해 복원한다 | 배포하지 않음 |
+| Go 취약점 DB | BomLens(2027년 회차부터) | 가능. 동결본 그대로 | SCA Bench 보관 묶음 |
+| grype DB | grype | Anchore 가 파일을 보존하는 동안 가능. 압축 파일은 sha256 이 일치한다. `grype db import` 가 색인을 새로 만들어 파일 바이트는 다르지만 표 내용은 같다 | Anchore 의 날짜별 주소 |
+| trivy DB, Java DB | trivy, BomLens | 레지스트리가 그 판을 보존하는 동안 가능. DB 파일은 바이트까지 같고 `metadata.json` 은 받은 시각만 다르다 | `ghcr.io/aquasecurity`, OCI 해시 |
+| dependency-check 데이터 | dependency-check | 불가. 보존한 원시 출력의 재채점만 가능 | 배포하지 않음 |
+
+이 DB 로 다시 측정하려면 다음이 모두 필요하다. 원 배포처가 파일을 보존하고 있어야 하고(Anchore 와 GitHub Container Registry 는 언제까지 제공할지 약속하지 않는다), 같은 판의 도구를 설치해야 하며, OSV 선별본의 차이를 받아들여야 한다. 2026-12 회차의 trivy 해시는 동결할 때 기록하지 않아, 나중에 레지스트리의 버전 목록에서 찾고 파일 해시로 확인한 것이다.
+
+Debian 파일이 없으면 osv-scanner 를 Debian 이미지 fixture 인 `image-debian-backport` 에서 다시 측정할 수 없다. `SCAB_VULN_DB_DIR` 를 준 실행에서는 어댑터가 빈 결과가 아니라 실행 실패로 기록한다. trivy 와 BomLens 는 자기 DB 를 읽으므로 영향이 없다.
+
+보관 묶음에는 재배포 조건을 확인한 자료(GHSA, PyPI, Go, RustSec, OpenSSF Malicious Packages, Alpine)만 담는다. Debian 자료는 원자료의 허락 범위를 확인하지 못해 넣지 않는다. 모든 affected 에 확인한 출처가 적힌 항목만 담는다. Alpine(CC-BY-SA 4.0)은 별도 파일이다. 묶음마다 출처, 라이선스, 표시 문구를 적은 `NOTICE` 가 있고, OpenSSF 자료가 든 묶음에는 Apache-2.0 전문도 있다. Debian 파일 밖에서 그 밖의 출처 972건을 빼고 `EXCLUDED.txt` 에 적는다. Drupal 925, Gradle 32, OSS-Fuzz 13, GSD 1, Erlang Ecosystem Foundation 1 이다. 이 식별자들은 2026-12 회차의 공개 원시 출력과 정답에 하나도 나오지 않는다. 묶음은 `npx tsx scripts/make-vuln-db-bundle.ts <스냅샷> <출력> <회차>` 로 만든다. 스냅샷에 동결 때의 해시(`snapshot.json` 이나 `FILES.sha256`)가 있으면 입력을 대조하며, 같은 입력이면 같은 바이트가 나온다. 내려받는 주소는 목록의 `url` 값이다. 비어 있는 동안에는 그 묶음을 내려받을 수 없으므로 `--from` 폴더에 파일이 있어야 한다. 외부에서 따라 하는 순서는 [공개 결과 재현하기](reproduce.ko.md)에 있다.
 
 ### 회차 운영 (스냅샷 갱신 절차)
 
@@ -180,7 +203,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 - 정답 버전이 빈 컴포넌트와 스냅샷에 생태계가 없는 purl 타입은 조회하지 못한 것으로 따로 낸다.
 - 확인하지 못하는 것: 정답 컴포넌트에서 출발하므로 정답에서 빠진 컴포넌트는 여기서 잡히지 않고(이것은 `--vulns` 없는 `truth-check` 가 맡는다), OSV 밖에만 있는 기록(NVD 단독, OSV 에 반영되기 전의 Debian 추적기 단독 등)은 보이지 않는다. 그래서 "빠진 CVE 없음" 은 정답 컴포넌트를 동결 OSV DB 로 조회한 범위에서만 성립한다.
 
-공개 회차의 동결 DB 는 그 회차 측정 워크플로 실행의 `vuln-db` 아티팩트를 받아 쓴다(`gh run download <실행 ID> -R sca-bench/sca-benchmark -n vuln-db -D vuln-db-<날짜>`, GitHub 로그인 필요). 아티팩트는 90일 동안 보관되고, 그 뒤에는 같은 스냅샷을 다시 만들 수 없다(`vuln-db refresh` 는 오늘의 데이터만 동결한다). 2026-12 회차의 스냅샷은 실행 49754780186 의 아티팩트이고, 공개 결과를 만든 실행 49776238302 가 이를 다시 썼다.
+공개 회차의 동결 DB 는 `vuln-db restore` 로 복원한다(위 "회차의 DB 복원하기" 절 참조).
 
 2026-12 회차 안의 채점 규칙 변경(2026-12-20, 재측정 없음. 이 규칙 변경으로 바뀐 점수는 없다): 도구마다 값이 있는 열의 수가 달라 열 평균이 도구 사이에 비교되지 않으므로 카테고리 표의 종합 열을 없앴다. 라이선스 규칙이 `AND` 와 `OR` 를 구분하고 AGPL 을 GPL 과 나눈다("라이선스 일치율과 scope 표시" 절).
 
@@ -200,7 +223,7 @@ npx tsx runner/cli.ts run npm-vuln-pinned
 
 - 과거 임의 날짜로의 재구성은 불가하다. 동결은 "지금부터 그 캐시를 공유"하는 것이지 "그날의 DB 로 되돌리는 것"이 아니다.
 - osv-scanner 의 오프라인 DB 다운로드는 스캔 대상에 등장한 생태계로 한정된다. `refresh` 는 `fixtures/` 전체와 image fixture 참조들을 대상으로 삼아 벤치마크 생태계를 덮지만, 대상에 없는 생태계의 DB 는 받지 않는다.
-- 동결 캐시 자체는 도구별 형식이라 저장소에 커밋하지 않는다(`SCAB_VULN_DB_DIR` 은 외부 경로). 공식 측정 워크플로는 이 캐시를 CI artifact 로 보관하며, GitHub 로그인으로 받을 수 있고 90일 뒤 만료된다. `refresh` 는 실행한 날의 DB 를 받으므로 나중에 실행해도 회차의 DB 가 되지 않는다. 공개한 원시 출력의 재채점(`npm run score`)은 언제든 가능하다.
+- 동결 캐시 자체는 도구별 형식이라 저장소에 커밋하지 않는다(`SCAB_VULN_DB_DIR` 은 외부 경로). 공식 측정 워크플로는 이 캐시를 CI artifact 로 보관하며, GitHub 로그인으로 받을 수 있고 90일 뒤 만료된다(`gh run download <실행 ID> -R sca-bench/sca-benchmark -n vuln-db`. 2026-12 회차는 실행 49754780186 의 아티팩트이고, 공개 결과를 만든 실행 49776238302 가 이를 다시 썼다). 그 뒤에는 "회차의 DB 복원하기" 에 적은 것만 다시 구할 수 있다. `refresh` 는 실행한 날의 DB 를 받으므로 나중에 실행해도 회차의 DB 가 되지 않는다. 공개한 원시 출력의 재채점(`npm run score`)은 언제든 가능하다.
 
 ## 도구 버전 고정
 
@@ -282,6 +305,10 @@ G7 "Software Bill of Materials for AI – Minimum Elements"(2026-05)의 모델 �
 - 구분되지 않는 인접 도구는 같은 묶음 번호를 받는다. 묶음은 인접 쌍만 보고 이으므로, 긴 묶음의 처음과 끝 도구는 서로 구분될 수도 있다.
 
 표시한 차이는 공통 검증 대상만으로 구한 값이라 표에 보인 두 평균의 차이와 다를 수 있다. 이 비교는 표시만 더하며 채점 결과(scores.json)와 표의 순서는 바꾸지 않는다.
+
+### 값이 같은 도구의 순서
+
+도구는 그 열의 값으로 놓고, 값이 같은 도구는 이름순으로 놓는다. 이 순서는 순위가 아니다. 요약 카드는 값이 같은 도구에 같은 순위 번호를 주고 4위 안의 동점 도구를 모두 보여, 이름이 앞선 도구만 카드에 남지 않게 한다. 결과 파일(`scores.json`, `outputs.json`)은 fixture, 도구, 평가 항목 순으로 쓰며, 행 순서는 페이지에 영향을 주지 않는다.
 
 ## 해석 지침
 

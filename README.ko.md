@@ -8,15 +8,15 @@ SCA Bench 는 다양한 개발 환경에서 SCA(Software Composition Analysis) �
 
 ## 내 도구 평가하기
 
-지금 쓰는 SCA 도구를 상용이든 오픈소스든 내 컴퓨터에서 채점해 공개 도구와 비교할 수 있다. 벤치마크는 결과를 외부로 보내지 않는다. Node.js 20 이상과 npm 저장소 접속이 필요하다. Docker 는 컨테이너 이미지 입력을 스캔할 때만 필요하고, `scripts/install-tools.sh` 는 필요 없다.
+지금 쓰는 SCA 도구를 상용이든 오픈소스든 내 컴퓨터에서 채점해 공개 도구와 비교할 수 있다. 도구가 내는 SBOM(Software Bill of Materials, 소프트웨어에 든 컴포넌트 목록)으로 비교하며, CycloneDX 는 SBOM 표준 형식의 하나다. 벤치마크는 결과를 외부로 보내지 않는다. Node.js 20 이상과 npm 저장소 접속이 필요하다. Docker 는 컨테이너 이미지 입력을 스캔할 때만 필요하고, `scripts/install-tools.sh` 는 필요 없다.
 
 ```bash
-npm install
+npm ci
 npm run try -- "my-tool scan {src} --format cyclonedx-json -o {out}"   # 명령줄로 실행하는 도구
 npm run try                                                            # 웹 화면만 있는 도구: 출력되는 안내를 따른다
 ```
 
-`my-tool scan ...` 은 자기 도구의 실제 명령으로 바꾼다. `{src}` 는 입력 폴더, `{out}` 은 결과 파일이다. 회사망에서 `npm install` 이 인증서 오류(`SELF_SIGNED_CERT_IN_CHAIN` 등)로 실패하면 회사 CA 인증서를 Node.js 에 지정한다: `NODE_EXTRA_CA_CERTS=/path/to/ca.pem npm install`. 그래도 실패하면 npm 의 `cafile` 설정(`npm config set cafile /path/to/ca.pem`)도 시도한다.
+`my-tool scan ...` 은 자기 도구의 실제 명령으로 바꾼다. `{src}` 는 입력 폴더, `{out}` 은 결과 파일이다. 회사망에서 `npm ci` 이 인증서 오류(`SELF_SIGNED_CERT_IN_CHAIN` 등)로 실패하면 회사 CA 인증서를 Node.js 에 지정한다: `NODE_EXTRA_CA_CERTS=/path/to/ca.pem npm ci`. 그래도 실패하면 npm 의 `cafile` 설정(`npm config set cafile /path/to/ca.pem`)도 시도한다. 다른 도구에 필요한 변수는 [TLS 를 가로채는 망](docs/reproduce.ko.md#tls-를-가로채는-망)에 있다.
 
 결과 파일 형식과 리더보드에 올리는 방법은 https://sca-bench.github.io/ko/docs/evaluate 에 있다. 직접 실행한 도구의 결과를 제출하는 방법(벤더 자체 보고)은 [docs/vendor-submission.ko.md](docs/vendor-submission.ko.md)에 있다.
 
@@ -24,7 +24,7 @@ npm run try                                                            # 웹 화
 
 fixture 는 정답 데이터가 있는 검증 대상 프로젝트다. 평가 항목(axis)은 재는 대상 하나로, 컴포넌트, 라이선스, 취약점 등이다. 회차(round)는 도구 버전과 취약점 DB 를 고정하고 날짜를 정해 도구를 측정한 한 번의 결과다(예: `2026-12`). 등급(grade)은 결과가 어디서 왔는지를 나타낸다(아래 "재현성"). AIBOM 은 AI 모델의 구성 목록이다.
 
-도구 비교의 기준은 F1(정밀도와 재현율을 합친 값)이다. 0에서 1 사이의 값이다. 리더보드의 요약 카드와 생태계별 표는 소수(0.95)로, 전체 지표 표는 백분율(95%)로 보인다. 리더보드에서 일반 점수가 아닌 칸의 뜻은 다음과 같다.
+도구 비교의 기준은 F1이다. F1은 정밀도(precision, 보고한 것 중 맞는 비율)와 재현율(recall, 정답 중 찾은 비율)을 합친 값이다. 0에서 1 사이의 값이다. 리더보드의 요약 카드와 생태계별 표는 소수(0.95)로, 전체 지표 표는 백분율(95%)로 보인다. 리더보드에서 일반 점수가 아닌 칸의 뜻은 다음과 같다.
 
 | 리더보드 표시 | 뜻 | 평균 |
 |---|---|---|
@@ -77,10 +77,10 @@ docs/       방법론, 거버넌스, 재현 절차
 
 ## 실행
 
-이 절은 오픈소스 도구를 돌려 공개 결과를 재현하는 방법이며, 위의 "내 도구 평가하기"보다 준비할 것이 훨씬 많다. Node.js 20 이상, 네트워크, Docker(컨테이너 이미지 fixture 와 BomLens)가 필요하다. `scripts/install-tools.sh` 에는 curl, tar, unzip, Go(osv-scalibr), Java 25(ORT)도 필요하다. fixture 의 정답만 확인하려면 [docs/reviewer-guide.ko.md](docs/reviewer-guide.ko.md)를 본다.
+공개 결과를 재현하려면 [docs/reproduce.ko.md](docs/reproduce.ko.md)를 따른다. 공개한 원시 출력의 재채점은 Node.js 만 있으면 되고, 다시 측정하려면 그 회차의 취약점 DB 와 도구 버전이 필요하다. 아래 명령은 그날의 최신 DB 로 오픈소스 도구를 돌리므로 재현이 아니라 새 측정이다. Node.js 20 이상, 네트워크, Docker(컨테이너 이미지 fixture 와 BomLens)가 필요하다. `scripts/install-tools.sh` 에는 curl, tar, unzip, Go(osv-scalibr), Java 25(ORT)도 필요하다. fixture 의 정답만 확인하려면 [docs/reviewer-guide.ko.md](docs/reviewer-guide.ko.md)를 본다.
 
 ```bash
-npm install
+npm ci
 sh scripts/install-tools.sh           # 측정 도구를 tools.lock 의 고정 버전으로 설치(전역 설치와 분리)
 sh scripts/install-tools.sh scancode  # ScanCode Toolkit. 파일 단위 라이선스 fixture 에만 필요(Python 필요)
 npx tsx runner/cli.ts run [fixture]   # 도구 실행 + 채점 + 리더보드 생성
@@ -92,7 +92,7 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <이름>  # 
 
 ## 재현성
 
-- 재현 가능(Reproducible): 누구나 같은 버전의 도구를 다시 실행할 수 있다(OSS 도구). 같은 판과 같은 회차의 취약점 DB 스냅샷이 있으면 도구가 실시간 데이터를 읽는 경우를 빼고 같은 결과가 나와야 한다. 스냅샷은 CI artifact 라 GitHub 로그인으로 받을 수 있고 90일 뒤 만료되므로, 나중에 다시 실행하면 취약점 결과가 다를 수 있다. 공개한 원시 출력의 재채점(`npm run score`)은 언제든 가능하다. [회차 측정 재현](docs/tool-settings.ko.md#회차-측정-재현)을 본다. 공개 리더보드의 순위 표에는 이 등급만 싣는다.
+- 재현 가능(Reproducible): 누구나 같은 버전의 도구를 다시 실행할 수 있다(OSS 도구). 같은 판과 같은 회차의 취약점 DB 스냅샷이 있으면 도구가 실시간 데이터를 읽는 경우를 빼고 같은 결과가 나와야 한다. 스냅샷은 CI artifact 라 GitHub 로그인으로 받을 수 있고 90일 뒤 만료된다. 그 뒤에는 `vuln-db restore` 로 일부만 복원할 수 있다([방법론](docs/methodology.ko.md#회차의-db-복원하기)). grype 와 trivy 는 원 배포처가 파일을 보존하는 동안만, OSV 는 Debian 파일을 뺀 선별본만 가능하고 dependency-check 는 불가하다. 같은 판의 도구도 설치해야 하므로 나중에 다시 실행한 결과는 다를 수 있다. 공개한 원시 출력의 재채점(`npm run score`)은 언제든 가능하다. 순서는 [docs/reproduce.ko.md](docs/reproduce.ko.md)에 있다. 공개 리더보드의 순위 표에는 이 등급만 싣는다.
 - 벤더 자체 보고(Self-reported): 벤더가 실행해 제출하고, 독립 재현이 안 되면 명시한다. 이 결과(grade 3)는 리더보드의 별도 구간에 두며 재현 가능 결과와 함께 순위를 매기지 않는다.
 
 ## 공개 범위

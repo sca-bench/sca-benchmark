@@ -8,7 +8,7 @@ import { scoreComponents } from "../core/score.js";
 import { componentKey } from "../core/normalize.js";
 import { validateExpected } from "../core/validate.js";
 import type { Expected } from "../core/schema.js";
-import { EXPECTED_DIR, mkExpected, mkOut, comp } from "./helpers.js";
+import { EXPECTED_DIR, expectedFiles, mkExpected, mkOut, comp } from "./helpers.js";
 
 const base = (over: Partial<Expected> = {}): Expected => mkExpected({
   componentsComplete: true,
@@ -80,8 +80,8 @@ test("validateExpected: 음성이 정답 컴포넌트와 이름이 겹치거나 
 // 음성은 fpReasons 에서 도출한다(docs/methodology.md). 근거 없는 음성이 생기지 않게, 모든 음성이 같은 이름의
 // 컴포넌트 평가 항목 fpReasons 항목을 가져야 한다.
 test("expected/*.json: 모든 음성은 컴포넌트 평가 항목 fpReasons 에 근거가 있다", () => {
-  for (const f of readdirSync(EXPECTED_DIR).filter((x) => x.endsWith(".json"))) {
-    const e = JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")) as Expected;
+  for (const f of expectedFiles()) {
+    const e = JSON.parse(readFileSync(f, "utf8")) as Expected;
     if (!e.negatives) continue;
     const name = (p: string): string | null => componentKey(p, { ignoreVersion: true });
     const reasons = new Set((e.fpReasons ?? []).filter((r) => !r.axis || r.axis === "component").map((r) => name(r.id)));

@@ -20,6 +20,8 @@ let index: string;
 let analysis: string;
 let indexKo: string;
 let analysisKo: string;
+let tools: string;
+let toolsKo: string;
 
 before(async () => {
   outDir = mkdtempSync(path.join(os.tmpdir(), "scab-site-test-"));
@@ -28,6 +30,8 @@ before(async () => {
   analysis = readFileSync(path.join(outDir, "analysis.html"), "utf8");
   indexKo = readFileSync(path.join(outDir, "ko", "index.html"), "utf8");
   analysisKo = readFileSync(path.join(outDir, "ko", "analysis.html"), "utf8");
+  tools = readFileSync(path.join(outDir, "tools.html"), "utf8");
+  toolsKo = readFileSync(path.join(outDir, "ko", "tools.html"), "utf8");
 });
 
 test("사이트 스모크: 영어판(index/analysis)과 한국어판(ko/)이 생성되고 비어 있지 않다", () => {
@@ -46,7 +50,7 @@ test("언어 전환 링크: 영어판은 ko/ 같은 페이지로, 한국어판�
 });
 
 test("영어판 표시 문구에 한글이 남지 않는다(언어 전환 링크와 정답 파일의 근거 문구 제외)", () => {
-  for (const [name, html] of [["index.html", index], ["analysis.html", analysis]] as const) {
+  for (const [name, html] of [["index.html", index], ["analysis.html", analysis], ["tools.html", tools]] as const) {
     // 정답 파일의 과탐, 미탐 근거(rsn)는 번역표에 없으면 원문을 보이므로 뺀다.
     const text = html.replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<a class="lang"[^>]*>[^<]*<\/a>/, "").replace(/<span class="rsn">[^<]*<\/span>/g, "");
     const m = text.match(/[^<>"]*[가-힣][^<>"]*/);
@@ -72,6 +76,28 @@ test("드릴다운 앵커 무결성: 참조하는 #dd-*, #fx-* 가 전부 존재
     const ids = new Set([...html.matchAll(/ id="((?:dd|fx)-[^"]+)"/g)].map((m) => m[1]));
     for (const m of html.matchAll(/href="#((?:dd|fx)-[^"]+)"/g)) {
       assert.ok(ids.has(m[1]!), `죽은 앵커: #${m[1]} 를 참조하지만 id 가 없다`);
+    }
+  }
+});
+
+test("도구별 결과: 측정한 도구마다 같은 형식의 구역이 있고, 상세 링크와 실행 코드 링크가 끊기지 않으며, 숫자가 점수와 같다", () => {
+  const scores = (JSON.parse(readFileSync(path.join(PUBLIC_RESULTS_DIR, "scores.json"), "utf8")) as Score[]).filter((s) => !isSubmissionKey(s.tool));
+  const names = [...new Set(scores.map((s) => s.tool))].sort((a, b) => a.localeCompare(b));
+  for (const [html, main] of [[tools, index], [toolsKo, indexKo]] as const) {
+    assert.deepEqual([...html.matchAll(/<section id="tool-([^"]+)"/g)].map((m) => m[1]), names);
+    for (const m of html.matchAll(/href="index\.html#([^"]+)"/g)) assert.ok(main.includes(` id="${m[1]}"`), `죽은 앵커: ${m[1]}`);
+    const heads = new Set([...html.matchAll(/<thead>.*?<\/thead>/g)].map((m) => m[0]));
+    assert.equal(heads.size, 1, "도구마다 표 형식이 다르다");
+    for (const t of names) {
+      const sec = html.split(`<section id="tool-${t}">`)[1]!.split("</section>")[0]!;
+      const file = sec.match(/blob\/main\/(adapters\/[^"]+\.ts)/)?.[1];
+      assert.ok(file && existsSync(path.join(EXPECTED_DIR, "..", file)), `${t}: 실행 코드 링크가 없다`);
+      const cells = [...sec.matchAll(/#dd-[^"]+">[^<]+<\/a><\/td><td class="l">[^<]+<\/td><td>(\d+)<\/td><td>(\d+)<\/td>/g)];
+      const mine = scores.filter((s) => s.tool === t);
+      assert.equal(cells.length, mine.length, `${t}: 행 수`);
+      const sum = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
+      assert.equal(sum(cells.map((c) => Number(c[1]))), sum(mine.map((s) => s.detail.truePositives.length)), `${t}: 일치 수`);
+      assert.equal(sum(cells.map((c) => Number(c[2]))), sum(mine.map((s) => s.detail.falseNegatives.length)), `${t}: 놓침 수`);
     }
   }
 });

@@ -13,6 +13,7 @@ import { componentKey } from "../core/normalize.js";
 import { logger } from "../core/log.js";
 import type { Expected } from "../core/schema.js";
 import { validateExpected } from "../core/validate.js";
+import { NEXT_SEGMENT } from "./next-round.js";
 
 export interface TruthDiff {
   fixture: string;
@@ -60,11 +61,12 @@ export function compareTruth(exp: Expected, derived: string[]): Omit<TruthDiff, 
   return { onlyExpected, onlyDerived, versionDiff };
 }
 
-export function runDerive(root: string, exp: Expected, holdout = false): TruthDiff {
+// group 은 truth/ 아래 하위 폴더다(비공개 검증은 holdout, 다음 회차 fixture 는 next, 나머지는 없음).
+export function runDerive(root: string, exp: Expected, group = ""): TruthDiff {
   const base = { fixture: exp.fixture, onlyExpected: [], onlyDerived: [], versionDiff: [] };
   // 정답에 경로가 없으면 관례 경로(truth/<fixture>/derive.sh)를 쓴다(정답에 기록하기 전 시험 실행용).
   // 비공개 검증 fixture 의 스크립트는 입력 내용을 드러내므로 gitignore 된 truth/holdout/ 아래에 둔다.
-  const conventional = path.join("truth", ...(holdout ? ["holdout"] : []), exp.fixture, "derive.sh");
+  const conventional = path.join("truth", group, exp.fixture, "derive.sh");
   const script = exp.derivation?.script ?? (existsSync(path.join(root, conventional)) ? conventional : undefined);
   if (!script) return { ...base, status: "no-script" };
   const r = spawnSync("sh", [path.join(root, script)], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
@@ -88,7 +90,8 @@ export async function truthCheck(root: string, expectedDir: string, fixture?: st
   for (const f of files.sort()) {
     const p = path.join(expectedDir, f);
     const exp = validateExpected(JSON.parse(await readFile(p, "utf8")), p);
-    const d = runDerive(root, exp, path.basename(expectedDir) === "holdout");
+    const base = path.basename(expectedDir);
+    const d = runDerive(root, exp, base === "holdout" || base === NEXT_SEGMENT ? base : "");
     out.push(d);
     if (d.status === "match") logger.info(`  ✓ ${d.fixture}${d.message ? ` (${d.message})` : ""}`);
     else if (d.status === "no-script") logger.info(`  - ${d.fixture}: 재도출 스크립트 없음`);

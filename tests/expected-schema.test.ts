@@ -7,13 +7,11 @@ import path from "node:path";
 import { validateExpected } from "../core/validate.js";
 import { rootKeyOf, rootKeys } from "../core/score.js";
 import type { Expected } from "../core/schema.js";
-import { EXPECTED_DIR, mkExpected } from "./helpers.js";
+import { EXPECTED_DIR, expectedFiles, mkExpected } from "./helpers.js";
 
 test("expected/*.json 전수가 스키마 검증을 통과한다", () => {
-  const files = readdirSync(EXPECTED_DIR).filter((f) => f.endsWith(".json"));
-  assert.ok(files.length > 0, "expected 디렉토리가 비어 있으면 안 된다");
-  for (const f of files) {
-    const p = path.join(EXPECTED_DIR, f);
+  assert.ok(expectedFiles([EXPECTED_DIR]).length > 0, "expected 디렉토리가 비어 있으면 안 된다");
+  for (const p of expectedFiles()) {
     // 실패 시 파일·필드 경로가 담긴 에러가 그대로 테스트 실패 메시지가 된다.
     validateExpected(JSON.parse(readFileSync(p, "utf8")), p);
   }
@@ -119,8 +117,8 @@ test("validateExpected: 수용 기준 기록(purpose, lockfile, derivation, revi
 test("정답 컴포넌트와 negatives 는 프로젝트 자신(타입을 뺀 루트 키)과 겹치지 않는다", () => {
   // 채점은 프로젝트 자신을 purl 타입과 상관없이 도구 출력에서 거른다(core/score.ts rootKeyOf). 정답 항목이 그 키와
   // 겹치면 맞게 찾은 것이 조용히 지워져 미탐이 되므로, 그런 정답은 만들지 않는다.
-  for (const f of readdirSync(EXPECTED_DIR).filter((x) => x.endsWith(".json"))) {
-    const exp = JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")) as Expected;
+  for (const f of expectedFiles()) {
+    const exp = JSON.parse(readFileSync(f, "utf8")) as Expected;
     const roots = rootKeys(exp);
     const negatives = (exp.negatives ?? []).map((n) => (typeof n === "string" ? n : (n as { purl: string }).purl));
     for (const purl of [...exp.components.map((c) => c.purl), ...negatives]) {

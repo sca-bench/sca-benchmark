@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import type { Diagnostics, Score } from "../core/schema.js";
-import { rescoreRawDirs, countTransientErrors, diagnosticsRows, readDiagnostics, type OutRow } from "../runner/rescore.js";
+import { rescoreRawDirs, countTransientErrors, mergePrevResults, diagnosticsRows, readDiagnostics, type OutRow } from "../runner/rescore.js";
 import { loadPublicAdapters } from "../runner/registry.js";
 import { validateExpected } from "../core/validate.js";
 import { EXPECTED_DIR, PUBLIC_RESULTS_DIR } from "./helpers.js";
@@ -120,4 +120,36 @@ test("골든 재채점(진단): 공개 raw 에서 읽은 진단이 diagnostics.j
   assert.ok(regenerated.length > 0, "공개 raw 에 진단이 있는 항목이 하나는 있어야 비교가 의미 있다");
   assert.deepEqual(fromRaw(committed), regenerated, "npm run score 로 diagnostics.json 을 다시 만들어 커밋한다");
   assert.ok(loadCommitted().outputs.every((o) => !("diagnostics" in o)), "outputs.json 에는 진단을 섞지 않는다");
+});
+
+test("scores.json 의 toolVersion 이 outputs.json 과 같다", () => {
+  const { scores, outputs } = loadCommitted();
+  const version = new Map(outputs.map((o) => [`${o.tool}|${o.fixture}`, o.toolVersion]));
+  const diff = scores.filter((s) => s.toolVersion !== version.get(`${s.tool}|${s.fixture}`)).map((s) => `${key(s)}: ${s.toolVersion}`);
+  assert.deepEqual(diff, [], "재채점이 다른 실행의 버전을 적었다. outputs.json 의 버전이 기준이다");
+});
+
+test("mergePrevResults: 공개 도구는 공개 결과를, 비공개 도구는 비공개 결과를 기준으로 삼는다", async () => {
+  const out = (tool: string, fixture: string, toolVersion: string, extra: Partial<OutRow> = {}): OutRow =>
+    ({ tool, toolVersion, fixture, grade: 1, durationMs: 1, components: 1, direct: 0, transitive: 0, unknownScope: 1, vulnerabilities: 0, ...extra });
+  const score = (tool: string, fixture: string, toolVersion: string): Score =>
+    ({ tool, toolVersion, fixture, axis: "component", grade: 1, metrics: { f1: 1 }, detail: { truePositives: [], falsePositives: [], falseNegatives: [] } });
+  const pub = { scores: [score("syft", "node-lock", "2")], outputs: [out("syft", "node-lock", "2"), out("syft", "go-mod", "2")] };
+  const priv = {
+    // node-lock 은 지난 회차 행이고 go-mod 는 같은 실행의 행이다. old 는 공개 결과에서 없어진 행이다.
+    scores: [score("syft", "node-lock", "1"), score("syft", "old", "1"), score("priv-tool", "node-lock", "9")],
+    outputs: [
+      out("syft", "node-lock", "1", { diagnostics: { exitCode: 3 } }), out("syft", "go-mod", "2", { diagnostics: { exitCode: 4 } }),
+      out("syft", "old", "1"), out("priv-tool", "node-lock", "9"),
+    ],
+  };
+  const m = mergePrevResults(pub, priv);
+  assert.deepEqual(m.outputs.map((o) => `${o.tool}|${o.fixture}|${o.toolVersion}`), ["priv-tool|node-lock|9", "syft|node-lock|2", "syft|go-mod|2"]);
+  assert.deepEqual(m.outputs.map((o) => o.diagnostics?.exitCode), [undefined, undefined, 4]);
+  assert.deepEqual(m.scores.map((s) => `${s.tool}|${s.fixture}|${s.toolVersion}`), ["priv-tool|node-lock|9", "syft|node-lock|2"]);
+  // 재채점한 점수에도 공개 결과의 버전이 적힌다.
+  const { scores } = await rescoreRawDirs([RAW_DIR], loadAllExpected().filter((e) => e.fixture === "node-lock"), await loadPublicAdapters(),
+    { quiet: true, fixture: "node-lock", prevOutputs: m.outputs });
+  assert.equal(scores.find((s) => s.tool === "syft")?.toolVersion, "2");
+  assert.equal(mergePrevResults(pub, { scores: [], outputs: [] }).outputs.length, 2, "비공개 결과가 없으면 공개 결과만 남는다");
 });

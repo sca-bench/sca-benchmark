@@ -136,6 +136,10 @@ GitHub 에 소스가 없어졌을 때 보관본을 받으려면 브라우저로 
 
 - **취약점 DB 스냅샷 동결**: npm-vuln-pinned 같은 vulnComplete fixture 의 precision 은 도구 취약점 DB 를 같은 시점으로 동결하지 않으면 흔들린다(동결 이후 추가된 CVE 가 정답과 어긋남). `vuln-db refresh` 로 네 도구 DB 를 함께 동결한 뒤에야 precision 이 안정된다. 새 취약점 fixture 를 늘리기 전에 이 토대를 먼저 확보한다.
 
+## 다음 회차까지 보류하는 fixture
+
+새 fixture 는 다음 회차의 도구 버전이 고정될 때까지 공개하지 않는다([GOVERNANCE](../GOVERNANCE.ko.md)). 그때까지는 `expected/next/`, `fixtures/next/`, `truth/next/` 에 둔다. 공개 저장소로 옮길 때 이 폴더들은 빠지고, 점수, 리더보드 화면, fixture 개수, 감사표 어디에도 들지 않는다. `npx tsx runner/cli.ts run --next` 로 재며 결과는 git 에서 제외한 `results/next/` 에 쓴다. 형식 점검과 `truth-check` 는 이 폴더에도 돈다. 회차를 시작할 때 `npx tsx runner/cli.ts next promote [name...]` 로 본 위치에 옮기며, 변경은 커밋하지 않고 색인에만 둔다.
+
 ## 설계 원칙
 
 - 평가 항목마다 변수를 하나씩 고정한다. lockfile 유무, 생태계, 취약 버전을 한 번에 하나만 바꿔 도구 차이를 분리한다.

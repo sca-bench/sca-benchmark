@@ -136,6 +136,10 @@ Order of introduction: container images, then binaries (ELF, APK), then Android 
 
 - **Freezing vulnerability DB snapshots**: the precision of vulnComplete fixtures such as npm-vuln-pinned is unstable unless the tools' vulnerability DBs are frozen at the same point in time (CVEs added after the freeze do not match the ground truth). Precision becomes stable only after the four tools' DBs are frozen together with `vuln-db refresh`. This must be in place before adding new vulnerability fixtures.
 
+## Fixtures held for the next round
+
+A new fixture is not published until the tool versions of the next round are pinned ([GOVERNANCE](../GOVERNANCE.md)). Until then it lives in `expected/next/`, `fixtures/next/` and `truth/next/`. The public copy of the repository leaves these folders out, and no score, leaderboard page, fixture count or audit table includes them. `npx tsx runner/cli.ts run --next` measures them into `results/next/`, which git ignores. Schema checks and `truth-check` cover them too. When the round starts, `npx tsx runner/cli.ts next promote [name...]` moves them to their regular places and leaves the change staged without committing.
+
 ## Design principles
 
 - Each axis fixes one variable at a time. Lockfile presence, ecosystem, and vulnerable version are changed one at a time to isolate differences between tools.

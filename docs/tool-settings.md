@@ -60,13 +60,22 @@ When the cdxgen image runs behind a TLS-intercepting proxy, the adapter mounts t
 
 | Tool | Setting considered | Reason |
 |---|---|---|
-| syft | `SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true` | The documentation describes it for packages found inside archives. On a Maven source it pulls in test and optional dependencies of dependencies, which are not in the built artifact. |
+| syft | `SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true` | The online documentation describes it for packages found inside archives, but the setting description of 1.57.2 is "resolve transient dependencies such as those defined in a dependency's POM on Maven central", and the pom.xml cataloger uses it as well (https://github.com/anchore/syft/blob/v1.57.2/syft/pkg/cataloger/java/parse_pom_xml.go). On a Maven source it pulls in test and optional dependencies of dependencies, which are not in the built artifact. |
+| syft | `SYFT_PYTHON_GUESS_UNPINNED_REQUIREMENTS=true` | Reports the lowest version of a range in requirements.txt, which is a guess and not the version that gets installed. Candidate for the recommended profile. |
+| syft | `--select-catalogers "-github-actions"` | Leaves out GitHub Actions used only in CI. The documentation explains how to select catalogers but does not recommend leaving this one out. It is on by default for directory scans (https://github.com/anchore/syft/blob/v1.57.2/internal/task/package_tasks.go). |
 | cdxgen | `--required-only` | Documented, but its effect depends on the ecosystem: for Go it marks `// indirect` modules optional, so recall drops sharply. Turning it on per ecosystem would be our own judgment. |
+| cdxgen | `--exclude-type github` | Leaves out GitHub Actions used only in CI (https://github.com/cdxgen/cdxgen/blob/v13.10.0/docs/CLI.md). The option is documented, but the documentation does not recommend it for a particular input. Candidate for the recommended profile. |
+| cdxgen | `--no-recurse` | Would skip manifests of examples and test fixtures in subdirectories, but also the modules of a multi-module project. Recursion is the default (https://github.com/cdxgen/cdxgen/blob/v13.10.0/docs/CLI.md). |
+| osv-scanner | `-r` (`--recursive`) | Off by default, and we keep the default. The usage examples pass it (https://github.com/google/osv-scanner/blob/v2.7.1/docs/scan-source.md). It also reads manifests of examples and test fixtures in subdirectories. |
+| osv-scanner | `--licenses` | Licenses are looked up in the live deps.dev API (https://github.com/google/osv-scanner/blob/v2.7.1/docs/license-scanning.md), so a round could not be reproduced later. For this reason osv-scanner has no license score. |
+| osv-scanner | `[[PackageOverrides]]` with `group = "dev"` and `ignore = true` | Leaves out development dependencies (https://github.com/google/osv-scanner/blob/v2.7.1/docs/configuration.md). It is a policy file each user writes for their own project, and it works only for lockfiles whose group is read. In 2.7.1 `package-lock.json` works and `uv.lock` does not (https://github.com/google/osv-scalibr/issues/2658). |
+| OSV-SCALIBR | Plugin groups `rust` and `php` | The default plugins do not read `Cargo.lock` or `composer.lock` (https://github.com/google/osv-scalibr/blob/v0.5.4/extractor/filesystem/list/list.go), so Rust and PHP dependencies in lockfiles are missed. The README says more plugins can be enabled but does not recommend these for a particular input (https://github.com/google/osv-scalibr/blob/v0.5.4/README.md). Candidate for the recommended profile. |
 | dependency-check | OSS Index analyzer | Requires an account, and its live data does not match the frozen vulnerability DB snapshot. |
 | dependency-check | Official Gradle and Maven plugins | Needs plugin injection into the build scripts, a matching JDK and network access. Too invasive for a benchmark that does not change its inputs. |
 | grype | none | The defaults are the documented recommendation (language packages are not matched by CPE by default). |
-| ScanCode Toolkit | none | No documented setting improves license detection beyond `--license`. |
+| ScanCode Toolkit | `--package`, `--classify`, `--summary` | The benchmark measures only file-level license detection, and no documented setting improves that beyond `--license`. `--package` reads package manifests and lockfiles, and the other two describe the scanned project as a whole (https://github.com/aboutcode-org/scancode-toolkit/blob/v33.0.0/docs/source/reference/scancode-cli/cli-basic-options.rst). These functions of the tool are not measured, so its score says nothing about them. |
 | trivy | Downloading dependencies before the scan (`npm ci`, `go mod download`) | Documented for license detection, but it changes the input rather than the tool's settings. |
+| trivy | `--detection-priority comprehensive` | Reads the lowest version of a range in requirements.txt (https://github.com/aquasecurity/trivy/blob/v0.77.0/docs/guide/coverage/language/python.md). It also changes how vulnerabilities are detected, and its effect on false positives has not been measured on all fixtures. Candidate for the recommended profile. |
 | ORT | Scanner stage (ScanCode on downloaded sources) | Documented, but it downloads every source archive and is very slow. Left out for now. |
 
 ## Run diagnostics
@@ -85,7 +94,8 @@ Common to all tools: an `ubuntu-24.04` runner (linux/amd64), Node.js 22, `npm ci
 
 | Tool | Preparation | Settings |
 |---|---|---|
-| syft, grype, osv-scanner | `sh scripts/install-tools.sh <tool>` | |
+| syft | `sh scripts/install-tools.sh syft` | On Go sources syft runs the `go` command found on `PATH` and downloads modules over the network (`golang.use-packages-lib` is on by default, https://github.com/anchore/syft/blob/v1.57.2/syft/pkg/cataloger/golang/config.go). The runner's own Go is used and its version is not pinned. Without `go`, licenses are empty and test dependencies are not listed |
+| grype, osv-scanner | `sh scripts/install-tools.sh <tool>` | |
 | osv-scalibr | `sh scripts/install-tools.sh scalibr` (needs Go) | |
 | trivy | `sh scripts/install-tools.sh trivy`, `sh scripts/warm-build-cache.sh maven` | Do not install the pinned Go or download Go modules |
 | cdxgen | `sh scripts/install-tools.sh cdxgen`, bundler 4.1.1, `sh scripts/warm-build-cache.sh maven gradle` | `JAVA_HOME` = JDK 17, a writable `GEM_HOME` |

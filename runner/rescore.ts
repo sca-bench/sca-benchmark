@@ -92,6 +92,29 @@ export async function loadResults(dir: string, scoresFile = "scores.json", outpu
 }
 
 /**
+ * 재채점과 병합의 기준이 되는 이전 결과를 고른다. 공개 도구의 행은 공개 결과에서, 나머지(비공개 도구)는 비공개 결과에서 가져온다.
+ * 공식 측정은 CI 에서 돌고 results/public 에만 합쳐지므로(scripts/merge-tool-results.ts), 기기에 남은 results/private 의
+ * 공개 도구 행은 지난 회차 것일 수 있다. 그것을 기준으로 삼으면 옛 버전이나 unknown 이 scores.json 에 적힌다(2026-12 회차 9행).
+ * 실행 진단은 비공개 쪽이 더 자세하므로, 같은 실행의 행이면 비공개 진단을 쓴다.
+ */
+export function mergePrevResults(
+  pub: { scores: Score[]; outputs: OutRow[] },
+  priv: { scores: Score[]; outputs: OutRow[] },
+): { scores: Score[]; outputs: OutRow[] } {
+  const pubTools = new Set([...pub.outputs, ...pub.scores].map((r) => r.tool));
+  const privOut = new Map(priv.outputs.map((o) => [`${o.tool}|${o.fixture}`, o]));
+  const outputs = pub.outputs.map((o) => {
+    const p = privOut.get(`${o.tool}|${o.fixture}`);
+    const sameRun = p !== undefined && p.toolVersion === o.toolVersion && p.durationMs === o.durationMs;
+    return sameRun && p.diagnostics ? { ...o, diagnostics: p.diagnostics } : o;
+  });
+  return {
+    scores: [...priv.scores.filter((s) => !pubTools.has(s.tool)), ...pub.scores],
+    outputs: [...priv.outputs.filter((o) => !pubTools.has(o.tool)), ...outputs],
+  };
+}
+
+/**
  * 원시 출력의 해시. 공개 저장소로 옮길 때 홈 경로만 ~ 로 바뀌므로(scripts/sync-public.ts) 그 차이는 무시한다.
  */
 export function rawHash(content: string): string {

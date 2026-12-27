@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { applyExceptions, collectClaims, expected, highlightFixtureCount, highlightTotals, highlightValues, invalidExceptions, isPastObservation, links, parity, type Claim, type DocException } from "../runner/doc-check.js";
+import { summaryValues } from "../runner/doc-summary.js";
 import { FIXTURE_DESC, GUIDE } from "../runner/site.js";
 import { FIXTURE_DESC_EN, GUIDE_EN } from "../runner/site-en.js";
 import type { Score } from "../core/schema.js";
@@ -109,4 +110,19 @@ test("내부 상대 링크와 앵커가 깨지지 않았다", () => {
   // 2026-12-20 에 1784건이다. 대부분은 리더보드 4쪽의 내부 링크라, 1000 미만이면 링크를 읽지 못한 것으로 본다.
   assert.ok(report.checked > 1000);
   assert.deepEqual(report.broken, []);
+});
+
+const wrong = (text?: string): string[] => summaryValues(text).filter((v) => !v.ok).map((v) => `${v.where}: 문서 ${v.claim}, 계산 ${v.actual}`);
+
+test("reports/SUMMARY.md 의 표와 본문 수치가 results/public 에서 다시 계산한 값과 같다", () => {
+  assert.ok(summaryValues().length > 150, "요약에서 읽은 수치가 너무 적다");
+  assert.deepEqual(wrong(), []);
+});
+
+test("SUMMARY 점검은 낡은 값과 빠진 행을 잡는다", () => {
+  const text = readFileSync(path.join(ROOT, "reports", "SUMMARY.md"), "utf8");
+  for (const [from, to] of [["| ORT | 0.72 |", "| ORT | 0.71 |"], ["| ORT | 0 |\n", ""], ["0.13 → 0,", "0.13 → 1.00,"], ["cdxgen 0.91 이다", "cdxgen 0.72 이다"], ["trivy 0.63,", "trivy 0.64,"]] as const) {
+    assert.ok(text.includes(from), from);
+    assert.ok(wrong(text.replace(from, to)).length > 0, `${from} 를 바꾼 것을 잡아야 한다`);
+  }
 });

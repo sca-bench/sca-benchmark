@@ -62,12 +62,14 @@ SCA Bench 의 외부 검토자가 하는 일과 첫 검토를 시작하는 방�
 
 BomLens 점수나 운영 규칙에 영향을 주는 변경은 외부 검토자 1명 이상의 승인이 필요하다. 승인은 PR 에 댓글로 남긴다. 찬성하면 "외부 검토자로서 승인합니다"와 확인한 내용을 적고, 반대하면 이유를 적는다.
 
-검토자가 정해지기 전에 병합한 변경은 소급해 승인을 받는다. 2026-12-17 기준으로 다음 PR 이 기다리고 있다.
+검토자가 정해지기 전에 병합한 변경은 소급해 승인을 받는다. 2026-12-27 기준으로 다음 PR 이 기다리고 있다.
 
-- [#22](https://github.com/sca-bench/sca-benchmark/pull/22): 메인테이너 개별 통지를 2027년 하반기에 시작한다
+- [#22](https://github.com/sca-bench/sca-benchmark/pull/22): 메인테이너 개별 통지를 2027년 하반기에 시작한다(이 계획은 2026-12-18 에 철회했다. GOVERNANCE 의 "메인테이너 의견 요청")
 - [#26](https://github.com/sca-bench/sca-benchmark/pull/26): 2026-12 회차 결과를 검토 기간 없이 게시한다
 - [#27](https://github.com/sca-bench/sca-benchmark/pull/27): 운영자 이해관계 설명에 기존 fixture 와 새 fixture 의 평균 비교를 적는다
 - [#29](https://github.com/sca-bench/sca-benchmark/pull/29): 자체 보고 제출의 기간과 자격, 외부 검토자 수를 바꾼다
+- [#31](https://github.com/sca-bench/sca-benchmark/pull/31): 2026-12 회차의 실행 오류와 채점 오류 정정. BomLens 의 app-caddy 점수가 바뀐다
+- [#34](https://github.com/sca-bench/sca-benchmark/pull/34): BomLens 어댑터 변경(실행 진단 기록)이 들어 있다. 점수 변화는 없다
 
 최신 목록은 [pending external review 검색](https://github.com/sca-bench/sca-benchmark/pulls?q=is%3Apr+%22pending+external+review%22)에서 볼 수 있다.
 

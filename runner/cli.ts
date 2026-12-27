@@ -15,7 +15,7 @@ import { validateExpected } from "../core/validate.js";
 import { logger } from "../core/log.js";
 import { buildSite, deploySite } from "./site.js";
 import { loadAdapters } from "./registry.js";
-import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, loadResults, stampRawHash, writeDiagnostics, withoutDiagnostics, type OutRow } from "./rescore.js";
+import { rescoreRawDirs, toOutRow, redactHome, stripAnsi, dropToolLimited, isPub, countTransientErrors, isUnsupportedInputError, loadResults, mergePrevResults, stampRawHash, writeDiagnostics, withoutDiagnostics, type OutRow } from "./rescore.js";
 import { run, runTolerant, which, toolsBin } from "../adapters/util.js";
 import { vulnDbRoot, vulnDbDate, isCertificateError, vulnDbFailures } from "../adapters/vulndb.js";
 import { collectQuality, writeQuality } from "./quality.js";
@@ -26,6 +26,7 @@ import { buildHoldoutHashes, verifyTransition, type PublicList } from "./holdout
 import { createHash } from "node:crypto";
 import { scoreStoredSubmissions, replaceSubmissionRows, roundExpecteds, loadSubmission, scoreSubmission, reportCheck, importSubmission, refreshSubmissionResults, hashSubmission, fixtureInputs, prepareInputs, activeSubmissions, MANIFEST_FILE } from "./submission.js";
 import { compareRuns, type DeterminismRecord } from "./determinism.js";
+import { NEXT_SEGMENT, promoteNext, nextFixtureNames } from "./next-round.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_DIR = path.join(ROOT, "expected");
@@ -41,6 +42,10 @@ const HOLDOUT_EXPECTED_DIR = path.join(EXPECTED_DIR, "holdout");
 // 비공개 검증 fixture 의 공개 해시 목록(fixture 별 묶음 해시, 회차 시작 때 생성해 커밋)과 파일별 상세 목록(비공개).
 const HOLDOUT_HASHES_FILE = "holdout-hashes.json";
 const HOLDOUT_HASH_DETAIL_FILE = "holdout-hashes-files.json";
+
+// 다음 회차 전용 fixture(runner/next-round.ts): `run --next` 로만 재고, 결과는 git 에서 제외한 results/next 에만 쓴다.
+const NEXT_EXPECTED_DIR = path.join(EXPECTED_DIR, NEXT_SEGMENT);
+const NEXT_DIR = path.join(ROOT, "results", PROFILE === "default" ? NEXT_SEGMENT : `${NEXT_SEGMENT}-${PROFILE}`);
 
 /** 공개 해시 목록 파일의 sha256. 없으면 null. run-info 에 남겨 그 회차가 어느 목록을 전제로 측정했는지 고정한다. */
 async function holdoutHashesDigest(): Promise<{ file: string; sha256: string } | null> {
@@ -128,12 +133,11 @@ async function writeResults(dir: string, scores: Score[], outputs: OutRow[]): Pr
   await writeDiagnostics(path.join(dir, "diagnostics.json"), outputs, scope);
 }
 
-/** 기존 결과(전체=private)를 읽는다. 없으면 빈 결과. */
+/** 기존 결과를 읽는다. 공개 도구는 공개 결과, 비공개 도구는 비공개 결과가 기준이다(mergePrevResults). 없으면 빈 결과. */
 async function loadPrevResults(scoresFile = "scores.json", outputsFile = "outputs.json"): Promise<{ scores: Score[]; outputs: OutRow[] }> {
-  // 전체 결과(비공개)가 없는 공개 클론에서는 공개 결과에 병합한다. 빈 목록에서 시작하면 부분 실행이 다른 도구의 점수를 지운다.
-  // 비공개 검증 결과는 공개 쪽에 없으므로 대신 읽을 것이 없다.
-  const dir = !existsSync(path.join(PRIVATE_DIR, scoresFile)) && scoresFile === "scores.json" ? PUBLIC_DIR : PRIVATE_DIR;
-  return loadResults(dir, scoresFile, outputsFile);
+  const priv = await loadResults(PRIVATE_DIR, scoresFile, outputsFile);
+  // 비공개 검증 결과는 공개 쪽에 없다. 비공개 결과가 없는 공개 클론에서는 공개 결과만 남는다.
+  return scoresFile === "scores.json" ? mergePrevResults(await loadResults(PUBLIC_DIR), priv) : priv;
 }
 
 /**
@@ -149,12 +153,16 @@ async function refreshQuality(): Promise<void> {
   await writeQuality(PRIVATE_DIR, await collectQuality([pubRaw, privRaw], fixtures));
 }
 
-async function runAll(fixture?: string, only?: Set<string>, merge = false, holdout = false): Promise<void> {
-  const expecteds = await loadExpected(fixture, holdout ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR);
+async function runAll(fixture?: string, only?: Set<string>, merge = false, set: "main" | "holdout" | "next" = "main"): Promise<void> {
+  // main 밖의 두 집합은 따로 둔 디렉토리에만 쓰고 공개 결과, 품질, 실행 기록, 리더보드를 건드리지 않는다.
+  const aside = set === "holdout" ? { dir: PRIVATE_DIR, prefix: "holdout-", label: "비공개 검증(holdout)" }
+    : set === "next" ? { dir: NEXT_DIR, prefix: "", label: "다음 회차 fixture" }
+    : undefined;
+  const expecteds = await loadExpected(fixture, set === "holdout" ? HOLDOUT_EXPECTED_DIR : set === "next" ? NEXT_EXPECTED_DIR : EXPECTED_DIR);
   if (expecteds.length === 0) {
-    logger.error(holdout
+    logger.error(set === "holdout"
       ? `비공개 검증 정답이 없습니다(expected/holdout/${fixture ?? "*"}.json — 비공개, 보유자만 실행 가능).`
-      : `정답 데이터가 없습니다(expected/${fixture ?? "*"}.json).`);
+      : `정답 데이터가 없습니다(expected/${set === "next" ? "next/" : ""}${fixture ?? "*"}.json).`);
     process.exit(1);
   }
   const allAdapters = await loadAdapters();
@@ -163,8 +171,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   // public 으로 새면 안 되기 때문이다(privTools 를 --only 필터 이후로 계산하면 비어 유출된다).
   const privTools = new Set(allAdapters.filter((a) => a.private).map((a) => a.tool));
   const adapters = allAdapters.filter((a) => !only || only.has(a.tool));
-  await mkdir(path.join(PUBLIC_DIR, "raw"), { recursive: true });
-  await mkdir(path.join(PRIVATE_DIR, "raw"), { recursive: true });
+  for (const d of aside ? [aside.dir] : [PUBLIC_DIR, PRIVATE_DIR]) await mkdir(path.join(d, "raw"), { recursive: true });
 
   const allScores: Score[] = [];
   const allOutputs: OutRow[] = [];
@@ -197,7 +204,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
       }
       // 원시 출력도 등급별로 분리: 재현 가능(1)은 public, 등급 2/3 과 private 도구는 private.
       // 비공개 검증은 등급과 무관하게 전부 private(원시 출력에 holdout 입력 내용이 드러나므로).
-      const rawDir = holdout || ad.grade !== 1 || ad.private ? path.join(PRIVATE_DIR, "raw") : path.join(PUBLIC_DIR, "raw");
+      const rawDir = path.join(aside ? aside.dir : ad.grade !== 1 || ad.private ? PRIVATE_DIR : PUBLIC_DIR, "raw");
       let out = await ad.run(input, { rawDir });
       // 실행 오류 규칙: 입력 미지원이 아닌 오류는 한 번 다시 실행한다. 다시 실행해도 오류면 입력 미지원처럼
       // 0 으로 채점해 평균에 넣는다(오류 칸이 평균에서 빠져 도구가 유리해지는 것을 막는다).
@@ -241,7 +248,7 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
   let mergedScores = allScores;
   let mergedOutputs = allOutputs;
   if (merge) {
-    const prev = holdout ? await loadPrevResults("holdout-scores.json", "holdout-outputs.json") : await loadPrevResults();
+    const prev = aside ? await loadResults(aside.dir, `${aside.prefix}scores.json`, `${aside.prefix}outputs.json`) : await loadPrevResults();
     const ran = new Set(allOutputs.map((o) => `${o.tool}|${o.fixture}`));
     const keepScore = dropToolLimited(prev.scores.filter((s) => !ran.has(`${s.tool}|${s.fixture}`)), expecteds);
     const keepOut = dropToolLimited(prev.outputs.filter((o) => !ran.has(`${o.tool}|${o.fixture}`)), expecteds);
@@ -250,13 +257,14 @@ async function runAll(fixture?: string, only?: Set<string>, merge = false, holdo
     logger.info(`\n병합: 기존 보존 ${keepScore.length}건 + 이번 ${allScores.length}건`);
   }
 
-  if (holdout) {
-    // 비공개 검증 점수는 공개 리더보드에 올리지 않는다 — 비공개 별도 파일로만.
-    await mkdir(PRIVATE_DIR, { recursive: true });
-    await writeFile(path.join(PRIVATE_DIR, "holdout-scores.json"), JSON.stringify(mergedScores, null, 2));
-    await writeFile(path.join(PRIVATE_DIR, "holdout-outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
-    await writeDiagnostics(path.join(PRIVATE_DIR, "holdout-diagnostics.json"), mergedOutputs, "private");
-    logger.info(`비공개 검증(holdout): ${mergedScores.length}건 → results/private/holdout-scores.json`);
+  if (aside) {
+    // 비공개 검증과 다음 회차 fixture 의 점수는 공개 리더보드에 올리지 않는다. 별도 파일로만 쓴다.
+    const file = (name: string): string => path.join(aside.dir, `${aside.prefix}${name}`);
+    await mkdir(aside.dir, { recursive: true });
+    await writeFile(file("scores.json"), JSON.stringify(mergedScores, null, 2));
+    await writeFile(file("outputs.json"), JSON.stringify(withoutDiagnostics(mergedOutputs), null, 2));
+    await writeDiagnostics(file("diagnostics.json"), mergedOutputs, "private");
+    logger.info(`${aside.label}: ${mergedScores.length}건 → ${path.relative(ROOT, file("scores.json"))}`);
     return;
   }
 
@@ -387,7 +395,7 @@ async function scoreFromRaw(fixture?: string, holdout = false, strict = false): 
   const holdoutSet = holdout ? new Set<string>() : await holdoutNames();
   const adapters = await loadAdapters();
   const privTools = new Set(adapters.filter((a) => a.private).map((a) => a.tool));
-  // 이전 결과(전체=private)에서 toolVersion 과 durationMs, 그리고 raw 로 복원 불가능한 평가 항목의 점수를 가져온다.
+  // 이전 결과에서 toolVersion 과 durationMs, 그리고 raw 로 복원 불가능한 평가 항목의 점수를 가져온다.
   const prev = holdout ? await loadPrevResults("holdout-scores.json", "holdout-outputs.json") : await loadPrevResults();
 
   // 비공개 검증 raw 는 전부 private 에 있다(공개 raw 디렉토리는 볼 필요 없음).
@@ -850,15 +858,42 @@ const onlyIdx = rest.indexOf("--only");
 const onlyVal = onlyIdx >= 0 ? rest[onlyIdx + 1] : undefined;
 const only = onlyVal ? new Set(onlyVal.split(",").map((s) => s.trim())) : undefined;
 const holdoutFlag = rest.includes("--holdout");
+const nextFlag = rest.includes("--next");
 const fixture = rest.find((a, i) => !a.startsWith("--") && rest[i - 1] !== "--only");
 // 부분 실행(fixture 지정 또는 --only)은 병합이 기본이다 — 아니면 scores.json 이 그 실행분만으로
 // 덮여 다른 fixture·도구 점수가 조용히 사라진다(score 명령은 원래 항상 병합이라 이제 대칭).
 // 전체 실행은 기존대로 전체 교체. --no-merge 로 부분 실행에서도 교체를 강제할 수 있다.
 const merge = rest.includes("--merge") || ((fixture !== undefined || only !== undefined) && !rest.includes("--no-merge"));
 
+// --next 를 모르는 명령에 주면 조용히 본 fixture 를 처리하게 되므로 막는다.
+if (nextFlag && (!["run", "truth-check"].includes(cmd ?? "") || holdoutFlag)) {
+  logger.error("--next 는 run 과 truth-check 에서만 쓰고 --holdout 과 함께 쓰지 않습니다");
+  process.exit(1);
+}
+
+/** truth-check 가 보는 정답 디렉토리. 기본은 본 fixture 와 다음 회차 fixture 둘 다다. */
+const truthDirs = holdoutFlag ? [HOLDOUT_EXPECTED_DIR]
+  : nextFlag ? [NEXT_EXPECTED_DIR]
+  : [EXPECTED_DIR, ...(existsSync(NEXT_EXPECTED_DIR) ? [NEXT_EXPECTED_DIR] : [])];
+
 if (cmd === "run") {
-  await runAll(fixture, only, merge, holdoutFlag);
-  if (!holdoutFlag) await buildSite(usePrivate);
+  await runAll(fixture, only, merge, holdoutFlag ? "holdout" : nextFlag ? "next" : "main");
+  if (!holdoutFlag && !nextFlag) await buildSite(usePrivate);
+} else if (cmd === "next" && rest[0] === "list") {
+  for (const n of nextFixtureNames(ROOT)) logger.info(n);
+} else if (cmd === "next" && rest[0] === "promote") {
+  let moved;
+  try {
+    moved = promoteNext(ROOT, rest.slice(1).filter((a) => !a.startsWith("--")));
+  } catch (e) {
+    logger.error((e as Error).message);
+    process.exit(1);
+  }
+  for (const p of moved) {
+    logger.info(`${p.fixture}: ${p.moved.join(", ")} (경로를 고친 파일 ${p.rewritten.length}개)`);
+    for (const f of p.leftover) logger.warn(`  ${f} 에 next/ 경로가 남아 있다. 확인한다`);
+  }
+  logger.info("옮긴 것은 색인에만 있다(커밋하지 않음). 이어서 runner/site.ts 의 FIXTURE_ECO, docs/fixtures.md 와 docs/fixtures.ko.md 표, `npx tsx scripts/audit-fixtures.ts` 를 고치고 npm run check 로 확인한다.");
 } else if (cmd === "determinism") {
   const repIdx = rest.indexOf("--repeat");
   const repeat = repIdx >= 0 ? Number(rest[repIdx + 1]) : 2;
@@ -898,7 +933,7 @@ if (cmd === "run") {
   const dbRoot = valueOf("--db") ?? vulnDbRoot();
   if (!dbRoot) { logger.error("동결 DB 루트가 없습니다. --db <dir> 또는 SCAB_VULN_DB_DIR 을 주세요."); process.exit(1); }
   const { vulnRecheck, hasDiff } = await import("./vuln-truth.js");
-  const res = await vulnRecheck(ROOT, holdoutFlag ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR, path.resolve(dbRoot), target);
+  const res = (await Promise.all(truthDirs.map((d) => vulnRecheck(ROOT, d, path.resolve(dbRoot), target)))).flat();
   const jsonOut = valueOf("--json");
   if (jsonOut) await writeFile(jsonOut, JSON.stringify(res, null, 2) + "\n");
   const diff = res.filter(hasDiff);
@@ -908,7 +943,9 @@ if (cmd === "run") {
 } else if (cmd === "truth-check") {
   // 정답 재도출 대조. 불일치나 스크립트 실패가 하나라도 있으면 종료 코드 1.
   const { truthCheck } = await import("./truth.js");
-  const res = await truthCheck(ROOT, holdoutFlag ? HOLDOUT_EXPECTED_DIR : EXPECTED_DIR, fixture);
+  const res = [];
+  for (const d of truthDirs) res.push(...await truthCheck(ROOT, d, fixture));
+  if (fixture && res.length === 0) { logger.error(`정답 데이터가 없습니다(${fixture}.json).`); process.exit(1); }
   const bad = res.filter((r) => r.status === "mismatch" || r.status === "script-failed");
   const none = res.filter((r) => r.status === "no-script").length;
   logger.info(`truth-check: 일치 ${res.length - bad.length - none}, 불일치 또는 실패 ${bad.length}, 스크립트 없음 ${none}`);
@@ -916,7 +953,8 @@ if (cmd === "run") {
 } else if (cmd === "fixture-path" && fixture) {
   // fixture 의 입력 경로를 표준 출력에 한 줄로 낸다. 원격 소스 fixture 는 받아서 해시를 대조한 새 사본의 경로다.
   // 정답 재도출 스크립트(truth/<fixture>/derive.sh)가 이 경로를 복사해 빌드한다.
-  const [exp] = await loadExpected(fixture);
+  // 다음 회차 fixture 의 재도출 스크립트도 이 명령으로 입력 경로를 얻는다.
+  const [exp] = [...await loadExpected(fixture), ...await loadExpected(fixture, NEXT_EXPECTED_DIR)];
   if (!exp) { logger.error(`정답 데이터가 없습니다(expected/${fixture}.json).`); process.exit(1); }
   try {
     process.stdout.write(`${await inputPath(exp)}\n`);
@@ -933,6 +971,6 @@ if (cmd === "run") {
   const target = rest.slice(1).find((a) => !a.startsWith("--"));
   await refreshVulnDb(target);
 } else {
-  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout]|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|determinism [fixture,fixture] [--only tool,tool] [--repeat N]|gate [--baseline-ref <ref>|--baseline <file>]|truth-check [fixture]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|holdout-hashes [--out file] [--round YYYY-MM]|holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
+  logger.error("usage: scab <run [fixture] [--private] [--only tool,tool] [--no-merge] [--holdout|--next]|next <list|promote [name...]>|score [fixture] [--private] [--holdout] [--strict]|quality [--private]|site [--private]|determinism [fixture,fixture] [--only tool,tool] [--repeat N]|gate [--baseline-ref <ref>|--baseline <file>]|truth-check [fixture] [--next]|fixture-path <fixture>|submission <check|hash|import|inputs|prepare|list> ...|holdout-hashes [--out file] [--round YYYY-MM]|holdout-hashes verify <holdout-fixture> <public-fixture> [--list file]|vuln-db refresh [dir]> (부분 실행은 기본 병합, --no-merge 로 전체 교체 / --strict 는 재채점 0 하락 시 실패)");
   process.exit(1);
 }

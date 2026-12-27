@@ -14,7 +14,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { validateExpected } from "../core/validate.js";
 import type { Expected } from "../core/schema.js";
-import { EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT } from "./helpers.js";
+import { EXPECTED_DIR, NEXT_EXPECTED_DIR, PUBLIC_RESULTS_DIR, ROOT, expectedFiles } from "./helpers.js";
+import { NEXT_SEGMENT } from "../runner/next-round.js";
 import { sourceCacheRoot } from "../runner/fetch-source.js";
 
 const FIXTURES_DIR = path.join(ROOT, "fixtures");
@@ -23,12 +24,12 @@ const EXCEPTIONS = JSON.parse(readFileSync(path.join(ROOT, "tests", "fixture-qua
   dbSnapshot: string[];
 };
 
-function loadAll(): Expected[] {
-  return readdirSync(EXPECTED_DIR)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => validateExpected(JSON.parse(readFileSync(path.join(EXPECTED_DIR, f), "utf8")), path.join(EXPECTED_DIR, f)));
+function load(dir: string): Expected[] {
+  return expectedFiles([dir]).map((f) => validateExpected(JSON.parse(readFileSync(f, "utf8")), f));
 }
-const ALL = loadAll();
+// ALL 은 리더보드와 공개 문서가 세는 fixture 다. 다음 회차 fixture 는 파일 점검만 함께 받는다(EVERY).
+const ALL = load(EXPECTED_DIR);
+const EVERY = [...ALL, ...load(NEXT_EXPECTED_DIR)];
 
 function gitFiles(rel: string, others = false): string[] {
   const args = others ? ["ls-files", "--others", "--exclude-standard", "--", rel] : ["ls-files", "--", rel];
@@ -63,19 +64,27 @@ test("실행 파일과 gradlew 에 실행 권한이 있다", () => {
 });
 
 test("정답과 fixture 디렉토리가 1:1 로 짝을 이룬다", () => {
-  const names = new Set(ALL.map((e) => e.fixture));
-  for (const e of ALL) {
+  assert.equal(new Set(EVERY.map((e) => e.fixture)).size, EVERY.length, "expected/ 와 expected/next/ 에 같은 이름의 fixture 가 있다");
+  for (const e of EVERY) {
     if (e.input.ref.startsWith("fixtures/")) {
       assert.ok(existsSync(path.join(ROOT, e.input.ref)), `${e.fixture}: input.ref(${e.input.ref})가 없다`);
     }
   }
-  const dirs = readdirSync(FIXTURES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "holdout");
-  for (const d of dirs) assert.ok(names.has(d.name), `fixtures/${d.name} 에 대응하는 expected/${d.name}.json 이 없다`);
+  // fixtures/next/ 는 expected/next/ 와, 그 밖의 fixtures/ 는 expected/ 와 짝이다.
+  for (const [sub, list] of [["", ALL], [NEXT_SEGMENT, EVERY.filter((e) => !ALL.includes(e))]] as const) {
+    const base = path.join(FIXTURES_DIR, sub);
+    if (!existsSync(base)) continue;
+    const names = new Set(list.map((e) => e.fixture));
+    for (const d of readdirSync(base, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "holdout" && !(sub === "" && d.name === NEXT_SEGMENT))) {
+      assert.ok(names.has(d.name), `fixtures/${sub ? `${sub}/` : ""}${d.name} 에 대응하는 정답이 없다`);
+    }
+    for (const e of list.filter((x) => x.input.ref.startsWith("fixtures/"))) assert.ok(`${e.input.ref}/`.startsWith(`${path.posix.join("fixtures", sub, e.fixture)}/`), `${e.fixture}: input.ref 가 자기 폴더가 아니다`);
+  }
 });
 
 // 원격 소스 fixture(input.git)는 코드가 저장소 밖에 있어 아래 두 점검 대신 별도 점검을 받는다.
-const LOCAL = ALL.filter((x) => !x.input.git);
-const REMOTE = ALL.filter((x) => x.input.git);
+const LOCAL = EVERY.filter((x) => !x.input.git);
+const REMOTE = EVERY.filter((x) => x.input.git);
 
 test("lockfile 이 없어야 하는 fixture 에 lockfile 과 설치 산출물이 없다", () => {
   for (const e of LOCAL.filter((x) => x.lockfile === "absent")) {
@@ -138,7 +147,7 @@ test("수용 기준 기록(purpose, lockfile, derivation, review)이 있다(예�
     (["purpose", "lockfile", "derivation", "review"] as const).filter((k) => e[k] === undefined);
   const names = new Set(ALL.map((e) => e.fixture));
   for (const n of EXCEPTIONS.acceptance) assert.ok(names.has(n), `예외 목록의 ${n} 은 없는 fixture 다`);
-  for (const e of ALL) {
+  for (const e of EVERY) {
     const m = missing(e);
     if (EXCEPTIONS.acceptance.includes(e.fixture)) {
       assert.ok(m.length > 0, `${e.fixture}: 기준을 모두 채웠으니 예외 목록에서 빼야 한다`);
@@ -149,7 +158,7 @@ test("수용 기준 기록(purpose, lockfile, derivation, review)이 있다(예�
 });
 
 test("derivation.script 가 가리키는 재도출 스크립트가 있다", () => {
-  for (const e of ALL) {
+  for (const e of EVERY) {
     const s = e.derivation?.script;
     if (!s) continue;
     assert.ok(existsSync(path.join(ROOT, s)), `${e.fixture}: derivation.script(${s})가 없다`);

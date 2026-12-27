@@ -60,13 +60,22 @@ TLS 가로채기 프록시 뒤에서 cdxgen 이미지를 돌릴 때는 `NODE_EXT
 
 | 도구 | 검토한 설정 | 이유 |
 |---|---|---|
-| syft | `SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true` | 문서는 아카이브 안에서 찾은 패키지용으로 설명한다. Maven 소스에 쓰면 의존성의 test, optional 의존성까지 끌어와 빌드 결과물에 없는 것이 들어온다. |
+| syft | `SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true` | 온라인 문서는 아카이브 안에서 찾은 패키지용으로 설명하지만, 1.57.2 의 설정 설명은 "resolve transient dependencies such as those defined in a dependency's POM on Maven central" 이고 pom.xml 카탈로거도 이 값을 쓴다(https://github.com/anchore/syft/blob/v1.57.2/syft/pkg/cataloger/java/parse_pom_xml.go). Maven 소스에 쓰면 의존성의 test, optional 의존성까지 끌어와 빌드 결과물에 없는 것이 들어온다. |
+| syft | `SYFT_PYTHON_GUESS_UNPINNED_REQUIREMENTS=true` | requirements.txt 의 범위에서 가장 낮은 버전을 낸다. 실제로 설치되는 버전이 아니라 추측한 값이다. 권장 프로필 후보로 둔다. |
+| syft | `--select-catalogers "-github-actions"` | CI 에서만 쓰는 GitHub Actions 를 뺀다. 문서는 카탈로거를 고르는 방법을 설명하지만 이것을 빼라고 권하지는 않는다. 디렉토리 스캔에서 기본으로 켜져 있다(https://github.com/anchore/syft/blob/v1.57.2/internal/task/package_tasks.go). |
 | cdxgen | `--required-only` | 문서에 있지만 효과가 생태계마다 다르다. Go 에서는 `// indirect` 모듈을 optional 로 표시해 재현율이 크게 떨어진다. 생태계별로 켜는 것은 우리 판단이 된다. |
+| cdxgen | `--exclude-type github` | CI 에서만 쓰는 GitHub Actions 를 뺀다(https://github.com/cdxgen/cdxgen/blob/v13.10.0/docs/CLI.md). 문서에 있는 옵션이지만 특정 입력에 권하지는 않는다. 권장 프로필 후보로 둔다. |
+| cdxgen | `--no-recurse` | 하위 폴더의 예제와 테스트용 매니페스트를 건너뛰지만, 여러 모듈로 된 프로젝트의 모듈도 건너뛴다. 하위 폴더 검색이 기본값이다(https://github.com/cdxgen/cdxgen/blob/v13.10.0/docs/CLI.md). |
+| osv-scanner | `-r`(`--recursive`) | 기본으로 꺼져 있고 기본값을 유지한다. 문서의 사용 예시는 이 옵션을 붙인다(https://github.com/google/osv-scanner/blob/v2.7.1/docs/scan-source.md). 켜면 하위 폴더의 예제와 테스트용 매니페스트도 읽는다. |
+| osv-scanner | `--licenses` | 라이선스를 deps.dev API 에서 실시간으로 조회하므로(https://github.com/google/osv-scanner/blob/v2.7.1/docs/license-scanning.md) 회차를 나중에 재현할 수 없다. osv-scanner 에 라이선스 점수가 없는 이유다. |
+| osv-scanner | `[[PackageOverrides]]` 의 `group = "dev"`, `ignore = true` | 개발 의존성을 뺀다(https://github.com/google/osv-scanner/blob/v2.7.1/docs/configuration.md). 사용자가 자기 프로젝트에 맞춰 쓰는 정책 파일이고, 그룹을 읽는 lockfile 에서만 듣는다. 2.7.1 에서 `package-lock.json` 은 되고 `uv.lock` 은 되지 않는다(https://github.com/google/osv-scalibr/issues/2658). |
+| OSV-SCALIBR | 플러그인 묶음 `rust`, `php` | 기본 플러그인은 `Cargo.lock` 과 `composer.lock` 을 읽지 않아(https://github.com/google/osv-scalibr/blob/v0.5.4/extractor/filesystem/list/list.go) lockfile 에 있는 Rust, PHP 의존성을 놓친다. README 는 플러그인을 더 켤 수 있다고 적지만 특정 입력에 이것을 권하지는 않는다(https://github.com/google/osv-scalibr/blob/v0.5.4/README.md). 권장 프로필 후보로 둔다. |
 | dependency-check | OSS Index 분석기 | 계정이 필요하고, 실시간 데이터라 동결한 취약점 DB 스냅샷과 맞지 않는다. |
 | dependency-check | 공식 Gradle, Maven 플러그인 | 빌드 스크립트에 플러그인을 주입하고 맞는 JDK 와 네트워크가 필요하다. 입력을 바꾸지 않는 벤치마크에는 과하다. |
 | grype | 없음 | 기본값이 문서 권장이다(언어 패키지는 기본으로 CPE 매칭을 하지 않는다). |
-| ScanCode Toolkit | 없음 | `--license` 이상으로 라이선스 검출을 개선하는 문서 권장 설정이 없다. |
+| ScanCode Toolkit | `--package`, `--classify`, `--summary` | 이 벤치마크는 파일 단위 라이선스 검출만 잰다. `--license` 이상으로 이를 개선하는 문서 권장 설정은 없다. `--package` 는 패키지 매니페스트와 lockfile 을 읽고, 나머지 둘은 스캔한 프로젝트 전체를 설명한다(https://github.com/aboutcode-org/scancode-toolkit/blob/v33.0.0/docs/source/reference/scancode-cli/cli-basic-options.rst). 이 기능들은 재지 않으므로 점수는 이 기능들에 대해 아무것도 말해 주지 않는다. |
 | trivy | 스캔 전 의존성 내려받기(`npm ci`, `go mod download`) | 라이선스 검출용으로 문서에 있지만 도구 설정이 아니라 입력을 바꾸는 일이다. |
+| trivy | `--detection-priority comprehensive` | requirements.txt 의 범위에서 가장 낮은 버전을 읽는다(https://github.com/aquasecurity/trivy/blob/v0.77.0/docs/guide/coverage/language/python.md). 취약점 탐지 방식도 함께 바뀌는데, 전체 fixture 에서 과탐이 얼마나 느는지 아직 재지 않았다. 권장 프로필 후보로 둔다. |
 | ORT | scanner 단계(내려받은 소스에 ScanCode 실행) | 문서에 있지만 모든 소스 아카이브를 내려받아 매우 느리다. 지금은 넣지 않는다. |
 
 ## 실행 진단 기록
@@ -85,7 +94,8 @@ TLS 가로채기 프록시 뒤에서 cdxgen 이미지를 돌릴 때는 `NODE_EXT
 
 | 도구 | 준비 | 설정 |
 |---|---|---|
-| syft, grype, osv-scanner | `sh scripts/install-tools.sh <도구>` | |
+| syft | `sh scripts/install-tools.sh syft` | Go 소스에서 syft 는 `PATH` 의 `go` 를 실행하고 네트워크로 모듈을 받는다(`golang.use-packages-lib` 가 기본으로 켜져 있다, https://github.com/anchore/syft/blob/v1.57.2/syft/pkg/cataloger/golang/config.go). 러너에 깔린 Go 를 쓰며 판을 고정하지 않는다. `go` 가 없으면 라이선스가 비고 테스트 의존성이 나오지 않는다 |
+| grype, osv-scanner | `sh scripts/install-tools.sh <도구>` | |
 | osv-scalibr | `sh scripts/install-tools.sh scalibr`(Go 필요) | |
 | trivy | `sh scripts/install-tools.sh trivy`, `sh scripts/warm-build-cache.sh maven` | 고정 판 Go 를 설치하거나 Go 모듈을 받지 않는다 |
 | cdxgen | `sh scripts/install-tools.sh cdxgen`, bundler 4.1.1, `sh scripts/warm-build-cache.sh maven gradle` | `JAVA_HOME` = JDK 17, 쓰기 가능한 `GEM_HOME` |

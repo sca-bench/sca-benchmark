@@ -1,6 +1,6 @@
 // 리더보드 정적 사이트 생성 — results/{scores,outputs}.json + expected/*.json 에서 여러 html 을 만든다.
 // 데이터(JSON)가 단일 진실원이고 사이트는 그걸 표로 그릴 뿐이다(사람이 점수를 손대지 못하게).
-// 멀티페이지: index.html(카테고리별 종합 리더보드) + analysis.html(도구 동작·원인 설명).
+// 멀티페이지: index.html(카테고리별 종합 리더보드) + analysis.html(도구 동작·원인 설명) + tools.html(도구별 모아 보기).
 // 언어: 영어가 기본(<out>/*.html)이고 한국어판을 <out>/ko/*.html 에 함께 만든다. 각 페이지에 언어 전환 링크를 둔다.
 import type { QualityRow } from "./quality.js";
 import { META_FIELDS, COMPONENT_FIELDS } from "../core/quality.js";
@@ -466,7 +466,7 @@ const detailText = (x: string): string => (LANG === "en" ? DETAIL_EN.reduce((t, 
 const catNote = (k: CatKey): Spec => (LANG === "en" ? CATEGORY_NOTE_EN[k] : CATEGORY_NOTE[k]);
 const fxDesc = (f: string): Spec | undefined => (LANG === "en" ? FIXTURE_DESC_EN[f] ?? FIXTURE_DESC[f] : FIXTURE_DESC[f]);
 
-function categoryOf(e: Expected): CatKey {
+export function categoryOf(e: Expected): CatKey {
   if (e.category) return e.category;
   if (e.input.kind === "image") return "image";
   if (e.input.kind === "firmware" || e.input.kind === "binary") return "firmware";
@@ -1736,8 +1736,8 @@ const REASONS: Reason[] = [
 
 // 운영자의 이해관계 공개(README 와 같은 내용). 결과를 읽기 전에 보이도록 머리말 바로 아래에 둔다.
 const COI = (): string => LANG === "en"
-  ? `<p class="coi"><b>Operator's conflict of interest</b> The operator is a maintainer of OWASP BomLens, one of the measured tools. To keep results from leaning toward it, scoring axes are taken from public standards, every round measures the public releases of all tools under the same conditions, ground truth comes from actual build results rather than tool output, and all raw outputs behind the scores are published. The operator also uses the public fixtures to fix BomLens; the results summary of each round shows every tool's average on existing fixtures next to its average on new ones.</p><p class="coi"><b>How to read and cite</b> Results describe the listed tool versions on these fixtures under this round's conditions, not a general ranking for choosing a product. When citing a number, give the round and the tool version, and do not compare numbers across rounds directly, because fixtures, ground truth and tools change between rounds. Ground truth and scores are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; credit them as "SCA Bench (sca-bench), round, tool and version, https://sca-bench.github.io/leaderboard/, CC BY 4.0". Raw tool outputs are not covered and keep the terms of each tool and its data sources (<a href="${docHref("results/public/README.md")}" target="_blank" rel="noopener">details</a>).</p>`
-  : `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 결과가 기울지 않도록 평가 항목은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다. 운영자는 공개 fixture 를 BomLens 를 고치는 데도 쓰므로, 회차마다 결과 요약에 도구별로 기존 fixture 평균과 새 fixture 평균을 함께 공개한다.</p><p class="coi"><b>읽는 법과 인용</b> 결과는 이 회차의 조건에서 이 fixture 들에 대해 표시된 도구 버전이 낸 값이며, 제품을 고르기 위한 일반 순위가 아니다. 수치를 인용할 때는 회차와 도구 버전을 함께 밝히고, 회차가 바뀌면 fixture, 정답, 도구가 달라지므로 회차 간 수치를 직접 비교하지 않는다. 정답과 점수는 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a> 을 따르며, "SCA Bench (sca-bench), 회차, 도구와 버전, https://sca-bench.github.io/leaderboard/, CC BY 4.0" 형식으로 출처를 표시한다. 도구의 원시 출력은 이 라이선스 대상이 아니고 각 도구와 데이터 출처의 조건을 따른다(<a href="${REPO_URL}/blob/main/results/public/README.md#공개-결과" target="_blank" rel="noopener">자세히</a>).</p>`;
+  ? `<p class="coi"><b>Operator's conflict of interest</b> The operator is a maintainer of OWASP BomLens, one of the measured tools. To keep results from leaning toward it, scoring axes are taken from public standards, every round measures the public releases of all tools under the same conditions, ground truth comes from actual build results rather than tool output, and all raw outputs behind the scores are published. The operator also uses the public fixtures to fix BomLens; the results summary of each round shows every tool's average on existing fixtures next to its average on new ones.</p><p class="coi"><b>How to read and cite</b> Results describe the listed tool versions on these fixtures under this round's conditions, not a general ranking for choosing a product. When citing a number, give the round and the tool version, and do not compare numbers across rounds directly, because fixtures, ground truth and tools change between rounds. To cite the benchmark itself, use <a href="${REPO_URL}/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>. Ground truth and scores are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; credit them as "SCA Bench (sca-bench), round, tool and version, https://sca-bench.github.io/leaderboard/, CC BY 4.0". Raw tool outputs are not covered and keep the terms of each tool and its data sources (<a href="${docHref("results/public/README.md")}" target="_blank" rel="noopener">details</a>).</p>`
+  : `<p class="coi"><b>운영자의 이해관계</b> 운영자는 측정 대상 도구 중 하나인 OWASP BomLens의 메인테이너다. 결과가 기울지 않도록 평가 항목은 공개 표준에서 고르고, 회차마다 모든 도구의 공개 릴리스를 같은 조건으로 재며, 정답은 도구 출력이 아니라 실제 빌드 결과로 정하고, 점수를 만든 원시 출력을 모두 공개한다. 운영자는 공개 fixture 를 BomLens 를 고치는 데도 쓰므로, 회차마다 결과 요약에 도구별로 기존 fixture 평균과 새 fixture 평균을 함께 공개한다.</p><p class="coi"><b>읽는 법과 인용</b> 결과는 이 회차의 조건에서 이 fixture 들에 대해 표시된 도구 버전이 낸 값이며, 제품을 고르기 위한 일반 순위가 아니다. 수치를 인용할 때는 회차와 도구 버전을 함께 밝히고, 회차가 바뀌면 fixture, 정답, 도구가 달라지므로 회차 간 수치를 직접 비교하지 않는다. 벤치마크 자체를 인용할 때는 <a href="${REPO_URL}/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a> 를 쓴다. 정답과 점수는 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a> 을 따르며, "SCA Bench (sca-bench), 회차, 도구와 버전, https://sca-bench.github.io/leaderboard/, CC BY 4.0" 형식으로 출처를 표시한다. 도구의 원시 출력은 이 라이선스 대상이 아니고 각 도구와 데이터 출처의 조건을 따른다(<a href="${REPO_URL}/blob/main/results/public/README.md#공개-결과" target="_blank" rel="noopener">자세히</a>).</p>`;
 
 /** 첫 화면에 밝히는 측정 범위와 한계. 종합 점수 설명은 여기 두지 않는다. */
 const LIMITS = (): string => LANG === "en"
@@ -1760,6 +1760,57 @@ function analysisBody(usePrivate: boolean): string {
     + `<section class="agroup"><h2>${rulesH}</h2></section>${RULES.map(reasonSection).join("")}`
     + `<section class="agroup"><h2>${causesH}</h2><p class="meta">${L("Causes that recur across fixtures and tools, collected in one place. Drill-downs on the leaderboard link to these entries.", "여러 검증 대상과 도구에서 반복되는 원인을 한 곳에 모았다. 리더보드의 드릴다운이 해당 항목으로 링크한다.")}</p></section>${reasons.map(reasonSection).join("")}`
     + (`<section><h2>${L("More", "더 보기")}</h2><p><a href="${docHref("docs/methodology.md")}" target="_blank" rel="noopener">${L("Methodology", "방법론")}</a>, <a href="${REPO_URL}/blob/main/docs/bomlens-jvm-scope-issue.md" target="_blank" rel="noopener">${L("BomLens JVM scope issue (Korean)", "BomLens JVM scope 이슈")}</a>, <a href="${docHref("CONTRIBUTING.md")}" target="_blank" rel="noopener">${L("Adding a tool", "도구 추가하기")}</a></p></section>`);
+}
+
+// ── 도구별 모아 보기 ────────────────────────────────────────────
+/** 도구 실행 코드의 파일 이름(도구 이름과 다른 것만). */
+const ADAPTER_FILE: Record<string, string> = { "osv-scanner": "osv" };
+
+/**
+ * 도구 하나의 실행 방법, 결과, 상세, 원시 출력, 정답을 한곳에서 찾게 한다(tools.html#tool-<도구>).
+ * 모든 도구가 같은 형식이고 이름순이며, 순위나 도구 사이 비교는 넣지 않는다.
+ */
+function toolPages(scores: Score[], outputs: OutputRow[], expected: Expected[]): string {
+  const pub = new Set(OSS_ADAPTERS.map((ad) => ad.tool));
+  const names = [...new Set([...scores.map((s) => s.tool), ...outputs.map((o) => o.tool)])].sort((a, b) => a.localeCompare(b));
+  const noInput = noInputCells(scores, outputs, expected);
+  const axisName: Partial<Record<Axis, string>> = {
+    component: L("Components", "컴포넌트"), license: L("Licenses", "라이선스"), vulnerability: L("Vulnerabilities", "취약점"),
+    reachability: L("Reachability", "도달성"), aibom: L("AI models", "AI 모델"),
+  };
+  const link = (href: string, label: string): string => `<a ${repoLinkAttrs(href)}>${label}</a>`;
+  const truthHref = (f: string): string => DEPLOY ? `${up()}expected/${encodeURIComponent(f)}.json` : `${REPO_URL}/blob/main/expected/${encodeURIComponent(f)}.json`;
+  const sections = names.map((tool) => {
+    const files = (f: string): string => {
+      const raw = `${f}__${tool}.rawbom.json`;
+      const rawCell = existsSync(path.join(PUBLIC_RESULTS, "raw", raw)) ? link(rawHref(raw), L("raw", "원시 출력")) : "—";
+      return `<td>${rawCell}</td><td>${link(truthHref(f), L("truth", "정답"))}</td>`;
+    };
+    const rows = expected.map((e) => e.fixture).sort((a, b) => a.localeCompare(b)).flatMap((f) => {
+      const ss = scores.filter((s) => s.tool === tool && s.fixture === f);
+      if (ss.length) return ss.map((s) => {
+        const d = s.detail;
+        // 과탐을 채점하지 않는 칸(라이선스, 정답이 완전하지 않은 취약점)은 0 으로 적지 않는다.
+        const noFp = !d.falsePositives.length && s.metrics.precision === undefined && (s.axis === "license" || s.axis === "vulnerability");
+        return `<tr><td class="l"><a href="index.html#${ddId(esc(f), esc(tool))}">${esc(f)}</a></td><td class="l">${axisName[s.axis] ?? esc(s.axis)}</td><td>${d.truePositives.length}</td><td>${d.falseNegatives.length}</td><td>${noFp ? "—" : d.falsePositives.length}</td>${files(f)}</tr>`;
+      });
+      const err = outputs.find((o) => o.tool === tool && o.fixture === f && o.error !== undefined);
+      const unsupported = noInput.some((c) => c.tool === tool && c.fixture === f);
+      if (!err && !unsupported) return [];
+      const why = unsupported ? L("Input unsupported", "입력 미지원") : L("Run error", "실행 오류");
+      return [`<tr><td class="l"><a href="index.html#fx-${esc(f)}">${esc(f)}</a></td><td class="l">${why}</td><td>—</td><td>—</td><td>—</td>${files(f)}</tr>`];
+    });
+    const method = pub.has(tool)
+      ? `<p class="meta">${L("How it is run", "실행 방법")}: ${link(docHref("docs/tool-settings.md"), L("settings and reasons", "설정과 이유"))}, ${link(`${REPO_URL}/blob/main/adapters/${ADAPTER_FILE[tool] ?? tool}.ts`, L("the exact command in code", "실행 명령 코드"))}</p>`
+      : "";
+    return `<section id="tool-${esc(tool)}"><h2>${toolNameCell(tool)}</h2>${method}<div class="tscroll"><table><thead><tr><th class="l">${L("Fixture", "검증 대상")}</th><th class="l">${L("Measured", "평가 항목")}</th><th>${L("Matched", "일치")}</th><th>${L("Missed or different", "놓침 또는 불일치")}</th><th>${L("Extra", "과탐")}</th><th>${L("Raw output", "원시 출력")}</th><th>${L("Ground truth", "정답 데이터")}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
+  }).join("\n");
+  const scoresLink = link(`${REPO_URL}/blob/main/results/public/scores.json`, "scores.json");
+  return `<div class="phead"><h1>${L("Results by tool", "도구별 결과")}</h1></div>
+<p class="sub">${names.map((t) => `<a href="#tool-${esc(t)}">${esc(t)}</a>`).join(", ")}</p>
+<p class="meta">${L(`Tools are in alphabetical order. Numbers are counts of items. Select a fixture to see the matched, missed and extra items with reasons (up to 12 each); ${scoresLink} has the full lists. A dash under Extra means extra items are not scored there.`, `도구는 이름순이고 숫자는 항목 수다. 검증 대상을 누르면 일치, 놓침, 과탐 항목과 근거를 12개까지 볼 수 있고, 전체 목록은 ${scoresLink} 에 있다. 과탐 칸의 줄표는 그 항목에서 과탐을 채점하지 않는다는 뜻이다.`)}</p>
+${LIMITS()}
+${sections}`;
 }
 
 // ── 공통 layout ────────────────────────────────────────────────
@@ -1957,7 +2008,8 @@ function sideMeta(runMeta: string): string {
   }).join("");
 }
 
-function page(bodyHtml: string, activeNav: "index" | "analysis", usePrivate: boolean, generatedAt: string, runMeta = "", navItems: { href: string; label: string; count?: number; group: string }[] = []): string {
+type PageKey = "index" | "analysis" | "tools";
+function page(bodyHtml: string, activeNav: PageKey, usePrivate: boolean, generatedAt: string, runMeta = "", navItems: { href: string; label: string; count?: number; group: string }[] = []): string {
   // 왼쪽 사이드바: 카테고리를 정확도, 판정, 품질로 묶고 참고 링크를 단다. 분석 페이지에서는 리더보드 구간으로 연결한다.
   const base = activeNav === "index" ? "" : "index.html";
   let lastGroup = "";
@@ -1972,12 +2024,13 @@ function page(bodyHtml: string, activeNav: "index" | "analysis", usePrivate: boo
     ? `<a href="${up()}raw/index.html">${L("Raw outputs", "원시 출력")}</a><a href="${up()}expected/index.html">${L("Ground truth", "정답 데이터")}</a><a href="${docHref("docs/methodology.md")}" target="_blank" rel="noopener">${L("Methodology", "방법론")} ↗</a><a href="${REPO_URL}" target="_blank" rel="noopener">${L("Repository", "저장소")} ↗</a><a href="${esc(home.href)}">${esc(home.label)}</a>`
     : `<a href="${docHref("docs/methodology.md")}" target="_blank" rel="noopener">${L("Methodology", "방법론")} ↗</a><a href="${docHref("CONTRIBUTING.md")}" target="_blank" rel="noopener">${L("Adding a tool", "도구 추가하기")} ↗</a>`;
   // 언어 전환: 영어판은 같은 이름의 ko/ 페이지로, 한국어판은 한 단계 위 영어 페이지로 간다.
-  const file = activeNav === "index" ? "index.html" : "analysis.html";
+  const file = `${activeNav}.html`;
+  const crumb = { index: L("Leaderboard", "리더보드"), analysis: L("Analysis", "분석"), tools: L("Results by tool", "도구별 결과") }[activeNav];
   const langSwitch = LANG === "en"
     ? `<a class="lang" href="ko/${file}" hreflang="ko" lang="ko">한국어</a>`
     : `<a class="lang" href="../${file}" hreflang="en" lang="en">English</a>`;
   const side = `<aside class="side" id="side"><nav><a href="index.html"${activeNav === "index" ? ' class="on"' : ""}>${L("Leaderboard", "리더보드")}</a>${navHtml}
-<div class="ngrp">${L("Reference", "참고")}</div><a href="analysis.html"${activeNav === "analysis" ? ' class="on"' : ""}>${L("Analysis", "분석")}</a>${refLinks}</nav>
+<div class="ngrp">${L("Reference", "참고")}</div><a href="analysis.html"${activeNav === "analysis" ? ' class="on"' : ""}>${L("Analysis", "분석")}</a><a href="tools.html"${activeNav === "tools" ? ' class="on"' : ""}>${L("Results by tool", "도구별 결과")}</a>${refLinks}</nav>
 <div class="sfoot">${sideMeta(runMeta)}<span>${L("Generated", "생성")} ${esc(generatedAt)}</span><div><div class="theme" role="group" aria-label="${L("Color mode", "화면 모드")}"><button type="button" data-mode="light">${L("Light", "라이트")}</button><button type="button" data-mode="dark">${L("Dark", "다크")}</button></div></div></div></aside>`;
   return `<!doctype html>
 <html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1986,7 +2039,7 @@ function page(bodyHtml: string, activeNav: "index" | "analysis", usePrivate: boo
 <script>(function(){try{var m=localStorage.getItem('scab-theme');if(m)document.documentElement.setAttribute('data-theme',m);if(localStorage.getItem('scab-side')==='off')document.documentElement.classList.add('side-off');}catch(e){}})();</script>
 <style>${CSS}</style></head><body>
 <header class="topbar"><button type="button" class="sidetoggle" aria-controls="side" aria-label="${L("Hide menu", "메뉴 숨기기")}" title="${L("Hide menu", "메뉴 숨기기")}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
-<a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1f27"/><rect x="7" y="17" width="4.5" height="8" rx="2.25" fill="#0f9d8a"/><rect x="13.75" y="12" width="4.5" height="13" rx="2.25" fill="#0f9d8a"/><rect x="20.5" y="7" width="4.5" height="18" rx="2.25" fill="#66c9b8"/></svg>SCA Bench</a><span class="crumb">/ <b>${activeNav === "index" ? L("Leaderboard", "리더보드") : L("Analysis", "분석")}</b></span><span class="tb-org">${esc(org)}</span>${langSwitch}</header>
+<a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1f27"/><rect x="7" y="17" width="4.5" height="8" rx="2.25" fill="#0f9d8a"/><rect x="13.75" y="12" width="4.5" height="13" rx="2.25" fill="#0f9d8a"/><rect x="20.5" y="7" width="4.5" height="18" rx="2.25" fill="#66c9b8"/></svg>SCA Bench</a><span class="crumb">/ <b>${crumb}</b></span><span class="tb-org">${esc(org)}</span>${langSwitch}</header>
 <div class="app">${side}<main>
 ${usePrivate ? `<p class="banner">${L("For internal review. Includes closed-source tool results; the public site shows reproducible (open source) results only.", "내부 검토용. 소스 비공개 도구 결과 포함, 공개 사이트에는 재현 가능(오픈소스)만 게시한다.")}</p>` : ""}
 ${bodyHtml}
@@ -2394,10 +2447,11 @@ ${errBlock}`;
     await mkdir(langDir, { recursive: true });
     await writeFile(path.join(langDir, "index.html"), page(indexBody, "index", usePrivate, generatedAt, runMeta, navItems));
     await writeFile(path.join(langDir, "analysis.html"), page(analysis, "analysis", usePrivate, generatedAt, runMeta, navItems));
+    await writeFile(path.join(langDir, "tools.html"), page(toolPages(scores, outputs, expected), "tools", usePrivate, generatedAt, runMeta, navItems));
   }
   LANG = "en";
   const where = outDirOverride ? `${outDirOverride} (배포)` : `${path.relative(ROOT, outDir)} (${usePrivate ? "비공개" : "공개"}, 프로필 ${PROFILE})`;
-  logger.info(`리더보드 생성: ${where}, {index,analysis}.html(영어)와 ko/{index,analysis}.html(한국어) (도구 ${tools.length}, fixture ${fixtures.length}, 채점 ${scores.length})`);
+  logger.info(`리더보드 생성: ${where}, {index,analysis,tools}.html(영어)와 ko/{index,analysis,tools}.html(한국어) (도구 ${tools.length}, fixture ${fixtures.length}, 채점 ${scores.length})`);
 }
 
 /**
@@ -2450,7 +2504,7 @@ export async function deploySite(outDir: string, deploy: DeployOptions): Promise
       + `<div class="tscroll"><table><thead><tr><th class="l">File</th><th>Size</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
     // 목록 페이지는 한 단계 아래 경로라 상대 링크를 맞춘다.
     const html = page(body, "analysis", false, generatedAt, "", [])
-      .replace(/href="(index|analysis)\.html/g, 'href="../$1.html')
+      .replace(/href="(index|analysis|tools)\.html/g, 'href="../$1.html')
       .replace(/href="(raw|expected)\/index\.html"/g, 'href="../$1/index.html"')
       .replace(/href="ko\//g, 'href="../ko/')
       .replace(/<a href="\.\.\/analysis\.html" class="on">/, '<a href="../analysis.html">');
@@ -2469,12 +2523,12 @@ export async function deploySite(outDir: string, deploy: DeployOptions): Promise
   const privNames = (await loadAdapters()).map((ad) => ad.tool).filter((t) => !pub.has(t) && !submitted.has(t));
   const esc2 = (x: string): string => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const leak = privNames.length ? new RegExp(`\\b(${privNames.map(esc2).join("|")})\\b`, "i") : /(?!)/;
-  for (const f of ["index.html", "analysis.html", "ko/index.html", "ko/analysis.html", "raw/index.html", "expected/index.html", ...(await readdir(path.join(outDir, "expected"))).filter((x) => x !== "index.html").map((x) => `expected/${x}`)]) {
+  for (const f of ["index.html", "analysis.html", "tools.html", "ko/index.html", "ko/analysis.html", "ko/tools.html", "raw/index.html", "expected/index.html", ...(await readdir(path.join(outDir, "expected"))).filter((x) => x !== "index.html").map((x) => `expected/${x}`)]) {
     const text = await readFile(path.join(outDir, f), "utf8");
     if (leak.test(text)) throw new Error(`배포 묶음에 비공개 도구 흔적이 있다: ${f}`);
   }
   if (!isSharedAccount(HOME_USER)) for (const f of await readdir(path.join(outDir, "raw"))) {
     if ((await readFile(path.join(outDir, "raw", f), "utf8")).includes(HOME_USER)) throw new Error(`배포 묶음에 측정 기기 계정 이름이 남아 있다: raw/${f}`);
   }
-  logger.info(`배포 묶음 생성: ${outDir} (페이지: 영어 2, 한국어 2, 원시 출력 ${nRaw}, 정답 ${nExp})`);
+  logger.info(`배포 묶음 생성: ${outDir} (페이지: 영어 3, 한국어 3, 원시 출력 ${nRaw}, 정답 ${nExp})`);
 }

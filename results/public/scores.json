@@ -26,7 +26,7 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "13.9.0",
+    "toolVersion": "13.10.0",
     "fixture": "aibom-model-files",
     "axis": "aibom",
     "grade": 1,
@@ -3584,7 +3584,7 @@
   },
   {
     "tool": "osv-scanner",
-    "toolVersion": "unknown",
+    "toolVersion": "2.7.1",
     "fixture": "app-bat",
     "axis": "vulnerability",
     "grade": 1,
@@ -9605,7 +9605,7 @@
   },
   {
     "tool": "bomlens",
-    "toolVersion": "unknown",
+    "toolVersion": "1.15.16 (sha256:f92ee1c753d0)",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
@@ -9787,7 +9787,7 @@
   },
   {
     "tool": "bomlens",
-    "toolVersion": "unknown",
+    "toolVersion": "1.15.16 (sha256:f92ee1c753d0)",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
@@ -9991,7 +9991,7 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "unknown",
+    "toolVersion": "13.10.0",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
@@ -10292,7 +10292,7 @@
   },
   {
     "tool": "cdxgen",
-    "toolVersion": "unknown",
+    "toolVersion": "13.10.0",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
@@ -11142,7 +11142,7 @@
   },
   {
     "tool": "ort",
-    "toolVersion": "unknown",
+    "toolVersion": "101.0.0",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,
@@ -11340,7 +11340,7 @@
   },
   {
     "tool": "ort",
-    "toolVersion": "unknown",
+    "toolVersion": "101.0.0",
     "fixture": "app-caddy",
     "axis": "license",
     "grade": 1,
@@ -11514,7 +11514,7 @@
   },
   {
     "tool": "osv-scalibr",
-    "toolVersion": "unknown",
+    "toolVersion": "0.5.4",
     "fixture": "app-caddy",
     "axis": "component",
     "grade": 1,

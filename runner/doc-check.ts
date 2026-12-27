@@ -21,7 +21,7 @@ const listDir = (dir: string, re: RegExp): string[] => (existsSync(path.join(ROO
 export const DOC_PAIRS = [".", "docs"].flatMap((d) => listDir(d, /\.ko\.md$/)).map((f) => f.replace(/\.ko\.md$/, "")).filter((d) => existsSync(path.join(ROOT, `${d}.md`))).sort();
 const MD_FILES = [...DOC_PAIRS.flatMap((d) => [`${d}.md`, `${d}.ko.md`]), "results/public/README.md", "expected/README.md"];
 const SITE_SOURCES = ["runner/site.ts", "runner/site-en.ts", "runner/site-reasons-en.json"];
-const SITE_PAGES = ["site/index.html", "site/analysis.html", "site/ko/index.html", "site/ko/analysis.html"];
+const SITE_PAGES = ["site/index.html", "site/analysis.html", "site/tools.html", "site/ko/index.html", "site/ko/analysis.html", "site/ko/tools.html"];
 
 interface ScoreRow { tool: string; toolVersion: string; fixture: string; axis: string; metrics: Record<string, number> }
 const scores = json<ScoreRow[]>("results/public/scores.json");
@@ -149,8 +149,12 @@ function units(file: string): Unit[] {
   const out: Unit[] = [];
   let fixtures: string[] = [];
   let tools: string[] = [];
+  let log = false;
   read(file).split("\n").forEach((text, i) => {
     if (file.endsWith(".md")) {
+      // 정정 기록은 정정 전 값을 남기는 이력이라 현재 결과와 대조하지 않는다.
+      if (/^## /.test(text)) log = /^## (Corrections log|정정 기록)$/.test(text);
+      if (log) return;
       const row = /^\|\s*([a-z0-9-]+(?:,\s*[a-z0-9-]+)*)\s*\|/.exec(text);
       fixtures = row ? row[1]!.split(/,\s*/).filter((f) => FIXTURES.includes(f)) : [];
     } else {

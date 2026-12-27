@@ -38,6 +38,10 @@ expected/holdout/
 fixtures/holdout/
 results/private/holdout-*.json
 
+# 다음 회차 전용 fixture(fixtures/next/)의 측정 결과. 회차 전에는 어떤 결과도 커밋하지 않는다(runner/next-round.ts).
+results/next/
+results/next-*/
+
 # 도구가 fixture 안에 만드는 설치 부산물
 fixtures/**/node_modules/
 fixtures/**/.gradle/

@@ -129,6 +129,10 @@ npx tsx runner/cli.ts site --deploy <dir> --home <url> --home-label <이름>  # 
 - `results/public/submissions/` 는 벤더가 제출한 파일이며 벤더의 조건을 따른다.
 - `fixtures/` 안의 제3자 소프트웨어(BusyBox 실행 파일, Go 실행 파일에 들어간 모듈, Gradle Wrapper)는 벤치마크 입력으로만 쓰며 각자 원래 라이선스를 따른다. 목록과 라이선스 원문, BusyBox 대응 소스는 [NOTICE](NOTICE)와 `third_party/` 에 있다.
 
+### 인용 방법
+
+벤치마크 자체를 인용할 때는 [CITATION.cff](CITATION.cff)를 쓴다(GitHub 에서는 "Cite this repository" 로 보인다). 수치를 인용할 때는 "SCA Bench (sca-bench), 회차, 도구와 버전, https://sca-bench.github.io/leaderboard/, CC BY 4.0" 형식으로 적는다. 회차 릴리스 절차는 [docs/release.ko.md](docs/release.ko.md)에 있다.
+
 ## 상태
 
 v1 운영 중. 오픈소스 도구 10종을 회차 단위로 측정하고, 결과는 https://sca-bench.github.io/leaderboard/ 에 게시한다. 저장소는 https://github.com/sca-bench/sca-benchmark 다.

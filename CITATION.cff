@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "When citing a number, also give the round, the tool and the tool version."
+title: "SCA Bench"
+type: software
+authors:
+  - family-names: Jang
+    given-names: Haksung
+abstract: >-
+  A benchmark that scores software composition analysis (SCA) tools against
+  ground truth derived from actual build results. The code is licensed under
+  Apache-2.0. The ground truth and scoring results are licensed under CC BY 4.0.
+  Raw tool outputs and third-party fixtures keep their own terms (see NOTICE).
+license: Apache-2.0
+references:
+  - type: data
+    title: "SCA Bench ground truth and scoring results"
+    authors:
+      - family-names: Jang
+        given-names: Haksung
+    license: CC-BY-4.0
+    notes: "expected/ and scores.json, outputs.json, quality.json, run-info.json in results/public/"
+repository-code: "https://github.com/sca-bench/sca-benchmark"
+url: "https://sca-bench.github.io/leaderboard/"
+keywords:
+  - software composition analysis
+  - SBOM
+  - benchmark
+version: "2026-12"
+date-released: 2026-12-17

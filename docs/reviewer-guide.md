@@ -62,12 +62,14 @@ If something is wrong, use the "Ground truth dispute" issue template and add evi
 
 Changes that affect BomLens's scores or the governance rules need approval from at least one external reviewer. Approve by commenting on the PR: write "Approved as an external reviewer" and what you checked. If you object, write the reason.
 
-Changes merged before reviewers were in place need retroactive approval. As of 2026-12-17, these PRs are waiting.
+Changes merged before reviewers were in place need retroactive approval. As of 2026-12-27, these PRs are waiting.
 
-- [#22](https://github.com/sca-bench/sca-benchmark/pull/22): individual maintainer notices start in the second half of 2027
+- [#22](https://github.com/sca-bench/sca-benchmark/pull/22): individual maintainer notices start in the second half of 2027 (that plan was withdrawn on 2026-12-18; see "Asking maintainers for comments" in GOVERNANCE)
 - [#26](https://github.com/sca-bench/sca-benchmark/pull/26): publish the 2026-12 results without a review period
 - [#27](https://github.com/sca-bench/sca-benchmark/pull/27): describe the comparison of averages on existing and new fixtures in the conflict of interest note
 - [#29](https://github.com/sca-bench/sca-benchmark/pull/29): change the period and eligibility for self-reported submissions, and the number of external reviewers
+- [#31](https://github.com/sca-bench/sca-benchmark/pull/31): correct execution and scoring errors in the 2026-12 round, which changes BomLens's app-caddy scores
+- [#34](https://github.com/sca-bench/sca-benchmark/pull/34): includes a change to the BomLens adapter (run diagnostics), with no score change
 
 See the [pending external review search](https://github.com/sca-bench/sca-benchmark/pulls?q=is%3Apr+%22pending+external+review%22) for the current list.
 

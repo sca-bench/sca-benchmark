@@ -129,6 +129,10 @@ These are not covered by either license:
 - `results/public/submissions/` holds files that vendors submitted. They keep the vendor's terms.
 - Third-party software in `fixtures/` (the BusyBox executable, modules included in the Go executable, the Gradle Wrapper) is used only as benchmark input and remains under its original license. The list, license texts, and the corresponding BusyBox source are in [NOTICE](NOTICE) and `third_party/`.
 
+### How to cite
+
+To cite the benchmark itself, use [CITATION.cff](CITATION.cff) (GitHub shows it as "Cite this repository"). To cite a number, write "SCA Bench (sca-bench), round, tool and version, https://sca-bench.github.io/leaderboard/, CC BY 4.0". How each round is released is described in [docs/release.md](docs/release.md).
+
 ## Status
 
 v1 in operation. Ten open-source tools are measured per round, and the results are published at https://sca-bench.github.io/leaderboard/. The repository is https://github.com/sca-bench/sca-benchmark.
